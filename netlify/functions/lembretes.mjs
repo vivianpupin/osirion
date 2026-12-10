@@ -3,7 +3,7 @@
 // - durante o dia: o teste de realidade, em horários sorteados (mudam todo dia);
 // - meia hora antes de dormir: preparar a noite;
 // - de madrugada: a hora do despertar (o despertar das 04:00, calculado pelo app);
-// - "Neste dia", num momento sorteado do dia (como o Day One): os sonhos anotados nesta mesma data em outros anos.
+// - "Neste dia", num momento sorteado do dia (como o Day One): quantos sonhos foram anotados nesta mesma data em outros anos.
 import { db, chaves, enviarDoc } from "../lib/push.mjs";
 
 export const config = { schedule: "*/15 * * * *" };
@@ -29,19 +29,16 @@ function horariosTestes(uid, dia, ini, fim, n) {
   return Array.from({ length: n }, (_, i) => Math.round(ini + faixa * i + r() * faixa * 0.8));
 }
 
-// Os sonhos desta mesma data (dia e mês) em anos anteriores. O aviso mostra só o título, nunca o texto do sonho.
+// Os sonhos desta mesma data (dia e mês) em anos anteriores. O aviso é discreto, como o do Day One:
+// só quantos sonhos há e a data, nunca o título nem o texto (ele aparece na tela bloqueada).
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 async function nesteDia(d, uid, dia) {
   const j = await d.collection("jornadas").doc(uid).get();
   if (!j.exists || !j.data().estado) return null;
   const est = JSON.parse(j.data().estado), md = dia.slice(5), ano = +dia.slice(0, 4);
-  const lista = (est.diario || []).filter(x => x.iso && x.iso.slice(5) === md && +x.iso.slice(0, 4) < ano).sort((a, b) => b.iso.localeCompare(a.iso));
-  if (!lista.length) return null;
-  const anos = [...new Set(lista.map(x => ano - +x.iso.slice(0, 4)))].sort((a, b) => a - b);
-  const ha = n => n === 1 ? "1 ano" : n + " anos";
-  let body;
-  if (lista.length === 1) body = lista[0].titulo ? `Há ${ha(anos[0])}, nesta data, você sonhou: ${lista[0].titulo}` : `Há ${ha(anos[0])}, nesta data, você anotou um sonho.`;
-  else body = `Você tem sonhos desta data de ${anos.map(ha).join(", ").replace(/, ([^,]*)$/, " e $1")} atrás.`;
-  return { title: "Neste dia", body, tag: "neste", url: "./?aba=neste" };
+  const n = (est.diario || []).filter(x => x.iso && x.iso.slice(5) === md && +x.iso.slice(0, 4) < ano).length;
+  if (!n) return null;
+  return { title: `${n} ${n === 1 ? "sonho" : "sonhos"} neste dia`, body: `Reviva ${n === 1 ? "o seu sonho" : "os seus sonhos"} de ${+dia.slice(8, 10)} de ${MESES[+dia.slice(5, 7) - 1]}.`, tag: "neste", url: "./?aba=neste" };
 }
 
 export default async () => {
