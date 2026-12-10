@@ -2,7 +2,8 @@
 // - ao acordar: anotar o sonho;
 // - durante o dia: o teste de realidade, em horários sorteados (mudam todo dia);
 // - meia hora antes de dormir: preparar a noite;
-// - de madrugada: a hora do despertar (o despertar das 04:00, calculado pelo app).
+// - de madrugada: a hora do despertar (o despertar das 04:00, calculado pelo app);
+// - "Neste dia", num momento sorteado do dia (como o Day One): os sonhos anotados nesta mesma data em outros anos.
 import { db, chaves, enviarDoc } from "../lib/push.mjs";
 
 export const config = { schedule: "*/15 * * * *" };
@@ -28,6 +29,21 @@ function horariosTestes(uid, dia, ini, fim, n) {
   return Array.from({ length: n }, (_, i) => Math.round(ini + faixa * i + r() * faixa * 0.8));
 }
 
+// Os sonhos desta mesma data (dia e mês) em anos anteriores. O aviso mostra só o título, nunca o texto do sonho.
+async function nesteDia(d, uid, dia) {
+  const j = await d.collection("jornadas").doc(uid).get();
+  if (!j.exists || !j.data().estado) return null;
+  const est = JSON.parse(j.data().estado), md = dia.slice(5), ano = +dia.slice(0, 4);
+  const lista = (est.diario || []).filter(x => x.iso && x.iso.slice(5) === md && +x.iso.slice(0, 4) < ano).sort((a, b) => b.iso.localeCompare(a.iso));
+  if (!lista.length) return null;
+  const anos = [...new Set(lista.map(x => ano - +x.iso.slice(0, 4)))].sort((a, b) => a - b);
+  const ha = n => n === 1 ? "1 ano" : n + " anos";
+  let body;
+  if (lista.length === 1) body = lista[0].titulo ? `Há ${ha(anos[0])}, nesta data, você sonhou: ${lista[0].titulo}` : `Há ${ha(anos[0])}, nesta data, você anotou um sonho.`;
+  else body = `Você tem sonhos desta data de ${anos.map(ha).join(", ").replace(/, ([^,]*)$/, " e $1")} atrás.`;
+  return { title: "Neste dia", body, tag: "neste", url: "./?aba=neste" };
+}
+
 export default async () => {
   if (!process.env.FIREBASE_SA) return new Response("sem FIREBASE_SA", { status: 503 });
   const d = db(), k = await chaves(d), docs = await d.collection("avisos").get();
@@ -49,6 +65,12 @@ export default async () => {
     });
     if (naHora(dorme - 30) && !ja.includes("noite")) vai.push(["noite", { title: "Hora de preparar a noite", body: "A sua técnica e a afirmação desta noite estão esperando. Ao deitar, toque em “Vou dormir”.", tag: "noite", url: "./?aba=hoje" }]);
     if (a.despertar && naHora(minutos(a.despertar)) && !ja.includes("despertar")) vai.push(["despertar", { title: "A hora do despertar", body: "Relembre o último sonho, diga a sua frase e volte a dormir com a mente acesa.", tag: "despertar", url: "./?aba=hoje", requireInteraction: true }]);
+    // Neste dia: só lê o diário da pessoa na hora sorteada do dia dela, e só avisa se houver sonho de outro ano nesta data
+    const hNeste = horariosTestes(s.id + "neste", t.dia, acorda + 90, fimDia, 1)[0];
+    if (naHora(hNeste) && !ja.includes("neste")) {
+      const aviso = await nesteDia(d, s.id, t.dia).catch(() => null);
+      if (aviso) vai.push(["neste", aviso]);
+    }
     if (!vai.length) return;
     const n = await enviarDoc(k, s, vai.map(v => v[1]), 1800);
     // nada chegou (erro de envio): não marca como enviado, tenta de novo na próxima volta

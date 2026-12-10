@@ -326,6 +326,9 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .anotar #gravar-tx:empty { display: none; }
 .anotar .an-txt { min-height: 120px; background: transparent; border: 0; border-bottom: 1px solid var(--ceu-3); border-radius: 0; text-align: center; font-family: var(--display); font-size: 18px; line-height: 1.5; }
 #sonho, #sonho-ed { overflow: hidden; resize: none; overscroll-behavior: auto; }
+.neste-cartao { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(245,199,91,.35); background: radial-gradient(120% 120% at 0% 0%, rgba(245,199,91,.14), transparent 60%), var(--ceu-2); color: var(--areia); text-align: left; }
+.neste-cartao .rotulo { color: var(--cristal); } .neste-cartao b { grid-column: 1; font-family: var(--display); font-weight: 400; font-size: 18px; } .neste-cartao .ver { grid-row: 1 / span 2; grid-column: 2; color: var(--cristal); font-size: 13px; }
+.neste-ano { display: flex; flex-direction: column; gap: 10px; }
 .lista-lembretes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .lista-lembretes li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--ceu-2); border: 1px solid var(--ceu-3); }
 .lista-lembretes b { font-weight: 500; color: var(--areia); } .lista-lembretes span { font-size: 13.5px; color: var(--areia-2); }
@@ -1547,6 +1550,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <p class="suave">Avisos no celular para a prática não ficar esquecida:</p>
       <ul class="lista-lembretes"><li><b>Ao acordar</b><span>${esc(pf.acorda || "07:00")} · anotar o sonho antes de levantar</span></li>
         <li><b>Durante o dia</b><span>o teste de realidade: “será que estou sonhando?”</span></li>
+        <li><b>Neste dia</b><span>num momento qualquer do dia, os sonhos que você anotou nesta mesma data em outros anos</span></li>
         <li><b>Antes de dormir</b><span>${esc(pf.dorme || "23:00")} · a técnica da noite</span></li>
         ${livre("despertar") ? "<li><b>De madrugada</b><span>o despertar na janela dos sonhos, se estiver ligado</span></li>" : ""}</ul>
       <p class="lembretes-estado ${lig ? "on" : ""}">${lig ? "Os lembretes estão ligados neste celular." : "Os lembretes estão desligados."}</p>
@@ -2379,9 +2383,29 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, termo)}</b>` : ""}${comeco ? `<span class="comeco">${comeco}</span>` : ""}</span></summary>
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
+  // ---------- Neste dia: os sonhos anotados no mesmo dia em outros anos (como o Day One) ----------
+  function sonhosNesteDia() {
+    const md = hojeIso.slice(5), ano = +hojeIso.slice(0, 4);
+    return est.diario.filter(d => d.iso && d.iso.slice(5) === md && +d.iso.slice(0, 4) < ano).sort((a, b) => b.iso.localeCompare(a.iso));
+  }
+  function abrirNesteDia() {
+    const lista = sonhosNesteDia(), ano = +hojeIso.slice(0, 4);
+    const dia = deIso(hojeIso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+    const anos = [...new Set(lista.map(d => d.iso.slice(0, 4)))];
+    abrirSobre(`<div class="tela neste-tela">${voltar}
+      <div><span class="rotulo">Neste dia · ${esc(dia)}</span><h1>Os sonhos de outros anos</h1></div>
+      ${lista.length ? anos.map(a => { const n = ano - +a;
+        return `<section class="neste-ano"><span class="rotulo">Há ${n} ${n === 1 ? "ano" : "anos"} · ${a}</span>${lista.filter(d => d.iso.slice(0, 4) === a).map(d =>
+          `<div class="cartao">${d.titulo ? `<b class="titulo-sonho">${esc(d.titulo)}</b>` : ""}<div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<span class="suave" style="font-size:13px">${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}</span></div>
+          ${d.texto ? `<p style="white-space:pre-wrap">${esc(d.texto)}</p>` : '<p class="suave">Nada ficou desta noite.</p>'}</div>`).join("")}</section>`; }).join("")
+        : '<p class="suave">Ainda não há sonhos de outros anos neste dia. Daqui a um ano, o que você anotar hoje aparece aqui, e o Osirion avisa.</p>'}
+    </div>`);
+  }
   function telaLista() {
     const todas = todasEntradas(), achadas = todas;
     return `<div class="lista-cab"><h1>Meus sonhos</h1><span class="lista-botoes"><button class="btn-cal" data-aba="ceu"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>Céu</button><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
+      ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
+        return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       <div class="cal-lista">${gradeMes(true)}</div>
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
@@ -4088,6 +4112,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return;
     }
     if (b.dataset.acao === "lembretes") { abrirLembretes(); return; }
+    if (b.dataset.acao === "neste-dia") { abrirNesteDia(); return; }
     if (b.dataset.acao === "desligar-avisos") { b.disabled = true; b.textContent = "Desligando…"; desligarAvisos().then(() => abrirLembretes()); return; }
     if (b.dataset.acao === "convidar") {
       const url = location.origin + "/convite", texto = "Osirion: sonho lúcido e viagem astral. Abre e instala no celular:";
@@ -4262,11 +4287,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // O service worker guarda o app para abrir sem internet e mostra os lembretes. Tocar num lembrete abre a aba certa.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !DEMO) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
-    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.aba && !document.getElementById("caverna")) { fecharSobre(); aba = e.data.aba; render(); } });
+    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.aba && !document.getElementById("caverna")) { fecharSobre(); const neste = e.data.aba === "neste"; aba = neste ? "diario" : e.data.aba; render(); if (neste) abrirNesteDia(); } });
   }
-  { const a = new URLSearchParams(location.search).get("aba"); if (a && ["hoje", "diario", "ceu", "capsulas", "atos"].includes(a)) aba = a; }
+  let querNeste = false;
+  { const a = new URLSearchParams(location.search).get("aba"); if (a === "neste") { aba = "diario"; querNeste = true; } else if (a && ["hoje", "diario", "ceu", "capsulas", "atos"].includes(a)) aba = a; }
   render();
-  abrirAbertura(() => { checarConquistas(); seguir(); checarMarcos(); });
+  abrirAbertura(() => { checarConquistas(); seguir(); checarMarcos(); if (querNeste && est.travessia && !document.getElementById("sobre") && !document.getElementById("caverna")) abrirNesteDia(); });
 })();
 </script>
 
