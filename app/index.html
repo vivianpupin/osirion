@@ -357,6 +357,13 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .editar-tela .an-tit { text-align: left; }
 .titulo-sonho { display: block; font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--areia); line-height: 1.3; }
 .anotar .an-txt:focus { outline: none; border-bottom-color: var(--nevoeiro); text-align: left; }
+
+.grau-lua { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 2px; }
+.grau-lua.oculto { display: none; }
+.grau-lua input[type=range] { -webkit-appearance: none; appearance: none; width: 78%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #a9b2f0, #f5c75b); outline: none; }
+.grau-lua input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; box-shadow: 0 0 12px rgba(245,199,91,.8); border: 0; }
+.grau-lua input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; border: 0; }
+.quando .lua-grau { vertical-align: -3px; margin-left: 6px; }
 .an-noite { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .an-noite .tipo { flex-direction: column; gap: 4px; padding: 9px 2px; justify-content: center; text-align: center; font-size: 11px; color: var(--areia-2); }
 .an-noite .tipo svg { width: 30px; height: 30px; }
@@ -2297,6 +2304,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
   }
 
+  // O grau de lucidez: uma lua que enche conforme a pessoa desliza (0 a 100), sem palavras. Só para noites com lucidez.
+  let grauSel = 50, luaN = 0;
+  function luaGrau(v, tam) {
+    const k = Math.max(0, Math.min(100, +v || 0)) / 100, id = "lg" + (luaN++);
+    return `<svg class="lua-grau" viewBox="0 0 96 96" width="${tam}" height="${tam}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="48" cy="48" r="30"/></clipPath></defs><circle cx="48" cy="48" r="30" fill="#f5c75b" style="filter:drop-shadow(0 0 ${(2 + 12 * k).toFixed(1)}px #f5c75b)"/><circle cx="${(40 - 56 * k).toFixed(1)}" cy="48" r="31" fill="#2a2f55" clip-path="url(#${id})"/></svg>`;
+  }
+  const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
   let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null;
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
@@ -2329,7 +2343,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function cartao(d) {
     const quando = deIso(d.iso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
     return `<div class="cartao"><div class="data"><span>${esc(quando)}</span>${d.exemplo ? '<span class="selo-ex">exemplo</span>' : ""}</div>
-      <div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<b style="font-size:14px">${esc(TIPOS[Math.min(4, d.tipo)].nome)}</b></div>
+      <div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<b style="font-size:14px">${esc(TIPOS[Math.min(4, d.tipo)].nome)}</b>${d.grau != null ? luaGrau(d.grau, 22) : ""}</div>
       ${d.cor ? `<span class="suave">Nevoeiro ${esc(d.cor)}</span>` : ""}
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, busca.trim())}</b>` : ""}
       <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Nada ficou. Continue praticando com convicção.</span>'}</p></div>`;
@@ -2405,7 +2419,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       comeco = (ini > 0 ? "…" : "") + realcar(t.slice(ini, ini + 130).trim(), termo) + (ini + 130 < t.length ? "…" : "");
       aberto = t.length > 130;
     } else { const n = d.titulo ? 80 : 110; comeco = t ? esc(t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Nada ficou desta noite.</span>'); }
-    return `<details class="item-sonho" ${aberto ? "open" : ""}><summary>${iconeNoite(d.tipo, "peq")}<span><span class="quando">${esc(quando)} · ${esc(TIPOS[Math.min(4, d.tipo)].nome)}</span>
+    return `<details class="item-sonho" ${aberto ? "open" : ""}><summary>${iconeNoite(d.tipo, "peq")}<span><span class="quando">${esc(quando)} · ${esc(TIPOS[Math.min(4, d.tipo)].nome)}${d.grau != null ? luaGrau(d.grau, 16) : ""}</span>
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, termo)}</b>` : ""}${comeco ? `<span class="comeco">${comeco}</span>` : ""}</span></summary>
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
@@ -2473,6 +2487,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
+      ${grauLua("", grauSel, tipoEscolhido)}
       <details class="mais"><summary><span><b>Mais detalhes</b><span>o que aconteceu, o alvo, o sono</span></span></summary>
       <span class="rotulo">O que aconteceu</span>
       <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
@@ -4002,6 +4017,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <p class="suave" id="gravar-tx-ed" style="text-align:center;margin:0"></p>
       <span class="rotulo">Como foi a noite</span>
       <div class="tipos">${TIPOS.map(t => `<button class="tipo" data-tipo-ed="${t.k}" aria-pressed="${t.k === tipoEd}">${iconeNoite(t.k)}${t.nome}</button>`).join("")}</div>
+      ${grauLua("-ed", d.grau ?? 50, tipoEd)}
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
       <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
       x => { const a = x.querySelector("#sonho-ed"); acompanhar(a, true); aoFechar = () => { if (rec) rec.parar(); }; });
@@ -4205,8 +4221,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (b.dataset.pratica) { abrirPratica(b.dataset.pratica, b.dataset.ato !== undefined ? +b.dataset.ato : undefined); return; }
     if (b.dataset.capsula) { abrirCapsula(+b.dataset.capsula); return; }
     if (b.dataset.estagio) { abrirEstagio(+b.dataset.estagio); return; }
-    if (b.dataset.tipoEd) { tipoEd = +b.dataset.tipoEd; document.querySelectorAll("[data-tipo-ed]").forEach(t => t.setAttribute("aria-pressed", t === b)); return; }
-    if (b.dataset.tipo) { tipoEscolhido = +b.dataset.tipo; document.querySelectorAll(".tipo").forEach(t => t.setAttribute("aria-pressed", t === b)); return; }
+    if (b.dataset.tipoEd) { tipoEd = +b.dataset.tipoEd; { const g = document.getElementById("grau-ed"); if (g) g.classList.toggle("oculto", tipoEd < 2); } document.querySelectorAll("[data-tipo-ed]").forEach(t => t.setAttribute("aria-pressed", t === b)); return; }
+    if (b.dataset.tipo) { tipoEscolhido = +b.dataset.tipo; document.querySelectorAll(".tipo").forEach(t => t.setAttribute("aria-pressed", t === b)); const g = document.getElementById("grau"); if (g) g.classList.toggle("oculto", tipoEscolhido < 2); return; }
     if (b.dataset.alvo) {
       est.alvo = est.alvo === b.dataset.alvo ? null : b.dataset.alvo; salvar();
       document.querySelectorAll(".alvo").forEach(t => t.setAttribute("aria-pressed", t.dataset.alvo === est.alvo));
@@ -4258,7 +4274,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const d = est.diario[+b.dataset.i]; if (!d) return;
       if (!d.id) { d.chave0 = chaveSonho(d); d.id = novoId(); }
       d.texto = document.getElementById("sonho-ed").value.trim(); d.tipo = tipoEd;
-      { const ti = document.getElementById("titulo-ed").value.trim(); if (ti) d.titulo = ti; else delete d.titulo; } apagarRascunho();
+      { const ti = document.getElementById("titulo-ed").value.trim(); if (ti) d.titulo = ti; else delete d.titulo; }
+      { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
       salvar(); fecharSobre(); render();
     }
@@ -4294,6 +4311,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const min = t => { const [h, m] = (t || "0:0").split(":").map(Number); return h * 60 + m; };
       const noite = { id: novoId(), iso: hojeIso, texto, tipo: tipoEscolhido, cor: tipoEscolhido > 0 ? nomeCor().toLowerCase() : "", exp: [...expSel].filter(k => k !== "ponte") };
       if (titulo) noite.titulo = titulo;
+      if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
       const l = est.alvo, a = alvoDe(l);
@@ -4301,7 +4319,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         noite.alvo = { nome: a.nome, chegou };
         const k = `${l.r}-${l.a}`; if (chegou === "sim") est.album[k] = "sim"; else if (chegou === "quase" && est.album[k] !== "sim") est.album[k] = "quase";
       }
-      est.diario.push(noite); apagarRascunho(); guardarTitulo("");
+      est.diario.push(noite); apagarRascunho(); guardarTitulo(""); grauSel = 50;
       const ato = ATOS[est.ato].id; est.feitos[ato] = est.feitos[ato] || {}; est.feitos[ato].diario = true;
       salvar(); expSel = new Set(); chegou = null; manha = false;
       modoDiario = "lista"; diaSel = hojeIso; busca = ""; filtro = null;
@@ -4316,6 +4334,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   });
   app.addEventListener("input", e => {
     if (e.target.id === "titulo-sonho") { guardarTitulo(e.target.value); return; }
+    if (e.target.id === "grau-r" || e.target.id === "grau-r-ed") { const suf = e.target.id === "grau-r" ? "" : "-ed"; if (!suf) grauSel = +e.target.value; document.getElementById("grau-img" + suf).innerHTML = luaGrau(e.target.value, 92); return; }
     if (e.target.id === "sonho" || e.target.id === "sonho-ed") guardarRascunho(e.target);
     if (e.target.id === "sonho") { acompanhar(e.target); return; }
     if (e.target.id === "busca-lista") {
