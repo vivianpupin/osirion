@@ -1,6 +1,6 @@
 // Service worker do Osirion: guarda o app para abrir sem internet (à noite, em modo avião) e mostra os lembretes.
 importScripts("imagens.js");
-const CACHE = "osirion-v6", FB = "osirion-firebase", FONTES = "osirion-fontes";
+const CACHE = "osirion-v7", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
 // Na instalação já guarda o app e todas as imagens (uma por uma: se alguma falhar, as outras ficam guardadas).
 const BASE = ["./", "index.html", "conteudo.js", "capsulas.js", "programa.js", "alvos.js", "imagens.js", "firebase-config.js", "manifest.webmanifest", "icone-192.png"];
 self.addEventListener("install", e => {
@@ -8,7 +8,7 @@ self.addEventListener("install", e => {
   self.skipWaiting();
 });
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
-  .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FB && k !== FONTES).map(k => caches.delete(k))))
+  .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FB && k !== FONTES && k !== SONS).map(k => caches.delete(k))))
   .then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const req = e.request, u = new URL(req.url);
@@ -25,8 +25,9 @@ self.addEventListener("fetch", e => {
       return g || rede;
     })));
   if (u.origin !== location.origin || u.pathname.startsWith("/.netlify/")) return;
-  // os tambores são grandes: tocam direto da rede, sem passar pelo cache
-  if (u.pathname.includes("/sons/")) return;
+  // os sons: os que a pessoa baixou na sala dos sons tocam do celular (até sem internet); os outros, direto da rede.
+  // O player pede pedaços do áudio (Range): da cópia guardada sai só o pedaço pedido.
+  if (u.pathname.includes("/sons/")) return e.respondWith(caches.open(SONS).then(c => c.match(u.origin + u.pathname)).then(g => g ? pedaco(req, g) : fetch(req)));
   // as imagens não mudam: abrem direto do celular
   if (u.pathname.includes("/img/")) return e.respondWith(caches.match(req).then(g => g || fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(ca => ca.put(req, c)); } return r; })));
   // o app: primeiro a rede (sempre a versão nova); sem sinal, a cópia guardada
@@ -47,3 +48,11 @@ self.addEventListener("notificationclick", e => {
     return self.clients.openWindow(url);
   }));
 });
+// devolve só o pedaço do arquivo que o player pediu (o iPhone não toca áudio guardado sem isso)
+async function pedaco(req, r) {
+  const faixa = req.headers.get("range"); if (!faixa) return r;
+  const b = await r.blob(), m = /bytes=(\d*)-(\d*)/.exec(faixa) || [], t = b.size;
+  let ini = m[1] ? +m[1] : t - +m[2], fim = m[1] && m[2] ? Math.min(+m[2], t - 1) : t - 1;
+  if (!(ini >= 0) || ini >= t) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${t}` } });
+  return new Response(b.slice(ini, fim + 1), { status: 206, headers: { "Content-Range": `bytes ${ini}-${fim}/${t}`, "Content-Length": String(fim - ini + 1), "Content-Type": r.headers.get("Content-Type") || "audio/mp4", "Accept-Ranges": "bytes" } });
+}

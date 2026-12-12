@@ -23,7 +23,7 @@ window.CAPSULAS = [
   { dia: 3, ilus: "ondas", tema: "ciencia", titulo: "Os ciclos do sono", minutos: 3, cartas: [
     { t: "abre", titulo: "Os ciclos do sono", sub: "O mapa do território" },
     { t: "fala", texto: "Ninguém dorme de um jeito só. A noite é feita de ciclos de mais ou menos 90 minutos: sono leve, sono profundo e sono REM. Em uma noite, você passa por quatro a seis ciclos." },
-    { t: "revela", pergunta: "O que acontece no sono REM?", resposta: "Os olhos se movem rápido sob as pálpebras, o cérebro fica quase tão ativo quanto acordado e o corpo fica paralisado, para você não encenar o sonho. É no REM que acontecem os sonhos mais vívidos." },
+    { t: "revela", pergunta: "O que acontece no sono REM?", resposta: "REM vem do inglês Rapid Eye Movement: movimento rápido dos olhos. Nessa fase, os olhos correm de um lado para o outro debaixo das pálpebras fechadas, como se estivessem assistindo a um filme!\n\nO cérebro fica quase tão ativo quanto acordado. Já o corpo fica solto e imóvel: é uma proteção natural, para você não sair andando enquanto sonha.\n\nÉ no REM que acontecem os sonhos mais vivos e mais longos." },
     { t: "quiz", pergunta: "Em que parte da noite os períodos de REM são mais longos?", opcoes: ["Logo depois de deitar", "No meio da noite", "Na madrugada, perto de acordar"], certa: 2, explica: "A cada ciclo o REM cresce. Os últimos, de madrugada, são os mais longos e cheios de sonhos." },
     { t: "fala", texto: "É por isso que o Osirion te desperta às 4 da manhã: você volta a dormir bem na janela dos sonhos mais longos, com a mente um pouco mais acordada." },
     { t: "leva", texto: "A madrugada é a hora do sonho." }

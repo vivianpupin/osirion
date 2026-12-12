@@ -148,6 +148,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .notif .msg { font-weight: 600; }
 
 /* Barra de baixo */
+body.escrevendo .nav { display: none; }
 .nav { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--ceu-3); background: color-mix(in srgb, var(--ceu) 88%, black); padding: 8px 6px 10px; }
 /* A lua no meio da barra: "Vou dormir", sempre à mão, em todas as telas. */
 .telas > .tela { padding-bottom: 46px; }
@@ -329,6 +330,16 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .neste-cartao { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(245,199,91,.35); background: radial-gradient(120% 120% at 0% 0%, rgba(245,199,91,.14), transparent 60%), var(--ceu-2); color: var(--areia); text-align: left; }
 .neste-cartao .rotulo { color: var(--cristal); } .neste-cartao b { grid-column: 1; font-family: var(--display); font-weight: 400; font-size: 18px; } .neste-cartao .ver { grid-row: 1 / span 2; grid-column: 2; color: var(--cristal); font-size: 13px; }
 .neste-ano { display: flex; flex-direction: column; gap: 10px; }
+
+.faixa-linha { display: flex; align-items: center; gap: 4px; } .faixa-linha .faixa { flex: 1; min-width: 0; }
+.baixar-som { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(201,163,95,.22); background: rgba(255,255,255,.03); color: var(--areia-2); position: relative; overflow: hidden; }
+.baixar-som svg, .sala-baixar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sala-baixar svg { width: 15px; height: 15px; vertical-align: -2px; }
+.baixar-som.indo::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, .05) * 100%); background: var(--cristal); transition: width .3s; }
+.baixar-som.indo svg { animation: baixando 1.2s ease-in-out infinite; } @keyframes baixando { 50% { transform: translateY(3px); opacity: .5; } }
+.baixar-som.ok { color: var(--cristal); border-color: rgba(245,199,91,.4); } .baixar-som .certo, .baixar-som.ok .seta { display: none; } .baixar-som.ok .certo { display: inline; }
+.baixar-som.erro { color: #e8a2a3; border-color: #e8a2a3; }
+.sala-baixar { margin: 0; font-size: 13px; color: var(--areia-2); text-align: center; line-height: 1.6; } .sala-baixar .link-conta { display: block; margin: 4px auto 0; }
 .lista-lembretes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .lista-lembretes li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--ceu-2); border: 1px solid var(--ceu-3); }
 .lista-lembretes b { font-weight: 500; color: var(--areia); } .lista-lembretes span { font-size: 13.5px; color: var(--areia-2); }
@@ -381,6 +392,9 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .ic-noite.n3, .ic-noite.n4 { filter: drop-shadow(0 0 3.5px rgba(245,199,91,.5)); }
 .ic-noite.peq { width: 22px; height: 22px; }
 .ic-noite.cel { width: 20px; height: 16px; }
+.cal .dia .ic-noite.cel { width: 30px; height: 26px; margin-top: 1px; }
+.cal .dia .ic-noite.cel.n3, .cal .dia .ic-noite.cel.n4 { filter: drop-shadow(0 0 5px rgba(245,199,91,.6)); }
+.cal .dia > span:first-child { line-height: 1.1; }
 .cel-vazia { height: 16px; }
 .tipo[aria-pressed="false"] .ic-noite { opacity: .6; }
 .entrada { border-top: 1px solid var(--ceu-3); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
@@ -516,6 +530,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .opcao.errada { opacity: .5; }
 .explica { font-size: 15px; color: var(--areia); background: color-mix(in srgb, var(--tema) 10%, var(--ceu-2)); border-radius: 14px; padding: 12px 14px; }
 .resposta { font-size: 16px; line-height: 1.6; border-left: 2px solid var(--tema); padding-left: 14px; }
+.story .carta .grande, .story .carta .resposta, .story .carta .explica { white-space: pre-line; }
 .timer { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--tema); display: grid; place-items: center; font-family: var(--display); font-size: 30px; align-self: center; background: none; font-variant-numeric: tabular-nums; }
 .story-pe { display: flex; gap: 10px; }
 .story-pe .btn { flex: 1; }
@@ -3758,16 +3773,19 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const agoraHM = () => new Date().toTimeString().slice(0, 5);
   // ---------- A sala dos sons: todos os sons, de qualquer caminho, agrupados por estilo ----------
   function salaDosSons() {
-    const faixa = (attr, nome, det) => `<button class="faixa" ${attr} aria-pressed="false"><span class="pp" aria-hidden="true"></span><span class="faixa-t"><b>${esc(nome)}</b><small>${esc(det)}</small></span></button>`;
+    // cada som tem ao lado o botão de baixar para o celular (para tocar sem internet)
+    const faixa = (attr, nome, det, arqs) => `<div class="faixa-linha"><button class="faixa" ${attr} aria-pressed="false"><span class="pp" aria-hidden="true"></span><span class="faixa-t"><b>${esc(nome)}</b><small>${esc(det)}</small></span></button><button class="baixar-som" data-baixar="${esc(arqs.join("|"))}" aria-label="Baixar ${esc(nome)} para o celular"><svg viewBox="0 0 24 24"><path class="seta" d="M12 4v11M7 10l5 5 5-5M5 19h14"/><path class="certo" d="M6 12.5l4 4 8-9"/></svg></button></div>`;
+    const arqTambor = k => "sons/" + k + (/\.(mp3|m4a)$/.test(k) ? "" : ".mp3"), arqsFundo = k => ["entrada", "fundo", "saida"].map(f => arqSom(k, f));
     const grupo = (tit, sub, itens, fone) => `<section class="sala-grupo"><div class="sala-cab"><h2>${esc(tit)}</h2>${fone ? '<span class="sala-fone">com fone</span>' : ""}</div>${sub ? `<p>${esc(sub)}</p>` : ""}<div class="faixas">${itens.join("")}</div></section>`;
-    const fundo = SONS_GRUPOS.map(([g, l]) => { const [tit, fone] = g.split(" · "); return grupo(tit, "", l.map(([k, n, det]) => faixa(`data-som="${k}"`, n, det)), !!fone); }).join("");
+    const fundo = SONS_GRUPOS.map(([g, l]) => { const [tit, fone] = g.split(" · "); return grupo(tit, "", l.map(([k, n, det]) => faixa(`data-som="${k}"`, n, det, arqsFundo(k))), !!fone); }).join("");
     return `<div class="sala-sons"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo">${voltar}</div>
       <h1 class="sala-tit">A sala dos sons</h1>
       <p class="sala-sub">Deite, feche os olhos e escolha um som. Todos estão abertos, em qualquer caminho.</p>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-      ${grupo("Jornadas gravadas", "Gravações longas, para atravessar a noite.", DESTAQUES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min`)))}
-      ${grupo("O tambor", "A batida firme e constante das jornadas xamânicas. Quando o tambor parar, volte devagar.", TAMBORES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min`)))}
+      <p class="sala-baixar">Toque em <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg> para guardar um som no celular: ele toca mesmo sem internet. <button class="link-conta" data-acao="baixar-todos">Baixar todos os sons da noite</button></p>
+      ${grupo("Jornadas gravadas", "Gravações longas, para atravessar a noite.", DESTAQUES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min`, [arqTambor(k)])))}
+      ${grupo("O tambor", "A batida firme e constante das jornadas xamânicas. Quando o tambor parar, volte devagar.", TAMBORES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min`, [arqTambor(k)])))}
       <div class="sala-tempo"><span>Os sons abaixo tocam por</span><div class="sons tempo">${[15, 30, 60, 90].map(m => `<button data-tempo="${m}" aria-pressed="${m === 30}">${m} min</button>`).join("")}</div><small>e somem devagar no fim, mesmo com a tela desligada.</small></div>
       ${fundo}
       <details class="como-sons"><summary>Como funcionam os sons com fone</summary><p>Cada ouvido escuta um tom um pouquinho diferente. O cérebro sente uma batida lenta entre os dois e desacelera junto com ela, até o corpo dormir com a mente acordada. Por isso precisa de fone.</p></details>
@@ -3776,6 +3794,29 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div class="toc-meio"><b id="toc-nome"></b><span class="toc-st" id="aviso-fone"></span><div class="toc-barra" id="toc-barra"><i id="toc-fill"></i></div><span class="toc-tempo"><span id="toc-ag">0:00</span><span id="toc-tot"></span></span></div>
       <button class="toc-x" id="toc-x" type="button" aria-label="Parar">✕</button></div>
     <div class="breu" id="breu" hidden><div class="relogio" id="relogio2"></div><span id="breu-desp"></span><span class="miuda">toque para acender</span></div></div>`;
+  }
+  // ---------- Sons no celular: a pessoa baixa e eles tocam do aparelho (o service worker serve a cópia) ----------
+  const SONS_CACHE = "osirion-sons";
+  const temCache = () => "caches" in window;
+  async function somBaixado(arqs) { if (!temCache()) return false; const c = await caches.open(SONS_CACHE); for (const a of arqs) if (!(await c.match(new URL(a, location.href).href))) return false; return true; }
+  async function baixarSons(arqs, aoAndar) {
+    const c = await caches.open(SONS_CACHE); let feitos = 0;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    for (const a of arqs) {
+      const url = new URL(a, location.href).href;
+      if (!(await c.match(url))) { const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error("falhou"); await c.put(url, r); }
+      aoAndar && aoAndar(++feitos, arqs.length);
+    }
+  }
+  async function marcarBaixados(raiz) {
+    if (!temCache()) { raiz.querySelectorAll(".baixar-som, .sala-baixar").forEach(b => b.hidden = true); return; }
+    for (const b of raiz.querySelectorAll(".baixar-som")) if (await somBaixado(b.dataset.baixar.split("|"))) b.classList.add("ok");
+  }
+  async function clicarBaixar(b) {
+    if (b.classList.contains("ok") || b.classList.contains("indo")) return;
+    b.classList.add("indo");
+    try { await baixarSons(b.dataset.baixar.split("|"), (n, t) => b.style.setProperty("--p", n / t)); b.classList.remove("indo"); b.classList.add("ok"); }
+    catch (e) { b.classList.remove("indo"); b.classList.add("erro"); setTimeout(() => b.classList.remove("erro"), 2500); }
   }
   function abrirModoNoite(somInicial, soOuvir) {
     const sala = soOuvir === "sala";
@@ -3807,7 +3848,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     </div>`, d => {
       let som = null, nomeSom = null, minutos = 30, fimSom = 0, alarme = 0, tocando = 0, lock = null;
       const $ = s => d.querySelector(s), caixa = d.querySelector(".modo-noite, .sala-sons"), fechado = s => !$(s) || $(s).hidden;
-      if (sala) ceuFundo(d.querySelector(".ceu-fundo"), caixa, true);
+      if (sala) { ceuFundo(d.querySelector(".ceu-fundo"), caixa, true); marcarBaixados(d); }
       // A tela escura cobre tudo: a página volta ao topo e para de rolar enquanto ela estiver aberta.
       const cobre = (s, on) => { if (!$(s)) return; $(s).hidden = !on; if (on) caixa.scrollTop = 0; caixa.style.overflow = fechado("#breu") && fechado("#acorda") ? "" : "hidden"; };
       const pede = async () => { try { if ("wakeLock" in navigator) lock = await navigator.wakeLock.request("screen"); } catch (e) {} };
@@ -3980,12 +4021,18 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (Date.now() - dedoEm < 2500) return;
     // só acompanha o fim do texto quando a pessoa está escrevendo (ou falando) no fim dele
     if (document.activeElement === area && area.selectionEnd < area.value.length) return;
-    const sc = area.closest(".sobre, .telas") || telas, vv = window.visualViewport, nav = sc === telas && document.getElementById("nav");
+    const sc = area.closest(".sobre, .telas") || telas, vv = window.visualViewport, nav = sc === telas && !document.body.classList.contains("escrevendo") && document.getElementById("nav");
     let limite = vv ? vv.offsetTop + vv.height - 12 : innerHeight - 12;
     if (nav) limite = Math.min(limite, nav.getBoundingClientRect().top - 12);
     const r = area.getBoundingClientRect();
     if (r.bottom > limite) sc.scrollTo({ top: sc.scrollTop + r.bottom - limite, behavior: "smooth" });
   }
+  // Enquanto se escreve, o menu de baixo (com a lua do Dormir) some: nada fica na frente do texto,
+  // e quando o teclado abre a linha que se está escrevendo sobe para ficar à vista.
+  const campoTexto = el => el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && /^(text|search|email|password|)$/.test(el.type || "")));
+  document.addEventListener("focusin", e => { if (campoTexto(e.target)) document.body.classList.add("escrevendo"); });
+  document.addEventListener("focusout", () => setTimeout(() => { if (!campoTexto(document.activeElement)) document.body.classList.remove("escrevendo"); }, 120));
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => { const a = document.activeElement; if (a && (a.id === "sonho" || a.id === "sonho-ed")) acompanhar(a); });
   // ao sair do campo, ele se ajusta ao texto (encolhe se algo foi apagado)
   document.addEventListener("focusout", e => { if (e.target.id === "sonho" || e.target.id === "sonho-ed") acompanhar(e.target, true); });
   // espera a voz terminar de virar texto (a gravação parar e os trechos voltarem do servidor)
@@ -4093,6 +4140,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const aberto = e.target.closest(".item-sonho[open]");
     if (aberto && !e.target.closest("button, summary, a")) { aberto.open = false; return; }
     const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
+    if (b.dataset.acao === "baixar-todos") { b.disabled = true; b.textContent = "Baixando…"; (async () => { for (const x of document.querySelectorAll(".sala-sons .baixar-som:not(.ok)")) await clicarBaixar(x); b.textContent = "Todos os sons estão no celular"; })(); return; }
     atualizarDia();
     if (b.dataset.aba) { deMundo = null; fecharSobre(); aba = b.dataset.aba;
       // o diário (e o calendário dele) sempre abre no mês e no dia de hoje
