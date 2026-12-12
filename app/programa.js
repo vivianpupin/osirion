@@ -17,7 +17,7 @@ window.ESTAGIOS = [
     ensinamentos: [16, 18, 22, 23, 28, 30, 31] },
   { id: "comodo", tecnicas: [11, 16, 18, 13, 47], sons: ["foco21", "vazio", "vialactea", "nebulosa"], ato: 3, nome: "O outro cômodo", objetivo: "chegar a um lugar escolhido dentro do sonho", marco: "alvo", meditacao: "dragao", dias: 5, noites: 7,
     dica: "Escolha o lugar antes de dormir e diga com firmeza: esta noite eu vou até lá e sei que estou sonhando.",
-    ensinamentos: [17, 19, 24, 32, 33, 34, 84, 86] },
+    ensinamentos: [17, 19, 24, 32, 33, 34, 82, 83, 84, 86] },
   { id: "luz", tecnicas: [8, 6, 14, 19, 21], sons: ["vibracoes", "zumbido", "pulsar", "esferas", "orbita", "aurora"], ato: 4, nome: "A luz azul", objetivo: "sentir as vibrações", marco: "vibra", meditacao: "maos", dias: 5, noites: 7,
     dica: "Vibrações, zumbidos e o corpo pesado são a porta, e não um perigo. Respire e deixe vir.",
     ensinamentos: [57, 35, 36, 37, 38, 39, 40, 41, 42] },
