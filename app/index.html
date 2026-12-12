@@ -560,7 +560,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 @keyframes conv-resp { 50% { transform: translateY(-4px); filter: drop-shadow(0 0 26px rgba(169,178,240,.75)); } }
 .conv-balao { position: relative; text-align: left; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
 .conv-olho + .conv-balao::before, .conv-rot + .conv-balao::before { content: ""; position: absolute; left: 30px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: rgba(238,229,212,.97); }
-.conv-balao p { margin: 0 0 12px; } .conv-balao p:last-child { margin: 0; }
+.conv-balao p { margin: 0 0 12px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
 .conv-balao.resp { margin-top: 14px; align-self: flex-end; max-width: 94%; background: rgba(169,178,240,.16); border: 1px solid rgba(169,178,240,.35); color: var(--areia); }
 .conv-balao.leva { font-family: var(--display); font-size: 21px; text-align: center; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
