@@ -2219,7 +2219,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
       ${mundosBotao()}
-      <details class="rito-todo"><summary><span><b>Tudo de hoje</b><span>o rito completo do dia</span></span></summary>${ritoDoDia()}</details>
+      <details class="rito-todo"><summary><span><b>Tudo de hoje</b><span>O rito completo do dia</span></span></summary>${ritoDoDia()}</details>
     </div>`;
   }
   // ---------- A primeira semana guiada: a cada dia, o olho apresenta uma parte do app, uma só ----------
@@ -2257,7 +2257,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return `<button class="n7 ${iso === hojeIso ? "hoje" : ""} ${t !== undefined ? "anotada" : ""}" data-ver-dia="${iso}" aria-label="${esc(dt.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}">
         <span class="astro">${t !== undefined ? iconeNoite(t, "cel") : "<i></i>"}</span><b>${dt.getDate()}</b></button>`; }).join("");
     // a semana desenhada como o caminho da lua no céu: um arco de sete noites, e o dia de hoje no fim dele
-    return `<section class="noites7"><div class="n7-cab"><span class="rotulo">A semana no céu</span><span class="seq">${c.seq ? `${c.seq} ${c.seq === 1 ? "dia" : "dias"} seguidos` : "comece hoje"}</span>
+    return `<section class="noites7"><div class="n7-cab"><span class="rotulo">A semana no céu</span><span class="seq">${c.seq ? `${c.seq} ${c.seq === 1 ? "dia" : "dias"} seguidos` : "Comece hoje"}</span>
       <button class="ver-cal" data-ver-dia="${hojeIso}" aria-label="Ver o calendário todo"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
       <div class="n7-linha"><svg class="n7-arco" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M21.4 54 Q150 -22 278.6 54"/></svg>${dias}</div></section>`;
   }
@@ -2281,7 +2281,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div class="ca-topo"><span class="ca-arte">${c.arte}</span><span>${c.rot ? `<span class="rotulo">${c.rot}</span>` : ""}<h2>${esc(c.tit)}</h2></span></div>
       ${c.txt ? `<p>${esc(c.txt)}</p>` : ""}
       ${c.bt}
-      ${estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">ver a tradição</span></button>`
+      ${estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">Ver a tradição</span></button>`
         : `<button class="ca-estagio" data-aba="capsulas"><span>${esc(ATOS[E.ato].nome)} · ${esc(E.nome)}</span><span class="ca-barras">${barra(pr.lidos, pr.total)}${barra(pr.med, pr.medMeta)}${barra(pr.noites, pr.noiteMeta)}</span><span class="ver">ver o caminho</span></button>`}
     </section>`;
   }
