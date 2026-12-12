@@ -335,6 +335,14 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .anotar #gravar-tx:empty { display: none; }
 .anotar .an-txt { min-height: 120px; background: transparent; border: 0; border-bottom: 1px solid var(--ceu-3); border-radius: 0; text-align: center; font-family: var(--display); font-size: 18px; line-height: 1.5; }
 #sonho, #sonho-ed { overflow: hidden; resize: none; overscroll-behavior: auto; }
+
+.tudo { display: flex; flex-direction: column; gap: 10px; }
+.tudo [hidden] { display: none !important; }
+.tudo-busca { margin-bottom: 4px; }
+.tudo-trilha { margin-top: 18px; }
+.tudo-bt { display: flex; align-items: center; gap: 12px; padding: 18px 18px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--cristal) 35%, var(--ceu-3)); background: radial-gradient(120% 140% at 0% 0%, rgba(245,199,91,.10), transparent 60%), var(--ceu-2); color: var(--areia); text-align: left; }
+.tudo-bt > span { flex: 1; display: flex; flex-direction: column; gap: 3px; } .tudo-bt b { font-family: var(--display); font-weight: 400; font-size: 20px; } .tudo-bt > span > span { font-size: 13px; color: var(--areia-2); line-height: 1.4; }
+.tudo-bt svg { width: 20px; height: 20px; fill: none; stroke: var(--cristal); stroke-width: 1.8; flex: none; }
 .neste-cartao { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(245,199,91,.35); background: radial-gradient(120% 120% at 0% 0%, rgba(245,199,91,.14), transparent 60%), var(--ceu-2); color: var(--areia); text-align: left; }
 .neste-cartao .rotulo { color: var(--cristal); } .neste-cartao b { grid-column: 1; font-family: var(--display); font-weight: 400; font-size: 18px; } .neste-cartao .ver { grid-row: 1 / span 2; grid-column: 2; color: var(--cristal); font-size: 13px; }
 .neste-ano { display: flex; flex-direction: column; gap: 10px; }
@@ -2001,9 +2009,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <span><span class="rot">${esc(a.nome)}</span><b>${esc(E.nome)}</b><span class="suave">Objetivo: ${esc(E.objetivo)}</span></span>
         ${i === k ? '<em>você está aqui</em>' : ""}</button>`;
     }).join('<span class="elo" aria-hidden="true"></span>');
-    if (estiloAtual()) return `<div class="tela">${topo()}${trilhaTradicao()}<button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button></div>`;
+    if (estiloAtual()) return `<div class="tela">${topo()}<div><span class="rotulo">${esc(estiloAtual().nome)}</span><h1>Tudo num lugar só</h1></div>${tudoRecebido()}<span class="rotulo tudo-trilha">O seu caminho</span>${trilhaTradicao()}<button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button></div>`;
     return `<div class="tela">${topo()}
-      <div><span class="rotulo">O caminho do Arhat</span><h1>Os seis atos do livro</h1></div>
+      <div><span class="rotulo">O caminho do Arhat</span><h1>Tudo num lugar só</h1></div>
+      ${tudoRecebido()}
+      <span class="rotulo tudo-trilha">Os seis atos do livro</span>
       <p class="suave">Cada ato tem ensinamentos, uma meditação do dia e as técnicas da noite. Você avança praticando. As conquistas podem chegar a qualquer momento.</p>
       <section class="conquistas-m"><span class="rotulo">Conquistas</span><div class="marcos">${Object.entries(MARCOS).map(([id, m]) => `<span class="marco ${marcos[id] ? "on" : ""}"><img src="${ILUS(m.ilus)}" alt=""><small>${esc(m.nome)}</small></span>`).join("")}</div></section>
       <button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button>
@@ -2068,8 +2078,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${noites7()}
       ${cartaoAgora()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
-      ${mundosBotao()}
-      <details class="rito-todo"><summary><span><b>Tudo de hoje</b><span>o rito completo do dia</span></span></summary>${ritoDoDia()}</details>
+      <button class="tudo-bt" data-aba="capsulas"><span><b>Tudo num lugar só</b><span>as práticas, as técnicas, os sons e os ensinamentos que você já recebeu</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>`;
   }
   function noites7() {
@@ -2179,6 +2188,32 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     }
     corpo += secMundo(dia ? "Os ensinamentos do dia" : "Os ensinamentos da noite", c.lidos.map(n => capItem(n)));
     return `<section class="mundo-sec">${corpo.trim() ? corpo : '<p class="suave" style="text-align:center">Aqui vão ficar as práticas, as técnicas e os ensinamentos que você já recebeu, para praticar de novo.</p>'}</section>`;
+  }
+  // ---------- Tudo num lugar só (a aba Caminho): o que é de hoje, o que é da noite, o que é do dia e os ensinamentos,
+  // numa página só, sem abas dentro de abas. A busca filtra na hora. ----------
+  function tudoRecebido() {
+    const cd = capsDoMundo(true), cn = capsDoMundo(false), prox = cd.prox || cn.prox;
+    const dia = praticasDoMomento("Dia"), noite = praticasDoMomento("Noite"), madr = praticasDoMomento("04:00"), t = tecnicasVindas();
+    const temTeste = dia.some(x => x.p.k === "teste");
+    const hoje = [
+      { attr: 'data-acao="anotar-agora"', ilus: "fita-estrela", nome: "Anotar o sonho", det: est.diario.some(d => isoNoite(d) === hojeIso) ? "anotado hoje" : "ao acordar, antes de levantar" },
+      prox ? capItem(prox, prox) : null,
+      ...dia.filter(x => x.agora).map(itemPratica), temTeste ? null : itemPratica({ p: { k: "teste" }, hora: "ao longo do dia" }),
+      NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · dia ${Math.min(7, tecnicaAtual().dia)} de 7` } : null,
+      ...noite.filter(x => x.agora).map(itemPratica), ...madr.filter(x => x.agora).map(itemPratica)];
+    const paraNoite = [
+      { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" },
+      livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo dos alvos", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null,
+      ...t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: "técnica para repetir" })),
+      ...noite.filter(x => !x.agora).map(itemPratica), ...madr.filter(x => !x.agora).map(itemPratica)];
+    const paraDia = [...dia.filter(x => !x.agora && x.p.k !== "teste").map(itemPratica),
+      ...(livre("extras") ? (window.ARHAT.EXTRAS || []).map(p => itemPratica({ p, hora: p.hora || "uma vez ao dia", agora: true })) : []),
+      CFG ? { attr: 'data-acao="lembretes"', ilus: "lua", nome: "Lembretes", det: avisosLigados() ? "ligados · tocar para mudar" : "os avisos do teste de realidade no celular" } : null];
+    const lidos = [...new Set([...cd.lidos, ...cn.lidos])].filter(n => n !== prox).map(n => capItem(n));
+    return `<section class="tudo" id="tudo">
+      <input class="busca tudo-busca" id="tudo-busca" type="search" placeholder="Buscar: respiração, vibrações, sons…" aria-label="Buscar em tudo">
+      ${secMundo("Para hoje", hoje)}${secMundo("Para a noite", paraNoite)}${secMundo("Para o dia", paraDia)}${secMundo("Os ensinamentos que você já leu", lidos)}
+      <p class="suave tudo-nada" id="tudo-nada" hidden>Nada com essa palavra por aqui.</p></section>`;
   }
   function mundosBotao() {
     const n = deNoite(), t = NOITE.length ? tecnicaDaNoite() : null;
@@ -4395,6 +4430,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   });
   app.addEventListener("input", e => {
     if (e.target.id === "titulo-sonho") { guardarTitulo(e.target.value); return; }
+    if (e.target.id === "tudo-busca") {
+      const q = chave(e.target.value.trim()), caixa = document.getElementById("tudo"); let algum = false;
+      caixa.querySelectorAll(".ferr").forEach(f => { const ok = !q || chave(f.textContent).includes(q); f.hidden = !ok; algum = algum || ok; });
+      caixa.querySelectorAll(".instr").forEach(l => { const vis = [...l.querySelectorAll(".ferr")].some(f => !f.hidden); l.hidden = !vis; const r = l.previousElementSibling; if (r && r.classList.contains("rotulo")) r.hidden = !vis; });
+      document.getElementById("tudo-nada").hidden = algum; return;
+    }
     if (e.target.id === "grau-r" || e.target.id === "grau-r-ed") { const suf = e.target.id === "grau-r" ? "" : "-ed"; if (!suf) grauSel = +e.target.value; document.getElementById("grau-img" + suf).innerHTML = luaGrau(e.target.value, 92); return; }
     if (e.target.id === "sonho" || e.target.id === "sonho-ed") guardarRascunho(e.target);
     if (e.target.id === "sonho") { acompanhar(e.target); return; }
