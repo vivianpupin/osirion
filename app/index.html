@@ -2105,12 +2105,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
         : { rot: "Esta noite", tit: "Escolher a técnica da semana", arte: `<img src="${ILUS("espiral-figura")}" alt="">`, txt: "Uma técnica antes de dormir, por sete noites. Você escolhe com qual começar.", bt: `<button class="btn largo" data-acao="escolher-tecnica">Escolher a técnica</button>` }; }
     else { const n = proximoAgora(k), med = praticaDoDia(E);
-      if (n) { const cp = CAPS[n - 1]; c = { rot: "Ensinamento de hoje", tit: cp.titulo, arte: `<img src="${ILUS(cp.ilus)}" alt="">`, txt: cp.cartas[0].sub || "", bt: `<button class="btn largo" data-capsula="${n}">Abrir o ensinamento</button>` }; }
+      if (n) { const cp = CAPS[n - 1]; c = { rot: "", tit: cp.titulo, arte: `<img src="${ILUS(cp.ilus)}" alt="">`, txt: cp.cartas[0].sub || "", bt: `<button class="btn largo" data-capsula="${n}">Abrir o ensinamento</button>` }; }
       else if (med && !feitoHoje(med.p.k)) c = { rot: estiloAtual() ? "A prática do dia" : "Meditação do dia", tit: med.p.nome, arte: `<img src="${ILUS(med.p.ilus || "estrela-sol")}" alt="">`, txt: med.p.det, bt: med.p.k === "teste" ? `<button class="btn largo" data-acao="teste">Fazer um teste</button>` : `<button class="btn largo" data-pratica="${med.p.k}"${med.ato !== undefined ? ` data-ato="${med.ato}"` : ""}>Começar</button>` };
       else c = { rot: "Durante o dia", tit: "Será que estou sonhando?", arte: `<img src="${ILUS("maos-chama")}" alt="">`, txt: `${testesHoje()} de ${metaTestes()} testes de realidade hoje.`, bt: `<button class="btn largo" data-acao="teste">Fazer um teste</button>` }; }
     const barra = (a, b) => `<i><b style="width:${Math.min(1, a / b) * 100}%"></b></i>`;
     return `<section class="cartao-agora">
-      <div class="ca-topo"><span class="ca-arte">${c.arte}</span><span><span class="rotulo">${c.rot}</span><h2>${esc(c.tit)}</h2></span></div>
+      <div class="ca-topo"><span class="ca-arte">${c.arte}</span><span>${c.rot ? `<span class="rotulo">${c.rot}</span>` : ""}<h2>${esc(c.tit)}</h2></span></div>
       ${c.txt ? `<p>${esc(c.txt)}</p>` : ""}
       ${c.bt}
       ${estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">ver a tradição</span></button>`
