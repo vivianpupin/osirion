@@ -27,6 +27,7 @@
   --ceu: #121427;        /* fundo, o céu das ilustrações escurecido */
   --ceu-2: #1b1e38;      /* superfícies */
   --ceu-3: #272b4d;      /* bordas e trilhos */
+  --ceu-luz: #1d2042;    /* a luz no alto do céu (muda com o caminho) */
   --areia: #eee5d4;      /* texto */
   --areia-2: #b9b2c9;    /* texto secundário */
   --ocre: #d9662f;       /* o laranja das montanhas */
@@ -46,7 +47,7 @@ html { -webkit-text-size-adjust: 100%; }
 .telas, .sobre, .caverna, .story, .modo-noite, .abertura-app { overflow-x: hidden; overscroll-behavior: contain; }
 html, body { height: 100%; }
 body {
-  background: radial-gradient(120% 80% at 50% 0%, #1d2042 0%, var(--ceu) 60%) fixed, var(--ceu);
+  background: radial-gradient(120% 80% at 50% 0%, var(--ceu-luz, #1d2042) 0%, var(--ceu) 60%) fixed, var(--ceu);
   color: var(--areia);
   font: 400 16px/1.5 var(--corpo);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -563,7 +564,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* a resposta do Revelar: um cartão suave, centralizado, que aparece devagar */
 
 /* O ensinamento como conversa */
-.conv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); background: radial-gradient(120% 60% at 50% 105%, rgba(52,58,120,.55) 0%, rgba(32,36,82,.35) 35%, rgba(18,20,46,0) 70%), linear-gradient(180deg, #0c0d1d 0%, #10122a 55%, #161a3c 100%); overflow: hidden; -webkit-user-select: none; user-select: none; }
+.conv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); background: radial-gradient(120% 60% at 50% 105%, rgba(52,58,120,.55) 0%, rgba(32,36,82,.35) 35%, rgba(18,20,46,0) 70%), linear-gradient(180deg, #0c0d1d 0%, #10122a 55%, #161a3c 100%); overflow: hidden; background: radial-gradient(120% 60% at 50% 105%, color-mix(in srgb, var(--ceu-luz) 82%, #fff) 0%, color-mix(in srgb, var(--ceu-luz) 55%, transparent) 35%, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--ceu) 65%, #000) 0%, color-mix(in srgb, var(--ceu) 88%, #000) 55%, var(--ceu-2) 100%); -webkit-user-select: none; user-select: none; }
 .conv::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6; background: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 72% 18%, #fff6, transparent), radial-gradient(1.4px 1.4px at 86% 52%, #fff7, transparent), radial-gradient(1px 1px at 12% 72%, #fff5, transparent), radial-gradient(1.2px 1.2px at 55% 64%, #fff6, transparent), radial-gradient(1px 1px at 38% 12%, #fff5, transparent); }
 .conv-topo { position: relative; display: flex; align-items: center; gap: 12px; }
 .conv-volta:focus, .conv-x:focus { outline: none; }
@@ -578,11 +579,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* o olho flutua devagar, para cima e para baixo e para os lados, como algo fluido */
 @keyframes conv-flutua { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 20% { transform: translate(3px, -4px) rotate(-1.2deg); } 45% { transform: translate(-2px, -7px) rotate(.8deg); } 70% { transform: translate(-4px, -2px) rotate(-.6deg); } 85% { transform: translate(1px, 2px) rotate(.4deg); } }
 @media (prefers-reduced-motion: reduce) { .conv-olho { animation: none; } }
-.conv-balao { position: relative; text-align: left; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
+.conv-balao { position: relative; text-align: left; margin-top: 20px; padding: 22px 22px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.72; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
 .conv-olho + .conv-balao::before, .conv-rot + .conv-balao::before { content: ""; position: absolute; left: 50%; margin-left: -12px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: rgba(238,229,212,.97); }
-.conv-balao p { margin: 0 0 12px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
+.conv-balao p { margin: 0 0 18px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
 .conv-balao.resp { margin-top: 14px; align-self: center; max-width: 94%; background: rgba(169,178,240,.16); border: 1px solid rgba(169,178,240,.35); color: var(--areia); }
 .conv-balao.leva { font-family: var(--display); font-size: 21px; text-align: center; }
+/* o olho fala: sem balão, a voz sai dele mesmo, em luz */
+.conv-balao.olho { margin-top: 30px; padding: 6px 8px; background: none; box-shadow: none; color: #e4e7ff; font-family: var(--display); font-size: 22px; line-height: 1.6; text-align: center; text-shadow: 0 0 18px rgba(169,178,240,.45); }
+.conv-olho + .conv-balao.olho::before { display: none; }
+.conv-olho.falando { filter: drop-shadow(0 0 14px rgba(169,178,240,.75)) brightness(1.15); }
 .conv-balao .w { opacity: 0; transition: opacity .7s ease; } .conv-balao .w.on { opacity: 1; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
 @keyframes conv-pisca { 50% { opacity: 0; } }
@@ -910,7 +915,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .ic-noite.mini { width: 24px; height: 24px; }
 .ceu-frase { font-family: var(--display); font-size: 16px; line-height: 1.4; color: var(--areia); padding: 2px 4px 0; }
 /* A aba Agora (nova) */
-.noites7 { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 10px; border-radius: 20px; background: radial-gradient(120% 90% at 50% 100%, #24204a 0%, #12142b 60%, #0b0c1c 100%); box-shadow: inset 0 0 0 1px rgba(201,163,95,.18); }
+.noites7 { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 10px; border-radius: 20px; background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--ceu-luz) 85%, #8a80c0) 0%, var(--ceu) 60%, color-mix(in srgb, var(--ceu) 62%, #000) 100%); box-shadow: inset 0 0 0 1px rgba(201,163,95,.18); }
 .n7-cab { display: flex; align-items: center; gap: 10px; padding-right: 34px; }
 .n7-cab .seq { margin-left: auto; font-size: 12px; color: var(--cristal); }
 .noites7 .ver-cal { top: 8px; right: 8px; }
@@ -924,7 +929,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .n7 b { font-weight: 400; font-size: 11px; opacity: .7; }
 .n7.hoje .astro { border-radius: 50%; box-shadow: 0 0 0 1px var(--nevoeiro), 0 0 14px -2px var(--nevoeiro); }
 .n7.hoje b { color: var(--areia); opacity: 1; }
-.cartao-agora { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid color-mix(in srgb, var(--cristal) 35%, var(--ceu-3)); border-radius: 22px; background: radial-gradient(120% 90% at 85% 0%, rgba(233,201,122,.10), transparent 60%), linear-gradient(180deg, #1c1f45, #12142c); }
+.cartao-agora { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid color-mix(in srgb, var(--cristal) 35%, var(--ceu-3)); border-radius: 22px; background: radial-gradient(120% 90% at 85% 0%, rgba(233,201,122,.10), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ceu-luz) 90%, #6a70b0), color-mix(in srgb, var(--ceu) 95%, #000)); }
 .ca-topo { display: flex; align-items: center; gap: 14px; }
 .ca-arte { flex: none; width: 64px; height: 64px; display: grid; place-items: center; }
 .ca-arte img { max-width: 64px; max-height: 64px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
@@ -948,8 +953,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .mundos { display: grid; grid-template-columns: 1fr 1px 1fr; border-radius: 22px; overflow: hidden; border: 1px solid rgba(201,163,95,.35); box-shadow: 0 0 30px -18px rgba(245,199,91,.6); }
 .mundos > i { background: linear-gradient(180deg, transparent, rgba(201,163,95,.55), transparent); }
 .mundo-bt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 10px 18px; border: 0; color: var(--areia); text-align: center; cursor: pointer; }
-.mundo-bt.dia { background: radial-gradient(120% 90% at 50% 0%, rgba(240,190,110,.2), transparent 60%), linear-gradient(180deg, #2c2f5e, #1d1f42); }
-.mundo-bt.noite { background: radial-gradient(120% 90% at 50% 0%, rgba(169,178,240,.16), transparent 60%), linear-gradient(180deg, #0c0d22, #05050f); }
+.mundo-bt.dia { background: radial-gradient(120% 90% at 50% 0%, rgba(240,190,110,.2), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ceu-luz) 80%, #7076b8), var(--ceu-luz)); }
+.mundo-bt.noite { background: radial-gradient(120% 90% at 50% 0%, rgba(169,178,240,.16), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ceu) 70%, #000), color-mix(in srgb, var(--ceu) 30%, #000)); }
 .mundo-bt b { font-family: var(--display); font-weight: 400; font-size: 18px; color: #f0d79b; }
 .mundo-bt small { font-size: 11.5px; color: var(--areia-2); line-height: 1.35; }
 .mundo-bt.agora { box-shadow: inset 0 0 0 1px rgba(240,205,130,.55); }
@@ -958,7 +963,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .mundo-ic.lua { box-shadow: inset -9px -2px 0 0 #dcd6ff; transform: rotate(-20deg); filter: drop-shadow(0 0 8px rgba(169,178,240,.6)); }
 /* a área de trabalho de cada mundo */
 .mundo-tela { position: absolute; inset: 0; overflow-y: auto; }
-.mundo-tela.dia { background: radial-gradient(110% 55% at 80% 0%, rgba(240,190,110,.22), transparent 60%), linear-gradient(180deg, #2b2e5c 0%, #1c1d40 45%, #0f1024 100%); }
+.mundo-tela.dia { background: radial-gradient(110% 55% at 80% 0%, rgba(240,190,110,.22), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ceu-luz) 80%, #7076b8) 0%, var(--ceu-luz) 45%, color-mix(in srgb, var(--ceu) 80%, #000) 100%); }
 .mundo-tela.noite { background: radial-gradient(90% 60% at 50% 10%, #17183a 0%, #0a0a18 55%, #030308 100%); }
 .mundo-tela .ceu-fundo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
 .mundo-tela .tela { position: relative; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
@@ -1719,7 +1724,28 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const telas = document.getElementById("telas");
   const app = document.getElementById("app");
 
-  function aplicarCor() { app.style.setProperty("--nevoeiro", est.nevoeiro || "#a9b2f0"); }
+  // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
+  // [fundo, superfícies, bordas, a luz no alto do céu]
+  const CEUS = {
+    arhat: ["#121427", "#1b1e38", "#272b4d", "#1d2042"],      // o azul da noite do Osirion
+    guerreiro: ["#1a130e", "#261c15", "#3a2b20", "#3a2817"],  // o marrom do deserto dos feiticeiros
+    yoga: ["#1d0f14", "#2a161d", "#40222c", "#42182a"],       // o bordô dos mantos do Tibete
+    himalaia: ["#181330", "#221b42", "#33295e", "#33246a"],   // o roxo das montanhas ao anoitecer
+    cosmico: ["#0b1622", "#122131", "#1d3348", "#123352"],    // o azul profundo do espaço
+    egito: ["#1b1709", "#272010", "#3d321a", "#3d300f"],      // o ouro escuro dos templos do Nilo
+    grecia: ["#15180f", "#1f2317", "#313624", "#2f3518"],     // o verde-oliva dos bosques de Asclépio
+    indigenas: ["#0c1a12", "#13251a", "#1f3a29", "#143a24"],  // o verde escuro da floresta
+    aborigenes: ["#1e100b", "#2b1811", "#43261b", "#48200f"], // o ocre vermelho da terra
+    sufis: ["#0b1a1b", "#112627", "#1b3b3c", "#0f3c3d"],      // o verde-azulado das mesquitas
+    japao: ["#1c1020", "#28172d", "#3e2444", "#401a46"]       // o ameixa das cerejeiras à noite
+  };
+  function aplicarCor() {
+    app.style.setProperty("--nevoeiro", est.nevoeiro || "#a9b2f0");
+    const c = CEUS[(estiloAtual() || {}).id] || CEUS.arhat, r = document.documentElement.style;
+    if (r.getPropertyValue("--ceu") === c[0]) return;
+    ["--ceu", "--ceu-2", "--ceu-3", "--ceu-luz"].forEach((k, i) => r.setProperty(k, c[i]));
+    const m = document.querySelector('meta[name="theme-color"]'); if (m && !document.getElementById("abertura-app")) m.content = c[0];
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const nomeCor = () => (CORES.find(c => c.v === est.nevoeiro) || { nome: "seu" }).nome;
 
@@ -1989,7 +2015,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   let somPortais = null, segueSom = false, querSomPortais = false;
   // bem baixinho, só um mistério ao fundo. Um único som para o app inteiro: abrir de novo não cria outro por cima,
   // só faz o mesmo voltar a subir. O volume passa pelo Web Audio, porque o iPhone não deixa mudar o volume do <audio>.
-  const VOL_PORTAIS = .1;
+  const VOL_PORTAIS = .32;
   function rampaPortais(g, t, alvo, dur) {
     const de = g.gain.value, n = 64, c = new Float32Array(n);
     for (let i = 0; i < n; i++) { const k = i / (n - 1); c[i] = de + (alvo - de) * k * k * (3 - 2 * k); }
@@ -2008,7 +2034,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     clearTimeout(s.timer);
     if (s.ligado) return; s.ligado = true;
     // a curva em S: começa quase parado, sobe no meio e chega devagar
-    const sobe = () => { if (!s.ligado) return; if (s.g) rampaPortais(s.g, s.ctx.currentTime, VOL_PORTAIS, 7); };
+    const sobe = () => { if (!s.ligado) return; if (s.g) rampaPortais(s.g, s.ctx.currentTime, VOL_PORTAIS, 3); };
     const toque = () => { removeEventListener("pointerdown", toque, true); if (!s.ligado) return; if (s.ctx && s.ctx.state !== "running") s.ctx.resume().catch(() => {}); if (s.a.paused) s.a.play().then(sobe).catch(() => {}); else sobe(); };
     if (s.ctx && s.ctx.state !== "running") s.ctx.resume().catch(() => {});
     s.a.play().then(() => { if (s.ctx && s.ctx.state !== "running") addEventListener("pointerdown", toque, true); sobe(); })
@@ -3387,7 +3413,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         escrevendo = () => { clearTimeout(t); ws.forEach(w => w.classList.add("on")); escrevendo = null; fim && fim(); };
         t = setTimeout(passo, 250);
       };
-      const balao = (texto, cls, fim) => { const b = document.createElement("div"); b.className = "conv-balao " + (cls || ""); corpo.appendChild(b); escrever(b, texto, fim); return b; };
+      // a primeira letra de cada parágrafo sempre em maiúscula (mesmo depois de aspas ou travessão)
+      const maiusc = t => String(t || "").split("\n\n").map(p => p.replace(/^([^\p{L}\p{N}]*)(\p{Ll})/u, (m, a, l) => a + l.toUpperCase())).join("\n\n");
+      const balao = (texto, cls, fim) => { const b = document.createElement("div"); b.className = "conv-balao " + (cls || ""); corpo.appendChild(b); escrever(b, maiusc(texto), fim); return b; };
       const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
       const desenha = () => {
         const k = c.cartas[i], ultima = i === c.cartas.length - 1;
@@ -3402,6 +3430,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
           corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
           fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
         } else if (k.t === "fala") balao(k.texto + (k.de ? "\n\n— " + k.de : ""), "", depois);
+        else if (k.t === "olho") { corpo.querySelector(".conv-olho").classList.add("falando"); balao(k.texto, "olho", depois); }
         else if (k.t === "desenho" || k.t === "foto" || k.t === "traco") {
           mostra(k.t === "desenho" ? (DESENHOS[k.d] || "") : k.t === "foto" ? `<img class="conv-foto" src="${ILUS(k.ilus)}" alt="">` : `<img class="conv-foto traco" src="img/traco/${k.img}.svg" alt="">`);
           if (k.texto) balao(k.texto, "", depois); else depois();
