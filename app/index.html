@@ -1195,6 +1195,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* as portas dos lados passam da borda: sem isso a página inteira rolava de lado no celular */
 .portais-rolo { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; z-index: 1; }
 .portais-tela { position: relative; align-items: center; justify-content: center; text-align: center; gap: 0; min-height: 100%; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+.nome-cartao { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 20px; border: 1px solid rgba(201,163,95,.35); background: radial-gradient(120% 140% at 0% 0%, rgba(245,199,91,.08), transparent 60%), var(--ceu-2); color: inherit; text-align: left; }
+.nome-cartao > span { flex: 1; display: flex; flex-direction: column; gap: 3px; } .nome-cartao b { font-family: var(--display); font-weight: 400; font-size: 21px; }
+.nome-cartao svg { width: 20px; height: 20px; fill: none; stroke: var(--cristal); stroke-width: 1.8; flex: none; }
+.nome-tela .nome-olho { width: 92px; align-self: center; margin: 8px 0 4px; animation: conv-flutua 9s ease-in-out infinite; }
+.nome-tela h1 { text-align: center; } .nome-tela > .rotulo { text-align: center; }
+.nome-form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
+.conv .nome-form { margin-top: 14px; }
 .guia { display: flex; gap: 12px; align-items: flex-start; }
 .guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
 .guia-balao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(201,163,95,.22); }
@@ -1676,6 +1684,40 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const nomeCor = () => (CORES.find(c => c.v === est.nevoeiro) || { nome: "seu" }).nome;
 
+  // ---------- O nome do sonho: o nome interno que a pessoa pede e recebe dormindo; o Osirion passa a chamá-la por ele ----------
+  const chamado = () => (est.nomeSonho || "").trim() || ((est.perfil || {}).nome || "").trim().split(/\s+/)[0];
+  const formNome = () => `<div class="nome-form"><input id="nome-sonho" type="text" maxlength="40" autocomplete="off" placeholder="O nome que chegou" value="${esc(est.nomeSonho || "")}" aria-label="O nome do sonho">
+    <button class="btn" data-acao="guardar-nome">Guardar o meu nome</button></div>`;
+  function cartaoNomeSonho() {
+    return `<button class="nome-cartao" data-acao="nome-sonho"><span><span class="rotulo">O nome do sonho</span>
+      <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "o Osirion chama você por este nome" : "o nome de quem você é do outro lado"}</span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+  }
+  function abrirNomeSonho(recebido) {
+    const n = est.nomeSonho;
+    if (recebido) {
+      abrirSobre(`<div class="cerimonia"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+        <span class="rotulo">O nome do sonho</span><img class="cer-ilus nome-olho" src="${IMG.marca}" alt="">
+        <h1>${esc(n)}</h1><p class="suave">O sonho te deu este nome. A partir de hoje, é assim que eu chamo você.</p>
+        <button class="btn largo" data-fechar>Seguir</button></div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".cerimonia")));
+      return;
+    }
+    abrirSobre(`<div class="tela leitura nome-tela">${voltar}
+      <img class="nome-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">O nome do sonho</span>
+      ${recebido ? `<h1>${esc(n)}</h1><p class="grande-p">A partir de hoje, é assim que eu chamo você.</p>`
+        : n ? `<h1>${esc(n)}</h1><p>Este é o nome que o sonho te deu. É por ele que o Osirion chama você.</p>`
+        : `<h1>Peça o seu nome</h1>`}
+      ${recebido ? "" : `<p>Entre os Guarani Mbya, o nome é a própria alma da pessoa e vem das moradas divinas. Aqui, você pede ao sonho o seu nome interno: o nome de quem você é do outro lado.</p>
+      <ol class="roteiro"><li>Antes de dormir, repita em silêncio: “Esta noite eu peço o meu nome.”</li><li>Ao acordar, antes de se mexer, pergunte: “Qual era o nome?” e anote o que vier, mesmo um pedaço.</li><li>Repita nas noites seguintes. O nome pode chegar inteiro ou aos poucos.</li></ol>
+      <span class="rotulo">Quando o nome chegar</span>${formNome()}
+      ${n ? '<button class="link-conta" data-acao="esquecer-nome">Voltar a ser chamado pelo nome de antes</button>' : ""}`}
+    </div>`);
+  }
+  function guardarNome() {
+    const v = (document.getElementById("nome-sonho") || {}).value?.trim(); if (!v) { document.getElementById("nome-sonho")?.focus(); return; }
+    est.nomeSonho = v; est.nomeSonhoDesde = hojeIso; salvar(); abrirNomeSonho(true);
+  }
   function topo() {
     return `<div class="topo"><div class="marca"><img src="${IMG.marca}" alt=""><span class="marca-nome">OSIRION<small>Sonho lúcido e viagem astral</small></span></div>
       <span class="topo-dir">${est.nevoeiro ? `<button class="nev-topo" data-acao="nevoeiro" aria-label="O seu nevoeiro: ${esc(nomeCor())}"><span class="orbe"></span></button>` : ""}${chamaTopo()}</span></div>`;
@@ -1729,7 +1771,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (!NOITE.length) return "";
     const { t, dia, completa } = tecnicaAtual();
     return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${completa ? "semana completa ✓" : `dia ${dia} de 7`}</small><b>${esc(t.nome)}</b>
-      <span class="suave">${esc(t.de)}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
+      <span class="suave">${esc(t.de)}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
   function abrirTecnica() {
     const { t, i, dia, completa } = tecnicaAtual(), lista = tecnicasReveladas(), trad = estiloAtual();
@@ -1740,7 +1782,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <ol class="roteiro">${t.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
-      ${cartaoSomSug(t)}
+      ${t.nome === "O nome do sonho" ? `<button class="btn fantasma largo" data-acao="nome-sonho">${est.nomeSonho ? "O meu nome: " + esc(est.nomeSonho) : "Quando o nome chegar, guarde aqui"}</button>` : ""}${cartaoSomSug(t)}
       ${t.som === "binaural" ? '<button class="btn largo" data-acao="dormir-binaural">Praticar com o som Mente desperta</button><p class="suave miuda" style="text-align:center">Com fone de ouvido.</p>' : ""}
       <button class="btn ${t.som ? "fantasma " : ""}largo" data-acao="dormir">Vou dormir</button>
       ${lista.length > 1 ? `<button class="btn fantasma largo" data-acao="escolher-tecnica">${trad ? "As técnicas que você já recebeu" : "As outras técnicas deste ato"}</button>` : ""}</div>`, d => marcarBaixados(d));
@@ -2028,11 +2070,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <span><span class="rot">${esc(a.nome)}</span><b>${esc(E.nome)}</b><span class="suave">Objetivo: ${esc(E.objetivo)}</span></span>
         ${i === k ? '<em>você está aqui</em>' : ""}</button>`;
     }).join('<span class="elo" aria-hidden="true"></span>');
-    if (estiloAtual()) return `<div class="tela">${topo()}<div><span class="rotulo">${esc(estiloAtual().nome)}</span><h1>Tudo num lugar só</h1></div>${tudoRecebido()}<span class="rotulo tudo-trilha">O seu caminho</span>${trilhaTradicao()}<button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button></div>`;
+    if (estiloAtual()) return `<div class="tela">${topo()}${trilhaTradicao()}<button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button></div>`;
     return `<div class="tela">${topo()}
-      <div><span class="rotulo">O caminho do Arhat</span><h1>Tudo num lugar só</h1></div>
-      ${tudoRecebido()}
-      <span class="rotulo tudo-trilha">Os seis atos do livro</span>
+      <div><span class="rotulo">O caminho do Arhat</span><h1>Os seis atos do livro</h1></div>
       <p class="suave">Cada ato tem ensinamentos, uma meditação do dia e as técnicas da noite. Você avança praticando. As conquistas podem chegar a qualquer momento.</p>
       <section class="conquistas-m"><span class="rotulo">Conquistas</span><div class="marcos">${Object.entries(MARCOS).map(([id, m]) => `<span class="marco ${marcos[id] ? "on" : ""}"><img src="${ILUS(m.ilus)}" alt=""><small>${esc(m.nome)}</small></span>`).join("")}</div></section>
       <button class="btn fantasma largo" data-acao="escolher-tradicao">Trocar de tradição</button>
@@ -2098,7 +2138,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${cartaoAgora()}
       ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
-      <button class="tudo-bt" data-aba="capsulas"><span><b>Tudo num lugar só</b><span>as práticas, as técnicas, os sons e os ensinamentos que você já recebeu</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      ${mundosBotao()}
+      <details class="rito-todo"><summary><span><b>Tudo de hoje</b><span>o rito completo do dia</span></span></summary>${ritoDoDia()}</details>
     </div>`;
   }
   // ---------- A primeira semana guiada: a cada dia, o olho apresenta uma parte do app, uma só ----------
@@ -2111,7 +2152,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     { k: "teste", tit: "O teste de realidade", txt: "Durante o dia, pare algumas vezes e pergunte: será que estou sonhando? Olhe para as mãos, leia uma frase duas vezes. O hábito que você cria acordado aparece no sonho.", bt: 'data-acao="teste"', rot: "Fazer um teste agora" },
     { k: "dormir", tit: "A hora de dormir", txt: "Ao deitar, toque na lua no meio da barra de baixo. A tela fica vermelha, para não despertar os olhos, e ali estão a afirmação, a técnica e o som da noite.", bt: 'data-acao="dormir"', rot: "Conhecer o Dormir" },
     { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica no Diário, no botão Céu.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
-    { k: "tudo", tit: "Tudo num lugar só", txt: "O que você recebe fica guardado num lugar só: as práticas, as técnicas, os sons e os ensinamentos. Quando quiser rever algo, é lá que está.", bt: 'data-aba="capsulas"', rot: "Abrir" }
+    { k: "mundos", tit: "O dia e a noite", txt: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica, os sons e o oráculo dos alvos.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
   ];
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
@@ -2230,7 +2271,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         + (livre("extras") ? secMundo("Além dos atos", (window.ARHAT.EXTRAS || []).map(p => itemPratica({ p, hora: p.hora || "uma vez ao dia", agora: true }))) : "");
     } else {
       const t = tecnicasVindas(), noite = praticasDoMomento("Noite").filter(x => !x.agora), madr = praticasDoMomento("04:00").filter(x => !x.agora);
-      corpo = secMundo("As técnicas da noite", t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: "tocar para praticar esta" })))
+      corpo = secMundo("As técnicas da noite", t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: somDe(NOITE[i].somSug) ? "som: " + somDe(NOITE[i].somSug)[1] : "tocar para praticar esta" })))
         + secMundo("Ao deitar", noite.map(itemPratica)) + secMundo("De madrugada", madr.map(itemPratica));
     }
     corpo += secMundo(dia ? "Os ensinamentos do dia" : "Os ensinamentos da noite", c.lidos.map(n => capItem(n)));
@@ -2621,7 +2662,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${jaPassou()}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${jaPassou()}${cartaoNivel()}${cartaoNomeSonho()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -3218,7 +3259,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // e um toque em qualquer lugar continua (o primeiro toque termina de escrever a frase) ----------
   function abrirCapsula(dia) {
     const c = CAPS[dia - 1]; if (!c) return;
-    const nome = ((est.perfil || {}).nome || "").trim().split(/\s+/)[0];
+    const nome = chamado();
     abrirSobre(`<div class="conv t-${c.tema}">
       <div class="conv-topo">${voltar}<div class="conv-barra"><i id="conv-prog"></i></div><button class="conv-volta" id="ant" aria-label="Balão anterior">‹</button></div>
       <div class="conv-corpo" id="conv-corpo"></div>
@@ -3281,6 +3322,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         } else if (k.t === "leva") {
           corpo.insertAdjacentHTML("beforeend", '<span class="conv-rot">Para levar hoje</span>');
           balao("“" + k.texto + "”", "leva", depois);
+        } else if (k.t === "nome") {
+          if (k.texto) balao(k.texto, "", () => { mostra(formNome()); depois(); }); else { mostra(formNome()); depois(); }
         } else if (k.t === "alvo") {
           mostra(livre("sorteio") ? cartaoSorteio() : `<p class="conv-sub">Escreva três lugares que você quer visitar. Numa noite em que se sentir pronto, escolha um, dê o comando antes de dormir e visualize com detalhes.</p>`);
           corpo.querySelector('[data-acao="sortear"]')?.addEventListener("click", () => { if (!est.vistas[c.dia]) registrar("capsula"); est.vistas[c.dia] = true; salvar(); });
@@ -4344,6 +4387,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const b = e.target.closest("button"); if (!b) return;
     { const g = b.closest(".guia"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
     if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
+    if (b.dataset.acao === "nome-sonho") { abrirNomeSonho(); return; }
+    if (b.dataset.acao === "guardar-nome") { guardarNome(); return; }
+    if (b.dataset.acao === "esquecer-nome") { est.nomeSonho = ""; salvar(); abrirNomeSonho(); return; }
     if (b.dataset.acao === "baixar-todos") { b.disabled = true; b.textContent = "Baixando…"; (async () => { for (const x of document.querySelectorAll(".sala-sons .baixar-som:not(.ok)")) await clicarBaixar(x); b.textContent = "Todos os sons estão no celular"; })(); return; }
     atualizarDia();
     if (b.dataset.aba) { deMundo = null; fecharSobre(); aba = b.dataset.aba;
