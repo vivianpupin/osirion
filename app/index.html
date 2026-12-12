@@ -1730,22 +1730,23 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   const jejumLiberado = () => !!(est.marcos || {}).lucido;
   // só aparece nas listas para quem escolheu seguir os jejuns
-  const itemJejum = () => { if (!est.jejum || !jejumLiberado()) return null; const h = diasDeJejum(hojeIso, 1)[0]; return { attr: 'data-acao="jejuns"', ilus: "estrela-sol", nome: "Calendário dos jejuns", det: h ? "hoje: " + h[1].map(k => NOME_JEJUM[k].toLowerCase()).join(" · ") : "os dias que as tradições guardam e o porquê" }; };
+  const itemJejum = () => { if (!est.jejum || !jejumLiberado()) return null; const h = diasDeJejum(hojeIso, 1)[0]; return { attr: 'data-acao="jejuns"', ilus: "estrela-sol", nome: "Upavāsa", det: h ? "Hoje: " + h[1].map(k => NOME_JEJUM[k].toLowerCase()).join(" · ") : "Os dias que as tradições guardam" }; };
   function abrirJejuns() {
     const lista = diasDeJejum(hojeIso, 45), fmt = d => `${deIso(d).getDate()} · ${deIso(d).toLocaleDateString("pt-BR", { weekday: "long" }).split("-")[0]}`;
     let mes = "";
     const linhas = lista.map(([d, ks]) => { const m = deIso(d).toLocaleDateString("pt-BR", { month: "long" }); const cab = m !== mes ? `<span class="rotulo jej-mes">${esc(m)}</span>` : ""; mes = m;
       return cab + `<div class="jej-dia ${d === hojeIso ? "hoje" : ""}"><b>${d === hojeIso ? "Hoje" : esc(fmt(d))}</b><span>${ks.map(k => esc(NOME_JEJUM[k])).join(" · ")}</span></div>`; }).join("");
-    abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Para o corpo e para a intenção</span><h1>Calendário dos jejuns</h1>
-      <p>Em muitas tradições, quem buscava um sonho ou uma visão preparava o corpo antes. O jejum é esse preparo. Cada vez que a fome aparece, ela lembra você do seu propósito, como um teste de realidade que vem do corpo.</p>
-      <p>No Osirion, o jejum tem um propósito: preparar as noites avançadas. A noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que tenta sair do corpo.</p>
-      <p>É uma proposta, e você escolhe se quer seguir. Leia cada jejum abaixo, veja para que ele serve e, se fizer sentido, experimente um. Observe como ficam o sono e os sonhos nas noites seguintes.</p>
-      <p class="nota-c">Jejum não é para todo mundo. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, quebre o jejum com uma refeição leve: a fome forte atrapalha o sono.</p>
+    abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Do sânscrito, morar perto</span><h1>Upavāsa</h1>
+      <p>Em sânscrito, upavāsa quer dizer morar perto. Upa é perto, vāsa é morada. Na tradição do yoga, quem se abstém do alimento não está se privando de nada: está se aproximando. O corpo se aquieta, e o que andava espalhado volta para o centro.</p>
+      <p>Os monges do uposatha, os devotos do Ekadashi, os sufis e os peregrinos dos templos de Asclépio conheciam esse estado. Quem buscava um sonho verdadeiro chegava à noite com o corpo leve e a intenção acesa. A fome que surge durante o dia vira um chamado de volta ao propósito, um teste de realidade que nasce do próprio corpo.</p>
+      <p>No Osirion, o upavāsa prepara as noites mais altas do caminho: a noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
+      <p>Ele não faz parte da prática de todos. É uma proposta para quem sente o chamado. Conheça abaixo as formas que as tradições guardaram, a origem de cada uma e a noite a que ela serve, e escolha se quer seguir.</p>
+      <p class="nota-c">O upavāsa pede cuidado. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, termine o dia com uma refeição leve: a fome forte acorda o corpo e afasta o sono.</p>
       ${est.jejum ? `<span class="rotulo">Os próximos dias da lua</span><div class="jej-lista">${linhas}</div>
       <p class="suave miuda">As datas da lua são calculadas pelo ciclo médio e podem variar um dia.</p>` : ""}
-      <span class="rotulo">Os jejuns e o porquê</span>
+      <span class="rotulo">As formas do upavāsa</span>
       ${Object.values(JEJUNS).map(j => `<details class="jej-tipo"><summary><b>${esc(j.nome)}</b><span>${esc(j.como)}</span></summary><p>${esc(j.porque)}</p><p class="jej-para">${esc(j.para)}</p></details>`).join("")}
-      ${est.jejum ? '<button class="btn fantasma largo" data-acao="jejum-nao">Deixar de seguir os jejuns</button>' : '<button class="btn largo" data-acao="jejum-sim">Quero seguir os jejuns</button><p class="suave miuda" style="text-align:center">Ao escolher, o Osirion mostra as datas e lembra você nos dias de jejum.</p>'}
+      ${est.jejum ? '<button class="btn fantasma largo" data-acao="jejum-nao">Deixar de seguir o upavāsa</button>' : '<button class="btn largo" data-acao="jejum-sim">Quero seguir o upavāsa</button><p class="suave miuda" style="text-align:center">Ao escolher, o Osirion mostra os dias da lua e lembra você de cada um.</p>'}
     </div>`);
   }
   // ---------- O nome do sonho: o nome interno que a pessoa pede e recebe dormindo; o Osirion passa a chamá-la por ele ----------
@@ -1757,8 +1758,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const noitesLucidas = () => new Set(est.diario.filter(d => d.tipo >= 2).map(d => isoNoite(d))).size;
   const nomeLiberado = () => !!est.nomeSonho || (noitesLucidas() >= NOME_NOITES && !!(est.marcos || {}).lucido && !!(est.marcos || {}).alvo);
   function cartaoJejuns() {
-    if (!jejumLiberado()) return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>Os jejuns</b><span class="suave">Abre depois do primeiro sonho lúcido.</span></span>${CADEADO}</div>`;
-    return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Um passo avançado · opcional</span><b>Os jejuns</b><span class="suave">${est.jejum ? "você escolheu seguir · ver as datas" : "preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    if (!jejumLiberado()) return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>Upavāsa</b><span class="suave">Abre depois do primeiro sonho lúcido.</span></span>${CADEADO}</div>`;
+    return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Um passo avançado · opcional</span><b>Upavāsa</b><span class="suave">${est.jejum ? "Você escolheu seguir · ver os dias" : "Preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   }
   function cartaoNomeSonho() {
     if (!nomeLiberado()) {
@@ -1766,7 +1767,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>O nome do sonho</b><span class="suave">Abre quando você tiver: ${esc(falta.join(", "))}.</span></span>${CADEADO}</div>`;
     }
     return `<button class="nome-cartao" data-acao="nome-sonho"><span><span class="rotulo">O nome do sonho</span>
-      <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "o Osirion chama você por este nome" : "o nome de quem você é do outro lado"}</span></span>
+      <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "O Osirion chama você por este nome" : "O nome de quem você é do outro lado"}</span></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   }
   function abrirNomeSonho(recebido) {
@@ -1848,13 +1849,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (!NOITE.length) return "";
     const { t, dia, completa } = tecnicaAtual();
     return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${completa ? "semana completa ✓" : `dia ${dia} de 7`}</small><b>${esc(t.nome)}</b>
-      <span class="suave">${esc(t.de)}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
+      <span class="suave">${esc(cap(t.de))}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
   function abrirTecnica() {
     const { t, i, dia, completa } = tecnicaAtual(), lista = tecnicasReveladas(), trad = estiloAtual();
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
-      <span class="suave">${esc(t.de)}</span>
+      <span class="suave">${esc(cap(t.de))}</span>
       <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<p class="grande-p" style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(t.texto)}</p>
       <ol class="roteiro">${t.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
@@ -1870,7 +1871,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     abrirSobre(`<div class="tela">${voltar}<span class="rotulo">${trad ? esc(trad.nome) : E ? `${esc(ATOS[E.ato].nome)} · ${esc(E.nome)}` : ""}</span><h1>${trad ? "As técnicas que você já recebeu" : "As técnicas deste ato"}</h1>
       <p class="suave">${trad ? "Uma técnica nova chega a cada semana de prática. As que já chegaram ficam aqui: você pode voltar a qualquer uma." : "Cada ato do livro guarda algumas técnicas. Fique uma semana com cada uma: é o tempo para a mente aprender o gesto. As próximas aparecem no próximo ato."}</p>
       <div class="lista-tec">${lista.map(k => [NOITE[k], k]).filter(([t]) => t).map(([t, k]) => `<button class="tec-op ${k === i ? "atual" : ""}" data-tecnica="${k}"><img src="${ILUS(t.ilus)}" alt="">
-        <span><b>${esc(t.nome)}</b><span class="suave">${esc(t.de)}</span><span class="tx">${esc(t.texto)}</span></span>${k === i ? '<em>agora</em>' : ""}</button>`).join("")}</div>
+        <span><b>${esc(t.nome)}</b><span class="suave">${esc(cap(t.de))}</span><span class="tx">${esc(t.texto)}</span></span>${k === i ? '<em>agora</em>' : ""}</button>`).join("")}</div>
       ${!trad && lista.length > 1 ? '<button class="btn fantasma largo" data-acao="tecnica-sorte">Deixar o livro escolher</button>' : ""}</div>`);
   }
   // ---------- As tradições (programa.js → ESTILOS): a pessoa escolhe uma e segue tudo dela ----------
@@ -1897,7 +1898,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}<div class="trilha-luas">${s.tecnicas.map((t, i) => {
       const T = NOITE[t]; if (!T) return "";
       return `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true">${i > k ? CADEADO : ""}</span>
-        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "já recebida · toque para repetir" : i === k ? `a técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "chega com as noites"}</span></span></button>`; }).join("")}</div></section>`;
+        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div></section>`;
   }
   // ---------- O que já passou: o que a pessoa já viu fica guardado aqui, para repetir ----------
   function jaPassou() {
@@ -2085,7 +2086,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${x.id === "arhat" ? `<p>Os seis atos do livro, com os seus ensinamentos, a meditação de cada ato e as técnicas da noite. Você avança praticando.</p>` : `
       ${dia ? `<section><span class="rotulo">De dia</span><p><b>${esc(dia.p.nome)}</b> · ${esc(dia.p.det || "")}</p></section>` : ""}
       <section><span class="rotulo">À noite · ${tecs.length} técnicas, uma por semana</span><ol class="roteiro">${tecs.map((t, j) => j === 0
-        ? `<li><b>${esc(t.nome)}</b> · ${esc(t.de)}</li>` : `<li class="suave">Uma técnica ainda escondida · chega com as noites</li>`).join("")}</ol></section>
+        ? `<li><b>${esc(t.nome)}</b> · ${esc(cap(t.de))}</li>` : `<li class="suave">Uma técnica ainda escondida · chega com as noites</li>`).join("")}</ol></section>
       <section><span class="rotulo">Os ensinamentos · ${caps.length}</span><ol class="roteiro">${caps.map(c => `<li>${esc(c.titulo)}</li>`).join("")}</ol></section>`}
       <button class="btn largo" data-seguir-estilo="${x.id}">${(est.estilo || "arhat") === x.id ? "Esta é a sua tradição" : "Seguir esta tradição"}</button>
       <p class="suave miuda">Para trocar de tradição, vá ao Caminho. O que você já fez fica guardado.</p></div>`);
@@ -2099,7 +2100,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="oferta"><span class="rotulo" style="color:var(--cristal)">Jornada completa</span>
         <h2>Do Segundo ao Quinto Ato</h2>
         <ul><li>O despertar das 4 da manhã, ato por ato</li><li>As práticas da noite guiadas pela voz da Vivian</li><li>O céu das suas noites sem limite</li><li>Os alvos das viagens e o socorro dentro do sonho</li></ul>
-        <span class="preco">R$ 97</span><span class="suave">pagamento único · ou R$ 19,90 por mês</span>
+        <span class="preco">R$ 97</span><span class="suave">Pagamento único · ou R$ 19,90 por mês</span>
         <button class="btn largo" data-acao="comprar">Abrir a jornada</button></div>`;
   }
   // ---------- Agora: o estágio, o objetivo e o rito do dia (nada escondido, numa ordem só) ----------
@@ -2289,7 +2290,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const CAPS_DIA = new Set([1, 4, 6, 10, 13, 32, 33, 34, 37, 54, 55, 56, 62, 67, 77, 78]);
   const deNoite = () => { const h = new Date().getHours(); return h >= 18 || h < 5; };
   let deMundo = null; // o mundo de onde a pessoa abriu alguma coisa: ao voltar, volta para ele
-  const listaFerr = f => `<div class="instr">${f.filter(Boolean).map(x => `<button class="ferr" ${x.attr}><span class="selo-img"><img src="${ILUS(x.ilus)}" alt=""></span><span class="ferr-t"><b>${esc(x.nome)}</b><span>${esc(x.det)}</span></span><svg class="seta-d" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join("")}</div>`;
+  const cap = x => x ? String(x).charAt(0).toUpperCase() + String(x).slice(1) : "";
+  const listaFerr = f => `<div class="instr">${f.filter(Boolean).map(x => `<button class="ferr" ${x.attr}><span class="selo-img"><img src="${ILUS(x.ilus)}" alt=""></span><span class="ferr-t"><b>${esc(cap(x.nome))}</b><span>${esc(cap(x.det))}</span></span><svg class="seta-d" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join("")}</div>`;
   // As práticas de um momento do dia (Ao acordar, Dia, Noite, 04:00). No Arhat: as do ato de agora primeiro e,
   // depois, as dos atos que já passaram, para repetir. Numa tradição: as práticas do dia dela que já chegaram.
   function praticasDoMomento(quando) {
@@ -2386,7 +2388,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="mundos">
       <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testesHoje()} de ${metaTestes()} testes hoje</small></button>
       <i aria-hidden="true"></i>
-      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua" aria-hidden="true"></span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "a técnica da semana"}</small></button>
+      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua" aria-hidden="true"></span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>`;
   }
   function abrirMundo(q, parte) {
@@ -3568,7 +3570,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function cartaoLua() {
     const L = luaDaNoite(), q = x => `${x.nome} em ${x.dias} ${x.dias === 1 ? "dia" : "dias"}`;
     return `<div class="lua-dia">${desenhoLua(L.id)}<div><span class="rotulo">A lua desta noite</span><b>${esc(L.fase)} · ${L.luz}% iluminada</b>
-      <p>${esc(L.onde)}</p><small>${esc(L.cheia.dias < L.nova.dias ? q(L.cheia) : q(L.nova))} · dia ${Math.floor(L.id) + 1} do ciclo</small></div></div>`;
+      <p>${esc(L.onde)}</p><small>${esc(cap(L.cheia.dias < L.nova.dias ? q(L.cheia) : q(L.nova)))}</small></div></div>`;
   }
   const seguirLua = () => { const s = estiloAtual(); return !!s && (s.id === "japao" || s.id === "egito"); };
   function idadeLua(d) { const c = 29.530588853; return (((d.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % c + c) % c; }
@@ -3691,7 +3693,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function cartaoNivel() {
     const nv = nivel();
-    return `${est.nevoeiro ? `<button class="nev-cartao" data-acao="nevoeiro"><span class="orbe grande"></span><span><span class="rotulo">O seu nevoeiro</span><b>${esc(nomeCor())}</b><span class="suave">a cor do seu limiar, visto ${est.marcos && est.marcos.nevoeiro && /^\d{4}-/.test(est.marcos.nevoeiro) ? "em " + esc(deIso(est.marcos.nevoeiro).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })) : "por você"}</span></span></button>` : ""}${cartaoNivelBase()}`;
+    return `${est.nevoeiro ? `<button class="nev-cartao" data-acao="nevoeiro"><span class="orbe grande"></span><span><span class="rotulo">O seu nevoeiro</span><b>${esc(nomeCor())}</b><span class="suave">A cor do seu limiar, visto ${est.marcos && est.marcos.nevoeiro && /^\d{4}-/.test(est.marcos.nevoeiro) ? "em " + esc(deIso(est.marcos.nevoeiro).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })) : "por você"}</span></span></button>` : ""}${cartaoNivelBase()}`;
   }
   function cartaoNivelBase() {
     const nv = nivel();
@@ -3865,7 +3867,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       </div>
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
       <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
-        ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: o Osirion vai mostrar qual prática vem antes das suas noites lúcidas.</span>`}</div>
+        ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: o Osirion vai mostrar qual prática vem antes das suas noites lúcidas.</span>`}</div>
       ${DEMO ? '<p class="exemplo">O painel inclui as noites de exemplo do protótipo.</p>' : ""}</section>`;
   }
 
@@ -4082,7 +4084,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function cartaoSomSug(t) {
     const so = t && somDe(t.somSug); if (!so) return "";
     return `<div class="som-sug"><span class="rotulo">O som para esta técnica</span><b>${esc(so[1])}</b><span class="suave">${esc(so[2])}</span>
-      <div class="som-sug-bts"><button class="btn fantasma" data-ouvir-som="${so[0]}">Ouvir</button><button class="baixar-som" data-baixar="${["entrada", "fundo", "saida"].map(f => arqSom(so[0], f)).join("|")}" aria-label="Baixar ${esc(so[1])} para o celular">${SETA_BAIXAR}</button><span class="suave miuda">guardar no celular</span></div></div>`;
+      <div class="som-sug-bts"><button class="btn fantasma" data-ouvir-som="${so[0]}">Ouvir</button><button class="baixar-som" data-baixar="${["entrada", "fundo", "saida"].map(f => arqSom(so[0], f)).join("|")}" aria-label="Baixar ${esc(so[1])} para o celular">${SETA_BAIXAR}</button><span class="suave miuda">Guardar no celular</span></div></div>`;
   }
 
 
