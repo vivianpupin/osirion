@@ -517,7 +517,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .story .carta .grande.media { font-size: 17px; }
 .story .carta .rotulo, .story .carta .de { font-size: 10.5px; letter-spacing: .24em; }
 .story .carta p.suave { font-size: 14px !important; max-width: 290px; margin-inline: auto; }
-.story .carta .opcao, .story .carta .resposta, .story .carta .explica { text-align: left; max-width: 320px; }
+.story .carta .opcao, .story .carta .explica { text-align: left; max-width: 320px; }
+.story .carta .resposta { text-align: center; max-width: 320px; margin-inline: auto; }
 .story .carta .legenda-d { font-size: 17px; }
 .story-pe .btn.tema { background: transparent; color: var(--tema); border: 1px solid color-mix(in srgb, var(--tema) 70%, transparent); font-family: var(--display); font-size: 16px; font-weight: 400; letter-spacing: .04em; }
 .story-pe .btn.tema:active { background: color-mix(in srgb, var(--tema) 14%, transparent); }
@@ -537,7 +538,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .opcao.certa { border-color: var(--tema); background: color-mix(in srgb, var(--tema) 18%, var(--ceu-2)); }
 .opcao.errada { opacity: .5; }
 .explica { font-size: 15px; color: var(--areia); background: color-mix(in srgb, var(--tema) 10%, var(--ceu-2)); border-radius: 14px; padding: 12px 14px; }
-.resposta { font-size: 16px; line-height: 1.6; border-left: 2px solid var(--tema); padding-left: 14px; }
+/* a resposta do Revelar: um cartão suave, centralizado, que aparece devagar */
+.resposta { font-size: 16.5px; line-height: 1.65; text-align: center; padding: 18px 20px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tema) 30%, transparent); background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--tema) 12%, transparent), rgba(255,255,255,.03)); animation: surge .9s ease both; }
+.resposta.oculto { animation: none; }
 .story .carta .grande, .story .carta .resposta, .story .carta .explica { white-space: pre-line; }
 .timer { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--tema); display: grid; place-items: center; font-family: var(--display); font-size: 30px; align-self: center; background: none; font-variant-numeric: tabular-nums; }
 .story-pe { display: flex; gap: 10px; }
