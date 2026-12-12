@@ -1708,29 +1708,28 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
   // ---------- O calendário dos jejuns: os dias que as tradições guardam, com o porquê de cada um ----------
   // As datas da lua são calculadas pela lua média (podem variar um dia). Nada aqui é obrigatório.
+  // O upavāsa pertence ao caminho dos sadhus do Himalaia: acompanha os Ekādaśīs (o jejum de Vishnu) e a Śivarātri
   const JEJUNS = {
-    lua: { para: "Para as noites da lua e as noites de alvo.", nome: "Lua nova e lua cheia", como: "Não comer depois do meio-dia até a manhã seguinte. Água e chás à vontade.",
-      porque: "Os budistas guardam o uposatha nos dias de lua nova e de lua cheia. Nesses dias, monges e leigos que seguem os oito preceitos não comem depois do meio-dia e dedicam mais tempo à meditação. À noite, com o estômago leve, a atenção fica mais livre para a prática." },
-    ekadashi: { para: "Para os dias de meditação mais longa e de mantra.", nome: "Ekadashi", como: "Um dia sem grãos e sem feijões, ou só com frutas, leite e água.",
-      porque: "Na Índia, muitos hindus, sobretudo os devotos de Vishnu, jejuam no Ekadashi, o décimo primeiro dia de cada quinzena da lua. É um dia de oração, de mantras e de mente quieta." },
-    semana: { para: "Para treinar a lembrança ao longo do dia, como um teste de realidade.", nome: "Toda segunda e quinta", como: "Sem comer do nascer ao pôr do sol. Quem quiser, mantém também a água; se não, beba água durante o dia.",
-      porque: "Segundo os hadiths, o profeta Muhammad costumava jejuar às segundas e às quintas. Muitos muçulmanos, e os sufis, mantêm esse costume como um tempo de lembrança de Deus." },
-    vespera: { para: "Para a noite do alvo, do pedido do nome do sonho ou da saída do corpo.", nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite: um alvo, um pedido, uma técnica nova.",
-      porque: "Nos templos de Asclépio, quem ia passar a noite à espera do sonho se purificava antes e evitava certos alimentos e o vinho. No Osirion, a véspera é o dia de preparar o corpo e firmar a intenção." },
+    ekadashi: { para: "Para as noites em que você quer despertar dentro do sonho, como Vishnu desperta do seu.", nome: "Ekādaśī", como: "No 11º dia da lua crescente e da minguante: um dia sem grãos e sem feijões, ou só com frutas, leite e água.",
+      porque: "É o jejum de Vishnu, guardado por muitos hindus duas vezes por mês. O Ekādaśī do mês de Āṣāḍha marca o dia em que Vishnu se deita para dormir sobre a serpente Śeṣa. O de Kārttika, quatro meses depois, o dia em que ele desperta." },
+    shivaratri: { para: "Para as noites de vigília consciente e de saída do corpo.", nome: "Śivarātri", como: "Na véspera da lua nova: um dia leve e uma parte da noite acordado, com o mantra.",
+      porque: "Śivarātri quer dizer a noite de Shiva. Todo mês, na noite que antecede a lua nova, devotos de Shiva jejuam e velam. A maior delas, a Mahāśivarātri, uma vez por ano, é passada inteira acordada, em jejum, cantando." },
+    vespera: { para: "Para a noite do alvo, do pedido do nome do sonho ou de uma técnica nova.", nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite.",
+      porque: "No Osirion, a véspera é o dia de preparar o corpo e firmar a intenção. O que você deixa de comer abre espaço para o que você quer encontrar à noite." },
     leve: { para: "Para todas as noites de prática.", nome: "O jantar leve", como: "Jantar pouco, pelo menos três horas antes de deitar.",
       porque: "Comer muito e tarde costuma piorar o sono. Um jantar leve deixa o sono mais tranquilo, e as horas da madrugada, as dos sonhos mais longos, chegam com o corpo descansado." }
   };
-  const NOME_JEJUM = { luaNova: "Lua nova", luaCheia: "Lua cheia", ekadashi: "Ekadashi" };
+  const NOME_JEJUM = { ekadashi: "Ekādaśī", shivaratri: "Śivarātri" };
   function diasDeJejum(iso, dias) {
     const c = 29.530588853, base = Date.UTC(2000, 0, 6, 18, 14), ini = deIso(iso).getTime(), fim = ini + dias * 864e5, out = {};
     const poe = (t, k) => { if (t < ini - 864e5 || t >= fim) return; const d = isoDe(new Date(t)); if (d < iso) return; (out[d] = out[d] || []).includes(k) || out[d].push(k); };
     for (let n = Math.floor((ini - base) / 864e5 / c) - 1; base + n * c * 864e5 < fim; n++) {
       const nova = base + n * c * 864e5, cheia = nova + c / 2 * 864e5;
-      poe(nova, "luaNova"); poe(cheia, "luaCheia"); poe(nova + 10.3 * 864e5, "ekadashi"); poe(cheia + 10.3 * 864e5, "ekadashi");
+      poe(nova - .9 * 864e5, "shivaratri"); poe(nova + 10.3 * 864e5, "ekadashi"); poe(cheia + 10.3 * 864e5, "ekadashi");
     }
     return Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1);
   }
-  const jejumLiberado = () => !!(est.marcos || {}).lucido;
+  const jejumLiberado = () => { const s = estiloAtual(); return !!s && s.id === "himalaia" && !!est.vistas[106]; };
   // só aparece nas listas para quem escolheu seguir os jejuns
   const itemJejum = () => { if (!est.jejum || !jejumLiberado()) return null; const h = diasDeJejum(hojeIso, 1)[0]; return { attr: 'data-acao="jejuns"', ilus: "estrela-sol", nome: "Upavāsa", det: h ? "Hoje: " + h[1].map(k => NOME_JEJUM[k].toLowerCase()).join(" · ") : "Os dias que as tradições guardam" }; };
   function abrirJejuns() {
@@ -1740,7 +1739,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return cab + `<div class="jej-dia ${d === hojeIso ? "hoje" : ""}"><b>${d === hojeIso ? "Hoje" : esc(fmt(d))}</b><span>${ks.map(k => esc(NOME_JEJUM[k])).join(" · ")}</span></div>`; }).join("");
     abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Do sânscrito, morar perto</span><h1>Upavāsa</h1>
       <p>Em sânscrito, upavāsa quer dizer morar perto. Upa é perto, vāsa é morada. Na tradição do yoga, quem se abstém do alimento não está se privando de nada: está se aproximando. O corpo se aquieta, e o que andava espalhado volta para o centro.</p>
-      <p>Os monges do uposatha, os devotos do Ekadashi, os sufis e os peregrinos dos templos de Asclépio conheciam esse estado. Quem buscava um sonho verdadeiro chegava à noite com o corpo leve e a intenção acesa. A fome que surge durante o dia vira um chamado de volta ao propósito, um teste de realidade que nasce do próprio corpo.</p>
+      <p>Na Índia, o upavāsa acompanha a lua. Os devotos de Vishnu jejuam nos Ekādaśīs. Os de Shiva, na noite de Śivarātri. Quem busca o despertar chega à noite com o corpo leve e a intenção acesa. A fome que surge durante o dia vira um chamado de volta ao propósito, um teste de realidade que nasce do próprio corpo.</p>
       <p>No Osirion, o upavāsa prepara as noites mais altas do caminho: a noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
       <p>Ele não faz parte da prática de todos. É uma proposta para quem sente o chamado. Conheça abaixo as formas que as tradições guardaram, a origem de cada uma e a noite a que ela serve, e escolha se quer seguir.</p>
       <p class="nota-c">O upavāsa pede cuidado. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, termine o dia com uma refeição leve: a fome forte acorda o corpo e afasta o sono.</p>
@@ -1761,7 +1760,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const nomeLiberado = () => !!est.nomeSonho || (noitesLucidas() >= NOME_NOITES && !!(est.marcos || {}).lucido && !!(est.marcos || {}).alvo);
   function cartaoJejuns() {
     if (!jejumLiberado()) return "";
-    return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Um passo avançado · opcional</span><b>Upavāsa</b><span class="suave">${est.jejum ? "Você escolheu seguir · ver os dias" : "Preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Os sadhus do Himalaia · opcional</span><b>Upavāsa</b><span class="suave">${est.jejum ? "Você escolheu seguir · ver os dias" : "Preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   }
   function cartaoNomeSonho() {
     if (!nomeLiberado()) {
