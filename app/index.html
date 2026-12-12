@@ -1205,6 +1205,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nome-tela h1 { text-align: center; } .nome-tela > .rotulo { text-align: center; }
 .trancado-nome { opacity: .75; } .trancado-nome svg { width: 18px; height: 18px; }
 .nome-bts { display: flex; gap: 10px; flex-wrap: wrap; } .nome-bts .btn { flex: 1; }
+.lua-dia { display: flex; text-align: left; margin: 4px 0 18px; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; border: 1px solid rgba(238,229,212,.18); background: rgba(255,255,255,.03); }
+.lua-dia .lua-fase { flex: none; width: 56px; height: 56px; filter: drop-shadow(0 0 10px rgba(238,229,212,.25)); }
+.lua-dia > div { display: flex; flex-direction: column; gap: 4px; } .lua-dia b { font-family: var(--display); font-weight: 400; font-size: 18px; }
+.lua-dia p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--areia-2); } .lua-dia small { font-size: 12.5px; color: var(--areia-2); opacity: .8; }
+.modo-noite .lua-dia { border-color: #3a1214; } .modo-noite .lua-dia path { fill: #e08a8b; }
 .jej-lista { display: flex; flex-direction: column; }
 .jej-mes { margin: 14px 0 4px; }
 .jej-dia { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--ceu-3); font-size: 15px; }
@@ -1214,6 +1219,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .jej-tipo summary { display: flex; flex-direction: column; gap: 4px; cursor: pointer; list-style: none; } .jej-tipo summary::-webkit-details-marker { display: none; }
 .jej-tipo summary b { font-family: var(--display); font-weight: 400; font-size: 19px; } .jej-tipo summary span { font-size: 14px; color: var(--areia-2); line-height: 1.5; }
 .jej-tipo p { margin: 10px 0 0; line-height: 1.65; font-size: 15px; }
+.jej-tipo .jej-para { color: var(--cristal); font-size: 14px; }
 .nome-form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
 .conv .nome-form { margin-top: 14px; }
@@ -1701,15 +1707,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // ---------- O calendário dos jejuns: os dias que as tradições guardam, com o porquê de cada um ----------
   // As datas da lua são calculadas pela lua média (podem variar um dia). Nada aqui é obrigatório.
   const JEJUNS = {
-    lua: { nome: "Lua nova e lua cheia", como: "Não comer depois do meio-dia até a manhã seguinte. Água e chás à vontade.",
+    lua: { para: "Para as noites da lua e as noites de alvo.", nome: "Lua nova e lua cheia", como: "Não comer depois do meio-dia até a manhã seguinte. Água e chás à vontade.",
       porque: "Os budistas guardam o uposatha nos dias de lua nova e de lua cheia. Nesses dias, monges e leigos que seguem os oito preceitos não comem depois do meio-dia e dedicam mais tempo à meditação. À noite, com o estômago leve, a atenção fica mais livre para a prática." },
-    ekadashi: { nome: "Ekadashi", como: "Um dia sem grãos e sem feijões, ou só com frutas, leite e água.",
+    ekadashi: { para: "Para os dias de meditação mais longa e de mantra.", nome: "Ekadashi", como: "Um dia sem grãos e sem feijões, ou só com frutas, leite e água.",
       porque: "Na Índia, muitos hindus, sobretudo os devotos de Vishnu, jejuam no Ekadashi, o décimo primeiro dia de cada quinzena da lua. É um dia de oração, de mantras e de mente quieta." },
-    semana: { nome: "Toda segunda e quinta", como: "Sem comer do nascer ao pôr do sol. Quem quiser, mantém também a água; se não, beba água durante o dia.",
+    semana: { para: "Para treinar a lembrança ao longo do dia, como um teste de realidade.", nome: "Toda segunda e quinta", como: "Sem comer do nascer ao pôr do sol. Quem quiser, mantém também a água; se não, beba água durante o dia.",
       porque: "Segundo os hadiths, o profeta Muhammad costumava jejuar às segundas e às quintas. Muitos muçulmanos, e os sufis, mantêm esse costume como um tempo de lembrança de Deus." },
-    vespera: { nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite: um alvo, um pedido, uma técnica nova.",
+    vespera: { para: "Para a noite do alvo, do pedido do nome do sonho ou da saída do corpo.", nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite: um alvo, um pedido, uma técnica nova.",
       porque: "Nos templos de Asclépio, quem ia passar a noite à espera do sonho se purificava antes e evitava certos alimentos e o vinho. No Osirion, a véspera é o dia de preparar o corpo e firmar a intenção." },
-    leve: { nome: "O jantar leve", como: "Jantar pouco, pelo menos três horas antes de deitar.",
+    leve: { para: "Para todas as noites de prática.", nome: "O jantar leve", como: "Jantar pouco, pelo menos três horas antes de deitar.",
       porque: "Comer muito e tarde costuma piorar o sono. Um jantar leve deixa o sono mais tranquilo, e as horas da madrugada, as dos sonhos mais longos, chegam com o corpo descansado." }
   };
   const NOME_JEJUM = { luaNova: "Lua nova", luaCheia: "Lua cheia", ekadashi: "Ekadashi" };
@@ -1722,7 +1728,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     }
     return Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1);
   }
-  const itemJejum = () => { const h = diasDeJejum(hojeIso, 1)[0]; return { attr: 'data-acao="jejuns"', ilus: "estrela-sol", nome: "Calendário dos jejuns", det: h ? "hoje: " + h[1].map(k => NOME_JEJUM[k].toLowerCase()).join(" · ") : "os dias que as tradições guardam e o porquê" }; };
+  const jejumLiberado = () => !!(est.marcos || {}).lucido;
+  // só aparece nas listas para quem escolheu seguir os jejuns
+  const itemJejum = () => { if (!est.jejum || !jejumLiberado()) return null; const h = diasDeJejum(hojeIso, 1)[0]; return { attr: 'data-acao="jejuns"', ilus: "estrela-sol", nome: "Calendário dos jejuns", det: h ? "hoje: " + h[1].map(k => NOME_JEJUM[k].toLowerCase()).join(" · ") : "os dias que as tradições guardam e o porquê" }; };
   function abrirJejuns() {
     const lista = diasDeJejum(hojeIso, 45), fmt = d => `${deIso(d).getDate()} · ${deIso(d).toLocaleDateString("pt-BR", { weekday: "long" }).split("-")[0]}`;
     let mes = "";
@@ -1730,12 +1738,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return cab + `<div class="jej-dia ${d === hojeIso ? "hoje" : ""}"><b>${d === hojeIso ? "Hoje" : esc(fmt(d))}</b><span>${ks.map(k => esc(NOME_JEJUM[k])).join(" · ")}</span></div>`; }).join("");
     abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Para o corpo e para a intenção</span><h1>Calendário dos jejuns</h1>
       <p>Em muitas tradições, quem buscava um sonho ou uma visão preparava o corpo antes. O jejum é esse preparo. Cada vez que a fome aparece, ela lembra você do seu propósito, como um teste de realidade que vem do corpo.</p>
-      <p>Nenhum destes jejuns é obrigatório. Escolha um, experimente e observe como ficam o sono e os sonhos nas noites seguintes.</p>
+      <p>No Osirion, o jejum tem um propósito: preparar as noites avançadas. A noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que tenta sair do corpo.</p>
+      <p>É uma proposta, e você escolhe se quer seguir. Leia cada jejum abaixo, veja para que ele serve e, se fizer sentido, experimente um. Observe como ficam o sono e os sonhos nas noites seguintes.</p>
       <p class="nota-c">Jejum não é para todo mundo. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, quebre o jejum com uma refeição leve: a fome forte atrapalha o sono.</p>
-      <span class="rotulo">Os próximos dias da lua</span><div class="jej-lista">${linhas}</div>
-      <p class="suave miuda">As datas da lua são calculadas pelo ciclo médio e podem variar um dia.</p>
+      ${est.jejum ? `<span class="rotulo">Os próximos dias da lua</span><div class="jej-lista">${linhas}</div>
+      <p class="suave miuda">As datas da lua são calculadas pelo ciclo médio e podem variar um dia.</p>` : ""}
       <span class="rotulo">Os jejuns e o porquê</span>
-      ${Object.values(JEJUNS).map(j => `<details class="jej-tipo"><summary><b>${esc(j.nome)}</b><span>${esc(j.como)}</span></summary><p>${esc(j.porque)}</p></details>`).join("")}
+      ${Object.values(JEJUNS).map(j => `<details class="jej-tipo"><summary><b>${esc(j.nome)}</b><span>${esc(j.como)}</span></summary><p>${esc(j.porque)}</p><p class="jej-para">${esc(j.para)}</p></details>`).join("")}
+      ${est.jejum ? '<button class="btn fantasma largo" data-acao="jejum-nao">Deixar de seguir os jejuns</button>' : '<button class="btn largo" data-acao="jejum-sim">Quero seguir os jejuns</button><p class="suave miuda" style="text-align:center">Ao escolher, o Osirion mostra as datas e lembra você nos dias de jejum.</p>'}
     </div>`);
   }
   // ---------- O nome do sonho: o nome interno que a pessoa pede e recebe dormindo; o Osirion passa a chamá-la por ele ----------
@@ -1746,6 +1756,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const NOME_NOITES = 7;
   const noitesLucidas = () => new Set(est.diario.filter(d => d.tipo >= 2).map(d => isoNoite(d))).size;
   const nomeLiberado = () => !!est.nomeSonho || (noitesLucidas() >= NOME_NOITES && !!(est.marcos || {}).lucido && !!(est.marcos || {}).alvo);
+  function cartaoJejuns() {
+    if (!jejumLiberado()) return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>Os jejuns</b><span class="suave">Abre depois do primeiro sonho lúcido.</span></span>${CADEADO}</div>`;
+    return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Um passo avançado · opcional</span><b>Os jejuns</b><span class="suave">${est.jejum ? "você escolheu seguir · ver as datas" : "preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+  }
   function cartaoNomeSonho() {
     if (!nomeLiberado()) {
       const m = est.marcos || {}, falta = [noitesLucidas() < NOME_NOITES ? `${Math.min(noitesLucidas(), NOME_NOITES)} de ${NOME_NOITES} noites com lucidez` : null, m.lucido ? null : "o primeiro sonho lúcido", m.alvo ? null : "chegar a um alvo escolhido"].filter(Boolean);
@@ -1841,7 +1855,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(t.de)}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt=""><p class="grande-p" style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(t.texto)}</p>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<p class="grande-p" style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(t.texto)}</p>
       <ol class="roteiro">${t.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
@@ -2726,7 +2740,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${jaPassou()}${cartaoNivel()}${cartaoNomeSonho()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${jaPassou()}${cartaoNivel()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -3536,6 +3550,27 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
 
   // ---------- Lua cheia ----------
+  // A lua desta noite: a fase, quanto está iluminada e onde ela fica à meia-noite (pela lua média; aproximado)
+  function luaDaNoite(dia = new Date()) {
+    const c = 29.530588853, meia = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate() + 1, 0, 0), id = idadeLua(meia);
+    const fases = [[1.85, "Lua nova"], [5.54, "Lua crescente"], [9.23, "Quarto crescente"], [12.92, "Crescente gibosa"], [16.61, "Lua cheia"], [20.3, "Minguante gibosa"], [23.99, "Quarto minguante"], [27.68, "Lua minguante"], [c + 1, "Lua nova"]];
+    const fase = fases.find(([l]) => id < l)[1], luz = Math.round((1 - Math.cos(2 * Math.PI * id / c)) / 2 * 100);
+    const passagem = (12 + id / c * 24) % 24, ha = ((24 - passagem) % 24 + 36) % 24 - 12;
+    const onde = luz < 3 ? "A lua nova não aparece: faça a prática com a lua imaginada." : ha > 6 ? "À meia-noite ela já se pôs a oeste. Olhe a lua no começo da noite e, à meia-noite, faça a prática com a lua imaginada." : ha < -6 ? "À meia-noite ela ainda não nasceu. Ela sobe a leste de madrugada; à meia-noite, faça a prática com a lua imaginada." : ha < -2 ? "À meia-noite ela está subindo, a leste." : ha > 2 ? "À meia-noite ela está descendo, a oeste." : "À meia-noite ela está no alto do céu.";
+    const prox = (alvo, nome) => { let dd = ((alvo - id) % c + c) % c; if (dd < .5) dd += c; return { nome, dias: Math.round(dd), iso: isoDe(new Date(meia.getTime() + dd * 864e5)) }; };
+    return { id, fase, luz, onde, cheia: prox(c / 2, "lua cheia"), nova: prox(0, "lua nova") };
+  }
+  function desenhoLua(id, r = 26) {
+    const c = 29.530588853, f = id / c, k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, x = r + 2, t = 2, b = 2 * r + 2;
+    const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}`;
+    return `<svg class="lua-fase" viewBox="0 0 ${2 * r + 4} ${2 * r + 4}" aria-hidden="true"><circle cx="${x}" cy="${r + 2}" r="${r}" fill="rgba(238,229,212,.08)" stroke="rgba(238,229,212,.25)"/><path d="${d}" fill="#eee5d4"/></svg>`;
+  }
+  function cartaoLua() {
+    const L = luaDaNoite(), q = x => `${x.nome} em ${x.dias} ${x.dias === 1 ? "dia" : "dias"}`;
+    return `<div class="lua-dia">${desenhoLua(L.id)}<div><span class="rotulo">A lua desta noite</span><b>${esc(L.fase)} · ${L.luz}% iluminada</b>
+      <p>${esc(L.onde)}</p><small>${esc(L.cheia.dias < L.nova.dias ? q(L.cheia) : q(L.nova))} · dia ${Math.floor(L.id) + 1} do ciclo</small></div></div>`;
+  }
+  const seguirLua = () => { const s = estiloAtual(); return !!s && (s.id === "japao" || s.id === "egito"); };
   function idadeLua(d) { const c = 29.530588853; return (((d.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % c + c) % c; }
   const luaCheia = (d = new Date()) => Math.abs(idadeLua(d) - 14.77) < 1.3;
 
@@ -4138,6 +4173,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <div class="topo">${voltar}<span class="rotulo">Modo noite</span></div>
         <div class="relogio" id="relogio">${agoraHM()}</div>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
+        ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span><ol class="passos-noite">${tecnicaDaNoite().passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>` : ""}
         <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
@@ -4454,7 +4490,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const b = e.target.closest("button"); if (!b) return;
     { const g = b.closest(".guia"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
     if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
-    if (b.dataset.acao === "jejuns") { abrirJejuns(); return; }
+    if (b.dataset.acao === "jejuns") { if (jejumLiberado()) abrirJejuns(); return; }
+    if (b.dataset.acao === "jejum-sim" || b.dataset.acao === "jejum-nao") { est.jejum = b.dataset.acao === "jejum-sim"; salvar(); abrirJejuns(); return; }
     if (b.dataset.acao === "nome-sonho") { if (nomeLiberado()) abrirNomeSonho(); return; }
     if (b.dataset.acao === "guardar-nome") { guardarNome(); return; }
     if (b.dataset.acao === "esquecer-nome") { est.nomeSonho = ""; salvar(); abrirNomeSonho(); return; }

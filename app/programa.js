@@ -46,7 +46,7 @@ window.ESTILOS = [
     sons: ["chuva", "mar", "tacas", "chuvabin", "sono", "tempo", "foco10", "foco12", "limiar", "vibracoes", "zumbido", "desprendimento", "elevar", "foco21", "alem"] },
   // As tradições do sonho: técnicas e ensinamentos só com o que as fontes documentam (a Vivian revisa antes de publicar)
   { id: "egito", nome: "Códigos do antigo Egito", chamada: "O que os sacerdotes do Nilo pediam à noite, há três mil anos.", sub: "Os templos do sono, o papiro dos sonhos, Bes e a Esfinge", origem: "Do Egito antigo, dos faraós ao período greco-romano, de cerca de 1400 a.C. ao século V.", ilus: "nut-estrelas",
-    dia: { k: "desperta" }, tecnicas: [27, 25, 26, 41, 7, 49], ensinamentos: [58, 79, 4, 77, 3, 59, 87, 86, 10, 74, 49, 60, 50, 44, 16, 69, 8, 75, 18, 70, 12, 5, 84, 9], sons: ["vazio", "tacas", "mar", "vialactea", "tempo"] },
+    dia: { k: "desperta" }, tecnicas: [27, 25, 26, 41, 7, 49, 50], ensinamentos: [58, 79, 4, 77, 3, 59, 87, 86, 10, 74, 49, 60, 50, 44, 16, 69, 8, 75, 18, 70, 12, 5, 89, 84, 9], sons: ["vazio", "tacas", "mar", "vialactea", "tempo"] },
   { id: "grecia", nome: "O oráculo grego dos sonhos", chamada: "Mil anos de estudos do sono sagrado nos templos de Asclépio.", sub: "O sono nos templos de Asclépio, em Epidauro e Pérgamo", origem: "Rituais praticados por cerca de mil anos em Epidauro, Pérgamo e outros santuários de Asclépio.", ilus: "rio",
     dia: { k: "pureza" }, tecnicas: [28, 29, 30], ensinamentos: [61, 81, 79, 4, 77, 3, 62, 10, 74, 49, 5, 50, 75, 16, 43, 8, 18, 12, 84, 9], sons: ["mar", "tacas", "chuva", "esferas"] },
   { id: "indigenas", nome: "A arte de sonhar", chamada: "O mundo encantado da Amazônia.", sub: "O sonho entre os Yanomami e os Guarani", origem: "Dos Yanomami, da Amazônia, na voz de Davi Kopenawa, e dos Guarani do Sul e do Sudeste, em estudos de antropólogos.", ilus: "rio-estrelas",
@@ -57,5 +57,5 @@ window.ESTILOS = [
     dia: { k: "verdade" }, tecnicas: [36, 37, 38], ensinamentos: [66, 79, 4, 77, 3, 74, 10, 19, 49, 76, 50, 16, 8, 18, 12, 84, 9], sons: ["vazio", "tacas", "esferas"] },
   { id: "japao", nome: "Os templos japoneses de Kannon", chamada: "Os sonhos que se pediam à deusa da compaixão.", sub: "O diário de Myōe, os templos de Kannon, o Baku e o primeiro sonho do ano",
     origem: "Do Japão budista: o monge Myōe (1173–1232), os retiros nos templos de Kannon na época Heian e o folclore do Baku.", ilus: "lua",
-    dia: { k: "meditar-sonho" }, tecnicas: [42, 43, 44, 45], ensinamentos: [71, 79, 4, 77, 3, 72, 10, 74, 49, 73, 50, 45, 16, 78, 8, 18, 12, 84, 9], sons: ["chuva", "tacas", "mar", "vazio"] }
+    dia: { k: "meditar-sonho" }, tecnicas: [42, 43, 44, 45, 50], ensinamentos: [71, 79, 4, 77, 3, 72, 10, 74, 49, 73, 50, 45, 16, 78, 8, 18, 12, 88, 84, 9], sons: ["chuva", "tacas", "mar", "vazio"] }
 ];
