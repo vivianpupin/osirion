@@ -331,7 +331,7 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .diario { background: #0b0c18; }
 .anotar { gap: 14px; min-height: 100%; }
 .anotar .an-meio { display: flex; justify-content: center; padding: 26px 0 0; }
-.anotar .gravar .moeda-antiga { --tam: 132px; }
+.anotar .gravar .moeda-antiga { --tam: 106px; }
 .anotar #gravar-tx:empty { display: none; }
 .anotar .an-txt { min-height: 120px; background: transparent; border: 0; border-bottom: 1px solid var(--ceu-3); border-radius: 0; text-align: center; font-family: var(--display); font-size: 18px; line-height: 1.5; }
 #sonho, #sonho-ed { overflow: hidden; resize: none; overscroll-behavior: auto; }
@@ -546,6 +546,38 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .opcao.errada { opacity: .5; }
 .explica { font-size: 15px; color: var(--areia); background: color-mix(in srgb, var(--tema) 10%, var(--ceu-2)); border-radius: 14px; padding: 12px 14px; }
 /* a resposta do Revelar: um cartão suave, centralizado, que aparece devagar */
+
+/* O ensinamento como conversa */
+.conv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); background: radial-gradient(140% 70% at 50% 110%, #2a2f6a 0%, #171a3a 45%, #0b0c1c 82%); overflow: hidden; -webkit-user-select: none; user-select: none; }
+.conv::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6; background: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 72% 18%, #fff6, transparent), radial-gradient(1.4px 1.4px at 86% 52%, #fff7, transparent), radial-gradient(1px 1px at 12% 72%, #fff5, transparent), radial-gradient(1.2px 1.2px at 55% 64%, #fff6, transparent), radial-gradient(1px 1px at 38% 12%, #fff5, transparent); }
+.conv-topo { position: relative; display: flex; align-items: center; gap: 12px; }
+.conv-volta:focus, .conv-x:focus { outline: none; }
+.conv-volta, .conv-x { flex: none; width: 34px; height: 34px; border: 0; background: none; color: var(--areia-2); font-size: 20px; padding: 0; }
+.conv-barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+.conv-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--nevoeiro), var(--cristal)); transition: width .5s ease; }
+.conv-corpo { position: relative; flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 18px 2px 10px; -webkit-overflow-scrolling: touch; }
+.conv-olho { width: 78px; margin: 18px 0 0 4px; filter: drop-shadow(0 0 18px rgba(169,178,240,.55)); animation: conv-resp 4s ease-in-out infinite; }
+@keyframes conv-resp { 50% { transform: translateY(-4px); filter: drop-shadow(0 0 26px rgba(169,178,240,.75)); } }
+.conv-balao { position: relative; text-align: left; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
+.conv-olho + .conv-balao::before, .conv-rot + .conv-balao::before { content: ""; position: absolute; left: 30px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: rgba(238,229,212,.97); }
+.conv-balao p { margin: 0 0 12px; } .conv-balao p:last-child { margin: 0; }
+.conv-balao.resp { margin-top: 14px; align-self: flex-end; max-width: 94%; background: rgba(169,178,240,.16); border: 1px solid rgba(169,178,240,.35); color: var(--areia); }
+.conv-balao.leva { font-family: var(--display); font-size: 21px; text-align: center; }
+.conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
+@keyframes conv-pisca { 50% { opacity: 0; } }
+.conv-rot { margin-top: 18px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--cristal); }
+.conv-ilus { align-self: center; max-width: 180px; max-height: 170px; margin-top: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+.conv-tit { margin: 10px 0 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.2; text-align: center; text-wrap: balance; }
+.conv-corpo > .conv-rot:first-of-type { text-align: center; } .conv-sub { margin: 8px auto auto; max-width: 300px; text-align: center; color: var(--areia-2); font-size: 16px; line-height: 1.5; }
+.conv-extra { margin-top: 16px; display: flex; flex-direction: column; align-items: center; animation: surge .6s ease both; }
+.conv-revelar { padding: 12px 32px; border-radius: 99px; border: 1px solid rgba(245,199,91,.6); background: rgba(10,10,24,.4); color: #f0d79b; font-family: var(--display); font-size: 17px; }
+.conv-opcoes { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.conv-op { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.05); color: var(--areia); font-size: 15.5px; text-align: left; }
+.conv-op.certa { border-color: var(--cristal); background: rgba(245,199,91,.12); } .conv-op.errada { opacity: .45; }
+.conv-foto { max-width: 100%; max-height: 220px; border-radius: 16px; } .conv-foto.traco { border-radius: 0; }
+.conv-pe { position: relative; min-height: 54px; display: flex; align-items: flex-end; justify-content: center; }
+.conv-dica { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(185,178,201,.55); animation: surge 1s ease .4s both; }
+.conv-cta { width: 100%; padding: 15px; border-radius: 99px; border: 0; background: linear-gradient(180deg, #f3d27e, #e2b357); color: #2a1c08; font-family: var(--display); font-size: 18px; }
 .resposta { font-size: 16.5px; line-height: 1.65; text-align: center; padding: 18px 20px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tema) 30%, transparent); background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--tema) 12%, transparent), rgba(255,255,255,.03)); animation: surge .9s ease both; }
 .resposta.oculto { animation: none; }
 .story .carta .grande, .story .carta .resposta, .story .carta .explica { white-space: pre-line; }
@@ -3082,64 +3114,92 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <ellipse class="campo" cx="112" cy="180" rx="42" ry="100"/><ellipse class="campo" cx="188" cy="180" rx="42" ry="100"/>
       <g class="treme">${CONSTELACAO}</g></svg>`
   };
+  // ---------- O ensinamento como uma conversa: o olho do Osirion fala, o texto vai se escrevendo,
+  // e um toque em qualquer lugar continua (o primeiro toque termina de escrever a frase) ----------
   function abrirCapsula(dia) {
     const c = CAPS[dia - 1]; if (!c) return;
-    const fundo = TEXTURA[c.tema];
-    abrirSobre(`<div class="story t-${c.tema}" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column">
-      <div class="fundo" style="background-image:url('${fundo}')"></div>
-      <div class="tela" style="flex:1">
-        <div class="barras" id="barras"></div>
-        <div class="story-topo"><span class="tema-tag">Dia ${c.dia} · ${TEMAS[c.tema]}</span><button class="fechar" data-fechar>fechar ✕</button></div>
-        <div class="carta" id="carta"></div>
-        <div class="story-pe"><button class="btn fantasma voltar-c" id="ant" aria-label="Carta anterior">‹</button><button class="btn tema largo" id="prox">Continuar</button></div>
-      </div></div>`, d => {
-      let i = 0;
-      const carta = d.querySelector("#carta");
+    const nome = ((est.perfil || {}).nome || "").trim().split(/\s+/)[0];
+    abrirSobre(`<div class="conv t-${c.tema}">
+      <div class="conv-topo"><button class="conv-volta" id="ant" aria-label="Voltar">‹</button><div class="conv-barra"><i id="conv-prog"></i></div><button class="conv-x" data-fechar aria-label="Fechar">✕</button></div>
+      <div class="conv-corpo" id="conv-corpo"></div>
+      <div class="conv-pe" id="conv-pe"></div></div>`, d => {
+      let i = 0, escrevendo = null;
+      const corpo = d.querySelector("#conv-corpo"), pe = d.querySelector("#conv-pe"), caixa = d.querySelector(".conv");
+      // escreve o texto letra por letra; devolve uma função que termina na hora
+      const escrever = (el, texto, fim) => {
+        const ps = String(texto).split(/\n\s*\n/); el.innerHTML = ps.map(() => "<p></p>").join("");
+        const alvos = [...el.querySelectorAll("p")]; let a = 0, n = 0, t = 0;
+        const cur = document.createElement("span"); cur.className = "conv-cursor";
+        const passo = () => {
+          if (a >= ps.length) { cur.remove(); escrevendo = null; fim && fim(); return; }
+          n = Math.min(ps[a].length, n + (ps[a][n] === " " ? 2 : 1)); alvos[a].textContent = ps[a].slice(0, n); alvos[a].appendChild(cur);
+          if (n >= ps[a].length) { a++; n = 0; t = setTimeout(passo, 260); } else t = setTimeout(passo, /[.!?…:]/.test(ps[a][n - 1]) ? 220 : 22);
+        };
+        escrevendo = () => { clearTimeout(t); ps.forEach((x, k) => alvos[k].textContent = x); cur.remove(); escrevendo = null; fim && fim(); };
+        passo();
+      };
+      const balao = (texto, cls, fim) => { const b = document.createElement("div"); b.className = "conv-balao " + (cls || ""); corpo.appendChild(b); escrever(b, texto, fim); return b; };
+      const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
       const desenha = () => {
-        const k = c.cartas[i];
-        d.querySelector("#barras").innerHTML = c.cartas.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
-        d.querySelector("#ant").disabled = i === 0;
-        const ultima = i === c.cartas.length - 1;
-        d.querySelector("#prox").textContent = ultima ? "Concluir cápsula" : k.t === "abre" ? "Começar" : "Continuar";
-        const de = k.de ? `<span class="de">${esc(k.de)}</span>` : "";
-        if (k.t === "abre") carta.innerHTML = `${c.ilus ? `<img class="ilus grande" src="${ILUS(c.ilus)}" alt="">` : ""}<h1 class="capa-t">${esc(k.titulo)}</h1><p class="suave" style="font-size:17px">${esc(k.sub)}</p>`;
-        else if (k.t === "fala") carta.innerHTML = `<p class="grande ${k.texto.length > 170 ? "media" : ""}">${esc(k.texto)}</p>${de}`;
-        else if (k.t === "desenho") carta.innerHTML = `${DESENHOS[k.d] || ""}<p class="legenda-d">${esc(k.texto || "")}</p>`;
-        else if (k.t === "foto") carta.innerHTML = `<img class="foto-carta" src="${ILUS(k.ilus)}" alt=""><p class="legenda-d">${esc(k.texto || "")}</p>`;
-        else if (k.t === "traco") carta.innerHTML = `<img class="traco" src="img/traco/${k.img}.svg" alt=""><p class="legenda-d">${esc(k.texto || "")}</p>`;
-        else if (k.t === "revela") {
-          carta.innerHTML = `<p class="grande media">${esc(k.pergunta)}</p><div class="mesmo-lugar"><button class="btn fantasma reserva" id="rev">Revelar</button><p class="resposta reserva oculto" id="resp">${esc(k.resposta)}</p></div>`;
-          // o botão e a resposta dividem o mesmo lugar: a carta não pula quando a resposta aparece
-          carta.querySelector("#rev").onclick = e => { e.target.classList.add("oculto"); carta.querySelector("#resp").classList.remove("oculto"); };
+        const k = c.cartas[i], ultima = i === c.cartas.length - 1;
+        d.querySelector("#conv-prog").style.width = ((i + 1) / c.cartas.length * 100) + "%";
+        d.querySelector("#ant").style.visibility = i === 0 ? "hidden" : "visible";
+        caixa.classList.toggle("espera", false);
+        corpo.innerHTML = `<img class="conv-olho" src="${IMG.marca}" alt="">`; pe.innerHTML = "";
+        const dica = t => { pe.innerHTML = t ? `<span class="conv-dica">${t}</span>` : ""; };
+        const fimBotao = rot => { pe.innerHTML = `<button class="conv-cta" id="conv-ok">${rot}</button>`; pe.querySelector("#conv-ok").onclick = e => { e.stopPropagation(); avancar(true); }; };
+        const depois = () => ultima ? fimBotao("Concluir") : dica("toque para continuar");
+        if (k.t === "abre") {
+          corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
+          fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
+        } else if (k.t === "fala") balao(k.texto + (k.de ? "\n\n— " + k.de : ""), "", depois);
+        else if (k.t === "desenho" || k.t === "foto" || k.t === "traco") {
+          mostra(k.t === "desenho" ? (DESENHOS[k.d] || "") : k.t === "foto" ? `<img class="conv-foto" src="${ILUS(k.ilus)}" alt="">` : `<img class="conv-foto traco" src="img/traco/${k.img}.svg" alt="">`);
+          if (k.texto) balao(k.texto, "", depois); else depois();
+        } else if (k.t === "revela") {
+          caixa.classList.add("espera");
+          balao(k.pergunta, "", () => {
+            const x = mostra('<button class="conv-revelar">Revelar</button>');
+            x.querySelector("button").onclick = e => { e.stopPropagation(); x.remove(); balao(k.resposta, "resp", () => { caixa.classList.remove("espera"); depois(); }); };
+          });
         } else if (k.t === "quiz") {
-          carta.innerHTML = `<p class="grande media">${esc(k.pergunta)}</p><div style="display:flex;flex-direction:column;gap:8px">${k.opcoes.map((o, j) => `<button class="opcao" data-op="${j}">${esc(o)}</button>`).join("")}</div><p class="explica reserva oculto" id="exp">Quase. ${esc(k.explica)}</p>`;
-          carta.querySelectorAll(".opcao").forEach(b => b.onclick = () => {
-            carta.querySelectorAll(".opcao").forEach(o => { o.disabled = true; o.classList.add(+o.dataset.op === k.certa ? "certa" : "errada"); });
-            const ex = carta.querySelector("#exp"); ex.classList.remove("oculto");
-            ex.textContent = (+b.dataset.op === k.certa ? "Isso. " : "Quase. ") + k.explica;
+          caixa.classList.add("espera");
+          balao(k.pergunta, "", () => {
+            const x = mostra(`<div class="conv-opcoes">${k.opcoes.map((o, j) => `<button class="conv-op" data-op="${j}">${esc(o)}</button>`).join("")}</div>`);
+            x.querySelectorAll(".conv-op").forEach(b => b.onclick = e => {
+              e.stopPropagation(); x.querySelectorAll(".conv-op").forEach(o => { o.disabled = true; o.classList.add(+o.dataset.op === k.certa ? "certa" : "errada"); });
+              balao((+b.dataset.op === k.certa ? "Isso! " : "Quase. ") + k.explica, "resp", () => { caixa.classList.remove("espera"); depois(); });
+            });
           });
         } else if (k.t === "faca") {
-          carta.innerHTML = `<span class="rotulo" style="color:var(--tema)">Faça · ${esc(k.titulo)}</span><p class="grande media">${esc(k.texto)}</p>${k.segundos ? `<button class="timer" id="tim">${k.segundos}s</button>` : ""}`;
-          const tim = carta.querySelector("#tim");
-          if (tim) tim.onclick = () => {
-            let r = k.segundos; tim.disabled = true;
-            const tic = () => { tim.textContent = r + "s"; if (r-- > 0) timers.push(setTimeout(tic, 1000)); else tim.textContent = "✓"; };
-            tic();
-          };
-        } else if (k.t === "leva") carta.innerHTML = `${c.ilus ? `<img class="ilus pequena" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="rotulo" style="color:var(--tema)">Para levar hoje</span><p class="grande">“${esc(k.texto)}”</p>${de}`;
-        else if (k.t === "alvo") {
-          carta.innerHTML = livre("sorteio") ? `<span class="rotulo" style="color:var(--tema)">Sorteie o alvo desta noite</span>${cartaoSorteio()}`
-            : `<span class="rotulo" style="color:var(--tema)">Faça · a sua lista</span><p class="grande media">Escreva três lugares que você quer visitar. Numa noite em que se sentir pronto, escolha um, dê o comando antes de dormir e visualize como se já estivesse lá.</p><p class="suave">O oráculo dos alvos abre depois de uma semana anotando sonhos.</p>`;
-          // sortear sai da cápsula: ela já conta como lida
-          carta.querySelector('[data-acao="sortear"]')?.addEventListener("click", () => { if (!est.vistas[c.dia]) registrar("capsula"); est.vistas[c.dia] = true; salvar(); });
+          balao(k.texto, "faca", () => {
+            if (k.segundos) { const x = mostra(`<button class="timer conv-timer" id="tim">${k.segundos}s</button>`), tim = x.querySelector("#tim");
+              tim.onclick = e => { e.stopPropagation(); let r = k.segundos; tim.disabled = true; const tic = () => { tim.textContent = r + "s"; if (r-- > 0) timers.push(setTimeout(tic, 1000)); else tim.textContent = "✓"; }; tic(); }; }
+            depois();
+          });
+          corpo.querySelector(".conv-balao").insertAdjacentHTML("beforebegin", `<span class="conv-rot faca">Faça agora · ${esc(k.titulo)}</span>`);
+        } else if (k.t === "leva") {
+          corpo.insertAdjacentHTML("beforeend", '<span class="conv-rot">Para levar hoje</span>');
+          balao("“" + k.texto + "”", "leva", depois);
+        } else if (k.t === "alvo") {
+          mostra(livre("sorteio") ? cartaoSorteio() : `<p class="conv-sub">Escreva três lugares que você quer visitar. Numa noite em que se sentir pronto, escolha um, dê o comando antes de dormir e visualize com detalhes.</p>`);
+          corpo.querySelector('[data-acao="sortear"]')?.addEventListener("click", () => { if (!est.vistas[c.dia]) registrar("capsula"); est.vistas[c.dia] = true; salvar(); });
+          depois();
         }
+        corpo.scrollTop = 0;
       };
-      d.querySelector("#ant").onclick = () => { if (i > 0) { i--; desenha(); } };
-      d.querySelector("#prox").onclick = () => {
+      const avancar = forcar => {
+        if (escrevendo) { escrevendo(); return; }
+        if (!forcar && caixa.classList.contains("espera")) return;
+        if (!forcar && c.cartas[i].t === "abre") return;
         if (i < c.cartas.length - 1) { i++; desenha(); return; }
+        if (!forcar) return;
         if (!est.vistas[c.dia]) registrar("capsula");
         est.vistas[c.dia] = true; salvar(); fecharSobre(); render();
       };
+      // um toque em qualquer lugar continua (menos nos botões e no que tem toque próprio)
+      caixa.addEventListener("click", e => { if (e.target.closest("button, a, input, .cartao-sorteio, details")) return; avancar(false); });
+      d.querySelector("#ant").onclick = e => { e.stopPropagation(); if (escrevendo) escrevendo(); if (i > 0) { i--; desenha(); } };
       desenha();
     });
   }
