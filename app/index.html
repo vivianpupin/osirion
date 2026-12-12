@@ -548,7 +548,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* a resposta do Revelar: um cartão suave, centralizado, que aparece devagar */
 
 /* O ensinamento como conversa */
-.conv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); background: radial-gradient(140% 70% at 50% 110%, #2a2f6a 0%, #171a3a 45%, #0b0c1c 82%); overflow: hidden; -webkit-user-select: none; user-select: none; }
+.conv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); background: radial-gradient(120% 60% at 50% 105%, rgba(52,58,120,.55) 0%, rgba(32,36,82,.35) 35%, rgba(18,20,46,0) 70%), linear-gradient(180deg, #0c0d1d 0%, #10122a 55%, #161a3c 100%); overflow: hidden; -webkit-user-select: none; user-select: none; }
 .conv::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6; background: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 72% 18%, #fff6, transparent), radial-gradient(1.4px 1.4px at 86% 52%, #fff7, transparent), radial-gradient(1px 1px at 12% 72%, #fff5, transparent), radial-gradient(1.2px 1.2px at 55% 64%, #fff6, transparent), radial-gradient(1px 1px at 38% 12%, #fff5, transparent); }
 .conv-topo { position: relative; display: flex; align-items: center; gap: 12px; }
 .conv-volta:focus, .conv-x:focus { outline: none; }
@@ -556,9 +556,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv-barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
 .conv-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--nevoeiro), var(--cristal)); transition: width .5s ease; }
 .conv-corpo { position: relative; flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 18px 2px 10px; -webkit-overflow-scrolling: touch; }
-.conv-corpo > :first-child { margin-top: auto; } .conv-corpo > :last-child { margin-bottom: auto; }
-.conv-olho { align-self: center; width: 78px; margin: 18px 0 0; filter: drop-shadow(0 0 18px rgba(169,178,240,.55)); animation: conv-resp 4s ease-in-out infinite; }
-@keyframes conv-resp { 50% { transform: translateY(-4px); filter: drop-shadow(0 0 26px rgba(169,178,240,.75)); } }
+.conv-corpo > :first-child:not(.conv-olho) { margin-top: auto; } .conv-corpo > :last-child { margin-bottom: auto; }
+.conv-olho { align-self: center; flex: none; box-sizing: content-box; width: 78px; padding: 46px 70px; margin: calc(50dvh - env(safe-area-inset-top, 0px) - 125px) 0 -26px; background: radial-gradient(closest-side, rgba(169,178,240,.2) 0%, rgba(169,178,240,.1) 40%, rgba(169,178,240,.035) 70%, rgba(169,178,240,0) 100%); animation: conv-resp 5s ease-in-out infinite; }
+@keyframes conv-resp { 50% { transform: translateY(-3px); } }
 .conv-balao { position: relative; text-align: center; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
 .conv-olho + .conv-balao::before, .conv-rot + .conv-balao::before { content: ""; position: absolute; left: 50%; margin-left: -12px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: rgba(238,229,212,.97); }
 .conv-balao p { margin: 0 0 12px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
