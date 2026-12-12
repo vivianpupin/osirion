@@ -207,6 +207,9 @@ html:has(.abertura-app), html:has(.abertura-app) body, html:has(.caverna), html:
 .abertura-app .ab-luz { position: absolute; left: 50%; top: 40%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--nevoeiro) 26%, transparent) 0%, color-mix(in srgb, var(--nevoeiro) 10%, transparent) 35%, transparent 70%); filter: blur(12px); animation: ab-luz 2.2s ease-out both; }
 .abertura-app .ab-nome { position: relative; font-family: var(--display); font-size: 26px; letter-spacing: .42em; padding-left: .42em; color: var(--areia); margin-top: 6px; animation: ab-texto 1.6s .5s ease-out both; }
 @keyframes ab-olho { from { opacity: 0; transform: scale(.85); filter: blur(4px); } 60% { opacity: 1; filter: blur(0) drop-shadow(0 0 22px rgba(169,178,240,.8)); } to { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 12px rgba(169,178,240,.5)); } }
+/* o selo da Caravana do Céu, quem fez o Osirion: pequeno e quieto no pé da abertura */
+.abertura-app .ab-selo { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); width: 16px; height: 28px; margin-left: -8px; fill: none; stroke: #c9a35f; stroke-width: 30; opacity: 0; animation: ab-selo 2.4s 1.4s ease-out forwards; }
+@keyframes ab-selo { to { opacity: .42; } }
 @keyframes ab-luz { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes ab-texto { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .abertura-app *, .abertura-app { animation: none !important; } }
@@ -1200,6 +1203,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nome-cartao svg { width: 20px; height: 20px; fill: none; stroke: var(--cristal); stroke-width: 1.8; flex: none; }
 .nome-tela .nome-olho { width: 92px; align-self: center; margin: 8px 0 4px; animation: conv-flutua 9s ease-in-out infinite; }
 .nome-tela h1 { text-align: center; } .nome-tela > .rotulo { text-align: center; }
+.trancado-nome { opacity: .75; } .trancado-nome svg { width: 18px; height: 18px; }
+.nome-bts { display: flex; gap: 10px; flex-wrap: wrap; } .nome-bts .btn { flex: 1; }
 .nome-form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
 .conv .nome-form { margin-top: 14px; }
@@ -1364,7 +1369,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ouro-i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a8"/><stop offset=".5" stop-color="#c9a35f"/><stop offset="1" stop-color="#f0d590"/></linearGradient></defs></svg>
 <div class="celular" id="app">
-  <div class="abertura-app" id="abertura-app" aria-label="Osirion"><div class="ab-marca"><div class="ab-luz"></div><img src="img/olho-marca.png" alt=""><span class="ab-nome">OSIRION</span></div></div>
+  <div class="abertura-app" id="abertura-app" aria-label="Osirion"><div class="ab-marca"><div class="ab-luz"></div><img src="img/olho-marca.png" alt=""><span class="ab-nome">OSIRION</span></div><svg class="ab-selo" viewBox="380 190 520 910" aria-hidden="true"><path d="M520 210 622 320 722 210M622 320V1080M410 535H622M400 608H545M622 530 745 420 805 545 885 460M478 855H760M515 750 725 960M725 750 515 960"/></svg></div>
   <div class="nevoa" aria-hidden="true"></div>
   <div class="telas" id="telas"></div>
   <nav class="nav" id="nav" aria-label="Seções">
@@ -1688,7 +1693,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const chamado = () => (est.nomeSonho || "").trim() || ((est.perfil || {}).nome || "").trim().split(/\s+/)[0];
   const formNome = () => `<div class="nome-form"><input id="nome-sonho" type="text" maxlength="40" autocomplete="off" placeholder="O nome que chegou" value="${esc(est.nomeSonho || "")}" aria-label="O nome do sonho">
     <button class="btn" data-acao="guardar-nome">Guardar o meu nome</button></div>`;
+  // Um passo avançado: abre depois de 7 noites com lucidez, do primeiro sonho lúcido e de chegar a um alvo escolhido.
+  const NOME_NOITES = 7;
+  const noitesLucidas = () => new Set(est.diario.filter(d => d.tipo >= 2).map(d => isoNoite(d))).size;
+  const nomeLiberado = () => !!est.nomeSonho || (noitesLucidas() >= NOME_NOITES && !!(est.marcos || {}).lucido && !!(est.marcos || {}).alvo);
   function cartaoNomeSonho() {
+    if (!nomeLiberado()) {
+      const m = est.marcos || {}, falta = [noitesLucidas() < NOME_NOITES ? `${Math.min(noitesLucidas(), NOME_NOITES)} de ${NOME_NOITES} noites com lucidez` : null, m.lucido ? null : "o primeiro sonho lúcido", m.alvo ? null : "chegar a um alvo escolhido"].filter(Boolean);
+      return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>O nome do sonho</b><span class="suave">Abre quando você tiver: ${esc(falta.join(", "))}.</span></span>${CADEADO}</div>`;
+    }
     return `<button class="nome-cartao" data-acao="nome-sonho"><span><span class="rotulo">O nome do sonho</span>
       <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "o Osirion chama você por este nome" : "o nome de quem você é do outro lado"}</span></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
@@ -1710,6 +1723,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         : `<h1>Peça o seu nome</h1>`}
       ${recebido ? "" : `<p>Entre os Guarani Mbya, o nome é a própria alma da pessoa e vem das moradas divinas. Aqui, você pede ao sonho o seu nome interno: o nome de quem você é do outro lado.</p>
       <ol class="roteiro"><li>Antes de dormir, repita em silêncio: “Esta noite eu peço o meu nome.”</li><li>Ao acordar, antes de se mexer, pergunte: “Qual era o nome?” e anote o que vier, mesmo um pedaço.</li><li>Repita nas noites seguintes. O nome pode chegar inteiro ou aos poucos.</li></ol>
+      <div class="nome-bts"><button class="btn fantasma" data-tecnica="${window.ARHAT.NOITE.findIndex(t => t.nome === "O nome do sonho")}">A técnica do nome</button>${CAPS[84] ? '<button class="btn fantasma" data-capsula="85">O ensinamento</button>' : ""}</div>
       <span class="rotulo">Quando o nome chegar</span>${formNome()}
       ${n ? '<button class="link-conta" data-acao="esquecer-nome">Voltar a ser chamado pelo nome de antes</button>' : ""}`}
     </div>`);
@@ -1778,7 +1792,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(t.de)}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt=""><p class="grande-p" style="font-size:17px;line-height:1.6">${esc(t.texto)}</p>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt=""><p class="grande-p" style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(t.texto)}</p>
       <ol class="roteiro">${t.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
@@ -4387,7 +4401,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const b = e.target.closest("button"); if (!b) return;
     { const g = b.closest(".guia"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
     if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
-    if (b.dataset.acao === "nome-sonho") { abrirNomeSonho(); return; }
+    if (b.dataset.acao === "nome-sonho") { if (nomeLiberado()) abrirNomeSonho(); return; }
     if (b.dataset.acao === "guardar-nome") { guardarNome(); return; }
     if (b.dataset.acao === "esquecer-nome") { est.nomeSonho = ""; salvar(); abrirNomeSonho(); return; }
     if (b.dataset.acao === "baixar-todos") { b.disabled = true; b.textContent = "Baixando…"; (async () => { for (const x of document.querySelectorAll(".sala-sons .baixar-som:not(.ok)")) await clicarBaixar(x); b.textContent = "Todos os sons estão no celular"; })(); return; }
