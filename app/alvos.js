@@ -68,7 +68,8 @@ window.REINOS = [
     ["A guardiã do portal", "Uma figura de pé diante de um portal de luz, que pergunta o que você busca."],
     ["Os seres das estrelas", "Presenças de luz que falam sem palavras e te mostram de onde viemos."],
     ["Um anjo da guarda", "Asas enormes, um calor no peito e a sensação de estar protegido."],
-    ["O conselho dos sábios", "Uma sala redonda com pessoas sentadas em roda esperando a sua pergunta."]
+    ["O conselho dos sábios", "Uma sala redonda com pessoas sentadas em roda esperando a sua pergunta."],
+    ["Os seus conselheiros de jornada", "Uma mesa de pedra sob as estrelas, e os seres que acompanham a sua travessia sentados à sua espera."]
   ] },
   { id: "voo", ilus: "voo-figura", nome: "O voo e o corpo", alvos: [
     ["Voar sobre a sua cidade", "As ruas de cima, as luzes da noite e o vento passando pelo corpo."],
@@ -77,6 +78,26 @@ window.REINOS = [
     ["Ver o próprio corpo dormindo", "Você flutua perto do teto e olha para o seu corpo, tranquilo na cama."],
     ["Mudar de forma", "Você vira um pássaro, um peixe ou um feixe de luz, só com a intenção."],
     ["Dançar no ar", "Você gira, sobe e desce sem peso, com a música que o sonho tocar."]
+  ] }
+];
+// Os reinos que vieram depois dos nove primeiros: entram no altar e no sorteio, mas guardam índices próprios (11 em diante)
+// para não misturar com a Lua Cheia (9) e os lugares pessoais (10) já guardados no álbum de quem usa o app.
+window.REINOS_NOVOS = [
+  { id: "elementais", ilus: "estrela-verde", nome: "Os elementais", alvos: [
+    ["Os devas da natureza", "Luzes que cuidam de uma floresta inteira, e uma delas se aproxima para conversar com você."],
+    ["Os elementais da terra", "Dentro de uma montanha, seres pequenos e antigos guardam cristais e veios de ouro."],
+    ["Os elementais da água", "Na correnteza de um rio claro, seres de água riem entre as pedras e te chamam para entrar."],
+    ["Os elementais do fogo", "Uma fogueira alta onde seres de luz dançam e mostram o calor que transforma."],
+    ["Os elementais do ar e do vento", "No alto de um penhasco, seres leves como pensamento passam com o vento e te levantam."],
+    ["Os seres das águas profundas", "No escuro do oceano, luzes vivas e presenças muito antigas que guardam o fundo do mar."]
+  ] },
+  { id: "epicos", ilus: "voo-asas", nome: "Os seres épicos", alvos: [
+    ["Nadar com as baleias", "O canto grave atravessa o seu corpo enquanto você nada ao lado de uma baleia enorme."],
+    ["Encontrar os dragões", "Um dragão antigo pousa na encosta, olha para você e espera a sua pergunta."],
+    ["Voar com a fênix", "Asas de fogo que não queimam, subindo com você acima das nuvens."],
+    ["A serpente emplumada", "Uma serpente coberta de penas verdes, que leva você entre o céu e a terra."],
+    ["O cavalo alado", "Um cavalo branco com asas, à sua espera para atravessar o céu."],
+    ["Airāvata, o elefante branco", "O elefante das nuvens, montaria de Indra, que leva você acima da chuva."]
   ] }
 ];
 // Como chegar: o caminho de entrada no sonho.

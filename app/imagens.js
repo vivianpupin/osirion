@@ -56,5 +56,14 @@ self.IMAGENS = [
   "img/livro/textura-nuvem.webp",
   "img/livro/voo-figura.webp",
   "img/noite.webp",
-  "img/olho-marca.png"
+  "img/olho-marca.png",
+  "img/planetas/budha.webp",
+  "img/planetas/chandra.webp",
+  "img/planetas/guru.webp",
+  "img/planetas/ketu.webp",
+  "img/planetas/mangala.webp",
+  "img/planetas/rahu.webp",
+  "img/planetas/shani.webp",
+  "img/planetas/shukra.webp",
+  "img/planetas/surya.webp"
   ];

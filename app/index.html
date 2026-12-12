@@ -584,10 +584,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv-balao p { margin: 0 0 18px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
 .conv-balao.resp { margin-top: 14px; align-self: center; max-width: 94%; background: rgba(169,178,240,.16); border: 1px solid rgba(169,178,240,.35); color: var(--areia); }
 .conv-balao.leva { font-family: var(--display); font-size: 21px; text-align: center; }
+/* o olho muda de cor com o caminho, junto com o céu */
+.marca img, .conv-olho, .guia-olho, .nome-olho, .altar .centro, .roda-mini .centro { filter: var(--olho-filtro, hue-rotate(0deg)); }
+.conv-olho.falando { filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(169,178,240,.75)) brightness(1.15) !important; }
 /* o olho fala: sem balão, a voz sai dele mesmo, em luz */
 .conv-balao.olho { margin-top: 30px; padding: 6px 8px; background: none; box-shadow: none; color: #e4e7ff; font-family: var(--display); font-size: 22px; line-height: 1.6; text-align: center; text-shadow: 0 0 18px rgba(169,178,240,.45); }
 .conv-olho + .conv-balao.olho::before { display: none; }
-.conv-olho.falando { filter: drop-shadow(0 0 14px rgba(169,178,240,.75)) brightness(1.15); }
 .conv-balao .w { opacity: 0; transition: opacity .7s ease; } .conv-balao .w.on { opacity: 1; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
 @keyframes conv-pisca { 50% { opacity: 0; } }
@@ -656,7 +658,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .sorteio .tela { position: relative; z-index: 1; text-align: center; align-items: center; }
 .altar { position: relative; width: min(330px, 100%); aspect-ratio: 1; margin: 4px auto 0; }
 .altar svg.orbita { position: absolute; inset: 0; width: 100%; height: 100%; }
-.altar .centro { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); filter: drop-shadow(0 0 12px rgba(169,178,240,.5)); }
+.altar .centro { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 12px rgba(169,178,240,.5)); }
 .altar .item { position: absolute; width: 21%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform .12s; }
 .altar .item img { width: 100%; aspect-ratio: 1; object-fit: contain; opacity: .55; transition: opacity .12s, filter .12s; }
 .altar .item span { font-size: 9.5px; letter-spacing: .03em; color: var(--areia-2); white-space: nowrap; text-shadow: 0 1px 3px #000; }
@@ -665,6 +667,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .altar .item.on span { color: var(--areia); }
 .altar .item.escolhido img { opacity: 1; animation: escolhido 1.6s ease-in-out infinite alternate; }
 .altar .item.escolhido span { color: var(--cristal); }
+@keyframes escolhidoP { from { filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 0 3px rgba(255,214,140,.7)); } to { filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 0 18px rgba(255,190,90,.9)) drop-shadow(0 0 4px #fff); } }
+.altar.planetas .item.escolhido img { animation-name: escolhidoP; }
 @keyframes escolhido { from { filter: drop-shadow(0 0 3px rgba(255,214,140,.7)); } to { filter: drop-shadow(0 0 18px rgba(255,190,90,.9)) drop-shadow(0 0 4px #fff); } }
 .barra-s { height: 8px; border-radius: 9px; background: rgba(255,255,255,.1); overflow: hidden; width: min(280px, 100%); }
 .barra-s i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--nevoeiro), var(--cristal), #fff); }
@@ -1037,6 +1041,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .dormir-topo .suave { font-size: 12px; color: #c27b7c; }
 .chama-topo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -12px 4px 0 0; padding: 0; background: none; border: 0; cursor: pointer; }
 .chama-topo .chama-templo { width: 40px; height: 64px; overflow: visible; }
+/* a chama do topo cresce com a prática: da brasa ao fogo do templo */
+.chama-topo .chama-templo { transform-origin: 50% 85%; transform: scale(var(--tam, 1)); transition: transform 1.2s ease; }
+.chama-topo.n0 { --tam: 1; } .chama-topo.n1 { --tam: 1.08; } .chama-topo.n2 { --tam: 1.17; } .chama-topo.n3 { --tam: 1.27; } .chama-topo.n4 { --tam: 1.4; }
 .reserva { transition: opacity .5s ease; }
 .reserva.oculto { visibility: hidden; opacity: 0; }
 .mesmo-lugar { display: grid; align-items: center; }
@@ -1153,6 +1160,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .tecnica b { font-family: var(--display); font-weight: 400; font-size: 19px; color: var(--cristal); }
 /* ---------- Sorteio: lua cheia, reino seu, áudio ---------- */
 .lua-aviso { font-size: 13px; color: #e8e4ff; background: rgba(200,200,255,.1); border: 1px solid rgba(200,200,255,.3); border-radius: 999px; padding: 6px 14px; }
+.altar.planetas .item img { opacity: .92; filter: hue-rotate(var(--hue, 0deg)); }
+.altar.planetas .item.on img { opacity: 1; filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 0 8px #FFD27A) drop-shadow(0 0 3px #fff); }
+.altar.planetas .centro { width: 16%; }
 .altar .item.especial img { opacity: .9; filter: drop-shadow(0 0 8px rgba(220,220,255,.8)); }
 /* ---------- Modo noite: vermelho escuro, para não acordar os olhos ---------- */
 .modo-noite { position: absolute; inset: 0; overflow-y: auto; background: #0d0304; color: #d4686a; --nevoeiro: #c24a4e; --areia: #e08a8b; --areia-2: #a65558; --ceu-2: #1a0708; --ceu-3: #3a1214; --cristal: #c24a4e; }
@@ -1231,7 +1241,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
 .conv .nome-form { margin-top: 14px; }
 .guia { display: flex; gap: 12px; align-items: flex-start; }
-.guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
+.guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
 .guia-balao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(201,163,95,.22); }
 .guia-balao b { font-family: var(--display); font-size: 19px; font-weight: 400; color: var(--areia); }
 .guia-balao p { margin: 0; line-height: 1.6; font-size: 15px; color: var(--areia-2); }
@@ -1475,14 +1485,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const REINOS = window.REINOS;
   // Além dos nove reinos: a Lua Cheia (só perto da lua cheia, entra no sorteio) e os lugares que a pessoa guardou
   // (esses ela escolhe direto; o sorteio fica só com o oráculo, para ser sincronicidade).
-  const LUA = 9, SEUS = 10;
+  const LUA = 9, SEUS = 10, NOVOS0 = 11, NOVOS = window.REINOS_NOVOS || [];
   function reino(r) {
     if (r < REINOS.length) return REINOS[r];
+    if (r >= NOVOS0 && NOVOS[r - NOVOS0]) return NOVOS[r - NOVOS0];
     if (r === LUA) return window.REINO_LUA;
     if (r === SEUS) return { id: "seus", ilus: "olho", nome: "Os seus lugares", alvos: (est.pessoais || []).map(p => [p.nome, p.cena || "O lugar como você o guarda na memória, com todos os detalhes."]) };
     return null;
   }
-  function reinosAtivos() { const l = REINOS.map((_, i) => i); if (luaCheia()) l.push(LUA); return l; }
+  function reinosAtivos() { const l = REINOS.map((_, i) => i).concat(NOVOS.map((_, i) => NOVOS0 + i)); if (luaCheia()) l.push(LUA); return l; }
   const sorteia = lista => Math.floor(Math.random() * lista.length);
   // Uma leitura é uma combinação: reino, alvo, chegada, sentido, duas tarefas e a pergunta do diário.
   function novaLeitura(r) {
@@ -1725,25 +1736,26 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const app = document.getElementById("app");
 
   // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
-  // [fundo, superfícies, bordas, a luz no alto do céu]
+  // [fundo, superfícies, bordas, a luz no alto do céu, o giro de cor do olho]
   const CEUS = {
-    arhat: ["#121427", "#1b1e38", "#272b4d", "#1d2042"],      // o azul da noite do Osirion
-    guerreiro: ["#1a130e", "#261c15", "#3a2b20", "#3a2817"],  // o marrom do deserto dos feiticeiros
-    yoga: ["#1d0f14", "#2a161d", "#40222c", "#42182a"],       // o bordô dos mantos do Tibete
-    himalaia: ["#181330", "#221b42", "#33295e", "#33246a"],   // o roxo das montanhas ao anoitecer
-    cosmico: ["#0b1622", "#122131", "#1d3348", "#123352"],    // o azul profundo do espaço
-    egito: ["#1b1709", "#272010", "#3d321a", "#3d300f"],      // o ouro escuro dos templos do Nilo
-    grecia: ["#15180f", "#1f2317", "#313624", "#2f3518"],     // o verde-oliva dos bosques de Asclépio
-    indigenas: ["#0c1a12", "#13251a", "#1f3a29", "#143a24"],  // o verde escuro da floresta
-    aborigenes: ["#1e100b", "#2b1811", "#43261b", "#48200f"], // o ocre vermelho da terra
-    sufis: ["#0b1a1b", "#112627", "#1b3b3c", "#0f3c3d"],      // o verde-azulado das mesquitas
-    japao: ["#1c1020", "#28172d", "#3e2444", "#401a46"]       // o ameixa das cerejeiras à noite
+    arhat: ["#121427", "#1b1e38", "#272b4d", "#1d2042", 0],      // o azul da noite do Osirion
+    guerreiro: ["#1a130e", "#261c15", "#3a2b20", "#3a2817", -170],  // o marrom do deserto dos feiticeiros
+    yoga: ["#1d0f14", "#2a161d", "#40222c", "#42182a", 140],       // o bordô dos mantos do Tibete
+    himalaia: ["#181330", "#221b42", "#33295e", "#33246a", 70],   // o roxo das montanhas ao anoitecer
+    cosmico: ["#0b1622", "#122131", "#1d3348", "#123352", -12],    // o azul profundo do espaço
+    egito: ["#1b1709", "#272010", "#3d321a", "#3d300f", -160],      // o ouro escuro dos templos do Nilo
+    grecia: ["#15180f", "#1f2317", "#313624", "#2f3518", -130],     // o verde-oliva dos bosques de Asclépio
+    indigenas: ["#0c1a12", "#13251a", "#1f3a29", "#143a24", -65],  // o verde escuro da floresta
+    aborigenes: ["#1e100b", "#2b1811", "#43261b", "#48200f", 173], // o ocre vermelho da terra
+    sufis: ["#0b1a1b", "#112627", "#1b3b3c", "#0f3c3d", -30],      // o verde-azulado das mesquitas
+    japao: ["#1c1020", "#28172d", "#3e2444", "#401a46", 115]       // o ameixa das cerejeiras à noite
   };
   function aplicarCor() {
     app.style.setProperty("--nevoeiro", est.nevoeiro || "#a9b2f0");
     const c = CEUS[(estiloAtual() || {}).id] || CEUS.arhat, r = document.documentElement.style;
     if (r.getPropertyValue("--ceu") === c[0]) return;
     ["--ceu", "--ceu-2", "--ceu-3", "--ceu-luz"].forEach((k, i) => r.setProperty(k, c[i]));
+    r.setProperty("--olho-filtro", c[4] ? `hue-rotate(${c[4]}deg) saturate(1.25)` : "hue-rotate(0deg)");
     const m = document.querySelector('meta[name="theme-color"]'); if (m && !document.getElementById("abertura-app")) m.content = c[0];
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1758,7 +1770,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     shivaratri: { para: "Para as noites de vigília consciente e de saída do corpo.", nome: "Śivarātri", como: "Na véspera da lua nova: um dia leve e uma parte da noite acordado, com o mantra.",
       porque: "Śivarātri quer dizer a noite de Shiva. Todo mês, na noite que antecede a lua nova, devotos de Shiva jejuam e velam. A maior delas, a Mahāśivarātri, uma vez por ano, é passada inteira acordada, em jejum, cantando." },
     vespera: { para: "Para a noite do alvo, do pedido do nome do sonho ou de uma técnica nova.", nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite.",
-      porque: "No Osirion, a véspera é o dia de preparar o corpo e firmar a intenção. O que você deixa de comer abre espaço para o que você quer encontrar à noite." },
+      porque: "A véspera é o dia de preparar o corpo e firmar a intenção. O que você deixa de comer abre espaço para o que você quer encontrar à noite." },
     leve: { para: "Para todas as noites de prática.", nome: "O jantar leve", como: "Jantar pouco, pelo menos três horas antes de deitar.",
       porque: "Comer muito e tarde costuma piorar o sono. Um jantar leve deixa o sono mais tranquilo, e as horas da madrugada, as dos sonhos mais longos, chegam com o corpo descansado." }
   };
@@ -1783,14 +1795,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Do sânscrito, morar perto</span><h1>Upavāsa</h1>
       <p>Em sânscrito, upavāsa quer dizer morar perto. Upa é perto, vāsa é morada. Na tradição do yoga, quem se abstém do alimento não está se privando de nada: está se aproximando. O corpo se aquieta, e o que andava espalhado volta para o centro.</p>
       <p>Na Índia, o upavāsa acompanha a lua. Os devotos de Vishnu jejuam nos Ekādaśīs. Os de Shiva, na noite de Śivarātri. Quem busca o despertar chega à noite com o corpo leve e a intenção acesa. A fome que surge durante o dia vira um chamado de volta ao propósito, um teste de realidade que nasce do próprio corpo.</p>
-      <p>No Osirion, o upavāsa prepara as noites mais altas do caminho: a noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
+      <p>O upavāsa prepara as noites mais altas do caminho: a noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
       <p>Ele não faz parte da prática de todos. É uma proposta para quem sente o chamado. Conheça abaixo as formas que as tradições guardaram, a origem de cada uma e a noite a que ela serve, e escolha se quer seguir.</p>
       <p class="nota-c">O upavāsa pede cuidado. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, termine o dia com uma refeição leve: a fome forte acorda o corpo e afasta o sono.</p>
       ${est.jejum ? `<span class="rotulo">Os próximos dias da lua</span><div class="jej-lista">${linhas}</div>
       <p class="suave miuda">As datas da lua são calculadas pelo ciclo médio e podem variar um dia.</p>` : ""}
       <span class="rotulo">As formas do upavāsa</span>
       ${Object.values(JEJUNS).map(j => `<details class="jej-tipo"><summary><b>${esc(j.nome)}</b><span>${esc(j.como)}</span></summary><p>${esc(j.porque)}</p><p class="jej-para">${esc(j.para)}</p></details>`).join("")}
-      ${est.jejum ? '<button class="btn fantasma largo" data-acao="jejum-nao">Deixar de seguir o upavāsa</button>' : '<button class="btn largo" data-acao="jejum-sim">Quero seguir o upavāsa</button><p class="suave miuda" style="text-align:center">Ao escolher, o Osirion mostra os dias da lua e lembra você de cada um.</p>'}
+      ${est.jejum ? '<button class="btn fantasma largo" data-acao="jejum-nao">Deixar de seguir o upavāsa</button>' : '<button class="btn largo" data-acao="jejum-sim">Quero seguir o upavāsa</button><p class="suave miuda" style="text-align:center">Ao escolher, os dias da lua aparecem aqui, com um lembrete em cada um.</p>'}
     </div>`);
   }
   // ---------- O nome do sonho: o nome interno que a pessoa pede e recebe dormindo; o Osirion passa a chamá-la por ele ----------
@@ -1811,7 +1823,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return "";
     }
     return `<button class="nome-cartao" data-acao="nome-sonho"><span><span class="rotulo">O nome do sonho</span>
-      <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "O Osirion chama você por este nome" : "O nome de quem você é do outro lado"}</span></span>
+      <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "É por este nome que você é chamado" : "O nome de quem você é do outro lado"}</span></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   }
   function abrirNomeSonho(recebido) {
@@ -1827,7 +1839,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <img class="nome-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">O nome do sonho</span>
       ${recebido ? `<h1>${esc(n)}</h1><p class="grande-p">A partir de hoje, é assim que eu chamo você.</p>`
-        : n ? `<h1>${esc(n)}</h1><p>Este é o nome que o sonho te deu. É por ele que o Osirion chama você.</p>`
+        : n ? `<h1>${esc(n)}</h1><p>Este é o nome que o sonho te deu. É por ele que você é chamado.</p>`
         : `<h1>Peça o seu nome</h1>`}
       ${recebido ? "" : `<p>Entre os Guarani Mbya, o nome é a própria alma da pessoa e vem das moradas divinas. Aqui, você pede ao sonho o seu nome interno: o nome de quem você é do outro lado.</p>
       <ol class="roteiro"><li>Antes de dormir, repita em silêncio: “Esta noite eu peço o meu nome.”</li><li>Ao acordar, antes de se mexer, pergunte: “Qual era o nome?” e anote o que vier, mesmo um pedaço.</li><li>Repita nas noites seguintes. O nome pode chegar inteiro ou aos poucos.</li></ol>
@@ -1842,7 +1854,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function topo() {
     return `<div class="topo"><div class="marca"><img src="${IMG.marca}" alt=""><span class="marca-nome">OSIRION<small>Sonho lúcido e viagem astral</small></span></div>
-      <span class="topo-dir">${est.nevoeiro ? `<button class="nev-topo" data-acao="nevoeiro" aria-label="O seu nevoeiro: ${esc(nomeCor())}"><span class="orbe"></span></button>` : ""}${chamaTopo()}</span></div>`;
+      <span class="topo-dir">${chamaTopo()}</span></div>`;
   }
 
   function blocos(lista) {
@@ -1900,7 +1912,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre"><span class="rotulo">Sobre a técnica</span>${String(t.texto).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join("")}</section>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join("")}</section>
       ${passoAPasso(t.passos)}
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
@@ -2726,7 +2738,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         return `<section class="neste-ano"><span class="rotulo">Há ${n} ${n === 1 ? "ano" : "anos"} · ${a}</span>${lista.filter(d => d.iso.slice(0, 4) === a).map(d =>
           `<div class="cartao">${d.titulo ? `<b class="titulo-sonho">${esc(d.titulo)}</b>` : ""}<div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<span class="suave" style="font-size:13px">${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}</span></div>
           ${d.texto ? `<p style="white-space:pre-wrap">${esc(d.texto)}</p>` : '<p class="suave">Nada ficou desta noite.</p>'}</div>`).join("")}</section>`; }).join("")
-        : '<p class="suave">Ainda não há sonhos de outros anos neste dia. Daqui a um ano, o que você anotar hoje aparece aqui, e o Osirion avisa.</p>'}
+        : '<p class="suave">Ainda não há sonhos de outros anos neste dia. Daqui a um ano, o que você anotar hoje aparece aqui, com um aviso.</p>'}
     </div>`);
   }
   function telaLista() {
@@ -2901,7 +2913,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function cartaoSorteio(noEnsinamento) {
     if (!noEnsinamento && !livre("sorteio")) return trancado("sorteio");
     const a = alvoDe(est.alvo);
-    const mini = REINOS.map((x, k) => { const p = posRoda(k * 40, 40); return `<img src="${ILUS(x.ilus)}" alt="" style="left:${p.x}%;top:${p.y}%">`; }).join("");
+    const todos = REINOS.concat(NOVOS), mini = todos.map((x, k) => { const p = posRoda(k * 360 / todos.length, 40); return `<img src="${ILUS(x.ilus)}" alt="" style="left:${p.x}%;top:${p.y}%">`; }).join("");
     return `<button class="sorteio-card" data-acao="sortear"><span class="roda-mini" aria-hidden="true">${mini}<img class="centro" src="${IMG.marca}" alt="" style="left:50%;top:50%"></span>
       <span><small>Antes de dormir</small><b>O alvo desta noite</b><span class="tx">${a ? "Esta noite: " + esc(a.nome) + ". Toque para ver ou sortear de novo." : "Sorteie o lugar que você vai imaginar ao deitar."}</span></span></button>`;
   }
@@ -2962,6 +2974,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     };
     requestAnimationFrame(quadro);
   }
+  // O oráculo dos alvos: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], luacheia: ["chandra"], seus: ["chandra", 200] };
+  const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
+  const ORBITAS = [.36, .5, .64, .78, .92];
   function abrirSorteio() {
     destravaSom();
     abrirSobre(`<div class="sorteio" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column">
@@ -2972,16 +2988,19 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <h1>O alvo desta noite</h1>
         <p class="suave">Pense no lugar que a sua alma quer visitar. Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
         ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
-        <div class="altar" id="altar"><img class="centro" src="${IMG.marca}" alt="">
-          ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r >= LUA ? "especial" : ""}" data-k="${r}"><img src="${ILUS(a.ilus)}" alt=""></div>`; }).join("")}</div>
+        <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
+          ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r === LUA || r === SEUS ? "especial" : ""}" data-k="${r}">${planetaReino(a)}</div>`; }).join("")}</div>
         <div class="barra-s" aria-hidden="true"><i id="barra-s"></i></div>
         <button class="botao-s" id="botao-s" type="button">Segure para concentrar</button>
         <div id="saida-s" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
       </div></div>`, d => {
       const box = d.querySelector(".sorteio"); ceuFundo(d.querySelector(".ceu-fundo"), box);
-      const itens = [...d.querySelectorAll(".altar .item")], n = itens.length, ang = itens.map((_, k) => k * 360 / n);
+      const itens = [...d.querySelectorAll(".altar .item")], n = itens.length;
+      // os planetinhos se espalham pelas órbitas (dois ou três por órbita, longe uns dos outros) e giram juntos, como uma mandala
+      const raio = itens.map((_, k) => ORBITAS[k % ORBITAS.length] * 50), ang = itens.map((_, k) => (k * 360 / n * 2.2 + Math.floor(k / ORBITAS.length) * 137) % 360);
+      itens.forEach((el, k) => el.style.width = (12 + (k * 7 % 5)) + "%");
       let acelera = 1, ultimo = performance.now();
-      const poe = () => itens.forEach((el, k) => { const p = posRoda(ang[k], 40); el.style.left = p.x + "%"; el.style.top = p.y + "%"; });
+      const poe = () => itens.forEach((el, k) => { const p = posRoda(ang[k], raio[k]); el.style.left = p.x + "%"; el.style.top = p.y + "%"; });
       poe();
       const gira = agora => { if (!box.isConnected) return; const dt = Math.min(.1, (agora - ultimo) / 1000); ultimo = agora; for (let k = 0; k < n; k++) ang[k] += 5 * dt * acelera; poe(); requestAnimationFrame(gira); };
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(t => { ultimo = t; requestAnimationFrame(gira); });
@@ -3051,7 +3070,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div class="corpo">
         <span class="rotulo">O Início · a primeira manhã</span>
         <h1>Qual é a cor do seu nevoeiro?</h1>
-        <p class="suave">Ontem à noite, antes de adormecer, uma esfera de luz ocupou a sua tela mental. É o seu limiar. Escolha a cor dele: o Osirion inteiro passa a ter essa luz.</p>
+        <p class="suave">Ontem à noite, antes de adormecer, uma esfera de luz ocupou a sua tela mental. É o seu limiar. Escolha a cor dele: tudo aqui passa a ter essa luz.</p>
         <div class="cores" role="group" aria-label="Cores do nevoeiro">${CORES.map(c => `<button class="cor" data-cor="${c.v}" aria-label="${c.nome}" aria-pressed="${c.v === sel}" style="background:${c.v};color:${c.v}"></button>`).join("")}</div>
         <label class="cor-propria" for="cor-livre">Outra cor <input type="color" id="cor-livre" value="${sel}"></label>
         <button class="btn largo" data-acao="entrar">Esta é a minha cor</button>
@@ -3094,7 +3113,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // A travessia da instalação: só o essencial (nome, o objetivo, quem é a pessoa, horário, conta, lembretes).
   // Os ensinamentos (silêncio e fumaça, respiração, as mãos, as imagens ao adormecer, o nevoeiro) vêm depois, no aprofundamento.
   const TRAVESSIA = [
-    { tipo: "nome", cor: "#262a52", ilus: "olho", peq: true, rotulo: "Portal do nome", titulo: "Como você quer ser chamado na travessia?", texto: "É assim que o Osirion vai falar com você.", botao: "Seguir" },
+    { tipo: "nome", cor: "#262a52", ilus: "olho", peq: true, rotulo: "Portal do nome", titulo: "Como você quer ser chamado na travessia?", texto: "É assim que você vai ser chamado aqui.", botao: "Seguir" },
     { tipo: "escolha", campo: "lembra", cor: "#1f2245", ilus: "lua", peq: true, rotulo: "Portal da memória", titulo: "Você costuma lembrar dos seus sonhos?", opcoes: ["Quase nunca", "Às vezes, em pedaços", "Quase todas as manhãs"], ensina: "Todos sonham, todas as noites. Lembrar é um treino, e começa nos primeiros cinco minutos depois de acordar." },
     { tipo: "escolha", campo: "experiencia", cor: "#1c1f40", ilus: "estrela-dourada", peq: true, rotulo: "Portal da experiência", titulo: "Você já despertou dentro de um sonho?", opcoes: ["Nunca", "Aconteceu por acaso algumas vezes", "Estou tentando, com técnicas", "Às vezes consigo provocar", "Com frequência"], ensina: "Despertar no sonho é perceber, ali dentro, que aquilo é um sonho. Daí em diante você pode agir com a mesma consciência de agora e alterar o cenário do sonho." },
     { tipo: "escolha", campo: "pesadelos", cor: "#191c3a", ilus: "figura-cruz", peq: true, rotulo: "Portal do medo", titulo: "Com que frequência você tem pesadelos?", opcoes: ["Nunca", "Raramente", "Às vezes", "Com frequência"], ensina: "O pesadelo é uma porta: quem está atento percebe o absurdo e desperta dentro dele." },
@@ -3874,7 +3893,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   // Álbum dos alvos: todos os lugares do sorteio; ganham cor quando a pessoa chega lá.
   function albumAlvos() {
-    const grupos = REINOS.map((R, r) => ({ R, r })).concat([{ R: window.REINO_LUA, r: LUA }], est.pessoais.length ? [{ R: reino(SEUS), r: SEUS }] : []);
+    const grupos = REINOS.map((R, r) => ({ R, r })).concat(NOVOS.map((R, i) => ({ R, r: NOVOS0 + i })), [{ R: window.REINO_LUA, r: LUA }], est.pessoais.length ? [{ R: reino(SEUS), r: SEUS }] : []);
     let total = 0, foi = 0;
     const html = grupos.map(({ R, r }) => `<div class="album-reino"><div class="album-cab"><img src="${ILUS(R.ilus)}" alt=""><b>${esc(R.nome)}</b></div>
       <div class="album-alvos">${R.alvos.map((x, a) => { total++; const v = est.album[`${r}-${a}`]; if (v === "sim") foi++;
@@ -3925,7 +3944,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       </div>
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
       <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
-        ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: o Osirion vai mostrar qual prática vem antes das suas noites lúcidas.</span>`}</div>
+        ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: aqui vai aparecer qual prática vem antes das suas noites lúcidas.</span>`}</div>
       ${DEMO ? '<p class="exemplo">O painel inclui as noites de exemplo do protótipo.</p>' : ""}</section>`;
   }
 
