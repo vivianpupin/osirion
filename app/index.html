@@ -564,6 +564,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6; background: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 72% 18%, #fff6, transparent), radial-gradient(1.4px 1.4px at 86% 52%, #fff7, transparent), radial-gradient(1px 1px at 12% 72%, #fff5, transparent), radial-gradient(1.2px 1.2px at 55% 64%, #fff6, transparent), radial-gradient(1px 1px at 38% 12%, #fff5, transparent); }
 .conv-topo { position: relative; display: flex; align-items: center; gap: 12px; }
 .conv-volta:focus, .conv-x:focus { outline: none; }
+.conv-topo > .fechar { flex: none; margin-top: 5px; align-self: flex-start; }
 .conv-volta, .conv-x { flex: none; width: 34px; height: 34px; border: 0; background: none; color: var(--areia-2); font-size: 20px; padding: 0; }
 .conv-barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
 .conv-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--nevoeiro), var(--cristal)); transition: width .5s ease; }
@@ -1194,6 +1195,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* as portas dos lados passam da borda: sem isso a página inteira rolava de lado no celular */
 .portais-rolo { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; z-index: 1; }
 .portais-tela { position: relative; align-items: center; justify-content: center; text-align: center; gap: 0; min-height: 100%; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+.guia { display: flex; gap: 12px; align-items: flex-start; }
+.guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
+.guia-balao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(201,163,95,.22); }
+.guia-balao b { font-family: var(--display); font-size: 19px; font-weight: 400; color: var(--areia); }
+.guia-balao p { margin: 0; line-height: 1.6; font-size: 15px; color: var(--areia-2); }
+.guia-bts { display: flex; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+.guia-bts .btn { padding: 10px 16px; font-size: 14.5px; }
+.guia-ok { background: none; border: 0; color: var(--areia-2); font-size: 14px; padding: 6px 2px; }
+.apr-tela > .fechar-linha { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 16px; z-index: 3; }
 .portais-tela > .fechar-linha { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 16px; }
 .portais-olho { width: 52px; margin: 0 auto; filter: drop-shadow(0 0 16px rgba(169,178,240,.5)); animation: surge 2.2s ease both, respira-olho 6s ease-in-out 2.2s infinite; }
 .portais-tit { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1.5; letter-spacing: .03em; max-width: 260px; margin: 16px auto 0; color: rgba(238,229,212,.88); animation: surge 2s ease .5s both; }
@@ -1251,7 +1261,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* A sala dos sons: o céu fino da escolha dos universos, cada estilo de som com o seu título e as faixas numa lista */
 .sala-sons { position: absolute; inset: 0; overflow-y: auto; background: radial-gradient(90% 60% at 50% 12%, #17183a 0%, #0a0a18 55%, #030308 100%); }
 .sala-sons .ceu-fundo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
-.sala-sons .tela { position: relative; gap: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); }
+.sala-sons .tela { position: relative; gap: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); }
 .sala-topo { align-self: stretch; }
 .sala-tit { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: .03em; text-align: center; margin: 18px 0 0; color: #f0d79b; }
 .sala-sub { text-align: center; margin: 8px auto 0; max-width: 280px; font-size: 13.5px; line-height: 1.55; color: rgba(214,208,226,.8); text-wrap: balance; }
@@ -1889,6 +1899,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // ---------- A apresentação do universo escolhido: a porta se abre, o nome, de onde vem, e a pessoa entra ----------
   function abrirApresentacao(x) {
     abrirSobre(`<div class="apresenta"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="apr-luz" aria-hidden="true"></div><div class="tela apr-tela">
+      <div class="fechar-linha"><button class="fechar" data-portas>← voltar</button></div>
       <span class="apr-rot">O seu universo</span>
       <span class="porta-arco apr-porta"><img src="${ILUS(x.ilus)}" alt=""></span>
       <h1 class="apr-nome">${esc(x.nome)}</h1>
@@ -1899,6 +1910,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     </div></div>`, d => {
       const box = d.querySelector(".apresenta"); ceuFundo(d.querySelector(".ceu-fundo"), box, true);
       aoFechar = () => pararPortais();
+      d.querySelector("[data-portas]").onclick = () => abrirEscolhaTradicao();
       d.querySelector(".apr-entrar").onclick = () => { box.classList.add("atravessa"); pararPortais(); setTimeout(() => { fecharSobre(); aba = "hoje"; render(); }, 1100); };
     });
   }
@@ -2084,9 +2096,37 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="tela">${topo()}
       ${noites7()}
       ${cartaoAgora()}
+      ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
       <button class="tudo-bt" data-aba="capsulas"><span><b>Tudo num lugar só</b><span>as práticas, as técnicas, os sons e os ensinamentos que você já recebeu</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>`;
+  }
+  // ---------- A primeira semana guiada: a cada dia, o olho apresenta uma parte do app, uma só ----------
+  // Aparece no Agora, abaixo do cartão principal, até a pessoa tocar no botão ou em "Entendi". Uma por dia, na ordem;
+  // se a pessoa pulou um dia, a que ficou aparece no dia seguinte. Depois de 14 dias da travessia, o olho para de explicar.
+  const GUIA = [
+    { k: "diario", tit: "O seu diário", txt: "Tudo começa pela lembrança. Amanhã, ao acordar, fique parado e anote o que lembrar, mesmo que seja só um pedaço. Você pode escrever ou gravar com a voz.", bt: 'data-aba="diario"', rot: "Abrir o diário" },
+    { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de perguntar se você está sonhando. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos" },
+    { k: "som", tit: "O som da técnica", txt: "Cada técnica da noite tem um som que combina com ela. Guarde o som no celular e ele toca mesmo sem internet.", bt: () => est.tecnicaEscolhida ? 'data-acao="tecnica"' : 'data-acao="escolher-tecnica"', rot: "Ver a técnica e o som" },
+    { k: "teste", tit: "O teste de realidade", txt: "Durante o dia, pare algumas vezes e pergunte: será que estou sonhando? Olhe para as mãos, leia uma frase duas vezes. O hábito que você cria acordado aparece no sonho.", bt: 'data-acao="teste"', rot: "Fazer um teste agora" },
+    { k: "dormir", tit: "A hora de dormir", txt: "Ao deitar, toque na lua no meio da barra de baixo. A tela fica vermelha, para não despertar os olhos, e ali estão a afirmação, a técnica e o som da noite.", bt: 'data-acao="dormir"', rot: "Conhecer o Dormir" },
+    { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica no Diário, no botão Céu.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
+    { k: "tudo", tit: "Tudo num lugar só", txt: "O que você recebe fica guardado num lugar só: as práticas, as técnicas, os sons e os ensinamentos. Quando quiser rever algo, é lá que está.", bt: 'data-aba="capsulas"', rot: "Abrir" }
+  ];
+  function guiaDeHoje() {
+    if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
+    const dias = diasDeJornada(), g = est.guia || {};
+    if (dias >= 14) return null;
+    // uma por dia: se hoje a pessoa já viu uma, a próxima fica para amanhã
+    if (Object.values(g).includes(hojeIso)) return null;
+    return GUIA.find((x, i) => i <= dias && !g[x.k] && !(x.k === "avisos" && avisosLigados())) || null;
+  }
+  function cartaoGuia() {
+    const x = guiaDeHoje(); if (!x) return "";
+    const n = GUIA.indexOf(x) + 1, bt = typeof x.bt === "function" ? x.bt() : x.bt;
+    return `<section class="guia" data-guia="${x.k}"><img class="guia-olho" src="${IMG.marca}" alt="">
+      <div class="guia-balao"><span class="rotulo">Primeira semana · ${n} de 7</span><b>${esc(x.tit)}</b><p>${esc(x.txt)}</p>
+      <div class="guia-bts"><button class="btn" ${bt}>${esc(x.rot)}</button><button class="guia-ok" data-guia-ok>Entendi</button></div></div></section>`;
   }
   function noites7() {
     const porDia = {};
@@ -2809,7 +2849,24 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const d = document.createElement("div"); d.className = "sobre"; d.id = "sobre"; d.innerHTML = html;
     app.appendChild(d); if (aoMontar) aoMontar(d);
     const f = d.querySelector("[data-fechar]"); if (f) f.focus();
+    passoNaHistoria();
   }
+  // O voltar do celular (botão ou gesto) faz o mesmo que o "← voltar" da tela: fecha o que está aberto e,
+  // sem nada aberto, volta para o Agora. Só no Agora ele sai do app.
+  let naPilha = false, ignorarPop = false;
+  const naRaiz = () => !document.getElementById("sobre") && aba === "hoje";
+  function passoNaHistoria() {
+    if (!naPilha && !naRaiz()) { try { history.pushState({ osirion: 1 }, ""); naPilha = true; } catch (e) {} }
+    setTimeout(() => { if (naPilha && naRaiz()) { naPilha = false; ignorarPop = true; history.back(); } }, 0);
+  }
+  addEventListener("popstate", () => {
+    if (ignorarPop) { ignorarPop = false; return; }
+    naPilha = false;
+    const s = document.getElementById("sobre");
+    if (s) { const f = s.querySelector("[data-fechar]"); if (f) f.click(); }
+    else if (aba !== "hoje") { aba = "hoje"; render(); }
+    passoNaHistoria();
+  });
   let timers = [], aoFechar = null;
   function fecharSobre() { if (aoFechar) { const f = aoFechar; aoFechar = null; f(); } timers.forEach(clearTimeout); timers = []; const d = document.getElementById("sobre"); if (d) d.remove(); }
   const voltar = '<button class="fechar" data-fechar>← voltar</button>';
@@ -3163,7 +3220,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const c = CAPS[dia - 1]; if (!c) return;
     const nome = ((est.perfil || {}).nome || "").trim().split(/\s+/)[0];
     abrirSobre(`<div class="conv t-${c.tema}">
-      <div class="conv-topo"><button class="conv-volta" id="ant" aria-label="Voltar">‹</button><div class="conv-barra"><i id="conv-prog"></i></div><button class="conv-x" data-fechar aria-label="Fechar">✕</button></div>
+      <div class="conv-topo">${voltar}<div class="conv-barra"><i id="conv-prog"></i></div><button class="conv-volta" id="ant" aria-label="Balão anterior">‹</button></div>
       <div class="conv-corpo" id="conv-corpo"></div>
       <div class="conv-pe" id="conv-pe"></div></div>`, d => {
       let i = 0, escrevendo = null;
@@ -4271,6 +4328,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     pintarCeu();
     checarConquistas();
     checarMarcos();
+    passoNaHistoria();
   }
   function marcar(k, at) { const id = at ?? ATOS[est.ato].id; est.feitos[id] = est.feitos[id] || {}; est.feitos[id][k] = true; registrar("pratica", k); salvar(); }
   function marcarVez(k, v, tira) {
@@ -4284,6 +4342,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const aberto = e.target.closest(".item-sonho[open]");
     if (aberto && !e.target.closest("button, summary, a")) { aberto.open = false; return; }
     const b = e.target.closest("button"); if (!b) return;
+    { const g = b.closest(".guia"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
     if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
     if (b.dataset.acao === "baixar-todos") { b.disabled = true; b.textContent = "Baixando…"; (async () => { for (const x of document.querySelectorAll(".sala-sons .baixar-som:not(.ok)")) await clicarBaixar(x); b.textContent = "Todos os sons estão no celular"; })(); return; }
     atualizarDia();
