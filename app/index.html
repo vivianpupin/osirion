@@ -1364,6 +1364,23 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .breu.acorda { background: #0d0304; color: #e08a8b; }
 .breu.acorda .relogio { color: #e0565b; }
 .breu.acorda h2 { color: #e8a2a3; }
+
+/* a técnica: o texto e o passo a passo separados, com os passos em círculos ligados por um fio */
+.tec-sobre { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px; border-radius: 20px; background: rgba(255,255,255,.035); border: 1px solid var(--ceu-3); }
+.tec-sobre p { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--areia); }
+.pap { display: flex; flex-direction: column; gap: 14px; }
+.pap-cab { display: flex; align-items: baseline; justify-content: space-between; }
+.pap-n { font-size: 12.5px; color: var(--areia-2); }
+.pap-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pap-lista li { position: relative; display: flex; gap: 14px; padding-bottom: 12px; }
+.pap-lista li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 0; width: 2px; background: linear-gradient(var(--cristal), rgba(245,199,91,.15)); opacity: .45; }
+.pap-num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--cristal); color: var(--cristal); font-family: var(--display); font-size: 17px; background: rgba(245,199,91,.08); }
+.pap-txt { flex: 1; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); font-size: 15.5px; line-height: 1.55; color: var(--areia); }
+.pap-mom { display: block; margin-bottom: 4px; font-style: normal; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--nevoeiro); }
+.modo-noite .pap-num { border-color: #8e3a3d; color: #e08a8b; background: #1a0607; }
+.modo-noite .pap-lista li:not(:last-child)::before { background: #5a1c1e; opacity: 1; }
+.modo-noite .pap-txt { border-color: #3a1214; background: #140405; color: #d98a8c; }
+.modo-noite .pap-mom, .modo-noite .pap-n { color: #b0585b; }
 </style>
 <script>
   // iPhone com o app instalado: às vezes a área da página termina antes do fim da tela (falta a altura da barra de status).
@@ -1806,7 +1823,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="texto">${lista.map(b => {
       if (b.p) return `<p class="${b.grande ? "grande-p" : ""}">${esc(b.p)}</p>`;
       if (b.afirm) return `<p class="afirm ${b.afirm.length > 120 ? "longa" : ""}">${esc(b.afirm)}${b.fonte ? `<small>${esc(b.fonte)}</small>` : ""}</p>`;
-      if (b.passos) return `<ol class="roteiro">${b.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+      if (b.passos) return passoAPasso(b.passos);
       if (b.lista) return `<ul class="lista">${b.lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
       if (b.sub) return `<h3 class="sub">${esc(b.sub)}</h3>`;
       if (b.cita) return `<blockquote class="cita">“${esc(b.cita)}”${b.autor ? `<cite>${esc(b.autor)}</cite>` : ""}</blockquote>`;
@@ -1857,14 +1874,22 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<p class="grande-p" style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(t.texto)}</p>
-      <ol class="roteiro">${t.passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre"><span class="rotulo">Sobre a técnica</span>${String(t.texto).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join("")}</section>
+      ${passoAPasso(t.passos)}
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
       ${t.nome === "O nome do sonho" ? `<button class="btn fantasma largo" data-acao="nome-sonho">${est.nomeSonho ? "O meu nome: " + esc(est.nomeSonho) : "Quando o nome chegar, guarde aqui"}</button>` : ""}${cartaoSomSug(t)}
       ${t.som === "binaural" ? '<button class="btn largo" data-acao="dormir-binaural">Praticar com o som Mente desperta</button><p class="suave miuda" style="text-align:center">Com fone de ouvido.</p>' : ""}
       <button class="btn ${t.som ? "fantasma " : ""}largo" data-acao="dormir">Vou dormir</button>
       ${lista.length > 1 ? `<button class="btn fantasma largo" data-acao="escolher-tecnica">${trad ? "As técnicas que você já recebeu" : "As outras técnicas deste ato"}</button>` : ""}</div>`, d => marcarBaixados(d));
+  }
+  // O passo a passo: cada passo numa linha com o número num círculo, ligados por um fio; quando o passo começa
+  // por um momento ("Antes de deitar", "No sonho", "Ao acordar"…), o momento aparece em destaque
+  const MOMENTO_PASSO = /^(Antes de deitar|Antes de dormir|Deitado|Deitada|Na cama|À meia-noite|No sonho|Dentro do sonho|Se acordar|Ao acordar|De manhã|Durante o dia|De dia|À noite|Esta noite)[,:]?\s*/i;
+  function passoAPasso(passos, classe) {
+    return `<section class="pap ${classe || ""}"><div class="pap-cab"><span class="rotulo">Passo a passo</span><span class="pap-n">${passos.length} passos</span></div>
+      <ol class="pap-lista">${passos.map((x, k) => { const m = String(x).match(MOMENTO_PASSO), resto = m ? String(x).slice(m[0].length) : String(x);
+        return `<li><span class="pap-num">${k + 1}</span><div class="pap-txt">${m ? `<em class="pap-mom">${esc(m[1])}</em>` : ""}${esc(m ? resto.charAt(0).toUpperCase() + resto.slice(1) : resto)}</div></li>`; }).join("")}</ol></section>`;
   }
   // As técnicas que a pessoa pode escolher agora: no Arhat, as do ato em que está; numa tradição, as que já foram reveladas
   function abrirEscolhaTecnica() {
@@ -4180,7 +4205,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <div class="relogio" id="relogio">${agoraHM()}</div>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
-        ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span><ol class="passos-noite">${tecnicaDaNoite().passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>` : ""}
+        ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}</section>` : ""}
         <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
           : livre("sorteio") ? '<section><span class="rotulo">Alvo desta noite</span><button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
