@@ -571,17 +571,19 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv-volta, .conv-x { flex: none; width: 34px; height: 34px; border: 0; background: none; color: var(--areia-2); font-size: 20px; padding: 0; }
 .conv-barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
 .conv-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--nevoeiro), var(--cristal)); transition: width .5s ease; }
-.conv-corpo { position: relative; flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 18px 2px 10px; -webkit-overflow-scrolling: touch; }
+.conv-corpo { position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 18px 2px 10px; -webkit-overflow-scrolling: touch; }
+.conv-corpo::-webkit-scrollbar { display: none; }
 .conv-corpo > :first-child:not(.conv-olho) { margin-top: auto; } .conv-corpo > :last-child { margin-bottom: auto; }
-.conv-olho { align-self: center; flex: none; box-sizing: content-box; width: 78px; padding: 46px 70px; margin: calc(50dvh - env(safe-area-inset-top, 0px) - 125px) 0 -26px; background: radial-gradient(closest-side, rgba(169,178,240,.2) 0%, rgba(169,178,240,.1) 40%, rgba(169,178,240,.035) 70%, rgba(169,178,240,0) 100%); animation: conv-flutua 9s ease-in-out infinite; }
+.conv-olho { align-self: center; flex: none; box-sizing: content-box; width: 78px; padding: 46px 70px; margin: clamp(0px, 13dvh - 50px, 70px) 0 -26px; background: radial-gradient(closest-side, rgba(169,178,240,.2) 0%, rgba(169,178,240,.1) 40%, rgba(169,178,240,.035) 70%, rgba(169,178,240,0) 100%); animation: conv-flutua 9s ease-in-out infinite; }
 /* o olho flutua devagar, para cima e para baixo e para os lados, como algo fluido */
 @keyframes conv-flutua { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 20% { transform: translate(3px, -4px) rotate(-1.2deg); } 45% { transform: translate(-2px, -7px) rotate(.8deg); } 70% { transform: translate(-4px, -2px) rotate(-.6deg); } 85% { transform: translate(1px, 2px) rotate(.4deg); } }
 @media (prefers-reduced-motion: reduce) { .conv-olho { animation: none; } }
-.conv-balao { position: relative; text-align: center; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
+.conv-balao { position: relative; text-align: left; margin-top: 20px; padding: 18px 20px; border-radius: 22px; background: rgba(238,229,212,.97); color: #1a1c38; font-size: 18px; line-height: 1.55; box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); animation: surge .5s ease both; }
 .conv-olho + .conv-balao::before, .conv-rot + .conv-balao::before { content: ""; position: absolute; left: 50%; margin-left: -12px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: rgba(238,229,212,.97); }
 .conv-balao p { margin: 0 0 12px; white-space: pre-line; } .conv-balao p:last-child { margin: 0; }
 .conv-balao.resp { margin-top: 14px; align-self: center; max-width: 94%; background: rgba(169,178,240,.16); border: 1px solid rgba(169,178,240,.35); color: var(--areia); }
 .conv-balao.leva { font-family: var(--display); font-size: 21px; text-align: center; }
+.conv-balao .w { opacity: 0; transition: opacity .7s ease; } .conv-balao .w.on { opacity: 1; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
 @keyframes conv-pisca { 50% { opacity: 0; } }
 .conv-rot { align-self: center; text-align: center; margin-top: 18px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--cristal); }
@@ -1758,13 +1760,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const noitesLucidas = () => new Set(est.diario.filter(d => d.tipo >= 2).map(d => isoNoite(d))).size;
   const nomeLiberado = () => !!est.nomeSonho || (noitesLucidas() >= NOME_NOITES && !!(est.marcos || {}).lucido && !!(est.marcos || {}).alvo);
   function cartaoJejuns() {
-    if (!jejumLiberado()) return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>Upavāsa</b><span class="suave">Abre depois do primeiro sonho lúcido.</span></span>${CADEADO}</div>`;
+    if (!jejumLiberado()) return "";
     return `<button class="nome-cartao" data-acao="jejuns"><span><span class="rotulo">Um passo avançado · opcional</span><b>Upavāsa</b><span class="suave">${est.jejum ? "Você escolheu seguir · ver os dias" : "Preparar o corpo para as noites avançadas"}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
   }
   function cartaoNomeSonho() {
     if (!nomeLiberado()) {
       const m = est.marcos || {}, falta = [noitesLucidas() < NOME_NOITES ? `${Math.min(noitesLucidas(), NOME_NOITES)} de ${NOME_NOITES} noites com lucidez` : null, m.lucido ? null : "o primeiro sonho lúcido", m.alvo ? null : "chegar a um alvo escolhido"].filter(Boolean);
-      return `<div class="nome-cartao trancado-nome"><span><span class="rotulo">Um passo avançado</span><b>O nome do sonho</b><span class="suave">Abre quando você tiver: ${esc(falta.join(", "))}.</span></span>${CADEADO}</div>`;
+      return "";
     }
     return `<button class="nome-cartao" data-acao="nome-sonho"><span><span class="rotulo">O nome do sonho</span>
       <b>${est.nomeSonho ? esc(est.nomeSonho) : "Peça o seu nome ao sonho"}</b><span class="suave">${est.nomeSonho ? "O Osirion chama você por este nome" : "O nome de quem você é do outro lado"}</span></span>
@@ -1896,9 +1898,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const s = estiloAtual(); if (!s) return "";
     const k = passoAtual(), c = passoDe(s);
     return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}<div class="trilha-luas">${s.tecnicas.map((t, i) => {
-      const T = NOITE[t]; if (!T) return "";
+      const T = NOITE[t]; if (!T || i > k) return "";
       return `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true">${i > k ? CADEADO : ""}</span>
-        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div></section>`;
+        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div>${s.tecnicas.length - 1 > k ? `<p class="suave miuda">As próximas técnicas chegam com as noites de prática.</p>` : ""}</section>`;
   }
   // ---------- O que já passou: o que a pessoa já viu fica guardado aqui, para repetir ----------
   function jaPassou() {
@@ -2398,7 +2400,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="mundo-ic ${dia ? "sol" : "lua"}" aria-hidden="true"></span><span class="rotulo">${dia ? "O mundo do dia" : "O mundo da noite"}</span>
         <h1>${dia ? "O que se faz acordado" : "O que se faz antes e durante o sono"}</h1>
-        <p class="suave">${dia ? "O que você treina durante o dia é o que desperta à noite." : "A preparação, os sons, o alvo e a técnica: o caminho até o outro lado."}</p></div>
+        <p class="suave">${dia ? "O que você treina durante o dia é o que desperta à noite." : (livre("sorteio") ? "A preparação, os sons, o alvo e a técnica: o caminho até o outro lado." : "A preparação, os sons e a técnica: o caminho até o outro lado.")}</p></div>
       <div class="mundo-partes" role="tablist"><button data-mundo="${q}" aria-pressed="${!ja}">Agora</button><button data-mundo="${q}" data-parte="ja" aria-pressed="${ja}">Já aprendido</button></div>
       ${ja ? mundoJa(dia) : mundoAgora(dia)}
     </div></div>`, d => { if (!dia) ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true); });
@@ -3347,17 +3349,19 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       let i = 0, escrevendo = null;
       const corpo = d.querySelector("#conv-corpo"), pe = d.querySelector("#conv-pe"), caixa = d.querySelector(".conv");
       // escreve o texto letra por letra; devolve uma função que termina na hora
+      // o texto inteiro já ocupa o seu lugar (alinhado à esquerda) e as palavras acendem devagar, uma a uma
       const escrever = (el, texto, fim) => {
-        const ps = String(texto).split(/\n\s*\n/); el.innerHTML = ps.map(() => "<p></p>").join("");
-        const alvos = [...el.querySelectorAll("p")]; let a = 0, n = 0, t = 0;
-        const cur = document.createElement("span"); cur.className = "conv-cursor";
+        const ps = String(texto).split(/\n\s*\n/);
+        el.innerHTML = ps.map(x => `<p>${x.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : w ? `<span class="w">${esc(w)}</span>` : "").join("")}</p>`).join("");
+        const ws = [...el.querySelectorAll(".w")]; let n = 0, t = 0;
         const passo = () => {
-          if (a >= ps.length) { cur.remove(); escrevendo = null; fim && fim(); return; }
-          n = Math.min(ps[a].length, n + (ps[a][n] === " " ? 2 : 1)); alvos[a].textContent = ps[a].slice(0, n); alvos[a].appendChild(cur);
-          if (n >= ps[a].length) { a++; n = 0; t = setTimeout(passo, 260); } else t = setTimeout(passo, /[.!?…:]/.test(ps[a][n - 1]) ? 220 : 22);
+          if (n >= ws.length) { escrevendo = null; fim && fim(); return; }
+          const w = ws[n++]; w.classList.add("on");
+          const fimP = w.parentNode.lastElementChild === w;
+          t = setTimeout(passo, fimP ? 950 : /[.!?…:]["”]?$/.test(w.textContent) ? 700 : /[,;]$/.test(w.textContent) ? 380 : 210);
         };
-        escrevendo = () => { clearTimeout(t); ps.forEach((x, k) => alvos[k].textContent = x); cur.remove(); escrevendo = null; fim && fim(); };
-        passo();
+        escrevendo = () => { clearTimeout(t); ws.forEach(w => w.classList.add("on")); escrevendo = null; fim && fim(); };
+        t = setTimeout(passo, 250);
       };
       const balao = (texto, cls, fim) => { const b = document.createElement("div"); b.className = "conv-balao " + (cls || ""); corpo.appendChild(b); escrever(b, texto, fim); return b; };
       const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
@@ -3369,7 +3373,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         corpo.innerHTML = `<img class="conv-olho" src="${IMG.marca}" alt="">`; pe.innerHTML = "";
         const dica = t => { pe.innerHTML = t ? `<span class="conv-dica">${t}</span>` : ""; };
         const fimBotao = rot => { pe.innerHTML = `<button class="conv-cta" id="conv-ok">${rot}</button>`; pe.querySelector("#conv-ok").onclick = e => { e.stopPropagation(); avancar(true); }; };
-        const depois = () => ultima ? fimBotao("Concluir") : dica("toque para continuar");
+        const depois = () => ultima ? fimBotao("Concluir") : dica((est.convToques || 0) < 8 ? "Toque para continuar" : "");
         if (k.t === "abre") {
           corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
           fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
@@ -3415,7 +3419,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         if (escrevendo) { escrevendo(); return; }
         if (!forcar && caixa.classList.contains("espera")) return;
         if (!forcar && c.cartas[i].t === "abre") return;
-        if (i < c.cartas.length - 1) { i++; desenha(); return; }
+        if (i < c.cartas.length - 1) { if (!forcar) { est.convToques = (est.convToques || 0) + 1; salvar(); } i++; desenha(); return; }
         if (!forcar) return;
         if (!est.vistas[c.dia]) registrar("capsula");
         est.vistas[c.dia] = true; salvar(); fecharSobre(); render();
@@ -3632,7 +3636,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const temTemplos = () => { const s = estiloAtual(); return !s || (s.ensinamentos || []).includes(5); };
   const LIBERA = {
     // o oráculo é de todos os caminhos: uma semana de sonhos anotados (e, no caminho que tem o ensinamento dos templos do sonho, depois dele)
-    sorteio: { nome: "O oráculo dos alvos", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (!!est.vistas[5] || !temTemplos()) },
+    sorteio: { nome: "O oráculo dos alvos", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (estiloAtual() ? !!(est.marcos || {}).lucido : estagioAtual() >= 3) },
     extras: { nome: "Práticas além dos atos", ilus: "estrela-terra", quando: DEPOIS, ok: atosConcluidos },
     selos: { nome: "O livro de selos", ilus: "estrela-dourada", quando: "Abre depois da sua primeira noite anotada no diário.", ok: () => noitesAnotadas() >= 1 },
     missoes: { nome: "As missões da semana", ilus: "fita-estrela-2", quando: "Abre quando você tiver 3 noites anotadas.", ok: () => noitesAnotadas() >= 3 },
@@ -3644,6 +3648,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const livre = k => LIBERA[k].ok();
   const CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function trancado(k) {
+    return "";
     const L = LIBERA[k];
     return `<div class="trancado"><span class="cad-ilus"><img src="${ILUS(L.ilus)}" alt="">${CADEADO}</span><span><b>${esc(L.nome)}</b><span>${esc(L.quando)}</span></span></div>`;
   }
