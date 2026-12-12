@@ -107,6 +107,14 @@ p { margin: 0; }
 .marca img { width: 34px; height: auto; }
 .marca-nome { display: flex; flex-direction: column; line-height: 1.1; }
 .marca-nome small { font-family: var(--corpo); font-size: 9px; letter-spacing: .04em; color: var(--areia-2); margin-top: 3px; white-space: nowrap; }
+
+.topo-dir { display: flex; align-items: center; gap: 10px; }
+.nev-topo { width: 30px; height: 30px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.orbe { display: block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fff 0%, var(--nevoeiro) 38%, color-mix(in srgb, var(--nevoeiro) 40%, transparent) 75%); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--nevoeiro) 55%, transparent); animation: orbe 5s ease-in-out infinite; }
+.orbe.grande { width: 46px; height: 46px; flex: none; box-shadow: 0 0 30px 8px color-mix(in srgb, var(--nevoeiro) 45%, transparent); }
+@keyframes orbe { 50% { box-shadow: 0 0 22px 6px color-mix(in srgb, var(--nevoeiro) 70%, transparent); } }
+.nev-cartao { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--nevoeiro) 35%, var(--ceu-3)); background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--nevoeiro) 16%, transparent), transparent 60%), var(--ceu-2); color: var(--areia); text-align: left; }
+.nev-cartao > span:last-child { display: flex; flex-direction: column; gap: 2px; } .nev-cartao b { font-family: var(--display); font-weight: 400; font-size: 21px; } .nev-cartao .suave { font-size: 12.5px; }
 .chip-nev { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; white-space: nowrap; flex: none; color: var(--areia-2); background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 999px; padding: 5px 10px 5px 6px; cursor: pointer; font-family: inherit; }
 .bolinha { width: 16px; height: 16px; border-radius: 50%; background: var(--nevoeiro); box-shadow: 0 0 10px var(--nevoeiro); }
 
@@ -1603,7 +1611,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
   function topo() {
     return `<div class="topo"><div class="marca"><img src="${IMG.marca}" alt=""><span class="marca-nome">OSIRION<small>Sonho lúcido e viagem astral</small></span></div>
-      ${chamaTopo()}</div>`;
+      <span class="topo-dir">${est.nevoeiro ? `<button class="nev-topo" data-acao="nevoeiro" aria-label="O seu nevoeiro: ${esc(nomeCor())}"><span class="orbe"></span></button>` : ""}${chamaTopo()}</span></div>`;
   }
 
   function blocos(lista) {
@@ -3362,6 +3370,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <span>${esc(nv.n.nome)}</span><span class="xp mini"><i style="width:${Math.round(nv.pct * 100)}%"></i></span></button>`;
   }
   function cartaoNivel() {
+    const nv = nivel();
+    return `${est.nevoeiro ? `<button class="nev-cartao" data-acao="nevoeiro"><span class="orbe grande"></span><span><span class="rotulo">O seu nevoeiro</span><b>${esc(nomeCor())}</b><span class="suave">a cor do seu limiar, visto ${est.marcos && est.marcos.nevoeiro && /^\d{4}-/.test(est.marcos.nevoeiro) ? "em " + esc(deIso(est.marcos.nevoeiro).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })) : "por você"}</span></span></button>` : ""}${cartaoNivelBase()}`;
+  }
+  function cartaoNivelBase() {
     const nv = nivel();
     return `<section class="nivel-card"><img src="${ILUS(nv.n.ilus)}" alt="">
       <div><span class="rotulo">Nível ${nv.i + 1} de ${NIVEIS.length}</span><h2>${esc(nv.n.nome)}</h2>
