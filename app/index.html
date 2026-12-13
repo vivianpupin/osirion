@@ -1326,7 +1326,22 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nome-form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
 .conv .nome-form { margin-top: 14px; }
-.guia { display: flex; gap: 12px; align-items: flex-start; }
+.guia, .mestre { display: flex; gap: 12px; align-items: flex-start; }
+.mestre-balao p { margin: 0 0 4px; color: var(--areia); line-height: 1.6; font-size: 15px; }
+.mestre-balao .btn { align-self: flex-start; margin-top: 6px; }
+.presente-tela { text-align: center; align-items: center; }
+.presente-olho { width: 64px; margin: 6px auto 0; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(245,199,91,.35)); }
+.presente-tela h1 { margin: 0; }
+.presente-txt p { margin: 0 0 10px; font-size: 17px; line-height: 1.6; color: var(--areia); }
+.presente-missao { width: 100%; border: 1px solid rgba(201,163,95,.35); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: rgba(245,199,91,.05); }
+.presente-missao p { margin: 0; color: var(--areia); }
+.mestre-item { border-top: 1px solid var(--ceu-3); padding: 10px 0; }
+.mestre-item summary { display: flex; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none; }
+.mestre-item summary::-webkit-details-marker { display: none; }
+.mestre-item .suave { font-size: 12px; }
+.mestre-fala p { margin: 8px 0; color: var(--areia-2); line-height: 1.6; }
+.missao-mestre { width: 100%; text-align: left; color: inherit; background: none; border: 0; padding: 0; }
+.missao-mestre small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cristal); }
 .guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
 .guia-balao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(201,163,95,.22); }
 .guia-balao b { font-family: var(--display); font-size: 19px; font-weight: 400; color: var(--areia); }
@@ -1521,6 +1536,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 <script src="conteudo.js"></script>
 <script src="capsulas.js"></script>
 <script src="programa.js"></script>
+<script src="mestre.js"></script>
 <script src="alvos.js"></script>
 <script>
 (function () {
@@ -2389,6 +2405,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="tela">${topo()}
       ${noites7()}
       ${atalhoAnotar()}
+      ${cartaoMestre()}
       ${cartaoAgora()}
       ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
@@ -2415,6 +2432,58 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     // uma por dia: se hoje a pessoa já viu uma, a próxima fica para amanhã
     if (Object.values(g).includes(hojeIso)) return null;
     return GUIA.find((x, i) => i <= dias && !g[x.k] && !(x.k === "avisos" && avisosLigados())) || null;
+  }
+  // ---------- A voz do mestre (mestre.js): nos momentos de avanço, o olho fala como um mestre ----------
+  // Uma fala por dia, na ordem de mestre.js, quando o momento dela já chegou. Ao receber, abre o presente e a missão.
+  // As falas recebidas ficam na Jornada, em "As palavras do mestre", com a missão para marcar como cumprida.
+  const MESTRE = window.MESTRE || { FALAS: [], TRADICAO: {} };
+  const MOMENTOS = {
+    "inicio": () => true,
+    "primeiro-sonho": () => est.diario.length >= 1,
+    "tres-dias": () => chama().seq >= 3,
+    "semana": () => diasDeJornada() >= 7,
+    "dez-sonhos": () => est.diario.length >= 10,
+    "lucidez": () => est.diario.some(d => d.tipo >= 2),
+    "lucido": () => est.diario.some(d => d.tipo >= 3),
+    "estagio": () => ESTAGIOS.length > 0 && estagioAtual() >= 1,
+    "pesadelo": () => est.diario.some(d => d.clima === "perturbador"),
+    "trinta": () => diasDeJornada() >= 30,
+    "viagem": () => est.diario.some(d => d.tipo >= 4)
+  };
+  function falaDeHoje() {
+    if (!est.estiloVisto || !est.travessia) return null;
+    const m = est.mestre || {};
+    if (Object.values(m).some(x => x.em === hojeIso)) return null;
+    return MESTRE.FALAS.find(f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]()) || null;
+  }
+  const textoFala = f => f.fala.replace("{tradicao}", MESTRE.TRADICAO[est.estilo || "arhat"] || MESTRE.TRADICAO.arhat || "").replace(/\n{3,}/g, "\n\n");
+  const emLinhas = t => t.split("\n\n").map(p => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("");
+  function cartaoMestre() {
+    const f = falaDeHoje(); if (!f) return "";
+    return `<section class="mestre"><img class="guia-olho" src="${IMG.marca}" alt="">
+      <div class="guia-balao mestre-balao"><span class="rotulo">O mestre · ${esc(f.titulo)}</span>${emLinhas(textoFala(f))}
+      <button class="btn" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button></div></section>`;
+  }
+  function abrirPresente(k) {
+    const f = MESTRE.FALAS.find(x => x.k === k); if (!f) return;
+    const r = (est.mestre || {})[k] || {};
+    abrirSobre(`<div class="tela presente-tela">${voltar}
+      <img class="presente-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">Um presente do mestre</span><h1>${esc(f.presente.nome)}</h1>
+      <div class="presente-txt">${emLinhas(f.presente.texto)}</div>
+      <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
+      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
+      <button class="btn fantasma largo" data-fechar>Guardar</button></div>`);
+  }
+  function palavrasDoMestre() {
+    const m = est.mestre || {}, recebidas = MESTRE.FALAS.filter(f => m[f.k]);
+    if (!recebidas.length) return "";
+    const aberta = recebidas.filter(f => !m[f.k].cumpriu).pop();
+    return `<section class="ja-passou"><div class="momento-cab"><h2>As palavras do mestre</h2></div>
+      ${aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : ""}
+      ${recebidas.map(f => `<details class="mestre-item"><summary><b>${esc(f.titulo)}</b><span class="suave">${m[f.k].cumpriu ? "missão cumprida" : "missão aberta"}</span></summary>
+        <div class="mestre-fala">${emLinhas(textoFala(f))}</div>
+        <button class="alvo" data-acao="mestre-presente" data-k="${f.k}">${esc(f.presente.nome)} · o presente e a missão</button></details>`).join("")}</section>`;
   }
   function cartaoGuia() {
     const x = guiaDeHoje(); if (!x) return "";
@@ -3001,7 +3070,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4008,7 +4077,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function cartaoMissoes() {
     const s = semanaAtual();
+    const mm = est.mestre || {}, aberta = MESTRE.FALAS.filter(f => mm[f.k] && !mm[f.k].cumpriu).pop();
     return `<section class="missoes"><div class="momento-cab"><h2>Missões da semana</h2><span class="hora">${s.restam === 1 ? "último dia" : `faltam ${s.restam} dias`}</span></div>
+      ${aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : ""}
       ${s.lista.map(x => `<div class="missao ${x.ok ? "ok" : ""}"><span class="marca-m">${x.ok ? "✦" : ""}</span><span>${esc(x.m.txt)}<span class="trilho-m"><i style="width:${x.v / x.m.meta * 100}%"></i></span></span><b>${x.v}/${x.m.meta}</b></div>`).join("")}
       <p class="suave miuda">${s.completa ? "Semana cumprida. O selo da semana inteira é seu." : "Cumpra as três até domingo e ganhe o selo da semana inteira. Toda segunda chegam missões novas."}</p></section>`;
   }
@@ -4995,6 +5066,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
       est.pessoais.push({ nome, cena: document.getElementById("p-cena").value.trim() }); salvar(); render();
     }
+    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; salvar(); render(); abrirPresente(k); }
+    else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
+    else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
     else if (acao === "salvar-sonho") {
       // se ainda está ouvindo ou escrevendo a voz, espera o texto chegar e guarda em seguida
       if (rec || vozPendente) { if (rec) rec.parar(); b.disabled = true; b.textContent = "Escrevendo o que você falou…"; depoisDaVoz(() => { b.disabled = false; b.click(); }); return; }

@@ -1,0 +1,66 @@
+// A voz do mestre: nos momentos de avanço, o olho fala como um mestre, dá um presente e deixa uma missão.
+// Uma fala por dia, no Agora; as recebidas ficam na Jornada ("As palavras do mestre").
+// As falas valem para todos os caminhos. Na primeira, a linha TRADICAO[caminho] diz o nome que aquela tradição dá
+// às faculdades adormecidas. Os textos de tradição passam pela revisão da Vivian.
+window.MESTRE = {
+  TRADICAO: {
+    arhat: "Neste caminho, o objetivo é tornar-se um Arhat:\ndesperto no dia e na noite.",
+    guerreiro: "Dom Juan falava da atenção de sonho\ne do corpo de sonho.",
+    yoga: "No Tibete, falam da luz clara e do corpo ilusório.\nNa Índia, do Yoga Nidra, o sono desperto.",
+    himalaia: "As Upanishads chamam de turīya, o quarto estado.\nOs Yoga Sūtras falam dos siddhis.",
+    cosmico: "LaBerge chamou de sonho lúcido.\nMonroe, de segundo corpo.",
+    egito: "No Egito, falavam do Ba, a alma que voa como um pássaro,\ne do Akh, o ser luminoso.",
+    grecia: "Nos templos de Asclépio,\no deus vinha encontrar quem dormia.",
+    indigenas: "Os xamãs Yanomami veem em sonho os xapiri,\nos espíritos da floresta.",
+    aborigenes: "Os povos da Austrália falam do Dreaming,\no tempo que foi e ainda é.",
+    sufis: "Ibn Arabi falava do barzakh,\no mundo entre dois mundos.",
+    japao: "O monge Myōe guardou os seus sonhos por mais de trinta anos,\ncomo uma prática."
+  },
+  // k: a chave do momento (a condição fica no index.html). {tradicao} é trocado pela linha do caminho.
+  FALAS: [
+    { k: "inicio", titulo: "O início",
+      fala: "Você está começando um caminho muito bonito.\nEle desperta o seu potencial como ser humano.\n\nLembrar, perceber, despertar, viajar.\nEssas faculdades podem ser despertadas.\n\n{tradicao}\n\nOs nomes mudam de uma tradição para outra.\nMas são todos potenciais humanos, que seguem adormecidos.",
+      presente: { nome: "A palavra da noite", texto: "Antes de dormir, diga por dentro:\n“Esta noite eu lembro.”\n\nUma frase só, repetida até o sono chegar." },
+      missao: "Por três manhãs, antes de abrir os olhos, pergunte: onde eu estava?" },
+    { k: "primeiro-sonho", titulo: "A primeira página",
+      fala: "Você trouxe o primeiro sonho para cá.\nParece pouco, mas é a primeira ponte.\n\nCada sonho anotado avisa a mente\nque a noite também importa.\nE ela começa a guardar mais.",
+      presente: { nome: "O sinal de sonho", texto: "Releia o que você escreveu e procure o que é estranho:\num lugar, uma pessoa, uma cor.\n\nIsso é um sinal de sonho.\nQuando ele aparecer de novo, você vai perceber." },
+      missao: "Anote um sonho por manhã, três manhãs seguidas, mesmo que seja só um pedaço." },
+    { k: "tres-dias", titulo: "A chama acesa",
+      fala: "Três dias seguidos.\nA disciplina é o fogo deste caminho.\n\nNão é a força de um dia que desperta.\nÉ a constância de muitos dias pequenos.",
+      presente: { nome: "A afirmação", texto: "“Cada noite eu lembro mais.”\n\nDiga ao deitar e ao acordar." },
+      missao: "Faça três testes de realidade hoje: olhe as mãos e pergunte: será que estou sonhando?" },
+    { k: "semana", titulo: "A primeira semana",
+      fala: "Sete dias no caminho.\nAlgo já mudou, mesmo que você ainda não veja.\n\nA mente aprendeu que você está atento.\nAgora ela começa a responder.",
+      presente: { nome: "O olhar da testemunha", texto: "Ao deitar, observe as imagens que surgem antes do sono, sem segui-las.\n\nQuem observa o sono chegar\naprende a atravessá-lo acordado." },
+      missao: "Por sete noites, durma com a técnica da noite e marque cada uma." },
+    { k: "dez-sonhos", titulo: "Dez sonhos",
+      fala: "Dez sonhos guardados.\nVocê já tem um mapa.\n\nOlhe para ele.\nOs lugares que voltam, as pessoas que voltam.\nSão as portas das suas noites.",
+      presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos,\nestão as palavras que voltam nas suas noites.\n\nA que mais voltar é a sua porta." },
+      missao: "Escolha um sinal de sonho e, toda vez que o encontrar acordado, pergunte: estou sonhando?" },
+    { k: "lucidez", titulo: "O olho entreaberto",
+      fala: "Por um instante, você soube.\nÉ assim que os olhos começam a se abrir.\n\nNão corra atrás desse instante.\nEle volta para quem continua anotando, noite após noite.",
+      presente: { nome: "Clareza, agora!", texto: "Quando perceber que sonha e o sonho começar a sumir,\nesfregue as mãos dentro do sonho e diga:\n“Clareza, agora!”" },
+      missao: "Nas próximas três noites, ao deitar, lembre do instante em que você soube." },
+    { k: "lucido", titulo: "Desperto no sonho",
+      fala: "Você despertou dentro do sonho.\nPoucos chegam aqui.\n\nO que estava adormecido acordou um pouco.\nAgora o trabalho é ficar:\nrespirar, olhar, sentir o chão do sonho.",
+      presente: { nome: "O giro", texto: "Se o sonho começar a escapar, gire o corpo dentro dele.\n\nO giro firma a cena\nou abre uma cena nova." },
+      missao: "No próximo sonho lúcido, olhe para as suas mãos e respire fundo três vezes." },
+    { k: "estagio", titulo: "Um novo estágio",
+      fala: "Você atravessou um estágio.\nO caminho não é uma corrida.\n\nCada estágio é uma camada do sono\nque você aprende a habitar.\nSiga com calma. O que foi aprendido fica.",
+      presente: { nome: "A releitura", texto: "Na Jornada, em O que já passou,\nestá tudo o que você já recebeu.\n\nReleia um ensinamento antigo:\nele diz outra coisa agora." },
+      missao: "Leia hoje o primeiro ensinamento do novo estágio." },
+    { k: "pesadelo", titulo: "O portal do medo",
+      fala: "Veio um sonho difícil.\nO medo também é uma porta.\n\nQuem está atento percebe o absurdo do pesadelo\ne pode despertar dentro dele.\nEm vez de fugir, atravesse.",
+      presente: { nome: "A pergunta ao medo", texto: "Se o pesadelo voltar e você perceber que sonha,\nvire-se para o que assusta e pergunte:\n“Quem é você?”" },
+      missao: "Antes de dormir, diga: “Se o medo vier, eu percebo que é sonho.”" },
+    { k: "trinta", titulo: "Um mês no caminho",
+      fala: "Trinta dias.\nVocê já não é a mesma pessoa que começou.\n\nO sono deixou de ser um apagão.\nVirou um lugar.\nE quem conhece um lugar pode voltar a ele.",
+      presente: { nome: "O alvo", texto: "No mundo da noite, o oráculo dos alvos\nmostra um lugar para visitar.\n\nDurma com ele na mente." },
+      missao: "Por sete noites, durma com um alvo." },
+    { k: "viagem", titulo: "A travessia",
+      fala: "Você saiu do corpo.\nOu sentiu a porta se abrir.\n\nTodas as tradições falam desse momento.\nGuarde o que viu com cuidado,\ne volte devagar, sempre que quiser.",
+      presente: { nome: "O retorno", texto: "Para voltar, pense no seu corpo deitado\ne mexa um dedo da mão física.\n\nO corpo chama você de volta." },
+      missao: "Anote a viagem com todos os detalhes, ainda hoje." }
+  ]
+};
