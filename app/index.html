@@ -1334,9 +1334,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mestre-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .mestre-olho { width: 44px; height: auto; flex: none; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 10px rgba(245,199,91,.25)); }
 .mestre .mestre-balao { border-radius: 18px; padding: 16px 18px; }
-.nivel-pede { display: block; margin-top: 6px; font-size: 13px; color: var(--cristal); line-height: 1.45; }
 .mestre-balao p { margin: 0 0 4px; color: var(--areia); line-height: 1.6; font-size: 15px; }
 .mestre-balao .btn { align-self: flex-start; margin-top: 6px; }
+.sobre.sobre-janela { background: rgba(8,9,22,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.mestre-janela { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 28px 18px; box-sizing: border-box; }
+.mj-cartao { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 26px 22px 22px; border-radius: 24px; background: linear-gradient(180deg, var(--ceu-2), var(--ceu)); border: 1px solid rgba(201,163,95,.35); box-shadow: 0 20px 60px rgba(0,0,0,.5); animation: mj-entra .5s ease-out; }
+.mj-cartao h1 { margin: 0; }
+.mj-fala { text-align: left; align-self: stretch; }
+.mj-fala p { margin: 0 0 12px; color: var(--areia); line-height: 1.65; font-size: 16px; }
+.mj-cartao .presente-missao { width: 100%; box-sizing: border-box; }
+@keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 .presente-tela { text-align: center; align-items: center; }
 .presente-olho { width: 64px; margin: 6px auto 0; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(245,199,91,.35)); }
 .presente-tela h1 { margin: 0; }
@@ -1688,16 +1695,35 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const textoBusca = d => `${d.titulo || ""} ${d.texto || ""}`;
   const chaveSonho = d => d.id || `${d.iso || ""}|${d.h || ""}|${(d.texto || "").slice(0, 80)}`;
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  // Recomeçar o caminho: tudo volta ao começo (desde o nevoeiro), menos os sonhos, os déjà-vus, os lugares pessoais,
+  // o perfil, o caminho escolhido e a conta.
+  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite"];
+  function recomecar() {
+    const novo = estPadrao(), d = new Date();
+    PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
+    est.inicio = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; est.travessia = hojeIso; est.recomeco = Date.now();
+    // o que os sonhos já guardados abririam de uma vez fica marcado em silêncio, para não chover avisos
+    Object.keys(LIBERA).forEach(k => { if (livre(k)) est.liberados[k] = hojeIso; });
+    SELOS.forEach(s => { if (s.ok()) est.selos[s.id] = hojeIso; });
+    Object.entries(MARCOS).forEach(([id, m]) => { if (id !== "nevoeiro" && m.ok()) est.marcos[id] = hojeIso; });
+    est.nivelVisto = nivel().i;
+    salvar(); fecharSobre(); aba = "hoje"; render();
+  }
   function mesclar(nova, velha) {
     const r = Object.assign(estPadrao(), velha);
     Object.keys(nova).forEach(k => { if (nova[k] !== null && nova[k] !== undefined) r[k] = nova[k]; });
-    ["hist", "vistas", "selos", "marcos", "album", "semanas", "liberados", "feitos"].forEach(k => { r[k] = juntar(nova[k] || {}, velha[k] || {}); });
+    // depois de um "recomeçar", o progresso vem só do lado que recomeçou por último (os sonhos continuam se somando)
+    const rn = nova.recomeco || 0, rv = velha.recomeco || 0, recente = rn !== rv ? (rn > rv ? nova : velha) : null;
+    if (recente) PROGRESSO.forEach(k => { r[k] = recente[k] === undefined ? estPadrao()[k] ?? null : recente[k]; });
+    ["hist", "vistas", "selos", "marcos", "album", "semanas", "liberados", "feitos"].forEach(k => { r[k] = recente ? (recente[k] || {}) : juntar(nova[k] || {}, velha[k] || {}); });
     const tem = new Set((nova.diario || []).flatMap(d => [chaveSonho(d), d.chave0].filter(Boolean)));
     r.diario = (nova.diario || []).concat((velha.diario || []).filter(d => !tem.has(chaveSonho(d)) && !(d.chave0 && tem.has(d.chave0)))).sort((x, y) => (x.iso || "").localeCompare(y.iso || "") || (x.h || 0) - (y.h || 0));
     const dj = new Set((nova.dejavus || []).map(d => d.iso + d.texto));
     r.dejavus = (nova.dejavus || []).concat((velha.dejavus || []).filter(d => !dj.has(d.iso + d.texto)));
-    r.estagio = Math.max(nova.estagio || 0, velha.estagio || 0);
-    if (r.estagio !== (nova.estagio || 0)) r.estagioDesde = velha.estagioDesde;
+    if (!recente) {
+      r.estagio = Math.max(nova.estagio || 0, velha.estagio || 0);
+      if (r.estagio !== (nova.estagio || 0)) r.estagioDesde = velha.estagioDesde;
+    }
     r.atualizado = Math.max(nova.atualizado || 0, velha.atualizado || 0);
     return r;
   }
@@ -1827,6 +1853,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${lig ? '<button class="btn fantasma largo" data-acao="desligar-avisos">Desligar os lembretes</button>' : '<button class="btn largo" data-acao="ativar-avisos">Ligar os lembretes</button><p class="nota-c" id="aviso-res" hidden></p>'}
     </div>`);
   }
+  const botaoRecomecar = () => '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
+  function abrirRecomecar() {
+    abrirSobre(`<div class="tela">${voltar}
+      <span class="rotulo">Recomeçar</span><h1>Voltar ao começo</h1>
+      <p class="suave">O caminho volta ao início, desde o nevoeiro: os estágios, as práticas, as conquistas, a chama e as palavras do mestre.</p>
+      <p class="suave">Os seus sonhos ficam todos guardados, com os déjà-vus e os seus lugares.</p>
+      <button class="btn largo" data-acao="recomecar-sim">Recomeçar</button>
+      <button class="btn fantasma largo" data-fechar>Agora não</button></div>`);
+  }
   function botaoAvisos() {
     if (!CFG) return "";
     return avisosLigados() ? '<p>Lembretes ligados: ao acordar, o teste de realidade durante o dia, antes de dormir e na hora do despertar.</p>'
@@ -1836,8 +1871,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function cartaoConta() {
     if (!CFG) return "";
     const u = nuvem.usuario;
-    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${botaoAvisos()}<button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button></div>`
-      : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button></div>`;
+    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${botaoAvisos()}<button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button>${botaoRecomecar()}</div>`
+      : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button>${botaoRecomecar()}</div>`;
   }
   function cartaoConvite() {
     return `<div class="conta-card"><span class="rotulo">Convide alguém</span><p>Mande o Osirion para quem também quer sonhar acordado. O link abre uma página que ensina a instalar no celular.</p><button class="btn fantasma largo" data-acao="convidar">Enviar o convite</button><p class="nota-c" id="convite-res" hidden></p></div>`;
@@ -2413,7 +2448,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<div class="tela">${topo()}
       ${noites7()}
       ${atalhoAnotar()}
-      ${cartaoMestre()}
       ${cartaoAgora()}
       ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
@@ -2490,34 +2524,44 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (sonho.includes(" " + raiz)) achou.push(w.toLowerCase());
     });
     const n = est.diario.filter(alvoAlcancado).length, quando = deIso(d.iso || hojeIso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
-    const partes = [`O alvo: ${d.alvo.nome}, na noite de ${quando}.`];
-    if (achou.length) partes.push(`Do que o lugar tem, o seu sonho trouxe: ${achou.slice(0, 6).join(", ")}.`);
-    else if (d.texto) partes.push("Nenhuma palavra da descrição do lugar apareceu no seu relato. O alvo às vezes chega por outro caminho: uma cor, um som, uma sensação. Releia o sonho e veja se algo do lugar estava lá, de outra forma.");
-    else partes.push("O sonho foi guardado sem texto. Se ainda lembrar, escreva o que viu: é assim que dá para comparar com o lugar.");
-    if (d.tipo >= 3) partes.push("E esse foi um sonho lúcido: a intenção chegou inteira.");
-    else if (d.tipo === 2) partes.push("Houve um pouco de lucidez nessa noite. Na próxima, ao chegar, olhe as mãos e lembre que é sonho.");
-    partes.push(n > 1 ? `Este é o seu alvo número ${n}.` : "É o seu primeiro alvo alcançado.");
+    const lista = achou.slice(0, 6), e = lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista[0];
+    const nome = d.alvo.nome.replace(/^(O|A|Os|As|Um|Uma) /, m => m.toLowerCase());
+    const partes = [`Na noite de ${quando}, o alvo era ${nome}.`];
+    if (lista.length) partes.push(`O sonho trouxe ${e}.`);
+    else if (d.texto) partes.push("As palavras do sonho não coincidem com as do lugar. Às vezes o alvo chega por outro caminho: uma cor, um som, uma sensação. Releia e veja o que pode ter vindo de lá.");
+    else partes.push("O sonho foi guardado sem texto. Se ainda lembrar, escreva o que viu, e a leitura fica completa.");
+    if (d.tipo >= 3) partes.push("E foi um sonho lúcido: você chegou sabendo que sonhava.");
+    else if (d.tipo === 2) partes.push("Houve um lampejo de lucidez nessa noite. Na próxima, ao chegar, olhe as mãos e lembre que é sonho.");
+    partes.push(n > 1 ? `É o ${n}º lugar que você alcança.` : "É o primeiro lugar que você alcança.");
     return partes.join("\n\n");
   }
   const textoFala = f => f.fala.replace("{tradicao}", MESTRE.TRADICAO[est.estilo || "arhat"] || MESTRE.TRADICAO.arhat || "").replace(/\n{3,}/g, "\n\n");
   const emLinhas = t => t.split("\n\n").map(p => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("");
-  function cartaoMestre() {
-    const f = falaDeHoje(); if (!f) return "";
-    return `<section class="mestre">
-      <div class="guia-balao mestre-balao"><div class="mestre-cab"><img class="mestre-olho" src="${IMG.marca}" alt=""><span class="rotulo">O mestre · ${esc(f.titulo)}</span></div>${emLinhas(textoFala(f))}
-      <button class="btn" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button></div></section>`;
+  // A fala do mestre chega como uma janela à frente do app: a pessoa lê, recebe o presente e, no OK, volta para o app.
+  function janelaMestre(miolo) {
+    abrirSobre(`<div class="mestre-janela"><div class="mj-cartao">${miolo}</div></div>`);
+    const d = document.getElementById("sobre"); if (d) d.classList.add("sobre-janela");
+  }
+  let mestreMostrado = null;
+  function mostrarMestre() {
+    if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna")) return;
+    const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
+    mestreMostrado = f.k;
+    janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">O mestre</span><h1>${esc(f.titulo)}</h1>
+      <div class="mj-fala">${emLinhas(textoFala(f))}</div>
+      <button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`);
   }
   function abrirPresente(k) {
     const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
-    abrirSobre(`<div class="tela presente-tela">${voltar}
-      <img class="presente-olho" src="${IMG.marca}" alt="">
+    janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">Um presente do mestre</span><h1>${esc(f.presente.nome)}</h1>
-      <div class="presente-txt">${emLinhas(texto)}</div>
+      <div class="mj-fala">${emLinhas(texto)}</div>
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
-      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
-      <button class="btn fantasma largo" data-fechar>Guardar</button></div>`);
+      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
+      <button class="btn largo" data-fechar>OK</button>`);
   }
   function palavrasDoMestre() {
     const m = est.mestre || {}, recebidas = falasRecebidas();
@@ -3283,7 +3327,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     requestAnimationFrame(quadro);
   }
   // O oráculo dos alvos: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
-  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], luacheia: ["chandra"], seus: ["chandra", 200] };
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   const ORBITAS = [.36, .5, .64, .78, .92];
   function abrirSorteio() {
@@ -3967,7 +4011,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     for (let k = 1; k < NIVEIS.length; k++) { if (x >= NIVEIS[k].xp && requisitoOk(k)) i = k; else break; }
     const prox = NIVEIS[i + 1], req = prox ? REQUISITOS[i + 1] : null;
     const pede = req && !requisitoOk(i + 1) ? { txt: req.txt, v: req.conta(), meta: req.meta } : null;
-    return { i, x, n: NIVEIS[i], prox, pede, falta: prox ? Math.max(0, prox.xp - x) : 0, pct: prox ? Math.min(1, (x - NIVEIS[i].xp) / (prox.xp - NIVEIS[i].xp)) : 1 };
+    return { i, x, n: NIVEIS[i], prox, pede, falta: prox ? Math.max(0, prox.xp - x) : 0, pct: prox ? Math.min(1, (x - NIVEIS[i].xp) / (prox.xp - NIVEIS[i].xp), pede ? pede.v / pede.meta : 1) : 1 };
   }
 
   // ---------- Lua cheia ----------
@@ -4096,6 +4140,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (novos.length) setTimeout(lib, 4700); else lib();
     }
     marcaIcone();
+    setTimeout(mostrarMestre, 900);
   }
   function avisoSelo(novos, titulo) {
     const s = novos[0], t = document.createElement("div"); t.className = "toast-selo"; t.setAttribute("role", "status");
@@ -4128,18 +4173,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<section class="nivel-card"><img src="${ILUS(nv.n.ilus)}" alt="">
       <div><span class="rotulo">Nível ${nv.i + 1} de ${NIVEIS.length}</span><h2>${esc(nv.n.nome)}</h2>
         <div class="xp"><i style="width:${Math.round(nv.pct * 100)}%"></i></div>
-        <span class="suave">${nv.x} de luz${nv.prox && nv.falta ? ` · faltam ${nv.falta} para ${esc(nv.prox.nome)}` : ""}</span>
-        ${nv.pede ? `<span class="nivel-pede">Para ser ${esc(nv.prox.nome)}: ${esc(nv.pede.txt)}. ${nv.pede.v ? `Você tem ${nv.pede.v} de ${nv.pede.meta}.` : "Ainda não começou."}</span>` : ""}</div>
-      <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div>
-      <p class="suave miuda">A luz vem de cada passo: teste de realidade +2, prática +10, cápsula +5, noite anotada +15 (lucidez +20 a +30), selo +20. E cada nível pede o que ele é: Desperto pede lucidez; Viajante, viagem.</p></section>`;
+</div>
+      <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div></section>`;
   }
   function cartaoChama() {
     const c = chama(), dias = ["S", "T", "Q", "Q", "S", "S", "D"], hoje = (new Date().getDay() + 6) % 7;
     return `<section class="chama-card">${svgChama(c.forca)}
       <div><span class="rotulo">A chama da disciplina</span><h2>${c.nome}</h2>
         <span class="suave">${c.seq} ${c.seq === 1 ? "dia seguido" : "dias seguidos"} · ${c.n} de 7 nesta semana</span>
-        <div class="semana-ch">${c.semana.map((v, i) => `<i class="${v ? "on" : ""}" title="${dias[(hoje + i + 1) % 7]}"></i>`).join("")}</div>
-        <p class="suave miuda">Ela enfraquece quando você some, mas nunca se apaga. Um teste, uma anotação ou uma prática já reacende.</p></div></section>`;
+        <div class="semana-ch">${c.semana.map((v, i) => `<i class="${v ? "on" : ""}" title="${dias[(hoje + i + 1) % 7]}"></i>`).join("")}</div></div></section>`;
   }
   function cartaoMissoes() {
     const s = semanaAtual();
@@ -5132,6 +5174,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
       est.pessoais.push({ nome, cena: document.getElementById("p-cena").value.trim() }); salvar(); render();
     }
+    else if (acao === "recomecar") abrirRecomecar();
+    else if (acao === "recomecar-sim") recomecar();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }

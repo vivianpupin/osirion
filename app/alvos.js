@@ -1,5 +1,5 @@
 // O sorteio do alvo da noite: como o oráculo dos planetas da Caravana, cada leitura é uma combinação.
-// O altar mostra nove reinos (sem nomes). O sorteio para num reino e dentro dele tira um alvo,
+// O altar mostra os reinos (sem nomes). O sorteio para num reino e dentro dele tira um alvo,
 // um caminho de chegada, um detalhe para os sentidos, duas tarefas lúcidas e uma pergunta para o diário.
 // Os alvos do livro Arhat estão entre eles (Everest, Egito antigo, Lua, Sadhus, Sirius, fundo do mar, cura).
 window.REINOS = [
@@ -10,7 +10,11 @@ window.REINOS = [
     ["A Biblioteca de Alexandria", "Rolos de papiro até o teto, sábios conversando baixo e a luz do mar entrando pelas janelas."],
     ["Machu Picchu ao amanhecer", "Terraços verdes na neblina, lhamas no silêncio e o sol nascendo entre as montanhas."],
     ["Um templo de Delfos", "Colunas brancas na encosta, o som de uma fonte e uma sacerdotisa que espera a sua pergunta."],
-    ["A Índia dos rishis", "Uma floresta antiga à beira do Ganges, fogueiras de oferenda e cantos em sânscrito."]
+    ["A Índia dos rishis", "Uma floresta antiga à beira do Ganges, fogueiras de oferenda e cantos em sânscrito."],
+    ["Viver no tempo dos faraós", "Tebas em festa, barcas no Nilo levando estátuas dos deuses e o templo de Karnak pintado de cores vivas."],
+    ["Göbekli Tepe", "Pilares de pedra em círculo, gravados com raposas, javalis e aves, erguidos há mais de 11 mil anos."],
+    ["Stonehenge no solstício", "O círculo de pedras na planície e o sol nascendo exatamente no eixo que os antigos marcaram."],
+    ["Rapa Nui", "Os moais de pedra de costas para o mar, olhando a ilha, e o vento do Pacífico em toda parte."]
   ] },
   { id: "montanhas", ilus: "montanha-fita", nome: "As montanhas", alvos: [
     ["O alto do Everest", "Ar fino e gelado, um mar de nuvens abaixo e bandeiras de oração cantando no vento."],
@@ -28,7 +32,12 @@ window.REINOS = [
     ["O corpo de Nut", "O céu estrelado curvado sobre a Terra como uma deusa, e você caminha pela pele dela."],
     ["Saturno e seus anéis", "Faixas de gelo e poeira brilhando à sua volta, e um silêncio enorme."],
     ["A Via Láctea vista de fora", "Um redemoinho de bilhões de estrelas, e você flutua acima dele."],
-    ["O Rio dos Espíritos", "A faixa branca da Via Láctea corre como um rio de luz, e você mergulha nela e deixa a correnteza te levar."]
+    ["O Rio dos Espíritos", "A faixa branca da Via Láctea corre como um rio de luz, e você mergulha nela e deixa a correnteza te levar."],
+    ["Me lançar espaço afora", "A Terra fica pequena atrás de você, depois some, e só resta o escuro cheio de estrelas."],
+    ["Sair da galáxia", "Você atravessa a borda da Via Láctea e, lá fora, vê outras galáxias flutuando no vazio."],
+    ["A Nebulosa de Órion", "Nuvens de gás coloridas onde estrelas novas estão nascendo, logo abaixo do cinturão."],
+    ["O nascimento do universo", "O instante em que tudo começou, há cerca de 13,8 bilhões de anos: luz, calor e espaço se abrindo."],
+    ["A aurora boreal", "Cortinas de luz verde e lilás dançando no céu do Ártico, em silêncio, sobre a neve."]
   ] },
   { id: "aguas", ilus: "ondas", nome: "As águas", alvos: [
     ["O fundo do mar", "Você respira debaixo d'água, a luz vai ficando azul e uma baleia canta ao seu lado."],
@@ -36,7 +45,10 @@ window.REINOS = [
     ["Uma cachoeira na mata", "O barulho da queda, o vapor fresco no rosto e pedras cobertas de musgo."],
     ["Um lago de cristal", "Água tão clara que você vê o fundo, e o céu inteiro refletido nela."],
     ["O encontro das águas na Amazônia", "Um rio escuro e um rio barrento correndo lado a lado sem se misturar."],
-    ["Uma lagoa de bioluminescência", "Cada movimento seu acende pontos de luz azul na água escura."]
+    ["Uma lagoa de bioluminescência", "Cada movimento seu acende pontos de luz azul na água escura."],
+    ["Navegar no meio do oceano", "Nenhuma terra à vista, o barco subindo e descendo nas ondas e o céu inteiro à sua volta."],
+    ["Mergulhar fundo no mar", "A luz some aos poucos, a água fica fria e calma, e você desce sem medo até o fundo."],
+    ["A Fossa das Marianas", "O lugar mais fundo do oceano, a quase 11 quilômetros, onde vivem seres que fazem a própria luz."]
   ] },
   { id: "cura", ilus: "maos-chama", nome: "Os templos de cura", alvos: [
     ["O templo de Asclépio em Epidauro", "Uma sala de pedra branca à noite, tochas, o som de água e uma presença que vem curar."],
@@ -89,7 +101,9 @@ window.REINOS_NOVOS = [
     ["Os elementais da água", "Na correnteza de um rio claro, seres de água riem entre as pedras e te chamam para entrar."],
     ["Os elementais do fogo", "Uma fogueira alta onde seres de luz dançam e mostram o calor que transforma."],
     ["Os elementais do ar e do vento", "No alto de um penhasco, seres leves como pensamento passam com o vento e te levantam."],
-    ["Os seres das águas profundas", "No escuro do oceano, luzes vivas e presenças muito antigas que guardam o fundo do mar."]
+    ["Os seres das águas profundas", "No escuro do oceano, luzes vivas e presenças muito antigas que guardam o fundo do mar."],
+    ["O reino das plantas", "Você fica do tamanho de uma semente e vê a seiva subindo, as raízes conversando e as folhas bebendo a luz."],
+    ["Os guardiões da floresta", "Na mata fechada, presenças antigas que cuidam das árvores e dos bichos se mostram para você."]
   ] },
   { id: "epicos", ilus: "voo-asas", nome: "Os seres épicos", alvos: [
     ["Nadar com as baleias", "O canto grave atravessa o seu corpo enquanto você nada ao lado de uma baleia enorme."],
@@ -98,6 +112,24 @@ window.REINOS_NOVOS = [
     ["A serpente emplumada", "Uma serpente coberta de penas verdes, que leva você entre o céu e a terra."],
     ["O cavalo alado", "Um cavalo branco com asas, à sua espera para atravessar o céu."],
     ["Airāvata, o elefante branco", "O elefante das nuvens, montaria de Indra, que leva você acima da chuva."]
+  ] },
+  { id: "eras", ilus: "espiral-figura", nome: "As eras", alvos: [
+    ["Um portal para outro tempo", "Uma passagem de luz se abre no ar. Do outro lado, uma época que você escolhe só com a intenção."],
+    ["A era dos dinossauros", "Uma floresta de samambaias gigantes, há mais de 66 milhões de anos, e o chão tremendo com os passos."],
+    ["Machu Picchu antes da colonização", "A cidade inca viva: terraços plantados, gente nas praças e o sacerdote saudando o sol."],
+    ["A Amazônia antes da colonização", "Aldeias grandes à beira dos rios, roças na terra preta e a floresta inteira cantando."],
+    ["A Índia dos santos", "Ao pé do monte Arunachala, onde Ramana Maharshi viveu, peregrinos em silêncio e o cheiro de cânfora."],
+    ["O dia em que a Terra nasceu", "Um planeta jovem e quente, mares se formando e a Lua muito perto, enorme no céu."]
+  ] },
+  { id: "ocultos", ilus: "estrela-terra", nome: "Os mundos ocultos", alvos: [
+    ["O centro da Terra", "Você desce por dentro da rocha, cada vez mais quente, até um lugar de luz no coração do planeta."],
+    ["As civilizações intraterrenas", "Muitas tradições falam de povos que vivem dentro da Terra, como Agartha. Você entra pelas cavernas e vai encontrá-los."],
+    ["Atlântida", "A ilha que Platão descreveu: anéis de terra e de água, templos de metal brilhante e um mar azul em volta."],
+    ["Shambhala", "O reino escondido das tradições tibetanas, cercado de montanhas nevadas, onde se guarda o ensinamento do Kalachakra."],
+    ["Eldorado", "A lagoa de Guatavita, na Colômbia, onde o novo chefe muísca, coberto de pó de ouro, entrava na água ao amanhecer."],
+    ["A Antártida", "Uma imensidão branca, o gelo estalando, o sol que não se põe e montanhas escondidas sob quilômetros de gelo."],
+    ["As bases ocultas", "Os relatos falam de bases não humanas sob o gelo da Antártida e na face oculta da Lua. Vá ver com os seus olhos."],
+    ["Uma vimana", "Nos textos antigos da Índia, a vimana é um carro voador dos deuses: no Ramayana, a vimana Pushpaka leva Rama pelos céus. Suba nela."]
   ] }
 ];
 // Como chegar: o caminho de entrada no sonho.
