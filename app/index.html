@@ -167,7 +167,7 @@ body.escrevendo .nav { display: none; }
 .nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--areia-2); padding: 4px 0; border-radius: 10px; }
 .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav button[aria-current="page"] { color: var(--areia); }
-.nav button[aria-current="page"] svg { stroke: var(--nevoeiro); filter: drop-shadow(0 0 6px var(--nevoeiro)); }
+.nav button[aria-current="page"] svg { stroke: var(--nevoeiro); background: radial-gradient(closest-side, color-mix(in srgb, var(--nevoeiro) 30%, transparent), transparent); border-radius: 50%; }
 
 /* Sobreposições (práticas) */
 .sobre { position: absolute; inset: 0; z-index: 5; background: var(--ceu); display: flex; flex-direction: column; overflow-y: auto; }
@@ -1042,6 +1042,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .trad-ensinos li.lido i { border-color: var(--nevoeiro); color: var(--nevoeiro); }
 .trad-ensinos li > * > span { display: flex; flex-direction: column; gap: 2px; }
 .trad-ensinos b { font-weight: 500; color: var(--areia); }
+.ensaio-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
+.ensaio-box h2, .ensaio-box p { margin: 0; }
+.ensaio-pill { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 5px 12px; border-radius: 99px; border: 1px solid #f5c75b88; background: #1a1408ee; color: #f5c75b; font: inherit; font-size: 11.5px; white-space: nowrap; }
 .origem-trad { margin: 0; font-size: 14px; line-height: 1.6; color: var(--areia-2); }
 .origem-trad .rotulo { display: block; margin-bottom: 4px; }
 .lua-item.futura .lua-ic { display: grid; place-items: center; }
@@ -1664,6 +1667,18 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const alvoTexto = l => { const a = alvoDe(l); return a ? `${a.nome}. ${a.chegada} Esta noite eu vou até lá e sei que estou sonhando.` : ""; };
 
   // Estado guardado só neste aparelho.
+  // Ver como iniciante: a jornada da Vivian fica guardada à parte ("arhat-meu"), o app começa do zero e nada vai para a nuvem
+  // até ela voltar aos seus dados.
+  const ENSAIO = (() => { try { return localStorage.getItem("arhat-ensaio") === "1"; } catch (e) { return false; } })();
+  function comecarEnsaio() {
+    try { localStorage.setItem("arhat-meu", JSON.stringify(est)); localStorage.setItem("arhat-ensaio", "1"); localStorage.removeItem("arhat"); } catch (e) { return; }
+    location.reload();
+  }
+  function sairEnsaio() {
+    if (!confirm("Voltar aos seus dados? O teste como iniciante é apagado.")) return;
+    try { const meu = localStorage.getItem("arhat-meu"); if (meu) localStorage.setItem("arhat", meu); localStorage.removeItem("arhat-meu"); localStorage.removeItem("arhat-ensaio"); } catch (e) {}
+    location.reload();
+  }
   const guardado = (() => { try { return JSON.parse(localStorage.getItem("arhat") || "{}"); } catch (e) { return {}; } })();
   const estPadrao = () => ({ entrou: null, travessia: null, nevoeiro: null, ato: 0, feitos: {}, estagio: 0, estagioDesde: null, marcos: {}, testes: 2, diario: [], alvo: null, inicio: null, vistas: {}, adianta: 0, hist: {}, selos: {}, album: {}, pessoais: [], semanas: {}, dejavus: [], nivelVisto: 0, liberados: {} });
   const est = Object.assign(estPadrao(), guardado);
@@ -1705,7 +1720,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   const docDe = u => firebase.firestore().collection("jornadas").doc(u.uid);
   function enviarNuvem() {
-    if (!nuvem.usuario) return;
+    if (!nuvem.usuario || ENSAIO) return;
     // antes de conferir a nuvem, não sobe nada: uma cópia antiga deste aparelho não pode apagar o que outro guardou
     if (!nuvem.sincronizado) { nuvem.pendente = true; return; }
     clearTimeout(envio);
@@ -1759,7 +1774,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // Confere a nuvem: junta a jornada de lá com a deste aparelho e, se mudou algo, guarda dos dois lados.
   // "trazer" (ao entrar numa conta que já existe): a da nuvem vale para as escolhas, e o que este aparelho tinha se soma.
   function sincronizar(trazer) {
-    const u = nuvem.usuario; if (!u) return Promise.resolve(false);
+    const u = nuvem.usuario; if (!u || ENSAIO) return Promise.resolve(false);
     return docDe(u).get().then(snap => {
       const r = snap.exists ? snap.data() : null;
       nuvem.sincronizado = true;
@@ -1889,6 +1904,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <p class="suave">O caminho volta ao início, desde o nevoeiro: os estágios, as práticas, as conquistas, a chama e as palavras do mestre.</p>
       <p class="suave">Os seus sonhos ficam todos guardados, com os déjà-vus e os seus lugares.</p>
       <button class="btn largo" data-acao="recomecar-sim">Recomeçar</button>
+      <section class="ensaio-box"><span class="rotulo">Ou só para ver</span><h2>Ver o app como iniciante</h2>
+      <p class="suave">O app abre como para uma pessoa nova, desde a primeira tela, sem nenhum sonho anotado. Os seus dados ficam guardados à parte e nada muda na sua conta. Para voltar, toque em “voltar aos meus dados”, no alto da tela.</p>
+      <button class="btn fantasma largo" data-acao="ensaio">Ver como iniciante</button></section>
       <button class="btn fantasma largo" data-fechar>Agora não</button></div>`);
   }
   function botaoAvisos() {
@@ -1915,6 +1933,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let aba = "hoje";
   const telas = document.getElementById("telas");
   const app = document.getElementById("app");
+  if (ENSAIO) { const pl = document.createElement("button"); pl.className = "ensaio-pill"; pl.textContent = "Modo iniciante · voltar aos meus dados"; pl.onclick = e => { e.stopPropagation(); sairEnsaio(); }; app.appendChild(pl); }
 
   // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
   // [fundo, superfícies, bordas, a luz no alto do céu, o giro de cor do olho]
@@ -5306,6 +5325,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
+    else if (acao === "ensaio") comecarEnsaio();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
