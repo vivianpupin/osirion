@@ -1132,6 +1132,16 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
 .d1-data b { font-size: 24px; font-weight: 500; color: var(--areia); }
+.deja-tela .gravar .moeda-antiga { --tam: 106px; }
+.tela.deja-tela { padding-bottom: 110px; }
+.ic-deja-moeda { width: 64px; height: 64px; fill: none; stroke: #5a3a12; stroke-width: 1.9; stroke-linecap: round; }
+.ic-deja-moeda circle { fill: #5a3a12; stroke: none; }
+.deja-sub { text-align: center; margin: -6px 0 0; font-style: italic; }
+.deja-marcas .alvo[aria-pressed="true"], .deja-sonho[aria-pressed="true"] { border-color: #f0c987; color: #f6dca8; background: color-mix(in srgb, #f0c987 14%, transparent); }
+.deja-sonhos { display: flex; flex-direction: column; gap: 8px; }
+.deja-sonho { display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 1px solid var(--ceu-3); border-radius: 14px; padding: 10px 14px; color: var(--areia); font: inherit; cursor: pointer; }
+.deja-sonho span { display: flex; flex-direction: column; } .deja-sonho b { font-weight: 500; font-size: 15px; } .deja-sonho small { color: var(--areia-2); font-size: 12px; }
+.deja-sonho .ic-noite.mini { width: 16px; height: 16px; flex: none; }
 .lista-topo { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 /* o déjà vu tem o seu canto: um círculo dourado no alto, à direita de Meus sonhos */
 .bt-deja { flex: none; width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
@@ -2635,7 +2645,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   });
 
   // os déjà vus entram na lista do diário junto com os sonhos, na data em que aconteceram
-  const comDejavus = l => l.concat((est.dejavus || []).map((x, j) => ({ iso: x.iso, texto: x.texto, _dj: j })))
+  const comDejavus = l => l.concat((est.dejavus || []).map((x, j) => ({ iso: x.iso, texto: x.texto, titulo: x.titulo, marcas: x.marcas, sonho: x.sonho, _dj: j })))
     .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
   function todasEntradas() {
     return est.diario.map((d, i) => Object.assign({ iso: hojeIso }, d, { _i: i })).concat(DEMO ? EXEMPLOS : [])
@@ -2780,7 +2790,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       // sem título e sem texto: o próprio tipo da noite vira o título (ex.: "Noite negra"), sem repetir embaixo
       const dj = d._dj !== undefined, semNada = !dj && !t && !d.titulo, tipoNome = TIPOS[Math.min(4, d.tipo || 0)].nome;
       const titulo = d.titulo ? realcar(cap(d.titulo), termo) : semNada ? esc(tipoNome.split(",")[0]) : "";
-      const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`] : [`<span class="d1-tipo">${esc(tipoNome)}</span>`];
+      const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [`<span class="d1-tipo">${esc(tipoNome)}</span>`];
       if (d.grau != null) meta.push(`lucidez ${Math.round(d.grau)}%`);
       if (d.sono && d.sono.acordei) meta.push(`acordou ${esc(d.sono.acordei)}`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
@@ -2845,6 +2855,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (modoDiario === "buscar") return `<div class="tela">${topo()}${seg}${telaBuscar()}</div>`;
     if (modoDiario === "repetidos") return `<div class="tela">${topo()}${seg}${telaRepetidos()}</div>`;
     if (modoDiario === "calendario") return `<div class="tela">${topo()}${seg}${telaCalendario()}</div>`;
+    if (modoDiario === "deja") return telaDeja(seg);
     const a = alvoDaNoite(), hora = agoraHM();
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
     const ensina = primeiraSemana();
@@ -2870,6 +2881,24 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
 
 
+
+  // ---------- O déjà vu: a mesma página de anotar, com a moeda das duas ondas ----------
+  const DJ_MARCAS = [["sonhei", "Já sonhei com isso"], ["frase", "Uma frase que eu já ouvi"], ["lugar", "Um lugar que eu já conhecia"], ["previ", "Sabia o que vinha depois"], ["arrepio", "Um arrepio no corpo"], ["sensacao", "Só a sensação"]];
+  let djSel = new Set(), djSonho = null;
+  function telaDeja(seg) {
+    const recentes = est.diario.map((d, i) => ({ d, i })).filter(x => x.d.titulo || x.d.texto).sort((a, b) => isoNoite(b.d).localeCompare(isoNoite(a.d))).slice(0, 4);
+    return `<div class="tela diario anotar deja-tela">${seg}
+      <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar-deja"><span class="moeda-antiga"><span class="relevo">${icDeja("moeda")}</span></span><span class="gravar-t">Toque e conte</span></button></div>
+      <p class="suave deja-sub" id="gravar-tx">Agora, enquanto ainda está vivo.</p>
+      <input id="titulo-deja" class="an-tit" type="text" maxlength="80" placeholder="Onde eu estava" aria-label="Onde eu estava" autocomplete="off">
+      <textarea id="deja-tx" class="an-txt" aria-label="O déjà vu" placeholder="o que vi, ouvi ou senti…"></textarea>
+      <span class="rotulo">Como foi</span>
+      <div class="alvos deja-marcas">${DJ_MARCAS.map(([k, n]) => `<button class="alvo" data-dj-marca="${k}" aria-pressed="${djSel.has(k)}">${n}</button>`).join("")}</div>
+      ${recentes.length ? `<span class="rotulo">Lembra um destes sonhos?</span>
+      <div class="deja-sonhos">${recentes.map(({ d, i }) => `<button class="deja-sonho" data-dj-sonho="${i}" aria-pressed="${djSonho === i}">${iconeNoite(d.tipo, "mini")}<span><b>${esc(cap(d.titulo || (d.texto || "").slice(0, 40).replace(/\s+\S*$/, "") + "…"))}</b><small>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }))}</small></span></button>`).join("")}</div>` : ""}
+      <button class="btn largo" data-acao="salvar-dejavu">Guardar o déjà vu</button>
+    </div>`;
+  }
 
   let modoJornada = "caminho";
   function telaJornada() {
@@ -4027,7 +4056,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
   // ---------- Pontes entre os mundos: sonhos que aconteceram e déjà vus ----------
   // o déjà vu: dois arcos que se repetem, um dentro do outro
-  function icDeja() { return '<svg class="ic-deja" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.3"/></svg>'; }
+  function icDeja(v) { if (v === "moeda") return '<svg class="ic-deja-moeda" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13a8.5 8.5 0 0 1 17 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.5"/></svg>'; return '<svg class="ic-deja" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.3"/></svg>'; }
   function pontes() {
     const sonhos = est.diario.map((d, i) => ({ d, i })).filter(x => x.d.ponte);
     const lista = sonhos.map(({ d, i }) => `<div class="cartao ponte"><div class="data"><span>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">${d.ponte.aconteceu ? "aconteceu" : "aguardando"}</span></div>
@@ -4038,12 +4067,6 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <p class="suave">Sonhos que pareciam avisar algo e déjà vus: momentos em que uma realidade toca a outra. Guarde a data; com o tempo você vê o desenho.</p>
       ${lista}${deja}
       <button class="btn fantasma largo" data-acao="dejavu">Tive um déjà vu agora</button></section>`;
-  }
-  function abrirDejavu() {
-    abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Pontes entre os mundos</span><h1>Déjà vu</h1>
-      <p class="suave">Anote agora, enquanto está vivo: onde você estava, o que viu ou ouviu, e se lembra de ter sonhado com isso.</p>
-      <textarea id="deja-tx" placeholder="Estava na fila do mercado e a conversa ao lado eu já tinha ouvido…"></textarea>
-      <button class="btn largo" data-acao="salvar-dejavu">Guardar</button></div>`);
   }
   function abrirAconteceu(i) {
     const d = est.diario[i];
@@ -4723,6 +4746,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     }
     if (b.dataset.tecnica) { est.tecnica = { i: +b.dataset.tecnica, desde: hojeIso }; est.tecnicaEscolhida = true; salvar(); fecharSobre(); render(); abrirTecnica(); return; }
     if (b.dataset.jornada) { modoJornada = b.dataset.jornada; render(); return; }
+    if (b.dataset.djMarca) { const k = b.dataset.djMarca; djSel.has(k) ? djSel.delete(k) : djSel.add(k); b.setAttribute("aria-pressed", djSel.has(k)); return; }
+    if (b.dataset.djSonho !== undefined) { const i = +b.dataset.djSonho; djSonho = djSonho === i ? null : i; document.querySelectorAll("[data-dj-sonho]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.djSonho === djSonho)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
     if (b.dataset.vez) { const [k, v] = b.dataset.vez.split(":"); marcarVez(k, v, vezFeita(k, v)); render(); return; }
@@ -4776,9 +4801,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       celebrar("Novo ato", ESTAGIOS[k + 1].nome, `Objetivo: ${ESTAGIOS[k + 1].objetivo}. ${ATOS[ESTAGIOS[k + 1].ato].frase}`, ATOS[ESTAGIOS[k + 1].ato].ilus);
     }
     else if (acao === "anotar-agora") { aba = "diario"; modoDiario = "gravar"; manha = true; render(); }
-    else if (acao === "dejavu") abrirDejavu();
+    else if (acao === "dejavu") { djSel = new Set(); djSonho = null; if (document.getElementById("sobre")) fecharSobre(); aba = "diario"; modoDiario = "deja"; render(); }
+    else if (acao === "gravar-deja") gravarVoz(b, document.getElementById("deja-tx"), document.getElementById("gravar-tx"), "Toque e conte");
     else if (acao === "apagar-dejavu") { if (confirm("Apagar este déjà vu?")) { est.dejavus.splice(+b.dataset.j, 1); salvar(); render(); } }
-    else if (acao === "salvar-dejavu") { const t = document.getElementById("deja-tx").value.trim(); if (t) { est.dejavus.push({ iso: hojeIso, texto: t }); salvar(); } fecharSobre(); render(); }
+    else if (acao === "salvar-dejavu") { const t = document.getElementById("deja-tx").value.trim(), ti = (document.getElementById("titulo-deja") || {}).value?.trim() || "";
+      if (t || ti || djSel.size) { const x = { iso: hojeIso, texto: t }; if (ti) x.titulo = ti; if (djSel.size) x.marcas = [...djSel]; if (djSonho !== null) x.sonho = chaveSonho(est.diario[djSonho]); est.dejavus.push(x); salvar(); }
+      if (document.getElementById("sobre")) fecharSobre(); modoDiario = "lista"; render(); }
     else if (acao === "salvar-aconteceu") { const d = est.diario[+b.dataset.i]; d.ponte = { aconteceu: hojeIso, como: document.getElementById("acont-tx").value.trim() }; salvar(); fecharSobre(); render(); }
     else if (acao === "add-pessoal") {
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
