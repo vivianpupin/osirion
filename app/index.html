@@ -397,12 +397,12 @@ button img, button svg, .gravar * { -webkit-user-drag: none; pointer-events: non
 .gravar .moeda-antiga .relevo { filter: drop-shadow(0 1px 0 rgba(255,236,190,.6)) drop-shadow(0 -0.6px 0 rgba(50,28,5,.8)); }
 .gravar .moeda-antiga i.olho-g { width: 66px; background: linear-gradient(160deg, #4a3010, #5e3e14 55%, #6e4a1a); -webkit-mask-image: url("img/livro/olho.webp"); mask-image: url("img/livro/olho.webp"); }
 .gravar .gravar-t { min-height: 1.4em; white-space: nowrap; }
-/* gravando: a moeda fica cor de cobre avermelhado e pulsa; ao parar, volta ao dourado */
+/* gravando: a moeda fica prateada, como a lua, e o brilho pulsa; ao parar, volta ao dourado */
 .gravar .moeda-antiga { transition: box-shadow .4s ease, filter .35s ease; }
-.gravar.ativo .moeda-antiga { filter: hue-rotate(-32deg) saturate(1.9) brightness(1.02); animation: gravando 1.6s ease-in-out infinite; }
-.gravar.ativo .gravar-t { color: #ff8a6a; }
-@keyframes gravando { 0%, 100% { box-shadow: 0 0 16px 2px rgba(240,150,110,.45), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c; }
-  50% { box-shadow: 0 0 30px 8px rgba(255,140,100,.7), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c, inset 0 0 22px 4px rgba(255,200,160,.45); } }
+.gravar.ativo .moeda-antiga { box-shadow: none; animation: gravando 1.6s ease-in-out infinite; }
+.gravar.ativo .gravar-t { color: #dfe6ff; }
+@keyframes gravando { 0%, 100% { filter: grayscale(1) brightness(1.35) contrast(1.05) drop-shadow(0 0 8px rgba(220,230,255,.45)); }
+  50% { filter: grayscale(1) brightness(1.4) contrast(1.05) drop-shadow(0 0 18px rgba(220,230,255,.75)) drop-shadow(0 0 6px rgba(220,230,255,.6)); } }
 .perguntas .perg-espaco { margin-top: 14px; }
 p.respiro { margin-top: 0; }
 .perguntas { display: flex; flex-direction: column; gap: 4px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--areia-2); }
