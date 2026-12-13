@@ -1132,9 +1132,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
 .d1-data b { font-size: 24px; font-weight: 500; color: var(--areia); }
-.d1-botoes { display: flex; gap: 10px; align-items: stretch; }
-.d1-botoes .btn.largo { flex: 1; }
-.d1-botoes .btn.fantasma { display: flex; align-items: center; gap: 6px; padding: 0 16px; white-space: nowrap; }
+.lista-topo { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+/* o déjà vu tem o seu canto: um círculo dourado no alto, à direita de Meus sonhos */
+.bt-deja { flex: none; width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, #f0c987 22%, var(--ceu-2)), var(--ceu-2)); border: 1px solid color-mix(in srgb, #f0c987 55%, transparent); color: #f0c987;
+  box-shadow: 0 0 18px color-mix(in srgb, #f0c987 22%, transparent); }
+.bt-deja .ic-deja { width: 22px; height: 22px; }
+.bt-deja small { font-size: 10px; letter-spacing: .03em; line-height: 1; }
 .ic-deja { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
 .d1-meta .ic-deja { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; color: #f0c987; }
 .d1-meta .d1-tipo.deja { color: #f0c987; }
@@ -2808,7 +2812,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function telaLista() {
     const todas = todasEntradas(), achadas = comDejavus(todas);
-    return `<div class="lista-cab"><h1>Meus sonhos</h1><span class="lista-botoes"><button class="btn-cal" data-aba="ceu"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>Céu</button><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
+    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-aba="ceu"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>Céu</button><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       <div class="cal-lista">${gradeMes(true)}</div>
@@ -2816,7 +2820,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
       <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
         : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar. Até um fragmento conta.</p></div>'}</div>
-      <div class="d1-botoes"><button class="btn largo" data-modo="gravar">Anotar um sonho</button><button class="btn fantasma" data-acao="dejavu">${icDeja()}Déjà vu</button></div>`;
+      <button class="btn largo" data-modo="gravar">Anotar um sonho</button>`;
   }
   // Buscar: só a busca nos sonhos
   function telaBuscar() {
