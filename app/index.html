@@ -3447,13 +3447,20 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const voltar = '<button class="fechar" data-fechar>← voltar</button>';
 
   // O ensinamento do nevoeiro, do livro (prática "Corpo relaxado, mente desperta"): das imagens do adormecer até o nevoeiro.
+  function praticaNevoeiro() {
+    for (const a of window.ARHAT.ATOS) for (const m of a.momentos || []) for (const pr of m.praticas || []) if (pr.det === "Encontre o seu nevoeiro") return pr;
+    return null;
+  }
   function ensinoNevoeiro() {
-    for (const a of window.ARHAT.ATOS) for (const m of a.momentos || []) for (const pr of m.praticas || []) {
-      if (pr.det !== "Encontre o seu nevoeiro") continue;
-      const ps = pr.texto.filter(b => b.p).map(b => b.p), i = ps.findIndex(t => t.startsWith("À medida"));
-      return i < 0 ? [] : ps.slice(i);
-    }
-    return [];
+    const pr = praticaNevoeiro(); if (!pr) return [];
+    const ps = pr.texto.filter(b => b.p).map(b => b.p), i = ps.findIndex(t => t.startsWith("À medida"));
+    return i < 0 ? [] : ps.slice(i);
+  }
+  // No modo noite, enquanto a pessoa ainda não encontrou o nevoeiro, a prática inteira do livro aparece para ela fazer ao deitar.
+  function nevoeiroNaNoite() {
+    const pr = !est.nevoeiro && praticaNevoeiro(); if (!pr) return "";
+    return `<section class="nev-noite"><span class="rotulo">Encontre o seu nevoeiro · ${esc(pr.nome)}</span>
+      ${pr.texto.map(b => b.p ? `<p>${esc(b.p)}</p>` : b.afirm ? `<p class="comando">“${esc(b.afirm)}”</p>` : b.pergunta ? `<p><b>${esc(b.pergunta)}</b></p>` : "").join("")}</section>`;
   }
   function abrirNevoeiro() {
     const sel = est.nevoeiro || CORES[0].v;
@@ -4712,6 +4719,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div class="relogio" id="relogio">${agoraHM()}</div>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
+        ${nevoeiroNaNoite()}
         ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}</section>` : ""}
         <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
