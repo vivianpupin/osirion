@@ -1541,7 +1541,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const ICONES_NOITE = [
     '<circle cx="24" cy="24" r="11.5" class="lua-nova"/>',
     '<circle cx="24" cy="24" r="2.8" class="f"/><circle cx="13" cy="18.5" r="2.1" class="f"/><circle cx="35" cy="16.5" r="2.3" class="f"/><circle cx="16" cy="33" r="2" class="f"/><circle cx="33" cy="32" r="2.1" class="f"/><circle cx="24" cy="10" r="1.4" class="f"/>',
-    '<path d="M4.5 25q19.5 -10.5 39 0" class="linha"/><path d="M4.5 25q19.5 12 39 0" class="linha"/><path d="M16.5 23.6a7.5 7.5 0 0 0 15 0" class="f"/><path d="M24 7v5M14.5 9.5l2 4M33.5 9.5l-2 4" class="linha"/>',
+    '<path d="M4.5 25q19.5 -14.5 39 0" class="linha"/><path d="M4.5 25q19.5 13 39 0" class="linha"/><path d="M19.9 22.3a5.2 5.2 0 1 0 8.2 0z" class="f"/><path d="M24 6v5M14.5 8.5l2 4M33.5 8.5l-2 4" class="linha"/>',
     '<path d="M3.5 24q20.5 -18 41 0q-20.5 18 -41 0z" class="linha"/><circle cx="24" cy="24" r="8" class="f"/><circle cx="24" cy="24" r="3.3" class="esc"/><circle cx="26.5" cy="21.5" r="1.2" fill="#fff"/>',
     '<path d="M24 4.5l3.6 15.9L43.5 24l-15.9 3.6L24 43.5l-3.6-15.9L4.5 24l15.9-3.6z" class="f"/>'
   ];
@@ -2411,7 +2411,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const hr = new Date().getHours(), anotou = est.diario.some(d => isoNoite(d) === hojeIso);
     if (hr >= 4 && hr < 12 && !anotou) return "";
     return `<button class="atalho-anotar" data-acao="anotar-atalho"><span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>
-      <span class="aa-txt"><b>Anotar um sonho</b><span>Escreva ou conte com a voz</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+      <span class="aa-txt"><b>Anotar o sonho</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   }
   // O cartão principal: de manhã, anotar o sonho; de dia, o ensinamento ou a meditação; à noite, a técnica e o "Vou dormir".
   function cartaoAgora() {
