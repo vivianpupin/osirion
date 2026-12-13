@@ -411,10 +411,10 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .tipo { background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; text-align: left; }
 .tipo[aria-pressed="true"] { border-color: var(--nevoeiro); background: color-mix(in srgb, var(--nevoeiro) 14%, var(--ceu-2)); }
 .tipo canvas { flex: none; }
-.climas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.clima { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 16px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia-2); }
-.clima .ic-noite { width: 30px; height: 30px; opacity: .75; }
-.clima small { font-size: 12px; }
+.climas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.clima { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px 6px; border-radius: 14px; min-width: 0; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia-2); }
+.clima .ic-noite { width: 24px; height: 24px; opacity: .75; }
+.clima small { font-size: 10.5px; white-space: nowrap; }
 .clima[aria-pressed="true"] { border-color: var(--cristal); color: var(--cristal); background: color-mix(in srgb, var(--cristal) 10%, var(--ceu-2)); }
 .clima[aria-pressed="true"] .ic-noite { opacity: 1; }
 .d1-clima { display: inline-flex; align-items: center; gap: 3px; }
@@ -1567,12 +1567,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     '<path d="M3.5 24q20.5 -18 41 0q-20.5 18 -41 0z" class="linha"/><circle cx="24" cy="24" r="8" class="f"/><circle cx="24" cy="24" r="3.3" class="esc"/><circle cx="26.5" cy="21.5" r="1.2" fill="#fff"/>',
     '<path d="M24 4.5l3.6 15.9L43.5 24l-15.9 3.6L24 43.5l-3.6-15.9L4.5 24l15.9-3.6z" class="f"/>'
   ];
-  // O clima do sonho (a emoção que predominou): uma escolha só, em "Mais detalhes". Perturbador conta como pesadelo.
-  const CLIMAS = [["leve", "Leve", "leves"], ["tranquilo", "Tranquilo", "tranquilos"], ["neutro", "Neutro", "neutros"], ["vibrante", "Vibrante", "vibrantes"], ["inquieto", "Inquieto", "inquietos"], ["perturbador", "Perturbador", "pesadelos"]];
-  const ICONES_CLIMA = {"leve": "<path d=\"M37 9C23 10 13.5 20.5 13 35c13.5-.8 23.2-11 24-26z\"/><path d=\"M8.5 40.5L30 17M17 28.5h6.5M21.5 23.5h5.5\"/>", "tranquilo": "<path d=\"M29 8.5a15.5 15.5 0 1 0 11 27.2A13 13 0 0 1 29 8.5z\"/><circle cx=\"35\" cy=\"13\" r=\"1.6\" class=\"f\"/><circle cx=\"40\" cy=\"21\" r=\"1.1\" class=\"f\"/>", "neutro": "<path transform=\"translate(0 2)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/>", "vibrante": "<circle cx=\"24\" cy=\"24\" r=\"5\" class=\"f\"/><path d=\"M33.0 24.0L46.0 24.0M30.4 30.4L36.0 36.0M24.0 33.0L24.0 46.0M17.6 30.4L12.0 36.0M15.0 24.0L2.0 24.0M17.6 17.6L12.0 12.0M24.0 15.0L24.0 2.0M30.4 17.6L36.0 12.0\"/>", "inquieto": "<path transform=\"translate(0 -4)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/><path d=\"M18 36l-2 5M25 36l-2 5M32 36l-2 5\"/>", "perturbador": "<path transform=\"translate(0 -4)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/><path d=\"M25.5 31.5l-5.5 7.5h5l-3 7.5 8.5-10h-5l3-5z\" class=\"f\"/>"};
+  // A emoção do sonho (a que predominou): uma escolha só, em "Mais detalhes". Perturbador conta como pesadelo.
+  // (no código o campo se chama "clima"; Neutro saiu: um sonho guardado como neutro só não mostra a emoção)
+  const CLIMAS = [["leve", "Leve", "leves"], ["tranquilo", "Tranquilo", "tranquilos"], ["vibrante", "Vibrante", "vibrantes"], ["inquieto", "Inquieto", "inquietos"], ["perturbador", "Perturbador", "pesadelos"]];
+  const ICONES_CLIMA = {"leve": "<path d=\"M37 9C23 10 13.5 20.5 13 35c13.5-.8 23.2-11 24-26z\"/><path d=\"M8.5 40.5L30 17M17 28.5h6.5M21.5 23.5h5.5\"/>", "tranquilo": "<path d=\"M24 12c-4.5 4.5-5.5 11-2 18h4c3.5-7 2.5-13.5-2-18z\"/><path d=\"M21 30c-5-1-9.5-5-10.5-11 5 .5 9 3.5 11 8M27 30c5-1 9.5-5 10.5-11-5 .5-9 3.5-11 8\"/><path d=\"M8 35.5c5.5 1.6 10.8 2.3 16 2.3s10.5-.7 16-2.3\"/>", "vibrante": "<path d=\"M24 37.5S10 29 10 19.5A7 7 0 0 1 24 16a7 7 0 0 1 14 3.5c0 9.5-14 18-14 18z\"/><path d=\"M5 24.5h4.5l2-3.5 2.5 7 2-3.5H19M29 24.5h3.5l2-4 2.5 8 2-4H43\"/>", "inquieto": "<path d=\"M7 29c4-9 8 6 12-3s6-10 9-3-3 12 2 10 6-14 11-8 0 9 0 9\"/>", "perturbador": "<path d=\"M24 24.5c0-1.6 1.6-2.4 2.9-1.7 2.4 1.3 1.6 5.2-1 6.1-3.8 1.3-7.4-2-7-5.8.6-5.2 6.3-8 11-6 6 2.6 7 10.6 3 15.2-5 5.8-14.4 5.3-18.6-1-4.7-7-1.8-16.8 5.6-20\"/>"};
   const iconeClima = (k, cls) => ICONES_CLIMA[k] ? `<svg class="ic-noite ic-clima ${cls || ""}" viewBox="0 0 48 48" aria-hidden="true">${ICONES_CLIMA[k]}</svg>` : "";
   const nomeClima = k => (CLIMAS.find(c => c[0] === k) || [, ""])[1];
-  const botoesClima = (attr, sel) => `<div class="climas" role="group" aria-label="Como o sonho foi">${CLIMAS.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel === k}">${iconeClima(k)}<small>${n}</small></button>`).join("")}</div>`;
+  const botoesClima = (attr, sel) => `<div class="climas" role="group" aria-label="Emoção do sonho">${CLIMAS.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel === k}">${iconeClima(k)}<small>${n}</small></button>`).join("")}</div>`;
   const iconeNoite = (k, cls) => `<svg class="ic-noite ${cls || ""} n${k}" viewBox="0 0 48 48" aria-hidden="true">${ICONES_NOITE[k] || ICONES_NOITE[0]}</svg>`;
   const REINOS = window.REINOS;
   // Além dos nove reinos: a Lua Cheia (só perto da lua cheia, entra no sorteio) e os lugares que a pessoa guardou
@@ -2179,7 +2180,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <p class="portais-conv">Escolha por qual você vai iniciar.</p>
       <div class="portais-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       <div class="carro" style="--tam:${Math.round(Math.min(230, innerWidth * .59, innerHeight * .28))}px">
-        ${ESTILOS.map((x, i) => `<button class="porta-arco" data-ir="${i}" aria-label="${esc(x.nome)}"><img src="${ILUS(x.ilus)}" alt="">${x.id === atual ? "<em>a sua</em>" : ""}</button>`).join("")}
+        ${ESTILOS.map((x, i) => `<button class="porta-arco" data-ir="${i}" aria-label="${esc(x.nome)}"><img src="${ILUS(x.ilus)}" alt="">${x.id === atual ? "<em>você está aqui</em>" : ""}</button>`).join("")}
         <button class="carro-seta esq" data-passo="-1" aria-label="Porta anterior">‹</button><button class="carro-seta dir" data-passo="1" aria-label="Próxima porta">›</button>
       </div>
       <div class="carro-info" aria-live="polite"><b></b><span></span></div>
@@ -2906,7 +2907,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const comp = pes < antes ? `Menos pesadelos que na semana anterior (${antes}).` : pes > antes && antes ? `Mais pesadelos que na semana anterior (${antes}).` : "";
     const dias = Array.from({ length: 7 }, (_, k) => isoMais(hojeIso, k - 6)).map(iso => { const ds = sem.filter(d => isoNoite(d) === iso), d = ds[ds.length - 1];
       return `<span class="cs-dia ${iso === hojeIso ? "hoje" : ""}">${d ? iconeClima(d.clima, "mini") : "<i></i>"}<small>${deIso(iso).getDate()}</small></span>`; }).join("");
-    return `<section class="clima-semana"><div class="cs-cab"><span class="rotulo">O clima da semana</span><b>${iconeClima(mais[0], "mini")}${esc(mais[1])}</b></div>
+    return `<section class="clima-semana"><div class="cs-cab"><span class="rotulo">A emoção da semana</span><b>${iconeClima(mais[0], "mini")}${esc(mais[1])}</b></div>
       <div class="cs-dias">${dias}</div>
       <p class="cs-frase">${esc(cap(frase))}.${comp ? `<br>${esc(comp)}` : ""}</p>
       ${pes >= 2 ? `<p class="cs-pesadelo">No próximo pesadelo, em vez de fugir, atravesse.<br>O pesadelo pode virar a porta da lucidez.</p>` : ""}</section>`;
@@ -2963,8 +2964,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
-      <details class="mais"><summary><span><b>Mais detalhes</b><span>como foi, o que aconteceu, o alvo, o sono</span></span></summary>
-      <span class="rotulo">Como o sonho foi</span>
+      <details class="mais"><summary><span><b>Mais detalhes</b><span>a emoção, o que aconteceu, o alvo, o sono</span></span></summary>
+      <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima", climaSel)}
       <span class="rotulo">O que aconteceu</span>
       <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
@@ -4627,7 +4628,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <span class="rotulo">Como foi a noite</span>
       <div class="tipos">${TIPOS.map(t => `<button class="tipo" data-tipo-ed="${t.k}" aria-pressed="${t.k === tipoEd}">${iconeNoite(t.k)}${t.nome}</button>`).join("")}</div>
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
-      <span class="rotulo">Como o sonho foi</span>
+      <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima-ed", climaEd)}
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
       <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
