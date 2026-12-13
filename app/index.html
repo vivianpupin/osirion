@@ -4568,11 +4568,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
 
   // ---------- Diário: voz que vira texto ----------
-  // Dois jeitos de ouvir:
-  // 1) a voz é gravada e escrita por um modelo de transcrição no servidor (bem mais fiel, entende frases longas e
-  //    palavras difíceis); vale quando a pessoa está na conta e o Netlify tem a chave OPENAI_API_KEY;
-  // 2) sem isso, o reconhecimento do próprio aparelho, que recomeça sozinho quando para, até a pessoa tocar para parar.
-  // Não há limite de tamanho: a gravação é escrita em trechos de alguns minutos, um depois do outro.
+  // A voz vira texto com o reconhecimento do próprio aparelho (no iPhone, o mesmo do ditado da Apple), enquanto a pessoa fala.
+  // Ele recomeça sozinho quando para, até a pessoa tocar para parar. Não usa a conta da OpenAI.
+  // (gravarServidor, que escreve no servidor com a OpenAI, fica guardado sem uso.)
   const TRANSCREVER = "/.netlify/functions/transcrever";
   let rec = null, vozServidor = null, filaVoz = Promise.resolve(), vozPendente = 0, vozFalhas = [];
   const vozPronta = () => vozServidor !== null ? Promise.resolve(vozServidor)
@@ -4626,9 +4624,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (rec) { if (rec.parar() !== false) return; }
     // as palavras aparecem na caixa enquanto a pessoa fala (o reconhecimento do próprio celular);
     // gravar e escrever depois só quando o aparelho não reconhece a voz sozinho
-    const temAparelho = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-    const usarServidor = !temAparelho && vozServidor && nuvem.usuario && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
-    (usarServidor ? gravarServidor : gravarAparelho)(b, area, tx, rotulo);
+    // sem a conta da OpenAI: sempre o reconhecimento do próprio celular (não gasta nada de ninguém)
+    gravarAparelho(b, area, tx, rotulo);
   }
   // a tela pode ser montada de novo no meio da gravação (a nuvem sincroniza, o dia vira): escreve sempre na caixa que está na tela
   const vivo = el => (el && el.id && document.getElementById(el.id)) || el;
@@ -4687,18 +4684,32 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const ouvir = () => {
       const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; atual = r;
       const a0 = vivo(area), base = a0.value ? a0.value.replace(/\s*$/, " ") : "";
-      // remonta o texto a partir de todos os resultados (o iPhone às vezes repete trechos se somar só os novos)
+      // fixo: o que já foi ouvido e o iPhone "esqueceu" (depois de uma pausa ele recomeça a lista do zero sem avisar)
+      let fixo = "", ultimo = "";
+      const igual = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
+      // remonta o texto a partir de todos os resultados; se um trecho repete o anterior inteiro (o iPhone às vezes
+      // manda o texto acumulado em pedaços), fica só o mais completo
       r.onresult = e => {
-        let final = "", prov = "";
-        for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) final += x[0].transcript.trim() + " "; else prov += x[0].transcript; }
-        const a = vivo(area); a.value = base + final + prov; acompanhar(a); guardarRascunho(a);
+        const partes = [];
+        for (let i = 0; i < e.results.length; i++) {
+          const t = (e.results[i][0].transcript || "").trim(); if (!t) continue;
+          const ant = partes[partes.length - 1];
+          if (ant && igual(t).startsWith(igual(ant))) partes[partes.length - 1] = t; else partes.push(t);
+        }
+        const txt = partes.join(" ");
+        // a lista recomeçou: guarda o que já estava escrito e continua depois dele
+        if (ultimo && txt.length < ultimo.length * 0.6 && !igual(ultimo).startsWith(igual(txt).slice(0, 12))) fixo += ultimo + " ";
+        ultimo = txt;
+        const a = vivo(area); a.value = base + fixo + txt; acompanhar(a); guardarRascunho(a);
       };
       r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { quer = false; tx.textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; } };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
       r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 150); } else fim(); };
       r.start();
     };
-    const fim = () => { if (rec && rec !== este) return; rec = null; const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
+    // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
+    const somAntes = AUDIO && AUDIO.state === "running"; if (somAntes) AUDIO.suspend().catch(() => {});
+    const fim = () => { if (rec && rec !== este) return; rec = null; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
     const este = rec = { parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
     try { ouvir(); } catch (e) { rec = null; return; }
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
