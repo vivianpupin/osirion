@@ -1020,6 +1020,28 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mundo-partes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid rgba(201,163,95,.35); background: rgba(5,5,14,.35); }
 .mundo-partes button { padding: 10px; border: 0; border-radius: 99px; background: none; color: var(--areia-2); font-family: var(--display); font-size: 15px; cursor: pointer; }
 .mundo-partes button[aria-pressed="true"] { background: rgba(245,199,91,.16); color: #f0d79b; box-shadow: inset 0 0 0 1px rgba(240,205,130,.5); }
+.trad-pg { gap: 18px; }
+.trad-topo { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.trad-topo .ilus { width: 150px; height: auto; margin-bottom: 4px; }
+.trad-topo h1 { margin: 0; }
+.trad-chamada { margin: 0; font-family: var(--display); font-size: 19px; color: var(--areia); line-height: 1.4; }
+.trad-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trad-num span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 14px; border: 1px solid var(--ceu-3); font-size: 11.5px; color: var(--areia-2); text-align: center; }
+.trad-num b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--nevoeiro); }
+.trad-sec { display: flex; flex-direction: column; gap: 8px; }
+.trad-sec > p { margin: 0; }
+.trad-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.trad-lista li { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--ceu-3); }
+.trad-lista b { font-weight: 500; color: var(--areia); }
+.trad-lista small, .trad-ensinos small { font-size: 13px; color: var(--areia-2); line-height: 1.4; }
+.trad-lista .trad-oculta { background: none; border-style: dashed; color: var(--areia-2); font-size: 13.5px; }
+.trad-ensinos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.trad-ensinos li > button, .trad-ensinos li > span { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 10px 2px; background: none; border: 0; border-bottom: 1px solid var(--ceu-3); text-align: left; font: inherit; color: inherit; }
+.trad-ensinos li > button { cursor: pointer; }
+.trad-ensinos i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; border: 1px solid var(--ceu-3); color: var(--areia-2); }
+.trad-ensinos li.lido i { border-color: var(--nevoeiro); color: var(--nevoeiro); }
+.trad-ensinos li > * > span { display: flex; flex-direction: column; gap: 2px; }
+.trad-ensinos b { font-weight: 500; color: var(--areia); }
 .origem-trad { margin: 0; font-size: 14px; line-height: 1.6; color: var(--areia-2); }
 .origem-trad .rotulo { display: block; margin-bottom: 4px; }
 .lua-item.futura .lua-ic { display: grid; place-items: center; }
@@ -2320,17 +2342,29 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 
   function abrirEstilo(id) {
     const x = ESTILOS.find(e => e.id === id); if (!x) return;
-    const tecs = (x.tecnicas || []).map(i => NOITE[i]).filter(Boolean), caps = (x.ensinamentos || []).map(n => CAPS[n - 1]).filter(Boolean);
-    const d0 = x.dia ? diaDe(x, 0) : null, dia = !d0 ? null : d0.k === "teste" ? { p: { nome: "Teste de realidade", det: "Será que estou sonhando? Várias vezes ao dia" } } : acharPratica(d0.k, d0.ato);
-    abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Tradição</span><h1>${esc(x.nome)}</h1>
-      <img class="ilus" src="${ILUS(x.ilus)}" alt=""><p class="suave">${esc(x.sub)}.</p>${x.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(x.origem)}</p>` : ""}
+    const minha = (est.estilo || "arhat") === x.id;
+    const tecs = (x.tecnicas || []).map(i => NOITE[i]).filter(Boolean), caps = (x.ensinamentos || []).filter(n => CAPS[n - 1]);
+    // as práticas do dia: uma lista que muda com a técnica da semana, ou uma prática só
+    const dias = (Array.isArray(x.dia) ? x.dia : x.dia ? [x.dia] : []).map(d => d.k === "teste" ? { p: { nome: "Teste de realidade", det: "Será que estou sonhando? Várias vezes ao dia" } } : acharPratica(d.k, d.ato)).filter(Boolean);
+    const prox = minha ? proximoAgora(estagioAtual()) : null;
+    const lidos = caps.filter(n => est.vistas[n]).length;
+    const ensino = (n, k) => { const c = CAPS[n - 1], lido = !!est.vistas[n], abre = minha && (lido || n === prox);
+      return `<li${lido ? ' class="lido"' : ""}>${abre ? `<button data-capsula="${n}">` : "<span>"}<i>${lido ? "✓" : k + 1}</i><span><b>${esc(c.titulo)}</b>${c.cartas[0].sub ? `<small>${esc(c.cartas[0].sub)}</small>` : ""}</span>${abre ? "</button>" : "</span>"}</li>`; };
+    abrirSobre(`<div class="tela trad-pg">${voltar}
+      <div class="trad-topo"><img class="ilus" src="${ILUS(x.ilus)}" alt=""><span class="rotulo">Tradição</span><h1>${esc(x.nome)}</h1><p class="trad-chamada">${esc(x.chamada || x.sub)}</p></div>
+      ${x.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(x.origem)}</p>` : ""}
       ${x.id === "arhat" ? `<p>Os seis atos do livro, com os seus ensinamentos, a meditação de cada ato e as técnicas da noite. Você avança praticando.</p>` : `
-      ${dia ? `<section><span class="rotulo">De dia</span><p><b>${esc(dia.p.nome)}</b> · ${esc(dia.p.det || "")}</p></section>` : ""}
-      <section><span class="rotulo">À noite · ${tecs.length} técnicas, uma por semana</span><ol class="roteiro">${tecs.map((t, j) => j === 0
-        ? `<li><b>${esc(t.nome)}</b> · ${esc(cap(t.de))}</li>` : `<li class="suave">Uma técnica ainda escondida · chega com as noites</li>`).join("")}</ol></section>
-      <section><span class="rotulo">Os ensinamentos · ${caps.length}</span><ol class="roteiro">${caps.map(c => `<li>${esc(c.titulo)}</li>`).join("")}</ol></section>`}
-      <button class="btn largo" data-seguir-estilo="${x.id}">${(est.estilo || "arhat") === x.id ? "Esta é a sua tradição" : "Seguir esta tradição"}</button>
-      <p class="suave miuda">Para trocar de tradição, vá ao Caminho. O que você já fez fica guardado.</p></div>`);
+      <div class="trad-num"><span><b>${caps.length}</b>ensinamentos</span><span><b>${tecs.length}</b>técnicas da noite</span><span><b>${dias.length}</b>${dias.length > 1 ? "práticas do dia" : "prática do dia"}</span></div>
+      ${dias.length ? `<section class="trad-sec"><span class="rotulo">De dia</span>
+        ${dias.length > 1 ? '<p class="suave miuda">Uma de cada vez: a prática do dia muda junto com a técnica da semana.</p>' : ""}
+        <ul class="trad-lista">${dias.map(d => `<li><b>${esc(d.p.nome)}</b><small>${esc(d.p.det || "")}</small></li>`).join("")}</ul></section>` : ""}
+      ${tecs.length ? `<section class="trad-sec"><span class="rotulo">À noite</span>
+        <p class="suave miuda">Uma técnica por semana. Depois de sete noites, a próxima se revela.</p>
+        <ul class="trad-lista"><li><b>${esc(tecs[0].nome)}</b><small>${esc(cap(tecs[0].de))}</small></li>
+        ${tecs.length > 1 ? `<li class="trad-oculta">E mais ${tecs.length - 1} ${tecs.length > 2 ? "técnicas, que chegam" : "técnica, que chega"} com as noites</li>` : ""}</ul></section>` : ""}
+      <section class="trad-sec"><span class="rotulo">Os ensinamentos${minha && lidos ? ` · ${lidos} de ${caps.length} lidos` : ""}</span>
+        <ol class="trad-ensinos">${caps.map(ensino).join("")}</ol></section>`}
+      ${minha ? "" : `<button class="btn largo" data-seguir-estilo="${x.id}">Seguir esta tradição</button>`}</div>`);
   }
   // Venda da jornada completa: desligada por enquanto (só a Vivian usa o app). Desligada, tudo fica aberto e a oferta não aparece.
   const VENDA = false;
@@ -5125,6 +5159,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.acao === "esquecer-nome") { est.nomeSonho = ""; salvar(); abrirNomeSonho(); return; }
     if (b.dataset.acao === "baixar-todos") { b.disabled = true; b.textContent = "Baixando…"; (async () => { for (const x of document.querySelectorAll(".sala-sons .baixar-som:not(.ok)")) await clicarBaixar(x); b.textContent = "Todos os sons estão no celular"; })(); return; }
     atualizarDia();
+    // tocar de novo na aba em que você já está não refaz a tela (as imagens piscavam e sumiam): só volta ao topo
+    if (b.dataset.aba && b.closest("#nav") && b.dataset.aba === aba && !document.getElementById("sobre")) { telas.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (b.dataset.aba) { deMundo = null; fecharSobre(); aba = b.dataset.aba;
       // o diário (e o calendário dele) sempre abre no mês e no dia de hoje
       if (aba === "diario" && b.closest("#nav")) { diaSel = hojeIso; mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); }
