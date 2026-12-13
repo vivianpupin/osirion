@@ -1119,6 +1119,29 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .btn-cal { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--ceu-3); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; color: var(--areia-2); cursor: pointer; }
 .btn-cal svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .lista-sonhos { display: flex; flex-direction: column; gap: 8px; }
+/* a lista dos sonhos no jeito do Day One */
+.lista-sonhos.d1 { gap: 0; margin: 0 -20px; }
+.d1-mes { padding: 7px 18px; background: color-mix(in srgb, var(--ceu-2) 70%, #fff 6%); font-weight: 700; font-size: 16px; color: var(--areia); position: sticky; top: 0; z-index: 1; }
+.d1-grupo { display: flex; flex-direction: column; }
+.d1-item { border-top: 1px solid color-mix(in srgb, var(--ceu-3) 60%, transparent); }
+.d1-item.novo-dia { border-top-color: var(--ceu-3); }
+.d1-grupo > .d1-item:first-child { border-top: 0; }
+.d1-item:not(.novo-dia) .d1-corpo { border-top: 0; }
+.d1-item summary { list-style: none; display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 12px 16px 12px 10px; cursor: pointer; }
+.d1-item summary::-webkit-details-marker { display: none; }
+.d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
+.d1-data b { font-size: 24px; font-weight: 500; color: var(--areia); }
+.d1-corpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.d1-tit { font-size: 16.5px; line-height: 1.3; color: var(--areia); }
+.d1-txt { font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--areia) 82%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.d1-meta { display: block; font-size: 13px; line-height: 1.5; color: var(--areia-2); }
+.d1-meta .ic-noite.mini { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
+.d1-meta .d1-tipo { color: var(--nevoeiro); font-weight: 600; }
+.d1-item[open] .d1-txt { display: none; }
+.d1-todo { margin: 0; padding: 0 16px 12px 68px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
+.d1-item .editar-sonho { margin: -4px 16px 12px 68px; }
+.d1-item.marcado { background: color-mix(in srgb, var(--nevoeiro) 9%, transparent); }
 .item-sonho { border: 1px solid var(--ceu-3); border-radius: 16px; background: var(--ceu-2); }
 .item-sonho summary { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; cursor: pointer; }
 .item-sonho summary::-webkit-details-marker { display: none; }
@@ -2656,10 +2679,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const achadas = todas.filter(d => (filtro === null || d.tipo === filtro) && (!termo || chave(textoBusca(d)).includes(chave(termo))));
       return `<span class="rotulo">${achadas.length} ${achadas.length === 1 ? "noite encontrada" : "noites encontradas"}</span>${achadas.map(cartao).join("")}`;
     }
-    const doDia = todas.filter(d => d.iso === diaSel);
-    const titulo = deIso(diaSel).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
-    return doDia.length ? doDia.map(cartao).join("")
-      : `<div class="cartao"><div class="data"><span>${esc(titulo)}</span></div><p class="suave">Nenhuma anotação nesta noite.</p></div>`;
+    // embaixo do calendário, os sonhos do mês no jeito do Day One; o dia tocado fica marcado
+    const ym = isoDe(mesVisto).slice(0, 7), doMes = todas.filter(d => isoNoite(d).slice(0, 7) === ym);
+    const temDia = todas.some(d => d.iso === diaSel), titulo = deIso(diaSel).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+    return (temDia || diaSel.slice(0, 7) !== ym ? "" : `<p class="suave" style="text-align:center;margin:0">Nenhuma anotação em ${esc(titulo)}.</p>`)
+      + (doMes.length ? `<div class="lista-sonhos d1">${listaDayOne(doMes, diaSel)}</div>` : "");
   }
 
   // o mês com o ícone de cada noite. Na lista dos sonhos, tocar num dia abre o calendário com aquele dia.
@@ -2723,6 +2747,33 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, termo)}</b>` : ""}${comeco ? `<span class="comeco">${comeco}</span>` : ""}</span></summary>
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
+  // A lista dos sonhos como no Day One: o mês numa faixa, o dia da semana e o número à esquerda,
+  // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau, a hora em que acordou e o alvo.
+  function listaDayOne(entradas, marcarDia) {
+    const termo = busca.trim(); let mesAtual = "", diaAtual = "", html = "";
+    entradas.forEach(d => {
+      const iso = isoNoite(d), dt = deIso(iso), mes = iso.slice(0, 7);
+      if (mes !== mesAtual) { if (mesAtual) html += "</div>"; mesAtual = mes; diaAtual = "";
+        const nm = dt.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        html += `<div class="d1-mes">${esc(nm.charAt(0).toUpperCase() + nm.slice(1))}</div><div class="d1-grupo">`; }
+      const novoDia = iso !== diaAtual; diaAtual = iso;
+      const sem = dt.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "").toUpperCase() + ".";
+      const t = (d.texto || "").trim();
+      let resumo;
+      if (termo && t && chave(t).includes(chave(termo))) { const k = chave(t).indexOf(chave(termo)), ini = Math.max(0, t.lastIndexOf(" ", Math.max(0, k - 40))); resumo = (ini > 0 ? "…" : "") + realcar(t.slice(ini, ini + 120).trim(), termo) + "…"; }
+      else resumo = t ? esc(t.length > 120 ? t.slice(0, 120).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Nada ficou desta noite.</span>');
+      const meta = [`<span class="d1-tipo">${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}</span>`];
+      if (d.grau != null) meta.push(`lucidez ${Math.round(d.grau)}%`);
+      if (d.sono && d.sono.acordei) meta.push(`acordou ${esc(d.sono.acordei)}`);
+      if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
+      html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
+        <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}</span>
+        <span class="d1-corpo">${d.titulo ? `<b class="d1-tit">${realcar(cap(d.titulo), termo)}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
+          <span class="d1-meta">${iconeNoite(d.tipo, "mini")}${meta.join(" · ")}</span></span></summary>
+        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
+    });
+    return mesAtual ? html + "</div>" : "";
+  }
   // ---------- Neste dia: os sonhos anotados no mesmo dia em outros anos (como o Day One) ----------
   function sonhosNesteDia() {
     const md = hojeIso.slice(5), ano = +hojeIso.slice(0, 4);
@@ -2749,7 +2800,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div class="cal-lista">${gradeMes(true)}</div>
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
-      <div class="lista-sonhos" id="lista-sonhos">${achadas.length ? achadas.map(itemSonho).join("")
+      <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
         : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar. Até um fragmento conta.</p></div>'}</div>
       <button class="btn largo" data-modo="gravar">Anotar um sonho</button>`;
   }
@@ -4660,7 +4711,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (b.dataset.tiraPessoal) { if (est.alvo && est.alvo.r === SEUS) est.alvo = null; est.pessoais.splice(+b.dataset.tiraPessoal, 1); salvar(); render(); return; }
     if (b.dataset.mes) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + +b.dataset.mes, 1); render(); return; }
     if (b.dataset.verDia) { aba = "diario"; modoDiario = "calendario"; diaSel = b.dataset.verDia; { const d = deIso(diaSel); mesVisto = new Date(d.getFullYear(), d.getMonth(), 1); } busca = ""; filtro = null; render(); return; }
-    if (b.dataset.dia) { diaSel = b.dataset.dia; busca = ""; filtro = null; render(); return; }
+    if (b.dataset.dia) { diaSel = b.dataset.dia; busca = ""; filtro = null; render(); const m = document.querySelector(".d1-item.marcado"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (b.dataset.palavra) { if (modoDiario === "repetidos") { busca = b.dataset.palavra; modoDiario = "buscar"; render(); return; } busca = chave(busca.trim()) === chave(b.dataset.palavra) ? "" : b.dataset.palavra; filtro = null; render(); return; }
     if (b.dataset.filtro) { filtro = filtro === +b.dataset.filtro ? null : +b.dataset.filtro; render(); return; }
     const acao = b.dataset.acao;
