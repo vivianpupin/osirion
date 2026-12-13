@@ -399,6 +399,8 @@ button img, button svg, .gravar * { -webkit-user-drag: none; pointer-events: non
 .gravar.ativo .moeda-antiga { animation: gravando 1.6s ease-in-out infinite; }
 .gravar.ativo .gravar-t { color: var(--cristal); }
 @keyframes gravando { 50% { box-shadow: 0 0 18px 3px rgba(240,200,110,.55), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c, inset 0 0 22px 4px rgba(255,226,150,.45); } }
+.perguntas .perg-espaco { margin-top: 14px; }
+p.respiro { margin-top: 0; }
 .perguntas { display: flex; flex-direction: column; gap: 4px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--areia-2); }
 textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; color: var(--areia); font: inherit; padding: 12px; }
 .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -2390,7 +2392,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       return `<button class="n7 ${iso === hojeIso ? "hoje" : ""} ${t !== undefined ? "anotada" : ""}" data-ver-dia="${iso}" aria-label="${esc(dt.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}">
         <span class="astro">${t !== undefined ? iconeNoite(t, "cel") : "<i></i>"}</span><b>${dt.getDate()}</b></button>`; }).join("");
     // a semana desenhada como o caminho da lua no céu: um arco de sete noites, e o dia de hoje no fim dele
-    return `<section class="noites7"><div class="n7-cab"><span class="rotulo">A semana no céu</span><span class="seq">${c.seq ? `${c.seq} ${c.seq === 1 ? "dia" : "dias"} seguidos` : "Comece hoje"}</span>
+    return `<section class="noites7"><div class="n7-cab"><span class="rotulo">A semana no céu</span><span class="seq">${c.seq ? `${c.seq} ${c.seq === 1 ? "dia seguido" : "dias seguidos"}` : "Comece hoje"}</span>
       <button class="ver-cal" data-ver-dia="${hojeIso}" aria-label="Ver o calendário todo"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
       <div class="n7-linha"><svg class="n7-arco" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M21.4 54 Q150 -22 278.6 54"/></svg>${dias}</div></section>`;
   }
@@ -2400,7 +2402,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const anotou = est.diario.some(d => isoNoite(d) === hojeIso);
     let c;
     if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
-      txt: "Não levante. Não abra os olhos. Onde eu estava? O que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
+      txt: "Não levante.\nNão abra os olhos.\n\nOnde eu estava?\nO que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
     else if (noite) { const { t, dia } = tecnicaAtual();
       c = est.tecnicaEscolhida ? { rot: `Esta noite · dia ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
@@ -2412,7 +2414,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const barra = (a, b) => `<i><b style="width:${Math.min(1, a / b) * 100}%"></b></i>`;
     return `<section class="cartao-agora">
       <div class="ca-topo"><span class="ca-arte">${c.arte}</span><span>${c.rot ? `<span class="rotulo">${c.rot}</span>` : ""}<h2>${esc(c.tit)}</h2></span></div>
-      ${c.txt ? `<p>${esc(c.txt)}</p>` : ""}
+      ${c.txt ? c.txt.split("\n\n").map(x => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("") : ""}
       ${c.bt}
       ${estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">Ver a tradição</span></button>`
         : `<button class="ca-estagio" data-aba="capsulas"><span>${esc(ATOS[E.ato].nome)} · ${esc(E.nome)}</span><span class="ca-barras">${barra(pr.lidos, pr.total)}${barra(pr.med, pr.medMeta)}${barra(pr.noites, pr.noiteMeta)}</span><span class="ver">ver o caminho</span></button>`}
@@ -2884,12 +2886,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (modoDiario === "deja") return telaDeja(seg);
     const a = alvoDaNoite(), hora = agoraHM();
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
-    const ensina = primeiraSemana();
+    // de manhã, ao pegar o celular: as instruções de como lembrar. Abrindo o diário em outra hora, só o anotar.
+    const ensina = manha;
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}
-      ${ensina ? `<div class="perguntas"><span>Não levante. Não abra os olhos.</span><span style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
+      ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
-      <p class="suave" id="gravar-tx" style="text-align:center">${ensina ? "Fale de olhos fechados. A sua voz vira texto aqui embaixo." : ""}</p>
-      ${ensina ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente, como se estivesse acontecendo agora: “Estou numa casa antiga, a luz é laranja…”. Até lembranças pequenas contam.</p>' : ""}
+      <p class="suave" id="gravar-tx" style="text-align:center">${ensina ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
+      ${ensina ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
@@ -3159,10 +3162,27 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
 
   // ---------- Sobreposições ----------
+  // Texto que respira: um parágrafo longo vira parágrafos curtos, de uma ou duas frases, em todas as telas.
+  // O que a própria pessoa escreveu (sonhos, déjà vus) e as conversas dos ensinamentos ficam como estão.
+  function respirar(raiz) {
+    if (!raiz) return;
+    raiz.querySelectorAll("p").forEach(p => {
+      if (p.children.length || p.closest(".cartao, .item-sonho, .d1-item, .neste-tela, .conv, textarea, .socorro")) return;
+      const t = p.textContent.trim(); if (t.length < 200) return;
+      const frases = t.split(/(?<=[.!?…”])\s+(?=[“"A-ZÁÉÍÓÚÂÊÔÃÕÀÇ])/); if (frases.length < 3) return;
+      const blocos = []; let atual = "";
+      frases.forEach(f => { if (atual && (atual.length + f.length > 170 || atual.split(/[.!?…]\s/).length >= 2)) { blocos.push(atual); atual = f; } else atual = atual ? atual + " " + f : f; });
+      if (atual) blocos.push(atual);
+      if (blocos.length < 2) return;
+      const frag = document.createDocumentFragment();
+      blocos.forEach((b, i) => { const q = p.cloneNode(false); q.textContent = b; if (i) q.classList.add("respiro"); frag.appendChild(q); });
+      p.replaceWith(frag);
+    });
+  }
   function abrirSobre(html, aoMontar) {
     fecharSobre();
     const d = document.createElement("div"); d.className = "sobre"; d.id = "sobre"; d.innerHTML = html;
-    app.appendChild(d); if (aoMontar) aoMontar(d);
+    app.appendChild(d); respirar(d); if (aoMontar) aoMontar(d);
     const f = d.querySelector("[data-fechar]"); if (f) f.focus();
     passoNaHistoria();
   }
@@ -4068,7 +4088,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         <div><b>${pct}%</b><span>noites lembradas</span><i class="trilho-m"><i style="width:${Math.min(100, pct)}%"></i></i></div>
         <div><b>${(testes / corridos).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b><span>testes por dia, em média</span></div>
         <div><b>${sono ? `${Math.floor(Math.round(sono * 60) / 60)}h${String(Math.round(sono * 60) % 60).padStart(2, "0")}` : "–"}</b><span>de sono por noite</span></div>
-        <div><b>${chama().seq}</b><span>dias seguidos · recorde ${Math.max(seguidas(), chama().seq)}</span></div>
+        <div><b>${chama().seq}</b><span>${chama().seq === 1 ? "dia seguido" : "dias seguidos"} · recorde ${Math.max(seguidas(), chama().seq)}</span></div>
       </div>
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
       <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
@@ -4690,7 +4710,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const html = { hoje: telaHoje, diario: telaDiario, ceu: telaCeu, capsulas: telaCaminho, atos: telaJornada }[aba]();
     const molde = html.replace(/\bct\d+/g, "ct"); // o número das chamas muda a cada montagem e não conta
     if (quieto === true && molde === ultimaTela && telas.firstChild) return;
-    ultimaTela = molde; telas.innerHTML = html;
+    ultimaTela = molde; telas.innerHTML = html; respirar(telas);
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
     if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
@@ -4781,7 +4801,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       if (!a.gratis && !pago()) { fecharSobre(); aba = "atos"; render(); const o = document.querySelector(".oferta"); if (o) o.scrollIntoView({ block: "center" }); return; }
       est.ato = a.id; salvar(); aba = "hoje"; render(); return;
     }
-    if (b.dataset.modo) { modoDiario = b.dataset.modo; render(); return; }
+    if (b.dataset.modo) { if (b.dataset.modo === "gravar") manha = false; modoDiario = b.dataset.modo; render(); return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
     if (b.dataset.acao === "tecnica-sorte") {
       // o livro escolhe: uma técnica desta página que ainda não é a de agora
@@ -4844,7 +4864,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       est.estagio = k + 1; est.estagioDesde = hojeIso; est.ato = ESTAGIOS[k + 1].ato; salvar(); render(); atualizarAvisos();
       celebrar("Novo ato", ESTAGIOS[k + 1].nome, `Objetivo: ${ESTAGIOS[k + 1].objetivo}. ${ATOS[ESTAGIOS[k + 1].ato].frase}`, ATOS[ESTAGIOS[k + 1].ato].ilus);
     }
-    else if (acao === "anotar-agora") { aba = "diario"; modoDiario = "gravar"; manha = true; render(); }
+    else if (acao === "anotar-agora") { const hr = new Date().getHours(); aba = "diario"; modoDiario = "gravar"; manha = hr >= 4 && hr < 12; render(); }
     else if (acao === "dejavu") { djSel = new Set(); djSonho = null; if (document.getElementById("sobre")) fecharSobre(); aba = "diario"; modoDiario = "deja"; render(); }
     else if (acao === "gravar-deja") gravarVoz(b, document.getElementById("deja-tx"), document.getElementById("gravar-tx"), "Toque e conte");
     else if (acao === "apagar-dejavu") { if (confirm("Apagar este déjà vu?")) { est.dejavus.splice(+b.dataset.j, 1); salvar(); render(); } }
