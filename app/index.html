@@ -2686,7 +2686,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <section class="mundo-sec">${secMundo("Ao deitar", noite.map(itemPratica))}${secMundo("De madrugada · 4 da manhã", madr.map(itemPratica))}
       ${secMundo("Instrumentos da noite", [
         itemJejum(),
-        { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" },
+        salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
         livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo dos alvos", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
@@ -2719,7 +2719,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · dia ${Math.min(7, tecnicaAtual().dia)} de 7${somDe(tecnicaDaNoite().somSug) ? " · som: " + somDe(tecnicaDaNoite().somSug)[1] : ""}` } : null,
       ...noite.filter(x => x.agora).map(itemPratica), ...madr.filter(x => x.agora).map(itemPratica)];
     const paraNoite = [
-      { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" },
+      salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" } : null,
       livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo dos alvos", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null,
       ...t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: "técnica para repetir" })),
       ...noite.filter(x => !x.agora).map(itemPratica), ...madr.filter(x => !x.agora).map(itemPratica)];
@@ -4633,6 +4633,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const SONS = SONS_GRUPOS.flatMap(g => g[1]);
   const agoraHM = () => new Date().toTimeString().slice(0, 5);
   // ---------- A sala dos sons: todos os sons, de qualquer caminho, agrupados por estilo ----------
+  // Aparece depois de 5 sonhos anotados (o som da técnica da noite fica sempre à mão, na própria técnica).
+  const salaLiberada = () => est.diario.length >= 5;
   function salaDosSons() {
     // cada som tem ao lado o botão de baixar para o celular (para tocar sem internet)
     const faixa = (attr, nome, det, arqs) => `<div class="faixa-linha"><button class="faixa" ${attr} aria-pressed="false"><span class="pp" aria-hidden="true"></span><span class="faixa-t"><b>${esc(nome)}</b><small>${esc(det)}</small></span></button><button class="baixar-som" data-baixar="${esc(arqs.join("|"))}" aria-label="Baixar ${esc(nome)} para o celular"><svg viewBox="0 0 24 24"><path class="seta" d="M12 4v11M7 10l5 5 5-5M5 19h14"/><path class="certo" d="M6 12.5l4 4 8-9"/></svg></button></div>`;
@@ -4699,7 +4701,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
           : livre("sorteio") ? '<section><span class="rotulo">Alvo desta noite</span><button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
         ${NOITE.length ? cartaoSomSug(tecnicaDaNoite()) : ""}
-        <section><span class="rotulo">Sons para dormir</span><button class="btn fantasma largo" data-acao="sala-sons">Abrir a sala dos sons</button></section>
+        ${salaLiberada() ? '<section><span class="rotulo">Sons para dormir</span><button class="btn fantasma largo" data-acao="sala-sons">Abrir a sala dos sons</button></section>' : ""}
         ${!livre("despertar") ? "" : `<section><span class="rotulo">Despertar de madrugada</span>
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
           <p class="suave miuda">Funciona com o Osirion aberto nesta tela, o celular carregando e o som ligado. A tela fica escura, mas acordada. <button class="link" id="ouvir-sino">Ouvir o sino</button></p></section>`}
