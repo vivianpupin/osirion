@@ -1650,7 +1650,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         if (!est.estagioDesde) est.estagioDesde = hojeIso;
         if (ESTAGIOS.length) est.ato = ESTAGIOS[estagioAtual()].ato;
         try { localStorage.setItem("arhat", JSON.stringify(est)); } catch (e) {}
-        if (!document.getElementById("caverna") && !document.querySelector(".abertura-app") && !document.getElementById("sobre")) render(true);
+        if (!rec && !document.getElementById("caverna") && !document.querySelector(".abertura-app") && !document.getElementById("sobre")) render(true);
       }
       if (nuvem.pendente || JSON.stringify(junto) !== r.estado) { nuvem.pendente = false; enviarNuvem(); }
       return daNuvem;
@@ -4591,7 +4591,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const usarServidor = vozServidor && nuvem.usuario && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
     (usarServidor ? gravarServidor : gravarAparelho)(b, area, tx, rotulo);
   }
-  const anexar = (area, t) => { t = (t || "").trim(); if (!t) return; area.value = (area.value ? area.value.replace(/\s*$/, " ") : "") + t; acompanhar(area); guardarRascunho(area); };
+  // a tela pode ser montada de novo no meio da gravação (a nuvem sincroniza, o dia vira): escreve sempre na caixa que está na tela
+  const vivo = el => (el && el.id && document.getElementById(el.id)) || el;
+  const anexar = (area, t) => { area = vivo(area); t = (t || "").trim(); if (!t) return; area.value = (area.value ? area.value.replace(/\s*$/, " ") : "") + t; acompanhar(area); guardarRascunho(area); };
   function transcreverTrecho(blob) {
     return nuvem.usuario.getIdToken().then(tok => fetch(TRANSCREVER, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": blob.type || "audio/webm" }, body: blob }))
       .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => j.texto || "");
@@ -4603,7 +4605,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       .then(() => {
         vozPendente--;
         if (rec || vozPendente) return;
-        tx.innerHTML = vozFalhas.length ? 'Sem conexão para escrever um trecho. A gravação está guardada. <button class="link-conta" data-acao="voz-de-novo">Tentar de novo</button>'
+        tx = vivo(tx); tx.innerHTML = vozFalhas.length ? 'Sem conexão para escrever um trecho. A gravação está guardada. <button class="link-conta" data-acao="voz-de-novo">Tentar de novo</button>'
           : "Pronto. Confira o texto e corrija o que precisar.";
       });
   }
@@ -4613,8 +4615,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     catch (e) { tx.textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; return; }
     const tipo = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
     let ativo = true, atual = null, corte = 0;
-    const inicio = Date.now(), t = b.querySelector(".gravar-t");
-    const relogio = setInterval(() => { t.textContent = `Ouvindo… ${minSeg(Math.round((Date.now() - inicio) / 1000))} · toque para parar`; }, 500);
+    const inicio = Date.now(), t = b.querySelector(".gravar-t"), t0 = t;
+    const relogio = setInterval(() => { const t = vivo(b).querySelector(".gravar-t") || t0; t.textContent = `Ouvindo… ${minSeg(Math.round((Date.now() - inicio) / 1000))} · toque para parar`; }, 500);
     const novo = () => {
       const mr = new MediaRecorder(stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 48000 } : undefined), partes = [];
       mr.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
@@ -4624,8 +4626,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         if (blob.size > 2000) escreverTrecho(blob, area, tx);
         if (ativo) return novo();
         stream.getTracks().forEach(x => x.stop()); clearInterval(relogio);
-        rec = null; b.classList.remove("ativo"); t.textContent = rotulo;
-        if (vozPendente) tx.textContent = "Escrevendo o seu sonho…";
+        rec = null; vivo(b).classList.remove("ativo"); vivo(b).querySelector(".gravar-t").textContent = rotulo;
+        if (vozPendente) vivo(tx).textContent = "Escrevendo o seu sonho…";
       };
       mr.start(); atual = mr;
       // um trecho a cada 4 minutos: assim não existe limite de tamanho
@@ -4641,19 +4643,19 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     let quer = true, atual = null;
     const ouvir = () => {
       const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; atual = r;
-      const base = area.value ? area.value.replace(/\s*$/, " ") : "";
+      const a0 = vivo(area), base = a0.value ? a0.value.replace(/\s*$/, " ") : "";
       // remonta o texto a partir de todos os resultados (o iPhone às vezes repete trechos se somar só os novos)
       r.onresult = e => {
         let final = "", prov = "";
         for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) final += x[0].transcript.trim() + " "; else prov += x[0].transcript; }
-        area.value = base + final + prov; acompanhar(area); guardarRascunho(area);
+        const a = vivo(area); a.value = base + final + prov; acompanhar(a); guardarRascunho(a);
       };
       r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { quer = false; tx.textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; } };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
       r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 150); } else fim(); };
       r.start();
     };
-    const fim = () => { rec = null; b.classList.remove("ativo"); t.textContent = rotulo; area.value = area.value.replace(/\s+$/, ""); };
+    const fim = () => { rec = null; const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
     rec = { parar() { quer = false; try { atual.stop(); } catch (e) { fim(); } } };
     try { ouvir(); } catch (e) { rec = null; return; }
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "Fale de olhos fechados. As palavras aparecem na caixa abaixo.";
@@ -4671,6 +4673,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     ultimaTela = molde; telas.innerHTML = html;
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
+    if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
     document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "diario")) ? "page" : "false"));
     pintarCeu();
     checarConquistas();
