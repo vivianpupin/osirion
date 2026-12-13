@@ -753,7 +753,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .semana-ch { display: flex; gap: 6px; }
 .semana-ch i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ceu-3); }
 .semana-ch i.on { background: radial-gradient(circle, #fff6d8, var(--cristal) 55%, var(--ocre)); border-color: var(--cristal); box-shadow: 0 0 8px rgba(245,199,91,.6); }
-.missao { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.missao { display: grid; grid-template-columns: 22px 1fr auto auto; gap: 10px; align-items: center; font-size: 14px; }
+button.missao { width: 100%; text-align: left; background: none; border: 0; padding: 6px 0; color: inherit; font: inherit; cursor: pointer; }
+.missao-ir { color: var(--areia-2); font-size: 18px; line-height: 1; }
 .missao .marca-m { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--ceu-3); display: grid; place-items: center; color: var(--cristal); font-size: 12px; }
 .missao.ok .marca-m { border-color: var(--cristal); background: color-mix(in srgb, var(--cristal) 20%, transparent); }
 .missao b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--areia-2); font-size: 13px; }
@@ -1327,6 +1329,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nome-form input { font-family: var(--display); font-size: 22px; text-align: center; padding: 12px; border-radius: 14px; border: 1px solid var(--ceu-3); background: rgba(255,255,255,.04); color: var(--areia); }
 .conv .nome-form { margin-top: 14px; }
 .guia, .mestre { display: flex; gap: 12px; align-items: flex-start; }
+.mestre { display: block; }
+.mestre .mestre-balao { width: 100%; box-sizing: border-box; }
+.mestre-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.mestre-olho { width: 44px; height: auto; flex: none; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 10px rgba(245,199,91,.25)); }
+.mestre .mestre-balao { border-radius: 18px; padding: 16px 18px; }
+.nivel-pede { display: block; margin-top: 6px; font-size: 13px; color: var(--cristal); line-height: 1.45; }
 .mestre-balao p { margin: 0 0 4px; color: var(--areia); line-height: 1.6; font-size: 15px; }
 .mestre-balao .btn { align-self: flex-start; margin-top: 6px; }
 .presente-tela { text-align: center; align-items: center; }
@@ -2447,36 +2455,72 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     "lucido": () => est.diario.some(d => d.tipo >= 3),
     "estagio": () => ESTAGIOS.length > 0 && estagioAtual() >= 1,
     "pesadelo": () => est.diario.some(d => d.clima === "perturbador"),
+    "alvo": () => est.diario.some(alvoAlcancado),
     "trinta": () => diasDeJornada() >= 30,
     "viagem": () => est.diario.some(d => d.tipo >= 4)
   };
+  // O alvo alcançado: a primeira vez é a fala "alvo"; cada alvo seguinte ganha a sua ("alvo:" + o id do sonho).
+  const alvoAlcancado = d => !!(d.alvo && d.alvo.chegou === "sim");
+  const falaPorK = k => k.startsWith("alvo:") && MESTRE.OUTRO_ALVO ? Object.assign({ k }, MESTRE.OUTRO_ALVO) : MESTRE.FALAS.find(x => x.k === k);
+  const falasRecebidas = () => { const m = est.mestre || {}; return Object.keys(m).map(falaPorK).filter(Boolean).sort((a, b) => (m[a.k].em < m[b.k].em ? -1 : m[a.k].em > m[b.k].em ? 1 : 0)); };
   function falaDeHoje() {
     if (!est.estiloVisto || !est.travessia) return null;
     const m = est.mestre || {};
     if (Object.values(m).some(x => x.em === hojeIso)) return null;
-    return MESTRE.FALAS.find(f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]()) || null;
+    const f = MESTRE.FALAS.find(f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]());
+    if (f) return f;
+    const primeiro = m.alvo && m.alvo.sonho, novo = est.diario.find(d => alvoAlcancado(d) && d.id && d.id !== primeiro && !m["alvo:" + d.id]);
+    return novo ? falaPorK("alvo:" + novo.id) : null;
+  }
+  // O sonho de que a fala do alvo trata
+  const sonhoDaFala = k => k.startsWith("alvo:") ? est.diario.find(d => d.id === k.slice(5)) : k === "alvo" ? (est.diario.find(d => d.id && d.id === ((est.mestre || {}).alvo || {}).sonho) || est.diario.find(alvoAlcancado)) : null;
+  // A leitura do alvo: o que o sonho anotado trouxe da descrição do lugar (as palavras que se encontram), sem interpretar.
+  const PALAVRAS_VAZIAS = new Set("para pelo pela pelos pelas como mais muito muita entre sobre quem onde quando cada todo toda todos todas outro outra seus suas voce esta este isso aqui dela dele numa uma ainda sempre depois antes grande grandes pequeno".split(" "));
+  function cenaDoAlvo(nome) {
+    for (const R of window.REINOS || []) { const a = (R.alvos || []).find(x => x[0] === nome); if (a) return a[1]; }
+    return "";
+  }
+  function leituraDoAlvo(d) {
+    if (!d || !d.alvo) return "";
+    const cena = d.alvo.cena || cenaDoAlvo(d.alvo.nome), sonho = " " + semAcento(d.texto || "").replace(/[^a-z0-9]+/g, " ") + " ";
+    const vistos = new Set(), achou = [];
+    cena.split(/[^A-Za-zÀ-ÿ]+/).forEach(w => {
+      const n = semAcento(w); if (n.length < 4 || PALAVRAS_VAZIAS.has(n) || vistos.has(n)) return; vistos.add(n);
+      const raiz = n.length > 5 ? n.slice(0, n.length - 2) : n;
+      if (sonho.includes(" " + raiz)) achou.push(w.toLowerCase());
+    });
+    const n = est.diario.filter(alvoAlcancado).length, quando = deIso(d.iso || hojeIso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+    const partes = [`O alvo: ${d.alvo.nome}, na noite de ${quando}.`];
+    if (achou.length) partes.push(`Do que o lugar tem, o seu sonho trouxe: ${achou.slice(0, 6).join(", ")}.`);
+    else if (d.texto) partes.push("Nenhuma palavra da descrição do lugar apareceu no seu relato. O alvo às vezes chega por outro caminho: uma cor, um som, uma sensação. Releia o sonho e veja se algo do lugar estava lá, de outra forma.");
+    else partes.push("O sonho foi guardado sem texto. Se ainda lembrar, escreva o que viu: é assim que dá para comparar com o lugar.");
+    if (d.tipo >= 3) partes.push("E esse foi um sonho lúcido: a intenção chegou inteira.");
+    else if (d.tipo === 2) partes.push("Houve um pouco de lucidez nessa noite. Na próxima, ao chegar, olhe as mãos e lembre que é sonho.");
+    partes.push(n > 1 ? `Este é o seu alvo número ${n}.` : "É o seu primeiro alvo alcançado.");
+    return partes.join("\n\n");
   }
   const textoFala = f => f.fala.replace("{tradicao}", MESTRE.TRADICAO[est.estilo || "arhat"] || MESTRE.TRADICAO.arhat || "").replace(/\n{3,}/g, "\n\n");
   const emLinhas = t => t.split("\n\n").map(p => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("");
   function cartaoMestre() {
     const f = falaDeHoje(); if (!f) return "";
-    return `<section class="mestre"><img class="guia-olho" src="${IMG.marca}" alt="">
-      <div class="guia-balao mestre-balao"><span class="rotulo">O mestre · ${esc(f.titulo)}</span>${emLinhas(textoFala(f))}
+    return `<section class="mestre">
+      <div class="guia-balao mestre-balao"><div class="mestre-cab"><img class="mestre-olho" src="${IMG.marca}" alt=""><span class="rotulo">O mestre · ${esc(f.titulo)}</span></div>${emLinhas(textoFala(f))}
       <button class="btn" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button></div></section>`;
   }
   function abrirPresente(k) {
-    const f = MESTRE.FALAS.find(x => x.k === k); if (!f) return;
+    const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
+    const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     abrirSobre(`<div class="tela presente-tela">${voltar}
       <img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">Um presente do mestre</span><h1>${esc(f.presente.nome)}</h1>
-      <div class="presente-txt">${emLinhas(f.presente.texto)}</div>
+      <div class="presente-txt">${emLinhas(texto)}</div>
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
       <button class="btn fantasma largo" data-fechar>Guardar</button></div>`);
   }
   function palavrasDoMestre() {
-    const m = est.mestre || {}, recebidas = MESTRE.FALAS.filter(f => m[f.k]);
+    const m = est.mestre || {}, recebidas = falasRecebidas();
     if (!recebidas.length) return "";
     const aberta = recebidas.filter(f => !m[f.k].cumpriu).pop();
     return `<section class="ja-passou"><div class="momento-cab"><h2>As palavras do mestre</h2></div>
@@ -3896,7 +3940,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const NIVEIS = [
     { nome: "Adormecido", xp: 0, ilus: "figura-deitada", frase: "A Terra Prometida é o mundo dos sonhos.", texto: "Você ainda dorme sem perceber. A jornada começa por lembrar." },
     { nome: "Sonhador", xp: 120, ilus: "figura-descendo", frase: "Eu sou consciência além deste corpo.", texto: "Os sonhos começaram a voltar com você pela manhã." },
-    { nome: "Desperto", xp: 350, ilus: "olho", frase: "Ao cair no sono estou consciente.", texto: "Ao longo do dia você pergunta se está sonhando. Uma noite o sonho vai responder." },
+    { nome: "Desperto", xp: 350, ilus: "olho", frase: "Ao cair no sono estou consciente.", texto: "Em três noites, a lucidez chegou. Você começa a perceber o sonho por dentro." },
     { nome: "Viajante", xp: 800, ilus: "voo-figura", frase: "Sou um ser multidimensional.", texto: "Você já atravessa o limiar e visita lugares do outro lado." },
     { nome: "Arhat", xp: 1600, ilus: "figura-dourada", frase: "Agora eu me separo facilmente do meu corpo e estou consciente.", texto: "Arhat, em sânscrito, é aquele que despertou: abriu os olhos e atravessa todos os mundos. A consciência segue acesa mesmo com o corpo dormindo." }
   ];
@@ -3907,10 +3951,23 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     est.diario.forEach(d => { x += 15 + d.tipo * 10 + (d.ponte ? 5 : 0); });
     return x + Object.keys(est.selos).length * 20;
   }
+  // Além da luz, cada nível pede o que ele é: não dá para ser Desperto sem lucidez, nem Viajante sem viajar.
+  // Conta noites diferentes (uma data vale uma vez), só do diário da própria pessoa.
+  const noitesCom = teste => new Set(est.diario.filter(teste).map(d => d.iso)).size;
+  const REQUISITOS = [
+    null,
+    { txt: "sonhos lembrados em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 1) },
+    { txt: "lucidez ou quase lucidez em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 2) },
+    { txt: "3 sonhos lúcidos e uma viagem astral ou um alvo alcançado", meta: 4, conta: () => Math.min(3, noitesCom(d => d.tipo >= 3)) + (noitesCom(d => d.tipo >= 4 || (d.alvo && d.alvo.chegou === "sim")) ? 1 : 0) },
+    { txt: "10 sonhos lúcidos e 3 viagens astrais", meta: 13, conta: () => Math.min(10, noitesCom(d => d.tipo >= 3)) + Math.min(3, noitesCom(d => d.tipo >= 4)) }
+  ];
+  const requisitoOk = k => !REQUISITOS[k] || REQUISITOS[k].conta() >= REQUISITOS[k].meta;
   function nivel() {
-    const x = luz(); let i = 0; NIVEIS.forEach((n, k) => { if (x >= n.xp) i = k; });
-    const prox = NIVEIS[i + 1];
-    return { i, x, n: NIVEIS[i], prox, falta: prox ? prox.xp - x : 0, pct: prox ? (x - NIVEIS[i].xp) / (prox.xp - NIVEIS[i].xp) : 1 };
+    const x = luz(); let i = 0;
+    for (let k = 1; k < NIVEIS.length; k++) { if (x >= NIVEIS[k].xp && requisitoOk(k)) i = k; else break; }
+    const prox = NIVEIS[i + 1], req = prox ? REQUISITOS[i + 1] : null;
+    const pede = req && !requisitoOk(i + 1) ? { txt: req.txt, v: req.conta(), meta: req.meta } : null;
+    return { i, x, n: NIVEIS[i], prox, pede, falta: prox ? Math.max(0, prox.xp - x) : 0, pct: prox ? Math.min(1, (x - NIVEIS[i].xp) / (prox.xp - NIVEIS[i].xp)) : 1 };
   }
 
   // ---------- Lua cheia ----------
@@ -3967,20 +4024,28 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
   // ---------- Missões da semana ----------
   function inicioSemana(iso) { const d = deIso(iso); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return isoDe(d); }
+  // Onde fazer uma prática: no ato atual ou, se não houver lá, no ato mais recente que a tenha.
+  function ondePratica(chaves) {
+    const atos = [est.ato].concat(Array.from({ length: est.ato }, (_, i) => est.ato - 1 - i));
+    for (const at of atos) for (const k of chaves) { const a = ATOS[at]; if (a && a.momentos.some(m => m.praticas.some(p => p.k === k))) return `data-pratica="${k}" data-ato="${at}"`; }
+    return null;
+  }
   const MISSOES = [
-    { txt: "Completar os testes de realidade do dia em 3 dias", meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("teste")).length },
-    { txt: "Anotar 4 noites no diário", meta: 4, conta: (dias, isos) => est.diario.filter(d => isos.includes(isoNoite(d))).length },
-    { txt: "Fazer a prática da noite em 3 noites", meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("noite")).length },
-    { txt: "Sortear um alvo e dormir com ele", meta: 1, conta: dias => dias.filter(h => h.sorteio).length },
-    { txt: "Abrir 3 cápsulas", meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
-    { txt: "Usar o modo noite em 2 noites", meta: 2, conta: dias => dias.filter(h => h.dormir).length },
-    { txt: "Despertar de madrugada uma vez", meta: 1, conta: dias => dias.filter(h => (h.tec || []).includes("madrugada")).length },
-    { txt: "Respirar com o método em 4 dias", meta: 4, conta: dias => dias.filter(h => (h.tec || []).some(t => ["resp", "dragao", "maos", "pilar"].includes(t))).length }
+    { txt: "Completar os testes de realidade do dia em 3 dias", ir: () => 'data-acao="teste"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("teste")).length },
+    { txt: "Anotar 4 noites no diário", ir: () => 'data-acao="anotar-atalho"', meta: 4, conta: (dias, isos) => est.diario.filter(d => isos.includes(isoNoite(d))).length },
+    { txt: "Fazer a prática da noite em 3 noites", ir: () => 'data-pratica="noite"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("noite")).length },
+    { txt: "Sortear um alvo e dormir com ele", ir: () => 'data-acao="sortear"', pode: () => livre("sorteio"), meta: 1, conta: dias => dias.filter(h => h.sorteio).length },
+    { txt: "Abrir 3 cápsulas", ir: () => { const n = proximoAgora(estagioAtual()); return n ? `data-capsula="${n}"` : 'data-aba="capsulas"'; }, meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
+    { txt: "Usar o modo noite em 2 noites", ir: () => 'data-acao="dormir"', meta: 2, conta: dias => dias.filter(h => h.dormir).length },
+    { txt: "Despertar de madrugada uma vez", ir: () => ondePratica(["madrugada"]), pode: () => livre("despertar") && !!ondePratica(["madrugada"]), meta: 1, conta: dias => dias.filter(h => (h.tec || []).includes("madrugada")).length },
+    { txt: "Respirar com o método em 4 dias", ir: () => ondePratica(["resp", "dragao", "maos", "pilar"]) || 'data-mundo="dia"', meta: 4, conta: dias => dias.filter(h => (h.tec || []).some(t => ["resp", "dragao", "maos", "pilar"].includes(t))).length }
   ];
   function semanaAtual() {
     const ini = inicioSemana(hojeIso), isos = Array.from({ length: 7 }, (_, i) => isoMais(ini, i)), dias = isos.map(i => est.hist[i] || {});
     const n = Math.round(deIso(ini).getTime() / 6048e5);
-    const lista = [n % 8, (n + 3) % 8, (n + 5) % 8].map(i => MISSOES[i]).map(m => { const v = Math.min(m.meta, m.conta(dias, isos)); return { m, v, ok: v >= m.meta }; });
+    // as três da semana; a que depende de algo ainda fechado (o oráculo, a madrugada) dá lugar à seguinte
+    const ordem = [n % 8, (n + 3) % 8, (n + 5) % 8].concat(Array.from({ length: 8 }, (_, k) => (n + k) % 8));
+    const lista = [...new Set(ordem)].map(i => MISSOES[i]).filter(m => !m.pode || m.pode()).slice(0, 3).map(m => { const v = Math.min(m.meta, m.conta(dias, isos)); return { m, v, ok: v >= m.meta }; });
     return { chave: ini, lista, completa: lista.every(x => x.ok), restam: 7 - isos.indexOf(hojeIso) };
   }
 
@@ -4063,9 +4128,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<section class="nivel-card"><img src="${ILUS(nv.n.ilus)}" alt="">
       <div><span class="rotulo">Nível ${nv.i + 1} de ${NIVEIS.length}</span><h2>${esc(nv.n.nome)}</h2>
         <div class="xp"><i style="width:${Math.round(nv.pct * 100)}%"></i></div>
-        <span class="suave">${nv.x} de luz${nv.prox ? ` · faltam ${nv.falta} para ${esc(nv.prox.nome)}` : ""}</span></div>
+        <span class="suave">${nv.x} de luz${nv.prox && nv.falta ? ` · faltam ${nv.falta} para ${esc(nv.prox.nome)}` : ""}</span>
+        ${nv.pede ? `<span class="nivel-pede">Para ser ${esc(nv.prox.nome)}: ${esc(nv.pede.txt)}. ${nv.pede.v ? `Você tem ${nv.pede.v} de ${nv.pede.meta}.` : "Ainda não começou."}</span>` : ""}</div>
       <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div>
-      <p class="suave miuda">A luz vem de cada passo: teste de realidade +2, prática +10, cápsula +5, noite anotada +15 (lucidez +20 a +30), selo +20.</p></section>`;
+      <p class="suave miuda">A luz vem de cada passo: teste de realidade +2, prática +10, cápsula +5, noite anotada +15 (lucidez +20 a +30), selo +20. E cada nível pede o que ele é: Desperto pede lucidez; Viajante, viagem.</p></section>`;
   }
   function cartaoChama() {
     const c = chama(), dias = ["S", "T", "Q", "Q", "S", "S", "D"], hoje = (new Date().getDay() + 6) % 7;
@@ -4077,10 +4143,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function cartaoMissoes() {
     const s = semanaAtual();
-    const mm = est.mestre || {}, aberta = MESTRE.FALAS.filter(f => mm[f.k] && !mm[f.k].cumpriu).pop();
+    const mm = est.mestre || {}, aberta = falasRecebidas().filter(f => !mm[f.k].cumpriu).pop();
     return `<section class="missoes"><div class="momento-cab"><h2>Missões da semana</h2><span class="hora">${s.restam === 1 ? "último dia" : `faltam ${s.restam} dias`}</span></div>
       ${aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : ""}
-      ${s.lista.map(x => `<div class="missao ${x.ok ? "ok" : ""}"><span class="marca-m">${x.ok ? "✦" : ""}</span><span>${esc(x.m.txt)}<span class="trilho-m"><i style="width:${x.v / x.m.meta * 100}%"></i></span></span><b>${x.v}/${x.m.meta}</b></div>`).join("")}
+      ${s.lista.map(x => `<button class="missao ${x.ok ? "ok" : ""}" ${x.m.ir()}><span class="marca-m">${x.ok ? "✦" : ""}</span><span>${esc(x.m.txt)}<span class="trilho-m"><i style="width:${x.v / x.m.meta * 100}%"></i></span></span><b>${x.v}/${x.m.meta}</b><span class="missao-ir" aria-hidden="true">›</span></button>`).join("")}
       <p class="suave miuda">${s.completa ? "Semana cumprida. O selo da semana inteira é seu." : "Cumpra as três até domingo e ganhe o selo da semana inteira. Toda segunda chegam missões novas."}</p></section>`;
   }
   // O mapa da jornada: uma carta celeste antiga, como uma carta de tarô gravada em ouro. Do corpo, no centro, a consciência
@@ -5066,7 +5132,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
       est.pessoais.push({ nome, cena: document.getElementById("p-cena").value.trim() }); salvar(); render();
     }
-    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; salvar(); render(); abrirPresente(k); }
+    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
     else if (acao === "salvar-sonho") {
@@ -5083,7 +5149,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
       const l = est.alvo, a = alvoDe(l);
       if (a && chegou) {
-        noite.alvo = { nome: a.nome, chegou };
+        noite.alvo = { nome: a.nome, chegou, cena: a.cena };
         const k = `${l.r}-${l.a}`; if (chegou === "sim") est.album[k] = "sim"; else if (chegou === "quase" && est.album[k] !== "sim") est.album[k] = "quase";
       }
       est.diario.push(noite); apagarRascunho(); guardarTitulo(""); grauSel = 50;
