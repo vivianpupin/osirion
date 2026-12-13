@@ -4696,21 +4696,40 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     novo();
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
   }
+  // Quando o microfone do app falha neste celular (acontece no app instalado do iPhone: não abre, ou para sozinho
+  // depois de uma pausa), o jeito que nunca trava é o microfone do próprio teclado, como no tradutor da Caravana.
+  // Duas falhas seguidas e a moeda passa a abrir direto o teclado; uma gravação que dá certo zera a conta.
+  const vozTeclado = () => { try { return localStorage.getItem("osirion-voz-teclado") === "1"; } catch (e) { return false; } };
+  const contarFalhaVoz = ok => { try {
+    if (ok) { localStorage.setItem("osirion-voz-falhas", "0"); return; }
+    const n = +(localStorage.getItem("osirion-voz-falhas") || 0) + 1; localStorage.setItem("osirion-voz-falhas", String(n));
+    if (n >= 2) localStorage.setItem("osirion-voz-teclado", "1");
+  } catch (e) {} };
+  function ditarPeloTeclado(area, tx) {
+    const a = vivo(area); a.focus(); try { a.setSelectionRange(a.value.length, a.value.length); } catch (e) {}
+    const t = vivo(tx); if (t) t.textContent = "Toque no texto e no 🎤 do teclado para falar.";
+  }
   function gravarAparelho(b, area, tx, rotulo) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, t = b.querySelector(".gravar-t");
-    if (!SR) { tx.textContent = "Neste aparelho a voz não vira texto aqui dentro. Toque na caixa e use o microfone do teclado para ditar."; area.focus(); return; }
-    let quer = true, atual = null;
+    if (!SR || vozTeclado()) return ditarPeloTeclado(area, tx);
+    let quer = true, atual = null, comecou = false, falhou = false;
+    // falhou: fecha a gravação e passa para o teclado (o que já foi escrito fica)
+    const falha = () => {
+      if (falhou || rec !== este) return; falhou = true; quer = false; contarFalhaVoz(false);
+      try { atual.abort(); } catch (e) {} fim(); ditarPeloTeclado(area, tx);
+    };
     const ouvir = () => {
-      // uma frase por vez (como o tradutor da Caravana): no iPhone o modo contínuo erra e repete muito mais;
-      // quando a frase acaba ele recomeça na hora e o texto continua
-      const r = new SR(); r.lang = "pt-BR"; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1; atual = r;
+      // contínuo: segue ouvindo nas pausas de quem lembra o sonho
+      const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; atual = r;
       const a0 = vivo(area), base = a0.value ? a0.value.replace(/\s*$/, " ") : "";
       // fixo: o que já foi ouvido e o iPhone "esqueceu" (depois de uma pausa ele recomeça a lista do zero sem avisar)
       let fixo = "", ultimo = "";
       const igual = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
+      r.onstart = r.onaudiostart = () => { comecou = true; };
       // remonta o texto a partir de todos os resultados; se um trecho repete o anterior inteiro (o iPhone às vezes
       // manda o texto acumulado em pedaços), fica só o mais completo
       r.onresult = e => {
+        comecou = true;
         const partes = [];
         for (let i = 0; i < e.results.length; i++) {
           const t = (e.results[i][0].transcript || "").trim(); if (!t) continue;
@@ -4721,18 +4740,25 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         // a lista recomeçou: guarda o que já estava escrito e continua depois dele
         if (ultimo && txt.length < ultimo.length * 0.6 && !igual(ultimo).startsWith(igual(txt).slice(0, 12))) fixo += ultimo + " ";
         ultimo = txt;
+        if (txt) contarFalhaVoz(true);
         const a = vivo(area); a.value = base + fixo + txt; acompanhar(a); guardarRascunho(a);
       };
-      r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { quer = false; tx.textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; } };
+      r.onerror = e => {
+        if (e.error === "no-speech" || e.error === "aborted") return;
+        // o iPhone recusou o microfone (ou recusou recomeçar depois de uma pausa): segue pelo teclado
+        if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") falha();
+      };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
-      r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 60); } else fim(); };
+      r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { falha(); } }, 60); } else fim(); };
       r.start();
     };
     // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
     const somAntes = AUDIO && AUDIO.state === "running"; if (somAntes) AUDIO.suspend().catch(() => {});
     const fim = () => { if (rec && rec !== este) return; rec = null; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
     const este = rec = { parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
-    try { ouvir(); } catch (e) { rec = null; return; }
+    try { ouvir(); } catch (e) { rec = null; return ditarPeloTeclado(area, tx); }
+    // o microfone não abriu em 3 segundos: este celular não deixa → teclado
+    setTimeout(() => { if (rec === este && !comecou) falha(); }, 3000);
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
   }
 
