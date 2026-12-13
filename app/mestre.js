@@ -22,7 +22,7 @@ window.MESTRE = {
     { k: "inicio", titulo: "O início",
       fala: "Que bom que você chegou.\n\nTodas as noites você atravessa um mundo inteiro e volta sem lembrar. Daqui em diante, vamos aprender a voltar com ele.\n\nLembrar, perceber, despertar, viajar. Cada passo abre o seguinte, no seu tempo.\n\n{tradicao}\n\nEu caminho ao seu lado. Quando houver algo a dizer, eu apareço.",
       presente: { nome: "A pergunta da manhã", texto: "Ao acordar, antes de abrir os olhos e antes de se mexer, pergunte por dentro: onde eu estava?\n\nFique quieto alguns instantes. O sonho costuma voltar pelo fio de uma imagem ou de uma sensação. Puxe esse fio devagar." },
-      missao: "Por três manhãs, anote o que voltar, mesmo que seja só uma cor." },
+      missao: "Por três manhãs, anote o que voltar, mesmo que seja só uma cor, uma sensação, uma imagem. Às vezes, algo aleatório pode se desenrolar em uma longa história." },
     { k: "primeiro-sonho", titulo: "A primeira página",
       fala: "Você trouxe o primeiro sonho.\n\nParece pouco. Mas a mente percebe quando alguém começa a prestar atenção nela, e passa a guardar mais.\n\nDaqui a algumas semanas, esta página vai parecer o começo de um mapa.",
       presente: { nome: "O sinal de sonho", texto: "Releia o que escreveu e procure o que só poderia acontecer num sonho: um lugar que muda, alguém que já partiu, uma luz estranha.\n\nIsso é um sinal de sonho. Quando ele voltar, vai ser o seu aviso." },
