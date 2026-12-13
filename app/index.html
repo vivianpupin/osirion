@@ -2887,7 +2887,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="tela deja-tela">${seg}<span class="rotulo">Pontes entre os mundos</span><h1>Um déjà vu</h1>
       <p class="suave">Anote agora, enquanto está vivo: onde você estava, o que viu ou ouviu, e se lembra de ter sonhado com isso.</p>
       <textarea id="deja-tx" placeholder="Estava na fila do mercado e a conversa ao lado eu já tinha ouvido…"></textarea>
-      <button class="btn largo" data-acao="salvar-dejavu">Guardar</button></div>`;
+      <button class="btn largo" data-acao="salvar-dejavu">Guardar</button>
+      ${(est.dejavus || []).length ? `<span class="rotulo" style="margin-top:14px">Os seus déjà vus · ${est.dejavus.length}</span>
+      <div class="lista-sonhos d1">${listaDayOne(comDejavus([]))}</div>` : ""}</div>`;
   }
 
   let modoJornada = "caminho";
