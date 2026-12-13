@@ -15,7 +15,7 @@ window.ESTAGIOS = [
   { id: "consciente", tecnicas: [15, 2, 5, 12], sons: ["foco10", "foco12", "limiar"], ato: 2, nome: "Cair no sono consciente", objetivo: "o primeiro sonho lúcido", marco: "lucido", meditacao: "resp", dias: 5, noites: 7,
     dica: "O despertar das 4 da manhã é o grande aliado deste estágio: volte a dormir com a mente um pouco acordada.",
     ensinamentos: [16, 18, 22, 23, 28, 30, 31] },
-  { id: "comodo", tecnicas: [11, 16, 18, 13, 47], sons: ["foco21", "vazio", "vialactea", "nebulosa"], ato: 3, nome: "O outro cômodo", objetivo: "chegar a um lugar escolhido dentro do sonho", marco: "alvo", meditacao: "dragao", dias: 5, noites: 7,
+  { id: "comodo", tecnicas: [11, 16, 18, 13, 47], sons: ["foco21", "vazio", "vialactea", "nebulosa"], ato: 3, nome: "O outro cômodo", objetivo: "acertar um alvo dentro do sonho", marco: "alvo", meditacao: "dragao", dias: 5, noites: 7,
     dica: "Escolha o lugar antes de dormir e diga com firmeza: esta noite eu vou até lá e sei que estou sonhando.",
     ensinamentos: [17, 20, 19, 24, 32, 33, 34, 82, 83, 84, 86] },
   { id: "luz", tecnicas: [8, 6, 14, 19, 21], sons: ["vibracoes", "zumbido", "pulsar", "esferas", "orbita", "aurora"], ato: 4, nome: "A luz azul", objetivo: "sentir as vibrações", marco: "vibra", meditacao: "maos", dias: 5, noites: 7,

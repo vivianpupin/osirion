@@ -2553,6 +2553,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let mestreMostrado = null;
   function mostrarMestre() {
     if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna")) return;
+    // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
+    if (est.cerimoniaDia === hojeIso) return;
     const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
     mestreMostrado = f.k;
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
@@ -3418,6 +3420,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function abrirSobre(html, aoMontar) {
     fecharSobre();
     const d = document.createElement("div"); d.className = "sobre"; d.id = "sobre"; d.innerHTML = html;
+    if (html.includes('class="cerimonia"') && est.cerimoniaDia !== hojeIso) { est.cerimoniaDia = hojeIso; salvar(); }
     app.appendChild(d); respirar(d); if (aoMontar) aoMontar(d);
     const f = d.querySelector("[data-fechar]"); if (f) f.focus();
     passoNaHistoria();
@@ -3449,7 +3452,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="corpo">
         <span class="rotulo">O Início · a primeira manhã</span>
         <h1>Qual é a cor do seu nevoeiro?</h1>
-        <p class="suave">Ontem à noite, antes de adormecer, uma esfera de luz ocupou a sua tela mental. É o seu limiar. Escolha a cor dele: tudo aqui passa a ter essa luz.</p>
+        <p class="suave">Ontem à noite, antes de adormecer, apareceu uma luz ou uma névoa colorida? Se apareceu, escolha a cor dela: tudo aqui passa a ter essa luz.</p>
         <div class="cores" role="group" aria-label="Cores do nevoeiro">${CORES.map(c => `<button class="cor" data-cor="${c.v}" aria-label="${c.nome}" aria-pressed="${c.v === sel}" style="background:${c.v};color:${c.v}"></button>`).join("")}</div>
         <label class="cor-propria" for="cor-livre">Outra cor <input type="color" id="cor-livre" value="${sel}"></label>
         <button class="btn largo" data-acao="entrar">Esta é a minha cor</button>
