@@ -1344,6 +1344,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mj-fala p { margin: 0 0 12px; color: var(--areia); line-height: 1.65; font-size: 16px; }
 .mj-cartao .presente-missao { width: 100%; box-sizing: border-box; }
 @keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.ensino-teste section h2 { font-size: 20px; margin: 6px 0 4px; }
+.ensino-teste section p + p { margin-top: 10px; }
+.ensino-teste > p { color: var(--areia); line-height: 1.6; margin: 0; }
 .presente-tela { text-align: center; align-items: center; }
 .presente-olho { width: 64px; margin: 6px auto 0; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(245,199,91,.35)); }
 .presente-tela h1 { margin: 0; }
@@ -1697,7 +1700,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: tudo volta ao começo (desde o nevoeiro), menos os sonhos, os déjà-vus, os lugares pessoais,
   // o perfil, o caminho escolhido e a conta.
-  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite"];
+  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -2364,7 +2367,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       itens.push(linhaRito(`data-pratica="${med.p.k}"${med.ato !== undefined ? ` data-ato="${med.ato}"` : ""}`, med.p.ico, med.p.nome, (estiloAtual() && med === med0 ? "A prática do dia · " : "Meditação do dia · ") + med.p.det, feitoHoje(med.p.k)));
       if (duasVezes(med.m, med.p)) itens.push(`<div class="vezes">${VEZES.map(([v, nm]) => `<button class="vez" data-vez="${med.p.k}:${v}" aria-pressed="${vezFeita(med.p.k, v)}"><i></i>${nm}</button>`).join("")}</div>`);
     }
-    if (k >= 1 || est.vistas[10]) itens.push(linhaRito('data-acao="teste"', "mao", "Teste de realidade", `${testesHoje()} de ${metaTestes()} hoje · será que estou sonhando?`, testesHoje() >= metaTestes()));
+    if (testeLiberado() && (k >= 1 || est.vistas[10])) itens.push(linhaRito('data-acao="teste"', "mao", "Teste de realidade", `${testesHoje()} de ${metaTestes()} hoje · será que estou sonhando?`, testesHoje() >= metaTestes()));
     const pn = praticaDoAto(E.ato, "noite");
     if (pn) itens.push(linhaRito('data-pratica="noite"', pn.p.ico, pn.p.nome, "A prática da noite · " + pn.p.det, feitoHoje("noite")));
     const { t, dia } = tecnicaAtual();
@@ -2458,22 +2461,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // ---------- A primeira semana guiada: a cada dia, o olho apresenta uma parte do app, uma só ----------
   // Aparece no Agora, abaixo do cartão principal, até a pessoa tocar no botão ou em "Entendi". Uma por dia, na ordem;
   // se a pessoa pulou um dia, a que ficou aparece no dia seguinte. Depois de 14 dias da travessia, o olho para de explicar.
+  // A primeira semana, um passo por dia: primeiro o diário e o Dormir; o teste de realidade só depois do primeiro sonho
+  // anotado, e os lembretes só depois de aprender o teste.
   const GUIA = [
     { k: "diario", tit: "O seu diário", txt: "Tudo começa pela lembrança. Amanhã, ao acordar, fique parado e anote o que lembrar, mesmo que seja só um pedaço. Você pode escrever ou gravar com a voz.", bt: 'data-aba="diario"', rot: "Abrir o diário" },
-    { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de perguntar se você está sonhando. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos" },
-    { k: "som", tit: "O som da técnica", txt: "Cada técnica da noite tem um som que combina com ela. Guarde o som no celular e ele toca mesmo sem internet.", bt: () => est.tecnicaEscolhida ? 'data-acao="tecnica"' : 'data-acao="escolher-tecnica"', rot: "Ver a técnica e o som" },
-    { k: "teste", tit: "O teste de realidade", txt: "Durante o dia, pare algumas vezes e pergunte: será que estou sonhando? Olhe para as mãos, leia uma frase duas vezes. O hábito que você cria acordado aparece no sonho.", bt: 'data-acao="teste"', rot: "Fazer um teste agora" },
     { k: "dormir", tit: "A hora de dormir", txt: "Ao deitar, toque na lua no meio da barra de baixo. A tela fica vermelha, para não despertar os olhos, e ali estão a afirmação, a técnica e o som da noite.", bt: 'data-acao="dormir"', rot: "Conhecer o Dormir" },
+    { k: "som", tit: "O som da técnica", txt: "Cada técnica da noite tem um som que combina com ela. Guarde o som no celular e ele toca mesmo sem internet.", bt: () => est.tecnicaEscolhida ? 'data-acao="tecnica"' : 'data-acao="escolher-tecnica"', rot: "Ver a técnica e o som" },
     { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica no Diário, no botão Céu.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
+    { k: "teste", tit: "O teste de realidade", txt: "Agora que você já anota os sonhos, chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => est.diario.length >= 1 },
+    { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
     { k: "mundos", tit: "O dia e a noite", txt: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica, os sons e o oráculo dos alvos.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
   ];
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
     const dias = diasDeJornada(), g = est.guia || {};
-    if (dias >= 14) return null;
+    if (dias >= 45) return null;
     // uma por dia: se hoje a pessoa já viu uma, a próxima fica para amanhã
     if (Object.values(g).includes(hojeIso)) return null;
-    return GUIA.find((x, i) => i <= dias && !g[x.k] && !(x.k === "avisos" && avisosLigados())) || null;
+    // os passos com condição (o teste, os avisos) esperam a hora deles; os outros acabam na segunda semana
+    return GUIA.find((x, i) => i <= dias && !g[x.k] && (x.quando ? x.quando() : dias < 14) && !(x.k === "avisos" && avisosLigados())) || null;
   }
   // ---------- A voz do mestre (mestre.js): nos momentos de avanço, o olho fala como um mestre ----------
   // Uma fala por dia, na ordem de mestre.js, quando o momento dela já chegou. Ao receber, abre o presente e a missão.
@@ -2613,6 +2619,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else { const n = proximoAgora(k), med = praticaDoDia(E);
       if (n) { const cp = CAPS[n - 1]; c = { rot: "", tit: cp.titulo, arte: `<img src="${ILUS(cp.ilus)}" alt="">`, txt: cp.cartas[0].sub || "", bt: `<button class="btn largo" data-capsula="${n}">Abrir o ensinamento</button>` }; }
       else if (med && !feitoHoje(med.p.k)) c = { rot: estiloAtual() ? "A prática do dia" : "Meditação do dia", tit: med.p.nome, arte: `<img src="${ILUS(med.p.ilus || "estrela-sol")}" alt="">`, txt: med.p.det, bt: med.p.k === "teste" ? `<button class="btn largo" data-acao="teste">Fazer um teste</button>` : `<button class="btn largo" data-pratica="${med.p.k}"${med.ato !== undefined ? ` data-ato="${med.ato}"` : ""}>Começar</button>` };
+      else if (!testeLiberado()) c = { rot: "Durante o dia", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`, txt: "Se um sonho voltar ao longo do dia, anote. A lembrança às vezes chega mais tarde.", bt: `<button class="btn largo" data-acao="anotar-atalho">Anotar o sonho</button>` };
       else c = { rot: "Durante o dia", tit: "Será que estou sonhando?", arte: `<img src="${ILUS("maos-chama")}" alt="">`, txt: `${testesHoje()} de ${metaTestes()} testes de realidade hoje.`, bt: `<button class="btn largo" data-acao="teste">Fazer um teste</button>` }; }
     const barra = (a, b) => `<i><b style="width:${Math.min(1, a / b) * 100}%"></b></i>`;
     return `<section class="cartao-agora">
@@ -3480,7 +3487,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
 
   // ---------- A travessia: a entrada no app ----------
-  // A travessia da instalação: só o essencial (nome, o objetivo, quem é a pessoa, horário, conta, lembretes).
+  // A travessia da instalação: só o essencial (nome, o objetivo, quem é a pessoa, horário, conta).
+  // Os lembretes vêm depois, quando a pessoa já anota e aprendeu o teste de realidade.
   // Os ensinamentos (silêncio e fumaça, respiração, as mãos, as imagens ao adormecer, o nevoeiro) vêm depois, no aprofundamento.
   const TRAVESSIA = [
     { tipo: "nome", cor: "#262a52", ilus: "olho", peq: true, rotulo: "Portal do nome", titulo: "Como você quer ser chamado na travessia?", texto: "É assim que você vai ser chamado aqui.", botao: "Seguir" },
@@ -3490,7 +3498,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { tipo: "multi", campo: "desejos", cor: "#161935", ilus: "voo-figura", peq: true, rotulo: "Portal do desejo", titulo: "O que você quer viver do outro lado?", sub: "Pode marcar várias. São os seus alvos de viagem.", opcoes: ["Voar", "Reencontrar alguém que partiu", "Falar com meus guias", "Curar algo em mim", "Conhecer antigas civilizações", "Perder o medo da morte", "Explorar mundos impossíveis", "Ir às estrelas"], botao: "Seguir" },
     { tipo: "sono", cor: "#13152f", ilus: "figura-deitada", peq: true, rotulo: "Portal do tempo", titulo: "Qual é o seu horário de sono?", texto: "O momento dos sonhos está ligado ao seu ciclo de sono. Com ele, o Osirion calcula a hora do seu despertar de madrugada.", botao: "Seguir" },
     { tipo: "conta", cor: "#10122a", ilus: "olho", peq: true, rotulo: "A conta", titulo: "Guarde a sua jornada", texto: "Com um e-mail e uma senha, o seu diário fica guardado e você não perde nada, nem se trocar de celular." },
-    { tipo: "lembrete", cor: "#0d0f22", ilus: "estrela-lilas", peq: true, rotulo: "Portal da atenção", titulo: "Dobre as suas chances de despertar", texto: "Receba ao longo do dia o lembrete do teste de realidade. Tudo o que você faz acordado se repete no sonho." },
     { tipo: "caminho", cor: "#0a0b19", rotulo: "O santuário", titulo: "Seu caminho para a lucidez", texto: "Um caminho de autoaprimoramento das faculdades do sonhar: lembrar, perceber, despertar e viajar.", botao: "Começar a jornada" }
   ];
   function abrirTravessia() {
@@ -3878,6 +3885,35 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     });
   }
 
+  // O teste de realidade aparece depois que a pessoa começa a anotar; antes do primeiro teste (e antes dos lembretes),
+  // a página que ensina: para que serve, como fazer, os tipos, quando fazer e por que é preciso ir variando.
+  const testeLiberado = () => est.diario.length >= 1 || !!est.testeVisto;
+  function abrirEnsinoTeste() {
+    if (!est.testeVisto) { est.testeVisto = hojeIso; est.guia = est.guia || {}; if (!est.guia.teste) est.guia.teste = hojeIso; salvar(); }
+    const tipo = (n, t) => `<div class="passo"><h3>${n}</h3><p class="suave">${t}</p></div>`;
+    abrirSobre(`<div class="tela ensino-teste">${voltar}
+      <div><span class="rotulo">Mundo do dia · como funciona</span><h1>O teste de realidade</h1></div>
+      <p>No sonho, quase nunca desconfiamos. Uma casa muda de forma, alguém que já partiu conversa com você, e tudo parece normal.</p>
+      <p>O teste de realidade é uma pergunta que você treina acordado: será que estou sonhando? Repetida com atenção durante o dia, ela começa a aparecer sozinha dentro do sonho. Quando aparece, o teste dá um resultado estranho, e você percebe que está sonhando.</p>
+      <section><h2>Como fazer</h2>
+        <p class="suave">Pare o que está fazendo. Pergunte de verdade, como quem ainda não sabe a resposta. Faça um teste com o corpo e olhe em volta procurando algo fora do lugar. Se tudo estiver normal, siga o dia com a intenção: no próximo sonho, eu percebo.</p></section>
+      <section><h2>Os tipos</h2><div class="passos">
+        ${tipo("As mãos", "Olhe as mãos de perto e conte os dedos. No sonho, eles costumam aparecer a mais, a menos, ou mudar de forma.")}
+        ${tipo("O nariz", "Tampe o nariz e tente respirar por ele. No sonho, o ar passa.")}
+        ${tipo("O dedo na palma", "Empurre o indicador contra a palma da outra mão. No sonho, ele pode atravessar.")}
+        ${tipo("As letras", "Leia uma frase, desvie o olhar e leia de novo. No sonho, ela muda.")}
+        ${tipo("O relógio", "Olhe as horas, desvie o olhar e olhe de novo. No sonho, os números mudam ou não fazem sentido.")}
+        ${tipo("A luz", "Acenda ou apague uma luz. No sonho, ela muitas vezes não responde.")}
+        ${tipo("A memória", "Pergunte: como eu cheguei até aqui? No sonho, não existe o caminho até onde você está.")}</div></section>
+      <section><h2>Quando fazer</h2>
+        <p class="suave">Ligue o teste a momentos que se repetem no seu dia: ao passar por uma porta, ao ver algo estranho, ao sentir uma emoção forte, ao encontrar o seu sinal de sonho. Os lembretes do app também ajudam.</p></section>
+      <section><h2>A mente se acostuma</h2>
+        <p class="suave">Com o tempo, o gesto vira automático: você olha as mãos sem perguntar de verdade, e o teste perde a força. No sonho, a mente também pode imitar o resultado esperado: o nariz parece fechado, os dedos parecem cinco.</p>
+        <p class="suave">Por isso, faça sempre com dúvida verdadeira, troque de teste de tempos em tempos e combine dois, como o nariz e as mãos. É mais difícil o sonho enganar os dois ao mesmo tempo.</p></section>
+      <button class="btn largo" data-acao="teste-agora">Fazer o primeiro teste</button>
+      ${CFG && !avisosLigados() ? '<button class="btn fantasma largo" data-acao="lembretes">Ligar os lembretes do teste</button>' : ""}
+    </div>`);
+  }
   function abrirTeste() {
     const bolas = Array.from({ length: Math.max(metaTestes(), testesHoje()) }, (_, i) => `<i class="${i < testesHoje() ? "on" : ""}"></i>`).join("");
     abrirSobre(`<div class="tela">${voltar}
@@ -3890,7 +3926,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           <div class="letras" id="letras">OSIRION</div><button class="btn fantasma" id="olhar">Olhar de novo</button></div>
       </div>
       <div><span class="rotulo">Hoje</span><div class="contador" style="margin-top:8px">${bolas}</div></div>
-      <button class="btn largo" data-acao="acordado">Não estou sonhando, por enquanto</button></div>`, d => {
+      <button class="btn largo" data-acao="acordado">Não estou sonhando, por enquanto</button>
+      <button class="link-conta" data-acao="teste-ensino">Como funciona o teste</button></div>`, d => {
       d.querySelector("#olhar").onclick = () => {
         const l = d.querySelector("#letras"); l.style.opacity = .1;
         timers.push(setTimeout(() => { l.style.opacity = 1; l.textContent = "OSIRION"; }, 500));
@@ -4076,7 +4113,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return null;
   }
   const MISSOES = [
-    { txt: "Completar os testes de realidade do dia em 3 dias", ir: () => 'data-acao="teste"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("teste")).length },
+    { txt: "Completar os testes de realidade do dia em 3 dias", ir: () => 'data-acao="teste"', pode: () => testeLiberado(), meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("teste")).length },
     { txt: "Anotar 4 noites no diário", ir: () => 'data-acao="anotar-atalho"', meta: 4, conta: (dias, isos) => est.diario.filter(d => isos.includes(isoNoite(d))).length },
     { txt: "Fazer a prática da noite em 3 noites", ir: () => 'data-pratica="noite"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("noite")).length },
     { txt: "Sortear um alvo e dormir com ele", ir: () => 'data-acao="sortear"', pode: () => livre("sorteio"), meta: 1, conta: dias => dias.filter(h => h.sorteio).length },
@@ -5043,6 +5080,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.mundo) { abrirMundo(b.dataset.mundo, b.dataset.parte); return; }
     { const m = b.closest("[data-mundo-tela]"); if (m) deMundo = m.dataset.mundoTela; else if (!b.closest("#sobre")) deMundo = null; }
     if (b.dataset.acao === "abrir-conta") { abrirConta(); return; }
+    if (b.dataset.acao === "ativar-avisos" && !est.testeVisto) { abrirEnsinoTeste(); return; }
     if (b.dataset.acao === "ativar-avisos") {
       b.disabled = true;
       ativarAvisos().then(r => {
@@ -5052,7 +5090,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       });
       return;
     }
-    if (b.dataset.acao === "lembretes") { abrirLembretes(); return; }
+    if (b.dataset.acao === "lembretes") { if (est.testeVisto) abrirLembretes(); else abrirEnsinoTeste(); return; }
     if (b.dataset.acao === "neste-dia") { abrirNesteDia(); return; }
     if (b.dataset.acao === "desligar-avisos") { b.disabled = true; b.textContent = "Desligando…"; desligarAvisos().then(() => abrirLembretes()); return; }
     if (b.dataset.acao === "convidar") {
@@ -5156,7 +5194,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "tecnica") abrirTecnica();
     else if (acao === "escolher-tecnica") abrirEscolhaTecnica();
     else if (acao === "escolher-tradicao") abrirEscolhaTradicao();
-    else if (acao === "teste") abrirTeste();
+    else if (acao === "teste") { if (est.testeVisto) abrirTeste(); else abrirEnsinoTeste(); }
+    else if (acao === "teste-agora") abrirTeste();
+    else if (acao === "teste-ensino") abrirEnsinoTeste();
     else if (acao === "proximo-estagio") {
       const k = estagioAtual(); if (!progressoEstagio(k).pronto || !ESTAGIOS[k + 1] || !estagioLivre(k + 1)) return;
       est.estagio = k + 1; est.estagioDesde = hojeIso; est.ato = ESTAGIOS[k + 1].ato; salvar(); render(); atualizarAvisos();
