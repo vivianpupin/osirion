@@ -337,6 +337,7 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .anotar .an-meio { display: flex; justify-content: center; padding: 26px 0 0; }
 .anotar .gravar .moeda-antiga { --tam: 106px; }
 .anotar #gravar-tx:empty { display: none; }
+.anotar #titulo-sonho { font-size: 18px; margin-top: 4px; }
 .anotar .an-txt { min-height: 120px; background: transparent; border: 0; border-bottom: 1px solid var(--ceu-3); border-radius: 0; text-align: center; font-family: var(--display); font-size: 18px; line-height: 1.5; }
 #sonho, #sonho-ed { overflow: hidden; resize: none; overscroll-behavior: auto; }
 
@@ -2895,8 +2896,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
       <p class="suave" id="gravar-tx" style="text-align:center">${primeiras ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
       ${primeiras ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
-      <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
+      <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
       <details class="mais"><summary><span><b>Mais detalhes</b><span>o que aconteceu, o alvo, o sono</span></span></summary>
