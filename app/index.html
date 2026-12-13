@@ -4162,7 +4162,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { txt: "Anotar 4 noites no diário", ir: () => 'data-acao="anotar-atalho"', meta: 4, conta: (dias, isos) => est.diario.filter(d => isos.includes(isoNoite(d))).length },
     { txt: "Fazer a prática da noite em 3 noites", ir: () => 'data-pratica="noite"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("noite")).length },
     { txt: "Sortear um alvo e dormir com ele", ir: () => 'data-acao="sortear"', pode: () => livre("sorteio"), meta: 1, conta: dias => dias.filter(h => h.sorteio).length },
-    { txt: "Abrir 3 cápsulas", ir: () => { const n = proximoAgora(estagioAtual()); return n ? `data-capsula="${n}"` : 'data-aba="capsulas"'; }, meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
+    { txt: "Ler 3 cápsulas até o fim", ir: () => { const n = proximoAgora(estagioAtual()); return n ? `data-capsula="${n}"` : 'data-aba="capsulas"'; }, meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
     { txt: "Usar o modo noite em 2 noites", ir: () => 'data-acao="dormir"', meta: 2, conta: dias => dias.filter(h => h.dormir).length },
     { txt: "Despertar de madrugada uma vez", ir: () => ondePratica(["madrugada"]), pode: () => livre("despertar") && !!ondePratica(["madrugada"]), meta: 1, conta: dias => dias.filter(h => (h.tec || []).includes("madrugada")).length },
     { txt: "Respirar com o método em 4 dias", ir: () => ondePratica(["resp", "dragao", "maos", "pilar"]) || 'data-mundo="dia"', meta: 4, conta: dias => dias.filter(h => (h.tec || []).some(t => ["resp", "dragao", "maos", "pilar"].includes(t))).length }
@@ -4720,11 +4720,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let apagouEm = 0;
   function abrirModoNoite(somInicial, soOuvir) {
     const sala = soOuvir === "sala";
-    if (!soOuvir) {
+    // A noite só conta quando a pessoa vai mesmo dormir: ao apagar a luz ou depois de 3 minutos nesta tela.
+    // Abrir só para olhar (por uma missão, de dia) não conta.
+    let contou = !!soOuvir;
+    const contarNoite = () => {
+      if (contou || !document.querySelector("#sobre .modo-noite")) return; contou = true;
       registrar("dormir"); est.ultimaNoite = hojeIso; est.dormiuAs = agoraHM(); contarNoiteDaTradicao();
       if (NOITE.length && est.tecnica) { est.tecFeitas = est.tecFeitas || {}; est.tecFeitas[est.tecnica.i] = hojeIso; }
       salvar();
-    }
+    };
+    if (!soOuvir) setTimeout(contarNoite, 180000);
     const a = est.alvoNoite === hojeIso ? alvoDe(est.alvo) : null, temMadrugada = !!acharPratica("madrugada");
     abrirSobre(sala ? salaDosSons() : `<div class="modo-noite"><div class="tela">
         <div class="topo">${voltar}<span class="rotulo">Modo noite</span></div>
@@ -4840,7 +4845,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         } else if (b.id === "toc-pp") { if (tambor) tambor.paused ? continuarTambor() : pausarTambor(); else if (nomeSom) pausadoEm ? continuar() : pausar(); atualizaTocador(); }
         else if (b.id === "toc-x") { pararTambor(); pararSom(); atualizaTocador(); }
         else if (b.id === "ouvir-sino") sino();
-        else if (b.id === "apagar") { apagouEm = Date.now(); cobre("#breu", true); $("#breu-desp").textContent = alarme ? `sino às ${despertar()}` : ""; }
+        else if (b.id === "apagar") { contarNoite(); apagouEm = Date.now(); cobre("#breu", true); $("#breu-desp").textContent = alarme ? `sino às ${despertar()}` : ""; }
         else if (b.id === "volta-dormir") { pararSino(); cobre("#acorda", false); cobre("#breu", true); $("#breu-desp").textContent = ""; }
         else if (b.id === "fazer-madrugada") { pararSino(); fecharSobre(); render(); abrirPratica("madrugada"); }
       });
