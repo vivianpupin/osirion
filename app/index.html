@@ -1090,6 +1090,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .trilha-luas { display: flex; flex-direction: column; gap: 10px; }
 .lua-item { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia); text-align: left; }
 .lua-item.ens b { font-size: 16px; }
+.mais-trilha summary { list-style: none; cursor: pointer; text-align: center; padding: 12px; border: 1px solid var(--ceu-3); border-radius: 999px; color: var(--areia-2); font-size: 14px; }
+.mais-trilha summary::-webkit-details-marker { display: none; }
+.mais-trilha[open] summary { margin-bottom: 10px; }
+.mais-trilha[open] summary::after { content: " · fechar"; }
+.luas:has(.mais-trilha[open]) .trilha-curta { display: none; }
 .lua-item b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; }
 .lua-item .suave { font-size: 13px; }
 .lua-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6dc, #d9bc7c 60%, #8a6a32); box-shadow: 0 0 14px -2px rgba(245,199,91,.6); }
@@ -2000,22 +2005,31 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     }
   }
   // a trilha da tradição (aba Caminho): as técnicas que já vieram, a de agora e as que ainda estão escondidas
+  // Mostra aos poucos: o que veio antes, o de agora e o próximo. O resto abre num "ver tudo".
+  function aosPoucos(itens, k, rotulo) {
+    if (itens.length <= 4) return `<div class="trilha-luas">${itens.join("")}</div>`;
+    const ini = Math.max(0, Math.min(k - 1, itens.length - 3)), curta = itens.slice(ini, ini + 3);
+    return `<div class="trilha-luas trilha-curta">${curta.join("")}</div>
+      <details class="mais-trilha"><summary>${rotulo} · ${itens.length}</summary><div class="trilha-luas">${itens.join("")}</div></details>`;
+  }
   function trilhaTradicao() {
     const s = estiloAtual(); if (!s) return "";
     const k = passoAtual(), c = passoDe(s);
-    return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}<div class="trilha-luas">${s.tecnicas.map((t, i) => {
-      const T = NOITE[t]; if (!T) return "";
-      return `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
-        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div></section>${ensinamentosTradicao(s)}`;
+    const tecs = s.tecnicas.filter(t => NOITE[t]).map((t, i) => `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
+        <span><b>${esc(NOITE[t].nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`);
+    return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}
+      <span class="rotulo">As técnicas da noite</span>${aosPoucos(tecs, k, "Ver todas as técnicas")}</section>${ensinamentosTradicao(s)}`;
   }
   // Os ensinamentos da tradição, na ordem: os lidos para reler, o próximo aceso, os que vêm depois apagadinhos.
   function ensinamentosTradicao(s) {
     const caps = (s.ensinamentos || []).filter(n => CAPS[n - 1]); if (!caps.length) return "";
     const prox = caps.find(n => !est.vistas[n]), lidos = caps.filter(n => est.vistas[n]).length;
-    return `<section class="luas"><span class="rotulo">Os ensinamentos · ${lidos} de ${caps.length}</span><div class="trilha-luas">${caps.map(n => {
+    const itens = caps.map(n => {
       const c = CAPS[n - 1], lido = !!est.vistas[n], agora = n === prox;
       return `<button class="lua-item ens ${lido ? "feita" : agora ? "atual" : "futura"}" ${lido || agora ? `data-capsula="${n}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
-        <span><b>${esc(c.titulo)}</b><span class="suave">${lido ? "Lido · toque para reler" : agora ? "O próximo ensinamento" : "Chega com os dias"}</span></span></button>`; }).join("")}</div></section>`;
+        <span><b>${esc(c.titulo)}</b><span class="suave">${lido ? "Lido · toque para reler" : agora ? "O próximo ensinamento" : "Chega com os dias"}</span></span></button>`; });
+    const k = prox ? caps.indexOf(prox) : caps.length - 1;
+    return `<section class="luas"><span class="rotulo">Os ensinamentos · ${lidos} de ${caps.length}</span>${aosPoucos(itens, k, "Ver todos os ensinamentos")}</section>`;
   }
   // ---------- O que já passou: o que a pessoa já viu fica guardado aqui, para repetir ----------
   function jaPassou() {
