@@ -4682,7 +4682,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (!SR) { tx.textContent = "Neste aparelho a voz não vira texto aqui dentro. Toque na caixa e use o microfone do teclado para ditar."; area.focus(); return; }
     let quer = true, atual = null;
     const ouvir = () => {
-      const r = new SR(); r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; atual = r;
+      // uma frase por vez (como o tradutor da Caravana): no iPhone o modo contínuo erra e repete muito mais;
+      // quando a frase acaba ele recomeça na hora e o texto continua
+      const r = new SR(); r.lang = "pt-BR"; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1; atual = r;
       const a0 = vivo(area), base = a0.value ? a0.value.replace(/\s*$/, " ") : "";
       // fixo: o que já foi ouvido e o iPhone "esqueceu" (depois de uma pausa ele recomeça a lista do zero sem avisar)
       let fixo = "", ultimo = "";
@@ -4704,7 +4706,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       };
       r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { quer = false; tx.textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; } };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
-      r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 150); } else fim(); };
+      r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 60); } else fim(); };
       r.start();
     };
     // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
