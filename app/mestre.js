@@ -62,7 +62,7 @@ window.MESTRE = {
     { k: "trinta", titulo: "Um mês",
       fala: "Trinta dias no caminho.\n\nVocê já não dorme do mesmo jeito. O sono deixou de ser um apagão e virou um território, com lugares, rostos e trilhas que você reconhece.\n\nE quem conhece um território pode escolher para onde ir.",
       presente: { nome: "Os alvos", texto: "No mundo da noite, o oráculo dos alvos mostra um lugar para visitar. Ele escolhe por você, como uma sincronicidade.\n\nAntes de dormir, imagine o lugar com todos os sentidos e adormeça dentro dele." },
-      missao: "Quando o oráculo se abrir para você, durma com um alvo por sete noites." },
+      missao: "Quando o oráculo se abrir para você, durma com o alvo na sua mente, como se já estivesse nesse local." },
     { k: "viagem", titulo: "A travessia",
       fala: "Você saiu do corpo, ou sentiu a porta se abrir.\n\nTodas as tradições guardam relatos desse momento, e agora ele também é seu. Escreva o que viu enquanto ainda está vivo na memória.\n\nNão há pressa para voltar lá. A porta, uma vez aberta, reconhece você.",
       presente: { nome: "O retorno", texto: "Para voltar, pense no seu corpo deitado e mexa devagar um dedo da mão física.\n\nO corpo chama você de volta, sempre." },
