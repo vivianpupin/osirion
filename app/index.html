@@ -2888,10 +2888,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
     // de manhã, ao pegar o celular: as instruções de como lembrar. Abrindo o diário em outra hora, só o anotar.
     const ensina = manha;
+    // nas três primeiras vezes que a pessoa anota, o app ensina como contar; depois sai
+    const primeiras = est.diario.length < 3;
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}
       ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
-      <p class="suave" id="gravar-tx" style="text-align:center"></p>
+      <p class="suave" id="gravar-tx" style="text-align:center">${primeiras ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
+      ${primeiras ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
