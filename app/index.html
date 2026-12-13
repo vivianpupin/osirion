@@ -392,14 +392,17 @@ button, .gravar, .gravar * { -webkit-user-select: none; user-select: none; -webk
 button img, button svg, .gravar * { -webkit-user-drag: none; pointer-events: none; }
 .gravar { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .gravar { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 0 2px; background: none; border: 0; color: var(--areia); font-family: var(--display); font-size: 16px; }
-.gravar .moeda-antiga { --tam: 116px; box-shadow: 0 0 14px 1px rgba(214,170,90,.25), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c; transition: box-shadow .4s ease; }
+.gravar .moeda-antiga { --tam: 116px; box-shadow: 0 0 14px 1px rgba(214,170,90,.25), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c; }
 /* o olho entalhado no metal: escuro, com a luz batendo na borda de baixo */
 .gravar .moeda-antiga .relevo { filter: drop-shadow(0 1px 0 rgba(255,236,190,.6)) drop-shadow(0 -0.6px 0 rgba(50,28,5,.8)); }
 .gravar .moeda-antiga i.olho-g { width: 66px; background: linear-gradient(160deg, #4a3010, #5e3e14 55%, #6e4a1a); -webkit-mask-image: url("img/livro/olho.webp"); mask-image: url("img/livro/olho.webp"); }
 .gravar .gravar-t { min-height: 1.4em; white-space: nowrap; }
-.gravar.ativo .moeda-antiga { animation: gravando 1.6s ease-in-out infinite; }
-.gravar.ativo .gravar-t { color: var(--cristal); }
-@keyframes gravando { 50% { box-shadow: 0 0 18px 3px rgba(240,200,110,.55), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c, inset 0 0 22px 4px rgba(255,226,150,.45); } }
+/* gravando: a moeda fica cor de cobre avermelhado e pulsa; ao parar, volta ao dourado */
+.gravar .moeda-antiga { transition: box-shadow .4s ease, filter .35s ease; }
+.gravar.ativo .moeda-antiga { filter: hue-rotate(-32deg) saturate(1.9) brightness(1.02); animation: gravando 1.6s ease-in-out infinite; }
+.gravar.ativo .gravar-t { color: #ff8a6a; }
+@keyframes gravando { 0%, 100% { box-shadow: 0 0 16px 2px rgba(240,150,110,.45), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c; }
+  50% { box-shadow: 0 0 30px 8px rgba(255,140,100,.7), 0 10px 22px -8px rgba(0,0,0,.65), inset 0 0 0 2px #6b4a1c, inset 0 0 22px 4px rgba(255,200,160,.45); } }
 .perguntas .perg-espaco { margin-top: 14px; }
 p.respiro { margin-top: 0; }
 .perguntas { display: flex; flex-direction: column; gap: 4px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--areia-2); }
