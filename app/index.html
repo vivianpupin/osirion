@@ -3338,7 +3338,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div style="align-self:stretch;text-align:left">${voltar}</div>
         <span class="rotulo">Antes de dormir</span>
         <h1>Oráculo de Alvos</h1>
-        <p class="suave">A sincronicidade dos planetas escolhe para onde você vai viajar esta noite!</p>
+        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite!</p>
         <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
         ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
         <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
