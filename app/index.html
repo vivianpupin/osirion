@@ -1132,8 +1132,6 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
 .d1-data b { font-size: 24px; font-weight: 500; color: var(--areia); }
-.deja-tela .gravar .moeda-antiga { --tam: 106px; }
-.tela.deja-tela { padding-bottom: 110px; }
 .ic-deja-moeda { width: 64px; height: 64px; fill: none; stroke: #5a3a12; stroke-width: 1.9; stroke-linecap: round; }
 .ic-deja-moeda circle { fill: #5a3a12; stroke: none; }
 .deja-sub { text-align: center; margin: -6px 0 0; font-style: italic; }
@@ -2886,18 +2884,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const DJ_MARCAS = [["sonhei", "Já sonhei com isso"], ["frase", "Uma frase que eu já ouvi"], ["lugar", "Um lugar que eu já conhecia"], ["previ", "Sabia o que vinha depois"], ["arrepio", "Um arrepio no corpo"], ["sensacao", "Só a sensação"]];
   let djSel = new Set(), djSonho = null;
   function telaDeja(seg) {
-    const recentes = est.diario.map((d, i) => ({ d, i })).filter(x => x.d.titulo || x.d.texto).sort((a, b) => isoNoite(b.d).localeCompare(isoNoite(a.d))).slice(0, 4);
-    return `<div class="tela diario anotar deja-tela">${seg}
-      <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar-deja"><span class="moeda-antiga"><span class="relevo">${icDeja("moeda")}</span></span><span class="gravar-t">Toque e conte</span></button></div>
-      <p class="suave deja-sub" id="gravar-tx">Agora, enquanto ainda está vivo.</p>
-      <input id="titulo-deja" class="an-tit" type="text" maxlength="80" placeholder="Onde eu estava" aria-label="Onde eu estava" autocomplete="off">
-      <textarea id="deja-tx" class="an-txt" aria-label="O déjà vu" placeholder="o que vi, ouvi ou senti…"></textarea>
-      <span class="rotulo">Como foi</span>
-      <div class="alvos deja-marcas">${DJ_MARCAS.map(([k, n]) => `<button class="alvo" data-dj-marca="${k}" aria-pressed="${djSel.has(k)}">${n}</button>`).join("")}</div>
-      ${recentes.length ? `<span class="rotulo">Lembra um destes sonhos?</span>
-      <div class="deja-sonhos">${recentes.map(({ d, i }) => `<button class="deja-sonho" data-dj-sonho="${i}" aria-pressed="${djSonho === i}">${iconeNoite(d.tipo, "mini")}<span><b>${esc(cap(d.titulo || (d.texto || "").slice(0, 40).replace(/\s+\S*$/, "") + "…"))}</b><small>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }))}</small></span></button>`).join("")}</div>` : ""}
-      <button class="btn largo" data-acao="salvar-dejavu">Guardar o déjà vu</button>
-    </div>`;
+    return `<div class="tela deja-tela">${seg}<span class="rotulo">Pontes entre os mundos</span><h1>Um déjà vu</h1>
+      <p class="suave">Anote agora, enquanto está vivo: onde você estava, o que viu ou ouviu, e se lembra de ter sonhado com isso.</p>
+      <textarea id="deja-tx" placeholder="Estava na fila do mercado e a conversa ao lado eu já tinha ouvido…"></textarea>
+      <button class="btn largo" data-acao="salvar-dejavu">Guardar</button></div>`;
   }
 
   let modoJornada = "caminho";
