@@ -1089,6 +1089,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .luas h1 { margin: 0; }
 .trilha-luas { display: flex; flex-direction: column; gap: 10px; }
 .lua-item { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia); text-align: left; }
+.lua-item.ens b { font-size: 16px; }
 .lua-item b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; }
 .lua-item .suave { font-size: 13px; }
 .lua-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6dc, #d9bc7c 60%, #8a6a32); box-shadow: 0 0 14px -2px rgba(245,199,91,.6); }
@@ -2003,9 +2004,18 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const s = estiloAtual(); if (!s) return "";
     const k = passoAtual(), c = passoDe(s);
     return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}<div class="trilha-luas">${s.tecnicas.map((t, i) => {
-      const T = NOITE[t]; if (!T || i > k) return "";
-      return `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true">${i > k ? CADEADO : ""}</span>
-        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div>${s.tecnicas.length - 1 > k ? `<p class="suave miuda">As próximas técnicas chegam com as noites de prática.</p>` : ""}</section>`;
+      const T = NOITE[t]; if (!T) return "";
+      return `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
+        <span><b>${esc(T.nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`; }).join("")}</div></section>${ensinamentosTradicao(s)}`;
+  }
+  // Os ensinamentos da tradição, na ordem: os lidos para reler, o próximo aceso, os que vêm depois apagadinhos.
+  function ensinamentosTradicao(s) {
+    const caps = (s.ensinamentos || []).filter(n => CAPS[n - 1]); if (!caps.length) return "";
+    const prox = caps.find(n => !est.vistas[n]), lidos = caps.filter(n => est.vistas[n]).length;
+    return `<section class="luas"><span class="rotulo">Os ensinamentos · ${lidos} de ${caps.length}</span><div class="trilha-luas">${caps.map(n => {
+      const c = CAPS[n - 1], lido = !!est.vistas[n], agora = n === prox;
+      return `<button class="lua-item ens ${lido ? "feita" : agora ? "atual" : "futura"}" ${lido || agora ? `data-capsula="${n}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
+        <span><b>${esc(c.titulo)}</b><span class="suave">${lido ? "Lido · toque para reler" : agora ? "O próximo ensinamento" : "Chega com os dias"}</span></span></button>`; }).join("")}</div></section>`;
   }
   // ---------- O que já passou: o que a pessoa já viu fica guardado aqui, para repetir ----------
   function jaPassou() {
@@ -2644,7 +2654,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 
   // os déjà vus entram na lista do diário junto com os sonhos, na data em que aconteceram
   const comDejavus = l => l.concat((est.dejavus || []).map((x, j) => ({ iso: x.iso, texto: x.texto, titulo: x.titulo, marcas: x.marcas, sonho: x.sonho, _dj: j })))
-    .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
+    .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : (b._dj ?? -1) - (a._dj ?? -1)));
   function todasEntradas() {
     return est.diario.map((d, i) => Object.assign({ iso: hojeIso }, d, { _i: i })).concat(DEMO ? EXEMPLOS : [])
       .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
@@ -2883,20 +2893,25 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // ---------- O déjà vu: a mesma página de anotar, com a moeda das duas ondas ----------
   const DJ_MARCAS = [["sonhei", "Já sonhei com isso"], ["frase", "Uma frase que eu já ouvi"], ["lugar", "Um lugar que eu já conhecia"], ["previ", "Sabia o que vinha depois"], ["arrepio", "Um arrepio no corpo"], ["sensacao", "Só a sensação"]];
   let djSel = new Set(), djSonho = null;
+  // A página do déjà vu: escrever no alto e, logo embaixo, todos os déjà vus já guardados,
+  // junto com os sonhos marcados como aviso e os sonhos em que a pessoa escreveu "déjà vu".
+  const falaDeja = d => /d[ée]j[àa]\s*-?\s*vu/i.test((d.texto || "") + " " + (d.titulo || ""));
   function telaDeja(seg) {
-    return `<div class="tela deja-tela">${seg}<span class="rotulo">Pontes entre os mundos</span><h1>Um déjà vu</h1>
+    const sonhos = todasEntradas().filter(d => d._i !== undefined && (d.ponte || falaDeja(d)));
+    const todos = comDejavus(sonhos), n = todos.length;
+    return `<div class="tela deja-tela">${seg}<span class="rotulo">Pontes entre os mundos</span><h1>Déjà vu</h1>
       <p class="suave">Anote agora, enquanto está vivo: onde você estava, o que viu ou ouviu, e se lembra de ter sonhado com isso.</p>
       <textarea id="deja-tx" placeholder="Estava na fila do mercado e a conversa ao lado eu já tinha ouvido…"></textarea>
       <button class="btn largo" data-acao="salvar-dejavu">Guardar</button>
-      ${(est.dejavus || []).length ? `<span class="rotulo" style="margin-top:14px">Os seus déjà vus · ${est.dejavus.length}</span>
-      <div class="lista-sonhos d1">${listaDayOne(comDejavus([]))}</div>` : ""}</div>`;
+      <span class="rotulo" style="margin-top:14px">Os seus déjà vus${n ? " · " + n : ""}</span>
+      ${n ? `<div class="lista-sonhos d1">${listaDayOne(todos)}</div>` : '<p class="suave">Os déjà vus que você guardar aparecem aqui, com a data.</p>'}</div>`;
   }
 
   let modoJornada = "caminho";
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${jaPassou()}${cartaoNivel()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -3865,7 +3880,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
   function cartaoNivel() {
     const nv = nivel();
-    return `${est.nevoeiro ? `<button class="nev-cartao" data-acao="nevoeiro"><span class="orbe grande"></span><span><span class="rotulo">O seu nevoeiro</span><b>${esc(nomeCor())}</b><span class="suave">A cor do seu limiar, visto ${est.marcos && est.marcos.nevoeiro && /^\d{4}-/.test(est.marcos.nevoeiro) ? "em " + esc(deIso(est.marcos.nevoeiro).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })) : "por você"}</span></span></button>` : ""}${cartaoNivelBase()}`;
+    return `${cartaoNivelBase()}${est.nevoeiro ? `<button class="nev-cartao" data-acao="nevoeiro"><span class="orbe grande"></span><span><span class="rotulo">O seu nevoeiro</span><b>${esc(nomeCor())}</b><span class="suave">A cor do seu limiar, visto ${est.marcos && est.marcos.nevoeiro && /^\d{4}-/.test(est.marcos.nevoeiro) ? "em " + esc(deIso(est.marcos.nevoeiro).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })) : "por você"}</span></span></button>` : ""}`;
   }
   function cartaoNivelBase() {
     const nv = nivel();
@@ -4798,7 +4813,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     else if (acao === "apagar-dejavu") { if (confirm("Apagar este déjà vu?")) { est.dejavus.splice(+b.dataset.j, 1); salvar(); render(); } }
     else if (acao === "salvar-dejavu") { const t = document.getElementById("deja-tx").value.trim(), ti = (document.getElementById("titulo-deja") || {}).value?.trim() || "";
       if (t || ti || djSel.size) { const x = { iso: hojeIso, texto: t }; if (ti) x.titulo = ti; if (djSel.size) x.marcas = [...djSel]; if (djSonho !== null) x.sonho = chaveSonho(est.diario[djSonho]); est.dejavus.push(x); salvar(); }
-      if (document.getElementById("sobre")) fecharSobre(); modoDiario = "lista"; render(); }
+      if (document.getElementById("sobre")) fecharSobre(); modoDiario = "deja"; render(); }
     else if (acao === "salvar-aconteceu") { const d = est.diario[+b.dataset.i]; d.ponte = { aconteceu: hojeIso, como: document.getElementById("acont-tx").value.trim() }; salvar(); fecharSobre(); render(); }
     else if (acao === "add-pessoal") {
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
