@@ -1136,7 +1136,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .d1-tit { font-size: 16.5px; line-height: 1.3; color: var(--areia); }
 .d1-txt { font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--areia) 82%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .d1-meta { display: block; font-size: 13px; line-height: 1.5; color: var(--areia-2); }
-.d1-meta .ic-noite.mini { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
+.d1-tit .ic-noite.mini { display: inline-block; width: 15px; height: 15px; vertical-align: -1px; margin-right: 8px; }
+  .d1-meta .ic-noite.mini { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
 .d1-meta .d1-tipo { color: var(--nevoeiro); font-weight: 600; }
 .d1-item[open] .d1-txt { display: none; }
 .d1-todo { margin: 0; padding: 0 16px 12px 68px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
@@ -2669,7 +2670,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<b style="font-size:14px">${esc(TIPOS[Math.min(4, d.tipo)].nome)}</b>${d.grau != null ? luaGrau(d.grau, 22) : ""}</div>
       ${d.cor ? `<span class="suave">Nevoeiro ${esc(d.cor)}</span>` : ""}
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, busca.trim())}</b>` : ""}
-      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Nada ficou. Continue praticando com convicção.</span>'}</p></div>`;
+      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra. Continue praticando com convicção.</span>'}</p></div>`;
   }
 
   function listaCalendario() {
@@ -2742,7 +2743,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const k = chave(t).indexOf(chave(termo)), ini = Math.max(0, t.lastIndexOf(" ", Math.max(0, k - 50)));
       comeco = (ini > 0 ? "…" : "") + realcar(t.slice(ini, ini + 130).trim(), termo) + (ini + 130 < t.length ? "…" : "");
       aberto = t.length > 130;
-    } else { const n = d.titulo ? 80 : 110; comeco = t ? esc(t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Nada ficou desta noite.</span>'); }
+    } else { const n = d.titulo ? 80 : 110; comeco = t ? esc(t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Noite negra.</span>'); }
     return `<details class="item-sonho" ${aberto ? "open" : ""}><summary>${iconeNoite(d.tipo, "peq")}<span><span class="quando">${esc(quando)} · ${esc(TIPOS[Math.min(4, d.tipo)].nome)}${d.grau != null ? luaGrau(d.grau, 16) : ""}</span>
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, termo)}</b>` : ""}${comeco ? `<span class="comeco">${comeco}</span>` : ""}</span></summary>
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
@@ -2761,15 +2762,18 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const t = (d.texto || "").trim();
       let resumo;
       if (termo && t && chave(t).includes(chave(termo))) { const k = chave(t).indexOf(chave(termo)), ini = Math.max(0, t.lastIndexOf(" ", Math.max(0, k - 40))); resumo = (ini > 0 ? "…" : "") + realcar(t.slice(ini, ini + 120).trim(), termo) + "…"; }
-      else resumo = t ? esc(t.length > 120 ? t.slice(0, 120).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Nada ficou desta noite.</span>');
-      const meta = [`<span class="d1-tipo">${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}</span>`];
+      else resumo = t ? esc(t.length > 120 ? t.slice(0, 120).replace(/\s+\S*$/, "") + "…" : t) : "";
+      // sem título e sem texto: o próprio tipo da noite vira o título (ex.: "Noite negra"), sem repetir embaixo
+      const semNada = !t && !d.titulo, tipoNome = TIPOS[Math.min(4, d.tipo || 0)].nome;
+      const titulo = d.titulo ? realcar(cap(d.titulo), termo) : semNada ? esc(tipoNome.split(",")[0]) : "";
+      const meta = semNada ? [] : [`<span class="d1-tipo">${esc(tipoNome)}</span>`];
       if (d.grau != null) meta.push(`lucidez ${Math.round(d.grau)}%`);
       if (d.sono && d.sono.acordei) meta.push(`acordou ${esc(d.sono.acordei)}`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}</span>
-        <span class="d1-corpo">${d.titulo ? `<b class="d1-tit">${realcar(cap(d.titulo), termo)}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
-          <span class="d1-meta">${iconeNoite(d.tipo, "mini")}${meta.join(" · ")}</span></span></summary>
+        <span class="d1-corpo">${titulo ? `<b class="d1-tit">${semNada ? iconeNoite(d.tipo, "mini") : ""}${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
+          ${semNada ? "" : `<span class="d1-meta">${iconeNoite(d.tipo, "mini")}${meta.join(" · ")}</span>`}</span></summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
@@ -2788,7 +2792,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       ${lista.length ? anos.map(a => { const n = ano - +a;
         return `<section class="neste-ano"><span class="rotulo">Há ${n} ${n === 1 ? "ano" : "anos"} · ${a}</span>${lista.filter(d => d.iso.slice(0, 4) === a).map(d =>
           `<div class="cartao">${d.titulo ? `<b class="titulo-sonho">${esc(d.titulo)}</b>` : ""}<div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}<span class="suave" style="font-size:13px">${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}</span></div>
-          ${d.texto ? `<p style="white-space:pre-wrap">${esc(d.texto)}</p>` : '<p class="suave">Nada ficou desta noite.</p>'}</div>`).join("")}</section>`; }).join("")
+          ${d.texto ? `<p style="white-space:pre-wrap">${esc(d.texto)}</p>` : '<p class="suave">Noite negra.</p>'}</div>`).join("")}</section>`; }).join("")
         : '<p class="suave">Ainda não há sonhos de outros anos neste dia. Daqui a um ano, o que você anotar hoje aparece aqui, com um aviso.</p>'}
     </div>`);
   }
