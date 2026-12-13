@@ -4640,7 +4640,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const minSeg = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   function gravarVoz(b, area, tx, rotulo) {
     // um toque para e outro começa; se a gravação anterior já tinha morrido sozinha, este toque já começa uma nova
-    if (rec) { if (rec.parar() !== false) return; }
+    // como no tradutor da Caravana: toques repetidos travavam o microfone; enquanto ele abre, o toque é ignorado,
+    // e logo depois de fechar espera um instante
+    if (performance.now() < vozLivreEm) return;
+    if (rec) { if (rec.abrindo) return; if (rec.parar() !== false) return; }
     // as palavras aparecem na caixa enquanto a pessoa fala (o reconhecimento do próprio celular);
     // gravar e escrever depois só quando o aparelho não reconhece a voz sozinho
     // sem a conta da OpenAI: sempre o reconhecimento do próprio celular (não gasta nada de ninguém)
@@ -4709,6 +4712,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const a = vivo(area); a.focus(); try { a.setSelectionRange(a.value.length, a.value.length); } catch (e) {}
     const t = vivo(tx); if (t) t.textContent = "Toque no texto e no 🎤 do teclado para falar.";
   }
+  let vozLivreEm = 0;
   function gravarAparelho(b, area, tx, rotulo) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, t = b.querySelector(".gravar-t");
     if (!SR || vozTeclado()) return ditarPeloTeclado(area, tx);
@@ -4725,11 +4729,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       // fixo: o que já foi ouvido e o iPhone "esqueceu" (depois de uma pausa ele recomeça a lista do zero sem avisar)
       let fixo = "", ultimo = "";
       const igual = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
-      r.onstart = r.onaudiostart = () => { comecou = true; };
+      r.onstart = r.onaudiostart = () => { comecou = true; este.abrindo = false; };
       // remonta o texto a partir de todos os resultados; se um trecho repete o anterior inteiro (o iPhone às vezes
       // manda o texto acumulado em pedaços), fica só o mais completo
       r.onresult = e => {
-        comecou = true;
+        comecou = true; este.abrindo = false;
         const partes = [];
         for (let i = 0; i < e.results.length; i++) {
           const t = (e.results[i][0].transcript || "").trim(); if (!t) continue;
@@ -4754,8 +4758,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     };
     // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
     const somAntes = AUDIO && AUDIO.state === "running"; if (somAntes) AUDIO.suspend().catch(() => {});
-    const fim = () => { if (rec && rec !== este) return; rec = null; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
-    const este = rec = { parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
+    const fim = () => { if (rec && rec !== este) return; rec = null; vozLivreEm = performance.now() + 900; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
+    const este = rec = { abrindo: true, parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
     try { ouvir(); } catch (e) { rec = null; return ditarPeloTeclado(area, tx); }
     // o microfone não abriu em 3 segundos: este celular não deixa → teclado
     setTimeout(() => { if (rec === este && !comecou) falha(); }, 3000);
