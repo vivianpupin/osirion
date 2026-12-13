@@ -4,9 +4,9 @@
 // às faculdades adormecidas. Os textos de tradição passam pela revisão da Vivian.
 window.MESTRE = {
   TRADICAO: {
-    arhat: "Neste caminho, o objetivo é tornar-se um Arhat: alguém consciente no dia e na noite.",
+    arhat: "Neste caminho, o objetivo é tornar-se um Arhat: desperto no dia e na noite.",
     guerreiro: "Dom Juan falava da atenção de sonho e do corpo de sonho.",
-    yoga: "No Tibete, falam da luz clara e do corpo ilusório. Na Índia, do Yoga Nidra, o sono consciente.",
+    yoga: "No Tibete, falam da luz clara e do corpo ilusório. Na Índia, do Yoga Nidra, o sono desperto.",
     himalaia: "As Upanishads chamam de turīya, o quarto estado. Os Yoga Sūtras falam dos siddhis.",
     cosmico: "LaBerge chamou de sonho lúcido. Monroe, de segundo corpo.",
     egito: "No Egito, falavam do Ba, a alma que voa como um pássaro, e do Akh, o ser luminoso.",
@@ -43,8 +43,8 @@ window.MESTRE = {
       fala: "Por um instante, você soube que sonhava.\n\nTalvez tenha durado um segundo e a cena tenha se desfeito logo em seguida. Acontece com quase todo mundo no começo.\n\nEsse instante é uma semente. Ele volta, e a cada vez fica um pouco mais.",
       presente: { nome: "Clareza, agora!", texto: "Quando perceber que sonha e a cena começar a se desfazer, esfregue as mãos dentro do sonho e diga com firmeza: “Clareza, agora!”\n\nO toque e a voz ancoram você no sonho." },
       missao: "Nas próximas três noites, antes de dormir, lembre do instante em que você soube." },
-    { k: "lucido", titulo: "Dentro do sonho",
-      fala: "Você esteve inteiro dentro do sonho, sabendo onde estava.\n\nPoucas pessoas vivem isso. Guarde cada detalhe: a luz, o chão, o que o corpo sentiu.\n\nO próximo passo é ficar. Com calma, sem pressa de fazer nada.",
+    { k: "lucido", titulo: "Desperto no sonho",
+      fala: "Você despertou dentro do sonho, sabendo onde estava.\n\nPoucas pessoas vivem isso. Guarde cada detalhe: a luz, o chão, o que o corpo sentiu.\n\nO próximo passo é ficar. Com calma, sem pressa de fazer nada.",
       presente: { nome: "O giro", texto: "Se a cena começar a escapar, gire o corpo como um pião.\n\nO movimento firma o sonho ou abre um lugar novo. Nos dois casos, você continua lá." },
       missao: "No próximo sonho lúcido, olhe as mãos e respire fundo três vezes antes de qualquer coisa." },
     { k: "estagio", titulo: "Um novo estágio",
@@ -55,8 +55,8 @@ window.MESTRE = {
       fala: "Veio uma noite difícil.\n\nO pesadelo também é um mensageiro. Ele chega com tanta força que muitas vezes é ali que alguém percebe, pela primeira vez, que está sonhando.\n\nDa próxima vez, em vez de fugir, fique. E olhe.",
       presente: { nome: "A pergunta ao medo", texto: "Se o pesadelo voltar e você perceber que sonha, vire-se para o que assusta e pergunte: “Quem é você?” ou “O que você veio me mostrar?”\n\nMuitas vezes a figura muda diante da pergunta." },
       missao: "Releia o pesadelo e escreva como ele terminaria se você tivesse ficado." },
-    { k: "alvo", titulo: "O lugar escolhido",
-      fala: "Você escolheu um lugar e chegou até ele.\n\nO sonho começou a ouvir a sua intenção. É assim que nascem as viagens.\n\nEu li o seu sonho ao lado do alvo. Abra o presente.",
+    { k: "alvo", titulo: "O alvo acertado",
+      fala: "Você acertou o alvo.\n\nO sonho começou a ouvir a sua intenção. É assim que nascem as viagens.\n\nEu li o seu sonho ao lado do alvo. Abra o presente.",
       presente: { nome: "A leitura do alvo", texto: "{leitura}" },
       missao: "Sorteie um novo alvo e durma com ele por três noites." },
     { k: "trinta", titulo: "Um mês",
@@ -69,8 +69,8 @@ window.MESTRE = {
       missao: "Anote a viagem com todos os detalhes ainda hoje." }
   ],
   // Quando a pessoa chega a um alvo de novo, o mestre volta a falar (uma vez por sonho).
-  OUTRO_ALVO: { titulo: "Outro lugar alcançado",
-    fala: "Você chegou a mais um lugar escolhido.\n\nA cada viagem, o caminho entre a intenção e o sonho fica mais curto.\n\nVeja o que esta noite trouxe.",
+  OUTRO_ALVO: { titulo: "Mais um alvo acertado",
+    fala: "Você acertou mais um alvo.\n\nA cada viagem, o caminho entre a intenção e o sonho fica mais curto.\n\nVeja o que esta noite trouxe.",
     presente: { nome: "A leitura do alvo", texto: "{leitura}" },
     missao: "Releia o sonho e anote um detalhe do lugar que ainda não estava escrito." }
 };

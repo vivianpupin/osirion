@@ -2158,7 +2158,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     nevoeiro: { nome: "Ver o nevoeiro", ilus: "estrela-lilas", texto: "Você viu o limiar entre este mundo e o outro. Agora você sabe onde fica a porta.", ok: () => !!est.nevoeiro || est.diario.some(d => (d.exp || []).includes("nevoeiro")) },
     lucidez: { nome: "O primeiro grau de lucidez", ilus: "olho", texto: "Por um instante, você soube que estava sonhando. É assim que os olhos começam a se abrir.", ok: () => est.diario.some(d => d.tipo >= 2) },
     lucido: { nome: "O primeiro sonho lúcido", ilus: "estrela-dourada", texto: "Você despertou dentro do sonho. A consciência atravessou a noite com você.", ok: () => est.diario.some(d => d.tipo >= 3) },
-    alvo: { nome: "Chegar a um lugar escolhido", ilus: "rio", texto: "Você escolheu um lugar e chegou lá. O sonho começa a obedecer à intenção.", ok: () => Object.values(est.album || {}).includes("sim") },
+    alvo: { nome: "Acertar o alvo", ilus: "rio", texto: "Você acertou o alvo. O sonho começa a obedecer à intenção.", ok: () => Object.values(est.album || {}).includes("sim") },
     vibra: { nome: "Sentir as vibrações", ilus: "ondas", texto: "As vibrações são a porta da saída do corpo. Você chegou à beira dela.", ok: () => est.diario.some(d => (d.exp || []).includes("vibra")) },
     astral: { nome: "A viagem astral", ilus: "figura-voo", texto: "Você saiu do corpo e voltou lembrando. É o caminho do Arhat.", ok: () => est.diario.some(d => d.tipo >= 4 || (d.exp || []).includes("saida")) }
   };
@@ -2530,9 +2530,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (lista.length) partes.push(`O sonho trouxe ${e}.`);
     else if (d.texto) partes.push("As palavras do sonho não coincidem com as do lugar. Às vezes o alvo chega por outro caminho: uma cor, um som, uma sensação. Releia e veja o que pode ter vindo de lá.");
     else partes.push("O sonho foi guardado sem texto. Se ainda lembrar, escreva o que viu, e a leitura fica completa.");
-    if (d.tipo >= 3) partes.push("E foi um sonho lúcido: você chegou sabendo que sonhava.");
+    if (d.tipo >= 3) partes.push("E foi um sonho lúcido: você estava lá sabendo que sonhava.");
     else if (d.tipo === 2) partes.push("Houve um lampejo de lucidez nessa noite. Na próxima, ao chegar, olhe as mãos e lembre que é sonho.");
-    partes.push(n > 1 ? `É o ${n}º lugar que você alcança.` : "É o primeiro lugar que você alcança.");
+    partes.push(n > 1 ? `É o ${n}º alvo que você acerta.` : "É o primeiro alvo que você acerta.");
     return partes.join("\n\n");
   }
   const textoFala = f => f.fala.replace("{tradicao}", MESTRE.TRADICAO[est.estilo || "arhat"] || MESTRE.TRADICAO.arhat || "").replace(/\n{3,}/g, "\n\n");
@@ -3126,8 +3126,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${botoesClima("data-clima", climaSel)}
       <span class="rotulo">O que aconteceu</span>
       <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
-      ${a ? `<div class="cheguei"><span class="rotulo">O alvo desta noite</span><b>${esc(a.nome)}</b><span class="suave">Você chegou lá?</span>
-        <div class="seg seg3">${[["sim", "Cheguei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>` : ""}
+      ${a ? `<div class="cheguei"><span class="rotulo">O alvo desta noite</span><b>${esc(a.nome)}</b><span class="suave">Você acertou o alvo?</span>
+        <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>` : ""}
       <span class="rotulo">O sono</span>
       <div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>
       </details>
@@ -3337,8 +3337,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="tela">
         <div style="align-self:stretch;text-align:left">${voltar}</div>
         <span class="rotulo">Antes de dormir</span>
-        <h1>O alvo desta noite</h1>
-        <p class="suave">Pense no lugar que a sua alma quer visitar. Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
+        <h1>Oráculo de Alvos</h1>
+        <p class="suave">A sincronicidade dos planetas escolhe para onde você vai viajar esta noite!</p>
+        <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
         ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
         <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
           ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r === LUA || r === SEUS ? "especial" : ""}" data-k="${r}">${planetaReino(a)}</div>`; }).join("")}</div>
@@ -4002,7 +4003,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     null,
     { txt: "sonhos lembrados em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 1) },
     { txt: "lucidez ou quase lucidez em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 2) },
-    { txt: "3 sonhos lúcidos e uma viagem astral ou um alvo alcançado", meta: 4, conta: () => Math.min(3, noitesCom(d => d.tipo >= 3)) + (noitesCom(d => d.tipo >= 4 || (d.alvo && d.alvo.chegou === "sim")) ? 1 : 0) },
+    { txt: "3 sonhos lúcidos e uma viagem astral ou um alvo acertado", meta: 4, conta: () => Math.min(3, noitesCom(d => d.tipo >= 3)) + (noitesCom(d => d.tipo >= 4 || (d.alvo && d.alvo.chegou === "sim")) ? 1 : 0) },
     { txt: "10 sonhos lúcidos e 3 viagens astrais", meta: 13, conta: () => Math.min(10, noitesCom(d => d.tipo >= 3)) + Math.min(3, noitesCom(d => d.tipo >= 4)) }
   ];
   const requisitoOk = k => !REQUISITOS[k] || REQUISITOS[k].conta() >= REQUISITOS[k].meta;
@@ -4059,7 +4060,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { id: "voo", nome: "O primeiro voo", como: "Voar dentro do sonho", ilus: "voo-figura", ok: () => temExp("voo") },
     { id: "saida", nome: "Fora do corpo", como: "A primeira saída do corpo", ilus: "salto-figura", ok: () => temExp("saida") || est.diario.some(d => d.tipo === 4) },
     { id: "madrugada", nome: "As 4 da manhã", como: "Fazer a prática da madrugada", ilus: "estrela-cadente", ok: () => fezTec("madrugada") },
-    { id: "alvo", nome: "Cheguei lá", como: "Alcançar o alvo sorteado", ilus: "rio", ok: () => Object.values(est.album).includes("sim") },
+    { id: "alvo", nome: "Acertei o alvo", como: "Acertar o alvo sorteado", ilus: "rio", ok: () => Object.values(est.album).includes("sim") },
     { id: "ponte", nome: "A ponte", como: "Um sonho que depois aconteceu", ilus: "figura-fio", ok: () => est.diario.some(d => d.ponte && d.ponte.aconteceu) },
     { id: "capsulas", nome: "Sete ensinamentos", como: "Abrir 7 cápsulas", ilus: "meditacao-fita", ok: () => Object.keys(est.vistas).length >= 7 },
     { id: "lua", nome: "Sonho de lua cheia", como: "Anotar um sonho numa noite de lua cheia", ilus: "lua", ok: () => est.diario.some(d => d.tipo >= 1 && luaCheia(deIso(isoNoite(d)))) },
@@ -4103,7 +4104,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const temTemplos = () => { const s = estiloAtual(); return !s || (s.ensinamentos || []).includes(5); };
   const LIBERA = {
     // o oráculo é de todos os caminhos: uma semana de sonhos anotados (e, no caminho que tem o ensinamento dos templos do sonho, depois dele)
-    sorteio: { nome: "O oráculo dos alvos", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (estiloAtual() ? !!(est.marcos || {}).lucido : estagioAtual() >= 3) },
+    sorteio: { nome: "Oráculo de Alvos", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (estiloAtual() ? !!(est.marcos || {}).lucido : estagioAtual() >= 3) },
     extras: { nome: "Práticas além dos atos", ilus: "estrela-terra", quando: DEPOIS, ok: atosConcluidos },
     selos: { nome: "O livro de selos", ilus: "estrela-dourada", quando: "Abre depois da sua primeira noite anotada no diário.", ok: () => noitesAnotadas() >= 1 },
     missoes: { nome: "As missões da semana", ilus: "fita-estrela-2", quando: "Abre quando você tiver 3 noites anotadas.", ok: () => noitesAnotadas() >= 3 },
