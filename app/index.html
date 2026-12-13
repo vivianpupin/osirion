@@ -2891,8 +2891,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}
       ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
-      <p class="suave" id="gravar-tx" style="text-align:center">${ensina ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
-      ${ensina ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
+      <p class="suave" id="gravar-tx" style="text-align:center"></p>
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
@@ -4675,7 +4674,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       rec = null; vivo(b).classList.remove("ativo"); (vivo(b).querySelector(".gravar-t") || t0).textContent = rotulo; };
     const este = rec = { parar() { ativo = false; if (atual && atual.state === "recording") { atual.stop(); setTimeout(encerrar, 2500); return true; } encerrar(); return false; } };
     novo();
-    b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "Fale com calma, de olhos fechados. Quando tocar para parar, o texto aparece na caixa.";
+    b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
   }
   function gravarAparelho(b, area, tx, rotulo) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, t = b.querySelector(".gravar-t");
@@ -4698,7 +4697,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const fim = () => { if (rec && rec !== este) return; rec = null; const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
     const este = rec = { parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
     try { ouvir(); } catch (e) { rec = null; return; }
-    b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "Fale de olhos fechados. As palavras aparecem na caixa abaixo.";
+    b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
   }
 
   // ---------- Navegação ----------
