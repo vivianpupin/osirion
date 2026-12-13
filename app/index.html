@@ -3271,6 +3271,13 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // O que abre primeiro: a entrada, depois a travessia, e só na manhã seguinte a pergunta do nevoeiro.
   let nevoeiroDepois = false;
   const diaLocal = () => { const h = new Date(); return `${h.getFullYear()}-${h.getMonth() + 1}-${h.getDate()}`; };
+  // De manhã (das 4h às 11h), a primeira vez que a pessoa pega o celular é para anotar o sonho, antes de qualquer outra coisa.
+  const manhaDoSonho = () => { const hr = new Date().getHours(); atualizarDia(); return est.travessia && est.estiloVisto && hr >= 4 && hr < 11 && est.manha !== hojeIso && !est.diario.some(d => isoNoite(d) === hojeIso); };
+  function irAnotarSonho() {
+    est.manha = hojeIso; salvar(); manha = true; aba = "diario"; modoDiario = "gravar";
+    if (document.getElementById("sobre")) fecharSobre();
+    render();
+  }
   function seguir() {
     vozPronta();
     if (!est.travessia) return abrirTravessia();
@@ -3280,9 +3287,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     const perguntar = !est.nevoeiro && est.travessia !== hoje && est.perguntou !== hoje;
     // De manhã, na primeira vez que abre o app, ele vai direto para o diário escuro dos primeiros 5 minutos.
     // A pergunta do nevoeiro (só até a pessoa ver o nevoeiro) espera o sonho ser guardado.
-    if (hr >= 4 && hr < 11 && est.manha !== hojeIso && !est.diario.some(d => isoNoite(d) === hojeIso)) {
-      est.manha = hojeIso; salvar(); manha = true; aba = "diario"; modoDiario = "gravar"; nevoeiroDepois = perguntar; render(); return;
-    }
+    if (manhaDoSonho()) { nevoeiroDepois = perguntar; irAnotarSonho(); return; }
     if (perguntar) { est.perguntou = hoje; salvar(); abrirNevoeiro(); }
   }
 
@@ -4240,6 +4245,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     try { await baixarSons(b.dataset.baixar.split("|"), (n, t) => b.style.setProperty("--p", n / t)); b.classList.remove("indo"); b.classList.add("ok"); }
     catch (e) { b.classList.remove("indo"); b.classList.add("erro"); setTimeout(() => b.classList.remove("erro"), 2500); }
   }
+  let apagouEm = 0;
   function abrirModoNoite(somInicial, soOuvir) {
     const sala = soOuvir === "sala";
     if (!soOuvir) {
@@ -4361,11 +4367,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         } else if (b.id === "toc-pp") { if (tambor) tambor.paused ? continuarTambor() : pausarTambor(); else if (nomeSom) pausadoEm ? continuar() : pausar(); atualizaTocador(); }
         else if (b.id === "toc-x") { pararTambor(); pararSom(); atualizaTocador(); }
         else if (b.id === "ouvir-sino") sino();
-        else if (b.id === "apagar") { cobre("#breu", true); $("#breu-desp").textContent = alarme ? `sino às ${despertar()}` : ""; }
+        else if (b.id === "apagar") { apagouEm = Date.now(); cobre("#breu", true); $("#breu-desp").textContent = alarme ? `sino às ${despertar()}` : ""; }
         else if (b.id === "volta-dormir") { pararSino(); cobre("#acorda", false); cobre("#breu", true); $("#breu-desp").textContent = ""; }
         else if (b.id === "fazer-madrugada") { pararSino(); fecharSobre(); render(); abrirPratica("madrugada"); }
       });
-      if ($("#breu")) $("#breu").addEventListener("click", () => cobre("#breu", false));
+      // de manhã, depois de uma noite de sono com a tela apagada, o toque leva direto para anotar o sonho
+      if ($("#breu")) $("#breu").addEventListener("click", () => { if (apagouEm && Date.now() - apagouEm > 3 * 3600e3 && manhaDoSonho()) return irAnotarSonho(); cobre("#breu", false); });
       const barra = $("#toc-barra"); if (barra) barra.addEventListener("click", e => { if (!tambor || !isFinite(tambor.duration)) return; const r = barra.getBoundingClientRect(); tambor.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * tambor.duration; atualizaTocador(); });
     });
   }
@@ -4773,6 +4780,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (document.visibilityState !== "visible") return;
     const virou = atualizarDia();
     if (nuvem.usuario) { nuvem.sincronizado = false; sincronizar(false); atualizarAvisos(); }
+    // o app ficou aberto a noite toda: ao pegar o celular de manhã, ele já está no diário, pronto para o sonho
+    const naNoite = document.querySelector(".modo-noite");
+    if (!document.getElementById("caverna") && !document.querySelector(".abertura-app") && (!naNoite || (apagouEm && Date.now() - apagouEm > 3 * 3600e3)) && manhaDoSonho()) return irAnotarSonho();
     if (virou && !document.getElementById("caverna") && !document.querySelector(".abertura-app") && !document.getElementById("sobre") && !document.querySelector(".modo-noite")) render();
   });
   // O service worker guarda o app para abrir sem internet e mostra os lembretes. Tocar num lembrete abre a aba certa.
