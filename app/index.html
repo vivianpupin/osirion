@@ -411,6 +411,25 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .tipo { background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; text-align: left; }
 .tipo[aria-pressed="true"] { border-color: var(--nevoeiro); background: color-mix(in srgb, var(--nevoeiro) 14%, var(--ceu-2)); }
 .tipo canvas { flex: none; }
+.climas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.clima { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 16px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia-2); }
+.clima .ic-noite { width: 30px; height: 30px; opacity: .75; }
+.clima small { font-size: 12px; }
+.clima[aria-pressed="true"] { border-color: var(--cristal); color: var(--cristal); background: color-mix(in srgb, var(--cristal) 10%, var(--ceu-2)); }
+.clima[aria-pressed="true"] .ic-noite { opacity: 1; }
+.d1-clima { display: inline-flex; align-items: center; gap: 3px; }
+.clima-semana { border: 1px solid var(--ceu-3); border-radius: 18px; padding: 12px 14px; background: var(--ceu-2); display: flex; flex-direction: column; gap: 10px; }
+.cs-cab { display: flex; justify-content: space-between; align-items: center; }
+.cs-cab b { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--cristal); }
+.cs-dias { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cs-dia { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cs-dia .ic-noite { width: 24px; height: 24px; }
+.cs-dia i { width: 24px; height: 24px; display: grid; place-items: center; }
+.cs-dia i::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--ceu-3); }
+.cs-dia small { font-size: 11px; color: var(--areia-2); opacity: .7; }
+.cs-dia.hoje small { color: var(--areia); opacity: 1; }
+.cs-frase, .cs-pesadelo { margin: 0; font-size: 14px; color: var(--areia-2); line-height: 1.45; }
+.cs-pesadelo { color: var(--areia); border-top: 1px solid var(--ceu-3); padding-top: 10px; }
 .ic-noite { flex: none; width: 34px; height: 34px; fill: none; stroke: url(#ouro-i); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .ic-noite .f { fill: url(#ouro-i); stroke: none; }
 .ic-noite .ponto-fraco { fill: rgba(238,229,212,.28); stroke: none; }
@@ -1548,6 +1567,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     '<path d="M3.5 24q20.5 -18 41 0q-20.5 18 -41 0z" class="linha"/><circle cx="24" cy="24" r="8" class="f"/><circle cx="24" cy="24" r="3.3" class="esc"/><circle cx="26.5" cy="21.5" r="1.2" fill="#fff"/>',
     '<path d="M24 4.5l3.6 15.9L43.5 24l-15.9 3.6L24 43.5l-3.6-15.9L4.5 24l15.9-3.6z" class="f"/>'
   ];
+  // O clima do sonho (a emoção que predominou): uma escolha só, em "Mais detalhes". Perturbador conta como pesadelo.
+  const CLIMAS = [["leve", "Leve", "leves"], ["tranquilo", "Tranquilo", "tranquilos"], ["neutro", "Neutro", "neutros"], ["vibrante", "Vibrante", "vibrantes"], ["inquieto", "Inquieto", "inquietos"], ["perturbador", "Perturbador", "pesadelos"]];
+  const ICONES_CLIMA = {"leve": "<path d=\"M37 9C23 10 13.5 20.5 13 35c13.5-.8 23.2-11 24-26z\"/><path d=\"M8.5 40.5L30 17M17 28.5h6.5M21.5 23.5h5.5\"/>", "tranquilo": "<path d=\"M29 8.5a15.5 15.5 0 1 0 11 27.2A13 13 0 0 1 29 8.5z\"/><circle cx=\"35\" cy=\"13\" r=\"1.6\" class=\"f\"/><circle cx=\"40\" cy=\"21\" r=\"1.1\" class=\"f\"/>", "neutro": "<path transform=\"translate(0 2)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/>", "vibrante": "<circle cx=\"24\" cy=\"24\" r=\"5\" class=\"f\"/><path d=\"M33.0 24.0L46.0 24.0M30.4 30.4L36.0 36.0M24.0 33.0L24.0 46.0M17.6 30.4L12.0 36.0M15.0 24.0L2.0 24.0M17.6 17.6L12.0 12.0M24.0 15.0L24.0 2.0M30.4 17.6L36.0 12.0\"/>", "inquieto": "<path transform=\"translate(0 -4)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/><path d=\"M18 36l-2 5M25 36l-2 5M32 36l-2 5\"/>", "perturbador": "<path transform=\"translate(0 -4)\" d=\"M15.5 34a7.5 7.5 0 0 1-1.2-14.9A10.5 10.5 0 0 1 34.2 18a8 8 0 0 1 1.3 16z\"/><path d=\"M25.5 31.5l-5.5 7.5h5l-3 7.5 8.5-10h-5l3-5z\" class=\"f\"/>"};
+  const iconeClima = (k, cls) => ICONES_CLIMA[k] ? `<svg class="ic-noite ic-clima ${cls || ""}" viewBox="0 0 48 48" aria-hidden="true">${ICONES_CLIMA[k]}</svg>` : "";
+  const nomeClima = k => (CLIMAS.find(c => c[0] === k) || [, ""])[1];
+  const botoesClima = (attr, sel) => `<div class="climas" role="group" aria-label="Como o sonho foi">${CLIMAS.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel === k}">${iconeClima(k)}<small>${n}</small></button>`).join("")}</div>`;
   const iconeNoite = (k, cls) => `<svg class="ic-noite ${cls || ""} n${k}" viewBox="0 0 48 48" aria-hidden="true">${ICONES_NOITE[k] || ICONES_NOITE[0]}</svg>`;
   const REINOS = window.REINOS;
   // Além dos nove reinos: a Lua Cheia (só perto da lua cheia, entra no sorteio) e os lugares que a pessoa guardou
@@ -2707,7 +2732,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     return `<svg class="lua-grau" viewBox="0 0 96 96" width="${tam}" height="${tam}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="48" cy="48" r="30"/></clipPath></defs><circle cx="48" cy="48" r="30" fill="#f5c75b" style="filter:drop-shadow(0 0 ${(2 + 12 * k).toFixed(1)}px #f5c75b)"/><circle cx="${(40 - 56 * k).toFixed(1)}" cy="48" r="31" fill="#2a2f55" clip-path="url(#${id})"/></svg>`;
   }
   const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
-  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null;
+  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null;
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
   // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um sonho que parece avisar algo.
@@ -2839,6 +2864,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const dj = d._dj !== undefined, semNada = !dj && !t && !d.titulo, tipoNome = TIPOS[Math.min(4, d.tipo || 0)].nome;
       const titulo = d.titulo ? realcar(cap(d.titulo), termo) : semNada ? esc(tipoNome.split(",")[0]) : "";
       const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [`<span class="d1-tipo">${esc(tipoNome)}</span>`];
+      if (d.clima && nomeClima(d.clima)) meta.push(`<span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>`);
       if (d.grau != null) meta.push(`lucidez ${Math.round(d.grau)}%`);
       if (d.sono && d.sono.acordei) meta.push(`acordou ${esc(d.sono.acordei)}`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
@@ -2868,12 +2894,30 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         : '<p class="suave">Ainda não há sonhos de outros anos neste dia. Daqui a um ano, o que você anotar hoje aparece aqui, com um aviso.</p>'}
     </div>`);
   }
+  // O clima da semana: os sonhos dos últimos 7 dias pelo clima que a pessoa marcou, o que mais apareceu,
+  // e a comparação dos pesadelos com os 7 dias anteriores. Só aparece quando há algum clima marcado na semana.
+  function climaDaSemana() {
+    const de = (ini, fim) => est.diario.filter(d => d.clima && nomeClima(d.clima) && isoNoite(d) >= isoMais(hojeIso, ini) && isoNoite(d) <= isoMais(hojeIso, fim));
+    const sem = de(-6, 0); if (!sem.length) return "";
+    const cont = {}; sem.forEach(d => { cont[d.clima] = (cont[d.clima] || 0) + 1; });
+    const ordem = CLIMAS.filter(c => cont[c[0]]), mais = ordem.slice().sort((x, y) => cont[y[0]] - cont[x[0]])[0];
+    const frase = ordem.map(([k, n, pl]) => cont[k] === 1 ? `1 ${k === "perturbador" ? "pesadelo" : n.toLowerCase()}` : `${cont[k]} ${pl}`).join(", ").replace(/, ([^,]*)$/, " e $1");
+    const pes = cont.perturbador || 0, antes = de(-13, -7).filter(d => d.clima === "perturbador").length;
+    const comp = pes < antes ? `Menos pesadelos que na semana anterior (${antes}).` : pes > antes && antes ? `Mais pesadelos que na semana anterior (${antes}).` : "";
+    const dias = Array.from({ length: 7 }, (_, k) => isoMais(hojeIso, k - 6)).map(iso => { const ds = sem.filter(d => isoNoite(d) === iso), d = ds[ds.length - 1];
+      return `<span class="cs-dia ${iso === hojeIso ? "hoje" : ""}">${d ? iconeClima(d.clima, "mini") : "<i></i>"}<small>${deIso(iso).getDate()}</small></span>`; }).join("");
+    return `<section class="clima-semana"><div class="cs-cab"><span class="rotulo">O clima da semana</span><b>${iconeClima(mais[0], "mini")}${esc(mais[1])}</b></div>
+      <div class="cs-dias">${dias}</div>
+      <p class="cs-frase">${esc(cap(frase))}.${comp ? `<br>${esc(comp)}` : ""}</p>
+      ${pes >= 2 ? `<p class="cs-pesadelo">No próximo pesadelo, em vez de fugir, atravesse.<br>O pesadelo pode virar a porta da lucidez.</p>` : ""}</section>`;
+  }
   function telaLista() {
     const todas = todasEntradas(), achadas = comDejavus(todas);
     return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-aba="ceu"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>Céu</button><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       <div class="cal-lista">${gradeMes(true)}</div>
+      ${climaDaSemana()}
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
       <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
@@ -2919,7 +2963,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
-      <details class="mais"><summary><span><b>Mais detalhes</b><span>o que aconteceu, o alvo, o sono</span></span></summary>
+      <details class="mais"><summary><span><b>Mais detalhes</b><span>como foi, o que aconteceu, o alvo, o sono</span></span></summary>
+      <span class="rotulo">Como o sonho foi</span>
+      ${botoesClima("data-clima", climaSel)}
       <span class="rotulo">O que aconteceu</span>
       <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
       ${a ? `<div class="cheguei"><span class="rotulo">O alvo desta noite</span><b>${esc(a.nome)}</b><span class="suave">Você chegou lá?</span>
@@ -4568,10 +4614,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   const apagarRascunho = () => { try { localStorage.removeItem("osirion-rascunho"); } catch (e) {} };
 
   // ---------- Editar um sonho já guardado (o texto, o que ditou a mais e como foi a noite) ----------
-  let tipoEd = 1;
+  let tipoEd = 1, climaEd = null;
   function abrirEdicao(i) {
     const d = est.diario[i]; if (!d) return;
-    tipoEd = d.tipo || 0;
+    tipoEd = d.tipo || 0; climaEd = d.clima || null;
     const q = deIso(d.iso || hojeIso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
     abrirSobre(`<div class="tela diario editar-tela">${voltar}<span class="rotulo">Editar o sonho · ${esc(q)}</span>
       <input id="titulo-ed" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(d.titulo || "")}" autocomplete="off">
@@ -4581,6 +4627,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       <span class="rotulo">Como foi a noite</span>
       <div class="tipos">${TIPOS.map(t => `<button class="tipo" data-tipo-ed="${t.k}" aria-pressed="${t.k === tipoEd}">${iconeNoite(t.k)}${t.nome}</button>`).join("")}</div>
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
+      <span class="rotulo">Como o sonho foi</span>
+      ${botoesClima("data-clima-ed", climaEd)}
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
       <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
       x => { const a = x.querySelector("#sonho-ed"); acompanhar(a, true); aoFechar = () => { if (rec) rec.parar(); }; });
@@ -4877,6 +4925,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (b.dataset.jornada) { modoJornada = b.dataset.jornada; render(); return; }
     if (b.dataset.djMarca) { const k = b.dataset.djMarca; djSel.has(k) ? djSel.delete(k) : djSel.add(k); b.setAttribute("aria-pressed", djSel.has(k)); return; }
     if (b.dataset.djSonho !== undefined) { const i = +b.dataset.djSonho; djSonho = djSonho === i ? null : i; document.querySelectorAll("[data-dj-sonho]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.djSonho === djSonho)); return; }
+    if (b.dataset.clima || b.dataset.climaEd) { const ed = !!b.dataset.climaEd, k = ed ? b.dataset.climaEd : b.dataset.clima, at = ed ? climaEd : climaSel, novo = at === k ? null : k;
+      if (ed) climaEd = novo; else climaSel = novo;
+      b.closest(".climas").querySelectorAll(".clima").forEach(x => x.setAttribute("aria-pressed", (ed ? x.dataset.climaEd : x.dataset.clima) === novo)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
     if (b.dataset.vez) { const [k, v] = b.dataset.vez.split(":"); marcarVez(k, v, vezFeita(k, v)); render(); return; }
@@ -4909,6 +4960,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       if (!d.id) { d.chave0 = chaveSonho(d); d.id = novoId(); }
       d.texto = document.getElementById("sonho-ed").value.trim(); d.tipo = tipoEd;
       { const ti = document.getElementById("titulo-ed").value.trim(); if (ti) d.titulo = ti; else delete d.titulo; }
+      if (climaEd) d.clima = climaEd; else delete d.clima;
       { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
       salvar(); fecharSobre(); render();
@@ -4950,6 +5002,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       const min = t => { const [h, m] = (t || "0:0").split(":").map(Number); return h * 60 + m; };
       const noite = { id: novoId(), iso: hojeIso, texto, tipo: tipoEscolhido, cor: tipoEscolhido > 0 ? nomeCor().toLowerCase() : "", exp: [...expSel].filter(k => k !== "ponte") };
       if (titulo) noite.titulo = titulo;
+      if (climaSel) noite.clima = climaSel;
       if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
@@ -4960,7 +5013,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       }
       est.diario.push(noite); apagarRascunho(); guardarTitulo(""); grauSel = 50;
       const ato = ATOS[est.ato].id; est.feitos[ato] = est.feitos[ato] || {}; est.feitos[ato].diario = true;
-      salvar(); expSel = new Set(); chegou = null; manha = false;
+      salvar(); expSel = new Set(); chegou = null; climaSel = null; manha = false;
       modoDiario = "lista"; diaSel = hojeIso; busca = ""; filtro = null;
       mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render();
       // de manhã o app abre direto no diário; a pergunta do nevoeiro (enquanto a pessoa ainda não viu) vem depois de guardar
