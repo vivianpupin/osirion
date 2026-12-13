@@ -4508,7 +4508,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   // o rascunho: o texto da caixa do diário (ou da edição) fica salvo no aparelho até ser guardado
   function guardarRascunho(area) {
     const d = area.dataset.i ? est.diario[+area.dataset.i] : null;
-    try { localStorage.setItem("osirion-rascunho", JSON.stringify({ onde: area.id, k: d ? chaveSonho(d) : "", texto: area.value })); } catch (e) {}
+    try { localStorage.setItem("osirion-rascunho", JSON.stringify({ onde: area.id, k: d ? chaveSonho(d) : "", texto: area.value, em: Date.now() })); } catch (e) {}
   }
   function lerRascunho(onde, i) {
     let r = null; try { r = JSON.parse(localStorage.getItem("osirion-rascunho") || "null"); } catch (e) {}
@@ -4563,7 +4563,15 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   ["touchstart", "touchmove", "wheel"].forEach(ev => document.addEventListener(ev, () => { dedoEm = Date.now(); }, { passive: true, capture: true }));
   // o título que está sendo escrito fica guardado até a noite ser guardada
   const lerTitulo = () => { try { return localStorage.getItem("osirion-titulo") || ""; } catch (e) { return ""; } };
-  const guardarTitulo = t => { try { t ? localStorage.setItem("osirion-titulo", t) : localStorage.removeItem("osirion-titulo"); } catch (e) {} };
+  const guardarTitulo = t => { try { if (t) { localStorage.setItem("osirion-titulo", t); localStorage.setItem("osirion-titulo-em", Date.now()); } else { localStorage.removeItem("osirion-titulo"); localStorage.removeItem("osirion-titulo-em"); } } catch (e) {} };
+  // Ao abrir o app de novo, o que ficou escrito e não foi guardado sai (título e texto).
+  // Só volta se o app fechou há poucos minutos no meio da escrita (o celular às vezes fecha sozinho).
+  (() => { try {
+    const recente = em => em && Date.now() - +em < 10 * 60e3;
+    if (!recente(localStorage.getItem("osirion-titulo-em"))) { localStorage.removeItem("osirion-titulo"); localStorage.removeItem("osirion-titulo-em"); }
+    const r = JSON.parse(localStorage.getItem("osirion-rascunho") || "null");
+    if (r && !recente(r.em)) localStorage.removeItem("osirion-rascunho");
+  } catch (e) {} })();
   function acompanhar(area, semRolar) {
     if (semRolar) {
       const sc = area.closest(".sobre, .telas") || telas, y = sc.scrollTop;
