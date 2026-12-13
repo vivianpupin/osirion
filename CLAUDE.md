@@ -15,3 +15,7 @@
 - `app/conteudo.js`: as práticas dos cinco atos, com o texto do livro Arhat.
 - `app/capsulas.js`: as cápsulas diárias (livro, ciência do sono, tradições). Sem interpretação de sonhos.
 - Os textos de ciência e tradições foram escritos para o app e não estão no livro impresso: a Vivian revisa antes de publicar.
+
+## Microfone do diário — não mexer
+- O "Toque e conte" (gravarVoz / gravarAparelho em `app/index.html`) está aprovado pela Vivian (versão publicada em feea05d): reconhecimento do próprio celular, contínuo, toques repetidos ignorados, e microfone do teclado quando o do app falha (como o tradutor da Caravana). Sem OpenAI.
+- NÃO alterar esse código sem a Vivian pedir explicitamente.
