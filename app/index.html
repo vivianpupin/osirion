@@ -4568,11 +4568,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   }
 
   // ---------- Diário: voz que vira texto ----------
-  // Jeitos de ouvir, do melhor para o mais simples:
-  // 1) ao vivo: a voz vai direto para o modelo de transcrição da OpenAI e o texto aparece enquanto a pessoa fala
-  //    (vale quando a pessoa está na conta e o Netlify tem a chave OPENAI_API_KEY);
-  // 2) sem isso, o reconhecimento do próprio aparelho, que recomeça sozinho quando para, até a pessoa tocar para parar;
-  // 3) se o aparelho não reconhece voz, a gravação é escrita no servidor em trechos.
+  // Dois jeitos de ouvir:
+  // 1) a voz é gravada e escrita por um modelo de transcrição no servidor (bem mais fiel, entende frases longas e
+  //    palavras difíceis); vale quando a pessoa está na conta e o Netlify tem a chave OPENAI_API_KEY;
+  // 2) sem isso, o reconhecimento do próprio aparelho, que recomeça sozinho quando para, até a pessoa tocar para parar.
   // Não há limite de tamanho: a gravação é escrita em trechos de alguns minutos, um depois do outro.
   const TRANSCREVER = "/.netlify/functions/transcrever";
   let rec = null, vozServidor = null, filaVoz = Promise.resolve(), vozPendente = 0, vozFalhas = [];
@@ -4627,115 +4626,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     if (rec) { if (rec.parar() !== false) return; }
     // as palavras aparecem na caixa enquanto a pessoa fala (o reconhecimento do próprio celular);
     // gravar e escrever depois só quando o aparelho não reconhece a voz sozinho
-    // o melhor: a voz vai ao vivo para o modelo da OpenAI e o texto aparece enquanto a pessoa fala (precisa estar na conta)
-    if (podeAoVivo()) return gravarAoVivo(b, area, tx, rotulo);
     const temAparelho = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     const usarServidor = !temAparelho && vozServidor && nuvem.usuario && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
     (usarServidor ? gravarServidor : gravarAparelho)(b, area, tx, rotulo);
-  }
-  // ---- Voz ao vivo (OpenAI Realtime por WebRTC) ----
-  // A função voz-ao-vivo entrega uma chave temporária (a chave de verdade nunca vem para o celular).
-  // A chave já é pedida quando a tela de anotar abre, para o toque começar a ouvir na hora.
-  const VOZ_VIVO = "/.netlify/functions/voz-ao-vivo";
-  let segredoVivo = null, vozVivoFalhou = 0;
-  const podeAoVivo = () => !!(vozServidor && nuvem.usuario && window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
-    && Date.now() - vozVivoFalhou > 3 * 60e3;
-  function pedirSegredo() {
-    const p = nuvem.usuario.getIdToken().then(tok => fetch(VOZ_VIVO, { method: "POST", headers: { Authorization: "Bearer " + tok } }))
-      .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => j.segredo || Promise.reject("sem segredo"));
-    p.catch(() => {});
-    return p;
-  }
-  function prepararVozVivo() {
-    if (!podeAoVivo() || (segredoVivo && segredoVivo.ate > Date.now())) return;
-    const p = pedirSegredo(), x = segredoVivo = { p, ate: Date.now() + 8 * 60e3 };
-    p.catch(() => { if (segredoVivo === x) segredoVivo = null; });
-  }
-  const tomarSegredo = () => { const x = segredoVivo; segredoVivo = null; return x && x.ate > Date.now() ? x.p.catch(() => pedirSegredo()) : pedirSegredo(); };
-  async function gravarAoVivo(b, area, tx, rotulo) {
-    const t0 = b.querySelector(".gravar-t");
-    let parado = false, pc = null, stream = null, canal = null, ligado = false, conectou = false, falando = false;
-    const a0 = vivo(area), base = a0.value ? a0.value.replace(/\s*$/, " ") : "";
-    // cada frase (um "item") tem o seu texto: chega aos pedaços enquanto a pessoa fala e depois vem a versão final
-    const ordem = [], textos = {}, finais = {};
-    const temItem = (id, antes) => { if (!id || ordem.includes(id)) return; const i = antes ? ordem.indexOf(antes) : -1; if (i >= 0) ordem.splice(i + 1, 0, id); else ordem.push(id); };
-    const escrever = () => {
-      const a = vivo(area); a.value = base + ordem.map(id => (textos[id] || "").trim()).filter(Boolean).join(" ");
-      acompanhar(a); guardarRascunho(a);
-    };
-    const fechar = () => {
-      try { canal && canal.close(); } catch (e) {} try { pc && pc.close(); } catch (e) {}
-      try { stream && stream.getTracks().forEach(x => x.stop()); } catch (e) {}
-    };
-    const fim = () => {
-      if (rec !== este) return; fechar(); rec = null;
-      const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t0).textContent = rotulo;
-      a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); prepararVozVivo();
-    };
-    // não conectou: segue com o reconhecimento do próprio celular, para a pessoa nunca ficar sem voz
-    const desistir = e => {
-      if (rec !== este) return;
-      console.warn("voz ao vivo", e); vozVivoFalhou = Date.now(); fechar(); rec = null;
-      const bb = vivo(b); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t0).textContent = rotulo;
-      if (!parado && !ordem.length) gravarVoz(bb, area, tx, rotulo);
-    };
-    const este = rec = { parar() {
-      if (parado) return true;
-      parado = true;
-      if (!ligado) { fim(); return true; }
-      // o microfone fica mudo: o silêncio fecha a última frase, e o texto final dela chega em seguida
-      try { stream.getTracks().forEach(x => { x.enabled = false; }); } catch (e) {}
-      let n = 0;
-      (function esperar() {
-        if (rec !== este) return;
-        const falta = falando || ordem.some(id => !finais[id]);
-        n++; if ((!falta && n > 3) || n > 27) return fim(); // até uns 4 segundos
-        setTimeout(esperar, 150);
-      })();
-      return true;
-    } };
-    b.classList.add("ativo"); t0.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
-    const segredoP = tomarSegredo();
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-    } catch (e) {
-      if (rec === este) { rec = null; vivo(b).classList.remove("ativo"); (vivo(b).querySelector(".gravar-t") || t0).textContent = rotulo; }
-      vivo(tx).textContent = "O Osirion precisa da permissão do microfone. Ou use o microfone do teclado."; return;
-    }
-    if (rec !== este || parado) { fechar(); if (rec === este) fim(); return; }
-    try {
-      pc = new RTCPeerConnection();
-      stream.getTracks().forEach(tr => pc.addTrack(tr, stream));
-      canal = pc.createDataChannel("oai-events");
-      canal.onmessage = ev => {
-        if (rec !== este) return;
-        let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-        const id = m.item_id;
-        if (m.type === "input_audio_buffer.speech_started") { falando = true; temItem(id); }
-        else if (m.type === "input_audio_buffer.speech_stopped") falando = false;
-        else if (m.type === "input_audio_buffer.committed") { falando = false; temItem(id, m.previous_item_id); }
-        else if (m.type === "conversation.item.input_audio_transcription.delta") { temItem(id); if (!finais[id]) { textos[id] = (textos[id] || "") + (m.delta || ""); escrever(); } }
-        else if (m.type === "conversation.item.input_audio_transcription.completed") { temItem(id); textos[id] = m.transcript || ""; finais[id] = true; escrever(); }
-        else if (m.type === "conversation.item.input_audio_transcription.failed") { finais[id] = true; }
-        else if (m.type === "error") console.warn("voz ao vivo", m.error);
-      };
-      pc.onconnectionstatechange = () => {
-        if (pc.connectionState === "connected") conectou = true;
-        else if (pc.connectionState === "failed" || pc.connectionState === "closed") { if (!conectou) desistir(pc.connectionState); else fim(); }
-      };
-      const oferta = await pc.createOffer();
-      await pc.setLocalDescription(oferta);
-      const segredo = await segredoP;
-      if (rec !== este) return fechar();
-      const r = await fetch("https://api.openai.com/v1/realtime/calls", { method: "POST", body: oferta.sdp, headers: { Authorization: "Bearer " + segredo, "Content-Type": "application/sdp" } });
-      if (!r.ok) throw "calls " + r.status;
-      const sdp = await r.text();
-      if (rec !== este) return fechar();
-      await pc.setRemoteDescription({ type: "answer", sdp });
-      ligado = true;
-      // se em 8 segundos a ligação não se firmou, segue com o celular
-      setTimeout(() => { if (rec === este && !conectou && !ordem.length) desistir("lento"); }, 8000);
-    } catch (e) { desistir(e); }
   }
   // a tela pode ser montada de novo no meio da gravação (a nuvem sincroniza, o dia vira): escreve sempre na caixa que está na tela
   const vivo = el => (el && el.id && document.getElementById(el.id)) || el;
@@ -4823,7 +4716,6 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
     ultimaTela = molde; telas.innerHTML = html; respirar(telas);
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
-    if (document.getElementById("gravar") && !rec) try { prepararVozVivo(); } catch (e) {}
     if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
     document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "diario")) ? "page" : "false"));
     pintarCeu();
