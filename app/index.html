@@ -1349,6 +1349,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ensino-teste section p + p { margin-top: 10px; }
 .olho-fala { display: flex; gap: 12px; align-items: flex-start; }
 .olho-fala .guia-balao p { margin: 0; color: var(--areia); line-height: 1.55; }
+.modo-noite .olho-fala .guia-balao { background: transparent; border-color: var(--ceu-3); } .modo-noite .guia-olho { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.7); }
 .ensino-teste > p { color: var(--areia); line-height: 1.6; margin: 0; }
 .presente-tela { text-align: center; align-items: center; }
 .presente-olho { width: 64px; margin: 6px auto 0; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(245,199,91,.35)); }
@@ -3447,6 +3448,17 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const voltar = '<button class="fechar" data-fechar>← voltar</button>';
 
   // O ensinamento do nevoeiro, do livro (prática "Corpo relaxado, mente desperta"): das imagens do adormecer até o nevoeiro.
+  // as palavras do olho entre os textos, para a leitura não ficar maçante
+  const olho = t => `<div class="olho-fala"><img class="guia-olho" src="${IMG.marca}" alt=""><div class="guia-balao"><p>${t}</p></div></div>`;
+  // O que o olho fala depois de cada trecho da prática do nevoeiro (pelo começo do parágrafo).
+  const OLHO_NEVOEIRO = {
+    "Vá além disso": "Não brigue com os pensamentos. Deixe que passem, como carros lá fora.",
+    "Estamos tão acostumados": "Nas primeiras noites é comum adormecer antes de ver qualquer coisa. Faz parte do treino.",
+    "Durante o trajeto": "Se vier um zumbido ou uma vibração, fique quieto e continue. Você está perto.",
+    "À medida": "Feche os olhos agora e olhe para o escuro: esse é o lugar onde as imagens aparecem.",
+    "Nesse estágio": "Quando a luz vier, não tente agarrar. Só olhe para ela."
+  };
+  const olhoNevoeiro = t => { const k = Object.keys(OLHO_NEVOEIRO).find(k => t.startsWith(k)); return k ? olho(OLHO_NEVOEIRO[k]) : ""; };
   function praticaNevoeiro() {
     for (const a of window.ARHAT.ATOS) for (const m of a.momentos || []) for (const pr of m.praticas || []) if (pr.det === "Encontre o seu nevoeiro") return pr;
     return null;
@@ -3460,7 +3472,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function nevoeiroNaNoite() {
     const pr = !est.nevoeiro && praticaNevoeiro(); if (!pr) return "";
     return `<section class="nev-noite"><span class="rotulo">Encontre o seu nevoeiro · ${esc(pr.nome)}</span>
-      ${pr.texto.map(b => b.p ? `<p>${esc(b.p)}</p>` : b.afirm ? `<p class="comando">“${esc(b.afirm)}”</p>` : b.pergunta ? `<p><b>${esc(b.pergunta)}</b></p>` : "").join("")}</section>`;
+      ${pr.texto.map(b => b.p ? `<p>${esc(b.p)}</p>${olhoNevoeiro(b.p)}` : b.afirm ? `<p class="comando">“${esc(b.afirm)}”</p>${olhoNevoeiro(b.afirm)}` : b.pergunta ? `<p><b>${esc(b.pergunta)}</b></p>` : "").join("")}</section>`;
   }
   function abrirNevoeiro() {
     const sel = est.nevoeiro || CORES[0].v;
@@ -3469,7 +3481,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="corpo">
         <span class="rotulo">O Início · a primeira manhã</span>
         <h1>O nevoeiro</h1>
-        ${ensinoNevoeiro().map(t => `<p>${esc(t)}</p>`).join("")}
+        ${olho("Lembra do minuto em que o sono chegou ontem? É dele que este trecho fala.")}
+        ${ensinoNevoeiro().map(t => `<p>${esc(t)}</p>${t.startsWith("À medida") ? "" : olhoNevoeiro(t)}`).join("")}
         <h2 class="nev-pergunta">Qual é a cor do seu nevoeiro?</h2>
         <p class="suave">Ontem à noite, antes de adormecer, notou algum nevoeiro, alguma cor? Coloque aqui qual seria a cor do seu nevoeiro.</p>
         <div class="cores" role="group" aria-label="Cores do nevoeiro">${CORES.map(c => `<button class="cor" data-cor="${c.v}" aria-label="${c.nome}" aria-pressed="${c.v === sel}" style="background:${c.v};color:${c.v}"></button>`).join("")}</div>
@@ -3917,7 +3930,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (!est.testeVisto) { est.testeVisto = hojeIso; est.guia = est.guia || {}; if (!est.guia.teste) est.guia.teste = hojeIso; salvar(); }
     const tipo = (n, t) => `<div class="passo"><h3>${n}</h3><p class="suave">${t}</p></div>`;
     // as palavras do olho entre as partes, como nos ensinamentos
-    const olho = t => `<div class="olho-fala"><img class="guia-olho" src="${IMG.marca}" alt=""><div class="guia-balao"><p>${t}</p></div></div>`;
     abrirSobre(`<div class="tela ensino-teste">${voltar}
       <div><span class="rotulo">Mundo do dia · como funciona</span><h1>O teste de realidade</h1></div>
       ${olho("Antes de começar, me responda por dentro: você tem certeza de que está acordado agora?")}
