@@ -1346,6 +1346,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 @keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 .ensino-teste section h2 { font-size: 20px; margin: 6px 0 4px; }
 .ensino-teste section p + p { margin-top: 10px; }
+.olho-fala { display: flex; gap: 12px; align-items: flex-start; }
+.olho-fala .guia-balao p { margin: 0; color: var(--areia); line-height: 1.55; }
 .ensino-teste > p { color: var(--areia); line-height: 1.6; margin: 0; }
 .presente-tela { text-align: center; align-items: center; }
 .presente-olho { width: 64px; margin: 6px auto 0; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 14px rgba(245,199,91,.35)); }
@@ -3891,12 +3893,17 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function abrirEnsinoTeste() {
     if (!est.testeVisto) { est.testeVisto = hojeIso; est.guia = est.guia || {}; if (!est.guia.teste) est.guia.teste = hojeIso; salvar(); }
     const tipo = (n, t) => `<div class="passo"><h3>${n}</h3><p class="suave">${t}</p></div>`;
+    // as palavras do olho entre as partes, como nos ensinamentos
+    const olho = t => `<div class="olho-fala"><img class="guia-olho" src="${IMG.marca}" alt=""><div class="guia-balao"><p>${t}</p></div></div>`;
     abrirSobre(`<div class="tela ensino-teste">${voltar}
       <div><span class="rotulo">Mundo do dia · como funciona</span><h1>O teste de realidade</h1></div>
+      ${olho("Antes de começar, me responda por dentro: você tem certeza de que está acordado agora?")}
       <p>No sonho, quase nunca desconfiamos. Uma casa muda de forma, alguém que já partiu conversa com você, e tudo parece normal.</p>
       <p>O teste de realidade é uma pergunta que você treina acordado: será que estou sonhando? Repetida com atenção durante o dia, ela começa a aparecer sozinha dentro do sonho. Quando aparece, o teste dá um resultado estranho, e você percebe que está sonhando.</p>
+      ${olho("Repare que você quase nunca duvida. É essa dúvida que vamos treinar juntos.")}
       <section><h2>Como fazer</h2>
         <p class="suave">Pare o que está fazendo. Pergunte de verdade, como quem ainda não sabe a resposta. Faça um teste com o corpo e olhe em volta procurando algo fora do lugar. Se tudo estiver normal, siga o dia com a intenção: no próximo sonho, eu percebo.</p></section>
+      ${olho("Escolha um para começar. Os outros ficam aqui, para quando chegar a hora de trocar.")}
       <section><h2>Os tipos</h2><div class="passos">
         ${tipo("As mãos", "Olhe as mãos de perto e conte os dedos. No sonho, eles costumam aparecer a mais, a menos, ou mudar de forma.")}
         ${tipo("O nariz", "Tampe o nariz e tente respirar por ele. No sonho, o ar passa.")}
@@ -3907,9 +3914,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${tipo("A memória", "Pergunte: como eu cheguei até aqui? No sonho, não existe o caminho até onde você está.")}</div></section>
       <section><h2>Quando fazer</h2>
         <p class="suave">Ligue o teste a momentos que se repetem no seu dia: ao passar por uma porta, ao ver algo estranho, ao sentir uma emoção forte, ao encontrar o seu sinal de sonho. Os lembretes do app também ajudam.</p></section>
+      ${olho("Agora, um segredo do sonho: ele aprende os seus truques.")}
       <section><h2>A mente se acostuma</h2>
         <p class="suave">Com o tempo, o gesto vira automático: você olha as mãos sem perguntar de verdade, e o teste perde a força. No sonho, a mente também pode imitar o resultado esperado: o nariz parece fechado, os dedos parecem cinco.</p>
         <p class="suave">Por isso, faça sempre com dúvida verdadeira, troque de teste de tempos em tempos e combine dois, como o nariz e as mãos. É mais difícil o sonho enganar os dois ao mesmo tempo.</p></section>
+      ${olho("Faça o primeiro agora, comigo. Devagar, como se fosse a primeira vez que você olha para as próprias mãos.")}
       <button class="btn largo" data-acao="teste-agora">Fazer o primeiro teste</button>
       ${CFG && !avisosLigados() ? '<button class="btn fantasma largo" data-acao="lembretes">Ligar os lembretes do teste</button>' : ""}
     </div>`);
