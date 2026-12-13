@@ -1858,7 +1858,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${lig ? '<button class="btn fantasma largo" data-acao="desligar-avisos">Desligar os lembretes</button>' : '<button class="btn largo" data-acao="ativar-avisos">Ligar os lembretes</button><p class="nota-c" id="aviso-res" hidden></p>'}
     </div>`);
   }
-  const botaoRecomecar = () => '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
+  const botaoRecomecar = () => est.diario.length < 3 ? "" : '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
   function abrirRecomecar() {
     abrirSobre(`<div class="tela">${voltar}
       <span class="rotulo">Recomeçar</span><h1>Voltar ao começo</h1>
@@ -2735,7 +2735,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function mundosBotao() {
     const n = deNoite(), t = NOITE.length ? tecnicaDaNoite() : null;
     return `<div class="mundos">
-      <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testesHoje()} de ${metaTestes()} testes hoje</small></button>
+      <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
       <i aria-hidden="true"></i>
       <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua" aria-hidden="true"></span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>`;
@@ -3979,7 +3979,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // Os testes de realidade do dia crescem com a chama: poucos no começo, mais conforme a prática fica constante.
   // Vale para a meta no app e para os lembretes que chegam no celular.
   const TESTES_CHAMA = [2, 3, 4, 5, 7];
-  const metaTestes = () => TESTES_CHAMA[nivelChama(chama().n)];
+  // na primeira semana depois de aprender o teste, no máximo 3 por dia
+  const metaTestes = () => { const m = TESTES_CHAMA[nivelChama(chama().n)]; return est.testeVisto && est.testeVisto > isoMais(hojeIso, -7) ? Math.min(3, m) : m; };
   const CORES_CHAMA = {
     ouro: { core: "#fffbef", mid: "#ffd780", edge: "#f08a2e", tip: "#c2461f", glow: "245,170,70" },
     alvorada: { core: "#fff6f0", mid: "#ffc9a0", edge: "#f08aa8", tip: "#a8466e", glow: "240,140,160" }
