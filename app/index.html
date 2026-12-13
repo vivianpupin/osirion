@@ -4591,8 +4591,12 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   function depoisDaVoz(fn) { (function v() { if (rec || vozPendente) setTimeout(v, 300); else fn(); })(); }
   const minSeg = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   function gravarVoz(b, area, tx, rotulo) {
-    if (rec) { rec.parar(); return; }
-    const usarServidor = vozServidor && nuvem.usuario && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+    // um toque para e outro começa; se a gravação anterior já tinha morrido sozinha, este toque já começa uma nova
+    if (rec) { if (rec.parar() !== false) return; }
+    // as palavras aparecem na caixa enquanto a pessoa fala (o reconhecimento do próprio celular);
+    // gravar e escrever depois só quando o aparelho não reconhece a voz sozinho
+    const temAparelho = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    const usarServidor = !temAparelho && vozServidor && nuvem.usuario && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
     (usarServidor ? gravarServidor : gravarAparelho)(b, area, tx, rotulo);
   }
   // a tela pode ser montada de novo no meio da gravação (a nuvem sincroniza, o dia vira): escreve sempre na caixa que está na tela
@@ -4628,7 +4632,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
         clearTimeout(corte);
         const blob = new Blob(partes, { type: mr.mimeType || tipo || "audio/webm" });
         if (blob.size > 2000) escreverTrecho(blob, area, tx);
-        if (ativo) return novo();
+        if (ativo && rec === este) return novo();
         stream.getTracks().forEach(x => x.stop()); clearInterval(relogio);
         rec = null; vivo(b).classList.remove("ativo"); vivo(b).querySelector(".gravar-t").textContent = rotulo;
         if (vozPendente) vivo(tx).textContent = "Escrevendo o seu sonho…";
@@ -4637,7 +4641,11 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       // um trecho a cada 4 minutos: assim não existe limite de tamanho
       corte = setTimeout(() => { if (mr.state === "recording") mr.stop(); }, 4 * 60e3);
     };
-    rec = { parar() { ativo = false; if (atual && atual.state === "recording") atual.stop(); } };
+    // se o iPhone cortou o microfone (tela bloqueada, app no fundo), o gravador já parou: fecha tudo assim mesmo,
+    // para o próximo toque começar uma gravação nova em vez de tentar parar uma que não existe mais
+    const encerrar = () => { if (rec !== este) return; ativo = false; clearTimeout(corte); try { stream.getTracks().forEach(x => x.stop()); } catch (e) {} clearInterval(relogio);
+      rec = null; vivo(b).classList.remove("ativo"); (vivo(b).querySelector(".gravar-t") || t0).textContent = rotulo; };
+    const este = rec = { parar() { ativo = false; if (atual && atual.state === "recording") { atual.stop(); setTimeout(encerrar, 2500); return true; } encerrar(); return false; } };
     novo();
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "Fale com calma, de olhos fechados. Quando tocar para parar, o texto aparece na caixa.";
   }
@@ -4659,8 +4667,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
       r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { fim(); } }, 150); } else fim(); };
       r.start();
     };
-    const fim = () => { rec = null; const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
-    rec = { parar() { quer = false; try { atual.stop(); } catch (e) { fim(); } } };
+    const fim = () => { if (rec && rec !== este) return; rec = null; const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
+    const este = rec = { parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
     try { ouvir(); } catch (e) { rec = null; return; }
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "Fale de olhos fechados. As palavras aparecem na caixa abaixo.";
   }
@@ -4905,7 +4913,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
   iniciarNuvem();
   // Ao voltar para o app (o celular guarda ele aberto): confere o dia e a nuvem, que pode ter coisa nova de outro aparelho.
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") return;
+    // o celular bloqueou ou o app foi para o fundo: o iPhone corta o microfone, então a gravação para aqui (o que foi falado fica)
+    if (document.visibilityState !== "visible") { if (rec) try { rec.parar(); } catch (e) { rec = null; } return; }
     const virou = atualizarDia();
     if (nuvem.usuario) { nuvem.sincronizado = false; sincronizar(false); atualizarAvisos(); }
     // o app ficou aberto a noite toda: ao pegar o celular de manhã, ele já está no diário, pronto para o sonho
