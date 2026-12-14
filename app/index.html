@@ -2511,7 +2511,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
 
   // A aba Agora: as últimas 7 noites numa linha, UMA coisa para fazer agora (conforme a hora), as ferramentas
-  // à mão e, fechado, o rito completo do dia.
+  // à mão e, fechado, a lista do que fazer hoje.
   function telaHoje() {
     return `<div class="tela">${topo()}
       ${noites7()}
@@ -2520,7 +2520,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${cartaoGuia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
       ${mundosBotao()}
-      <details class="rito-todo"><summary><span><b>Tudo de hoje</b><span>O rito completo do dia</span></span></summary>${ritoDoDia()}</details>
+      <details class="rito-todo"><summary><span><b>O que fazer hoje</b><span>Do despertar à hora de dormir, passo a passo</span></span></summary>${ritoDoDia()}</details>
     </div>`;
   }
   // ---------- A primeira semana guiada: a cada dia, o olho apresenta uma parte do app, uma só ----------
