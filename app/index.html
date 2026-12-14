@@ -3083,7 +3083,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
   // A lista dos sonhos como no Day One: o mês numa faixa, o dia da semana e o número à esquerda,
-  // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau, a hora em que acordou e o alvo.
+  // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau, e o alvo.
   function listaDayOne(entradas, marcarDia) {
     const termo = busca.trim(); let mesAtual = "", diaAtual = "", html = "";
     entradas.forEach(d => {
@@ -3103,7 +3103,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [`<span class="d1-tipo">${esc(tipoNome)}</span>`];
       if (d.clima && nomeClima(d.clima)) meta.push(`<span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>`);
       if (d.grau != null) meta.push(`lucidez ${Math.round(d.grau)}%`);
-      if (d.sono && d.sono.acordei) meta.push(`acordou ${esc(d.sono.acordei)}`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${d.grau != null ? `<i class="d1-lua">${luaGrau(d.grau, 30)}</i>` : ""}</span>
