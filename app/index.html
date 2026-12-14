@@ -1044,7 +1044,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .trad-ensinos b { font-weight: 500; color: var(--areia); }
 .ensaio-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
 .ensaio-box h2, .ensaio-box p { margin: 0; }
-.ensaio-pill { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 5px 12px; border-radius: 99px; border: 1px solid #f5c75b88; background: #1a1408ee; color: #f5c75b; font: inherit; font-size: 11.5px; white-space: nowrap; }
+.ensaio-pill { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 54px); left: 50%; transform: translateX(-50%); z-index: 9999; padding: 5px 12px; border-radius: 99px; border: 1px solid #f5c75b88; background: #1a1408ee; color: #f5c75b; font: inherit; font-size: 11.5px; white-space: nowrap; }
 .tour { position: absolute; inset: 0; z-index: 70; }
 .tour-fundo { position: absolute; inset: 0; background: rgba(5,6,14,.86); }
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
@@ -1685,7 +1685,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     location.reload();
   }
   function sairEnsaio() {
-    if (!confirm("Voltar aos seus dados? O teste como iniciante é apagado.")) return;
     try { const meu = localStorage.getItem("arhat-meu"); if (meu) localStorage.setItem("arhat", meu); localStorage.removeItem("arhat-meu"); localStorage.removeItem("arhat-ensaio"); } catch (e) {}
     location.reload();
   }
@@ -1907,7 +1906,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${lig ? '<button class="btn fantasma largo" data-acao="desligar-avisos">Desligar os lembretes</button>' : '<button class="btn largo" data-acao="ativar-avisos">Ligar os lembretes</button><p class="nota-c" id="aviso-res" hidden></p>'}
     </div>`);
   }
-  const botaoRecomecar = () => est.diario.length < 3 ? "" : '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
+  const botaoRecomecar = () => ENSAIO ? '<button class="btn largo" data-acao="sair-ensaio">Voltar aos meus dados</button>' : est.diario.length < 3 ? "" : '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
   function abrirRecomecar() {
     abrirSobre(`<div class="tela">${voltar}
       <span class="rotulo">Recomeçar</span><h1>Voltar ao começo</h1>
@@ -1943,7 +1942,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let aba = "hoje";
   const telas = document.getElementById("telas");
   const app = document.getElementById("app");
-  if (ENSAIO) { const pl = document.createElement("button"); pl.className = "ensaio-pill"; pl.textContent = "Modo iniciante · voltar aos meus dados"; pl.onclick = e => { e.stopPropagation(); sairEnsaio(); }; app.appendChild(pl); }
+  if (ENSAIO) { const pl = document.createElement("button"); pl.className = "ensaio-pill"; pl.textContent = "Modo iniciante · voltar aos meus dados"; let armado = 0; pl.onclick = e => { e.stopPropagation(); if (Date.now() - armado < 5000) return sairEnsaio(); armado = Date.now(); pl.textContent = "Toque de novo para voltar aos seus dados"; setTimeout(() => { pl.textContent = "Modo iniciante · voltar aos meus dados"; }, 5000); }; app.appendChild(pl); }
 
   // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
   // [fundo, superfícies, bordas, a luz no alto do céu, o giro de cor do olho]
@@ -5384,6 +5383,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
     else if (acao === "ensaio") comecarEnsaio();
+    else if (acao === "sair-ensaio") sairEnsaio();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
