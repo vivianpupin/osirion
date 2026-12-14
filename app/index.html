@@ -3083,7 +3083,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
   // A lista dos sonhos como no Day One: o mês numa faixa, o dia da semana e o número à esquerda,
-  // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau, e o alvo.
+  // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau e o alvo.
   function listaDayOne(entradas, marcarDia) {
     const termo = busca.trim(); let mesAtual = "", diaAtual = "", html = "";
     entradas.forEach(d => {
