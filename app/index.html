@@ -2617,9 +2617,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let mestreMostrado = null;
   function mostrarMestre() {
     if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna") || document.getElementById("tour")) return;
-    // a pergunta da manhã, o presente das boas-vindas, chega na primeira manhã, antes de anotar
+    // De manhã, enquanto o sonho de hoje não foi anotado, o mestre espera: ler antes de escrever apaga o sonho.
+    { const hr = new Date().getHours(); if (hr >= 4 && hr < 14 && !est.diario.some(d => isoNoite(d) === hojeIso)) return; }
+    // a pergunta da manhã, o presente das boas-vindas, chega na primeira manhã, depois de anotar
     { const ini = (est.mestre || {}).inicio, hr = new Date().getHours();
-      if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4 && hr < 15) { ini.adiado = false; ini.presenteEm = hojeIso; salvar(); abrirPresente("inicio", true); return; } }
+      if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
     const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
@@ -2634,7 +2636,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const r = (est.mestre || {})[k] || {};
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">${manha ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
+      <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
