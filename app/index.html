@@ -2604,7 +2604,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function mostrarMestre() {
     if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna") || document.getElementById("tour")) return;
     // De manhã, enquanto o sonho de hoje não foi anotado, o mestre espera: ler antes de escrever apaga o sonho.
-    { const hr = new Date().getHours(); if (hr >= 4 && hr < 14 && !est.diario.some(d => isoNoite(d) === hojeIso)) return; }
+    // (as boas-vindas do primeiro dia não esperam: elas abrem o passeio pelo app)
+    { const hr = new Date().getHours(); if ((est.mestre || {}).inicio && hr >= 4 && hr < 14 && !est.diario.some(d => isoNoite(d) === hojeIso)) return; }
     // a pergunta da manhã, o presente das boas-vindas, chega na primeira manhã, depois de anotar
     { const ini = (est.mestre || {}).inicio, hr = new Date().getHours();
       if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; salvar(); abrirPresente("inicio", true); return; } }
