@@ -3913,7 +3913,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     centros: `<svg viewBox="0 0 300 330" class="desenho"><defs><linearGradient id="aurora" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8807a" stop-opacity="0"/><stop offset=".3" stop-color="#9fe0b0" stop-opacity=".35"/><stop offset=".7" stop-color="#a9b2f0" stop-opacity=".45"/><stop offset="1" stop-color="#d9c6ff" stop-opacity="0"/></linearGradient></defs>${ESTRELAS}
       <path class="aurora" d="M150 300C122 232 180 170 150 112S150 42 150 12" stroke="url(#aurora)"/>
       ${constelacao(PONTOS_PE, LIGA_PE, 70)}
-      ${[[200, "#e8807a", "Base"], [185, "#f3a86b", "Sacro"], [165, "#f5d78b", "Plexo solar"], [138, "#9fe0b0", "Coração"], [100, "#8fd0f0", "Garganta"], [72, "#a9b2f0", "Terceiro olho"], [50, "#d9c6ff", "Coroa"]].map(([y, c, n], i) => `
+      <circle class="aura" cx="150" cy="38" r="16" fill="#f5e6c0" opacity=".35"/><text x="150" y="16" class="leg" text-anchor="middle">Sahasrāra · o destino</text>
+      ${[[200, "#d9c6ff", "Mūlādhāra"], [185, "#d9c6ff", "Svādhiṣṭhāna"], [165, "#d9c6ff", "Maṇipūra"], [138, "#d9c6ff", "Anāhata"], [100, "#d9c6ff", "Viśuddha"], [72, "#d9c6ff", "Ājñā"]].map(([y, c, n], i) => `
         <circle class="aura" cx="150" cy="${y}" r="9" fill="${c}" style="animation-delay:${i * .3}s"/><circle cx="150" cy="${y}" r="3.6" fill="${c}" style="filter:drop-shadow(0 0 5px ${c})"/>
         <path class="guia" d="M${i % 2 ? 140 : 160} ${y}h${i % 2 ? -40 : 40}"/><text x="${i % 2 ? 96 : 204}" y="${y + 3}" class="leg" text-anchor="${i % 2 ? "end" : "start"}">${n}</text>`).join("")}</svg>`,
     // C3: dentro da nebulosa, com as ondas e o campo dourado em volta
