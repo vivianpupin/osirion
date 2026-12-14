@@ -149,9 +149,9 @@ window.CHEGADAS = [
 ];
 // Um detalhe para os sentidos, para deixar a imagem viva.
 window.SENTIDOS = [
-  "Repare no cheiro do ar.", "Sinta a temperatura na pele.", "Escute o som mais distante que existir.", "Toque o chão com as mãos e sinta a textura.",
-  "Repare na cor da luz.", "Sinta o peso do seu corpo, ou a falta dele.", "Prove o gosto do ar.", "Olhe para cima e veja o que há no céu.",
-  "Sinta o vento ou a água no rosto.", "Repare no que está bem perto, no detalhe pequeno."
+  "Sinta o cheiro do ar.", "Sinta a temperatura na pele.", "Escute o som mais distante que existir.", "Toque o chão com as mãos e sinta a textura.",
+  "Olhe a cor da luz.", "Sinta o peso do seu corpo, ou a falta dele.", "Prove o gosto do ar.", "Olhe para cima e veja o que há no céu.",
+  "Sinta o vento ou a água no rosto.", "Veja o que está bem perto, no detalhe pequeno."
 ];
 // Tarefas para quando estiver lá, lúcido.
 window.TAREFAS = [
