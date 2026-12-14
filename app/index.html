@@ -1041,9 +1041,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .trad-ensinos li.lido i { border-color: var(--nevoeiro); color: var(--nevoeiro); }
 .trad-ensinos li > * > span { display: flex; flex-direction: column; gap: 2px; }
 .trad-ensinos b { font-weight: 500; color: var(--areia); }
-.ensaio-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
-.ensaio-box h2, .ensaio-box p { margin: 0; }
-.ensaio-pill { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); left: 12px; z-index: 9999; padding: 5px 12px; border-radius: 99px; border: 1px solid #f5c75b88; background: #1a1408ee; color: #f5c75b; font: inherit; font-size: 11.5px; white-space: nowrap; }
 .tour { position: absolute; inset: 0; z-index: 70; }
 .tour-fundo { position: absolute; inset: 0; background: rgba(5,6,14,.86); }
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
@@ -1676,17 +1673,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const alvoTexto = l => { const a = alvoDe(l); return a ? `${a.nome}. ${a.chegada} Esta noite eu vou até lá e sei que estou sonhando.` : ""; };
 
   // Estado guardado só neste aparelho.
-  // Ver como iniciante: a jornada da Vivian fica guardada à parte ("arhat-meu"), o app começa do zero e nada vai para a nuvem
-  // até ela voltar aos seus dados.
-  const ENSAIO = (() => { try { return localStorage.getItem("arhat-ensaio") === "1"; } catch (e) { return false; } })();
-  function comecarEnsaio() {
-    try { localStorage.setItem("arhat-meu", JSON.stringify(est)); localStorage.setItem("arhat-ensaio", "1"); localStorage.removeItem("arhat"); } catch (e) { return; }
-    location.reload();
-  }
-  function sairEnsaio() {
-    try { const meu = localStorage.getItem("arhat-meu"); if (meu) localStorage.setItem("arhat", meu); localStorage.removeItem("arhat-meu"); localStorage.removeItem("arhat-ensaio"); } catch (e) {}
-    location.reload();
-  }
+  // O antigo "ver como iniciante" saiu: quem ainda estava nele volta sozinho aos seus dados, guardados à parte.
+  try { if (localStorage.getItem("arhat-ensaio") === "1") { const meu = localStorage.getItem("arhat-meu"); if (meu) localStorage.setItem("arhat", meu); localStorage.removeItem("arhat-meu"); localStorage.removeItem("arhat-ensaio"); } } catch (e) {}
   const guardado = (() => { try { return JSON.parse(localStorage.getItem("arhat") || "{}"); } catch (e) { return {}; } })();
   const estPadrao = () => ({ entrou: null, travessia: null, nevoeiro: null, ato: 0, feitos: {}, estagio: 0, estagioDesde: null, marcos: {}, testes: 2, diario: [], alvo: null, inicio: null, vistas: {}, adianta: 0, hist: {}, selos: {}, album: {}, pessoais: [], semanas: {}, dejavus: [], nivelVisto: 0, liberados: {} });
   const est = Object.assign(estPadrao(), guardado);
@@ -1728,7 +1716,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   const docDe = u => firebase.firestore().collection("jornadas").doc(u.uid);
   function enviarNuvem() {
-    if (!nuvem.usuario || ENSAIO) return;
+    if (!nuvem.usuario) return;
     // antes de conferir a nuvem, não sobe nada: uma cópia antiga deste aparelho não pode apagar o que outro guardou
     if (!nuvem.sincronizado) { nuvem.pendente = true; return; }
     clearTimeout(envio);
@@ -1747,19 +1735,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const textoBusca = d => `${d.titulo || ""} ${d.texto || ""}`;
   const chaveSonho = d => d.id || `${d.iso || ""}|${d.h || ""}|${(d.texto || "").slice(0, 80)}`;
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  // Recomeçar o caminho: tudo volta ao começo (desde o nevoeiro), menos os sonhos, os déjà-vus, os lugares pessoais,
-  // o perfil, o caminho escolhido e a conta.
-  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto"];
+  // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
+  // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
+  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
-    est.inicio = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; est.travessia = hojeIso; est.recomeco = Date.now();
+    est.inicio = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; est.travessia = null; est.recomeco = Date.now();
     // o que os sonhos já guardados abririam de uma vez fica marcado em silêncio, para não chover avisos
     Object.keys(LIBERA).forEach(k => { if (livre(k)) est.liberados[k] = hojeIso; });
     SELOS.forEach(s => { if (s.ok()) est.selos[s.id] = hojeIso; });
     Object.entries(MARCOS).forEach(([id, m]) => { if (id !== "nevoeiro" && m.ok()) est.marcos[id] = hojeIso; });
     est.nivelVisto = nivel().i;
-    salvar(); fecharSobre(); aba = "hoje"; render();
+    est.atualizado = Date.now(); try { localStorage.setItem("arhat", JSON.stringify(est)); } catch (e) {}
+    // a nuvem recebe o recomeço já, e o app abre de novo desde a primeira tela
+    const u = nuvem.usuario, reabre = () => location.reload();
+    if (u && nuvem.sincronizado) docDe(u).set({ estado: JSON.stringify(est), atualizado: est.atualizado, email: u.email || "" }).then(reabre, reabre); else reabre();
   }
   function mesclar(nova, velha) {
     const r = Object.assign(estPadrao(), velha);
@@ -1782,7 +1773,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // Confere a nuvem: junta a jornada de lá com a deste aparelho e, se mudou algo, guarda dos dois lados.
   // "trazer" (ao entrar numa conta que já existe): a da nuvem vale para as escolhas, e o que este aparelho tinha se soma.
   function sincronizar(trazer) {
-    const u = nuvem.usuario; if (!u || ENSAIO) return Promise.resolve(false);
+    const u = nuvem.usuario; if (!u) return Promise.resolve(false);
     return docDe(u).get().then(snap => {
       const r = snap.exists ? snap.data() : null;
       nuvem.sincronizado = true;
@@ -1905,16 +1896,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${lig ? '<button class="btn fantasma largo" data-acao="desligar-avisos">Desligar os lembretes</button>' : '<button class="btn largo" data-acao="ativar-avisos">Ligar os lembretes</button><p class="nota-c" id="aviso-res" hidden></p>'}
     </div>`);
   }
-  const botaoRecomecar = () => ENSAIO ? '<button class="btn largo" data-acao="sair-ensaio">Voltar aos meus dados</button>' : est.diario.length < 3 ? "" : '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
+  const botaoRecomecar = () => est.diario.length < 3 ? "" : '<button class="link-conta" data-acao="recomecar" style="align-self:flex-start;padding-left:0">Recomeçar o caminho do zero</button>';
   function abrirRecomecar() {
     abrirSobre(`<div class="tela">${voltar}
       <span class="rotulo">Recomeçar</span><h1>Voltar ao começo</h1>
-      <p class="suave">O caminho volta ao início, desde o nevoeiro: os estágios, as práticas, as conquistas, a chama e as palavras do mestre.</p>
-      <p class="suave">Os seus sonhos ficam todos guardados, com os déjà-vus e os seus lugares.</p>
+      <p class="suave">O app abre de novo como no primeiro dia: as perguntas de entrada, a escolha da tradição, o passeio pelo app e o mestre. Os estágios, as práticas, as conquistas e a chama começam do zero.</p>
+      <p class="suave">Os seus sonhos ficam todos guardados, com os déjà-vus, os seus lugares e a sua conta.</p>
       <button class="btn largo" data-acao="recomecar-sim">Recomeçar</button>
-      <section class="ensaio-box"><span class="rotulo">Ou só para ver</span><h2>Ver o app como iniciante</h2>
-      <p class="suave">O app abre como para uma pessoa nova, desde a primeira tela, sem nenhum sonho anotado. Os seus dados ficam guardados à parte e nada muda na sua conta. Para voltar, toque em “voltar aos meus dados”, no alto da tela.</p>
-      <button class="btn fantasma largo" data-acao="ensaio">Ver como iniciante</button></section>
       <button class="btn fantasma largo" data-fechar>Agora não</button></div>`);
   }
   function botaoAvisos() {
@@ -1941,7 +1929,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let aba = "hoje";
   const telas = document.getElementById("telas");
   const app = document.getElementById("app");
-  if (ENSAIO) { const pl = document.createElement("button"); pl.className = "ensaio-pill"; pl.textContent = "Modo iniciante · voltar aos meus dados"; let armado = 0; pl.onclick = e => { e.stopPropagation(); if (Date.now() - armado < 5000) return sairEnsaio(); armado = Date.now(); pl.textContent = "Toque de novo para voltar aos seus dados"; setTimeout(() => { pl.textContent = "Modo iniciante · voltar aos meus dados"; }, 5000); }; app.appendChild(pl); }
 
   // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
   // [fundo, superfícies, bordas, a luz no alto do céu, o giro de cor do olho]
@@ -5382,8 +5369,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
-    else if (acao === "ensaio") comecarEnsaio();
-    else if (acao === "sair-ensaio") sairEnsaio();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
