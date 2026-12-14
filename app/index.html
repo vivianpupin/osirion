@@ -2107,7 +2107,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join("")}</section>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
       ${passoAPasso(t.passos)}
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
