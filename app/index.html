@@ -1378,11 +1378,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 @keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 .ensino-teste section h2 { font-size: 20px; margin: 6px 0 4px; }
 .ensino-teste section p + p { margin-top: 10px; }
-.ouvir-mantra { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 2px 0 6px; padding: 9px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--nevoeiro, #a9b2f0) 55%, transparent); background: color-mix(in srgb, var(--nevoeiro, #a9b2f0) 12%, transparent); color: var(--areia); font: inherit; font-size: 14px; }
-.ouvir-mantra.tocando { background: color-mix(in srgb, var(--nevoeiro, #a9b2f0) 30%, transparent); }
-.ouvir-mantra .om-ic { font-size: 11px; width: 12px; text-align: center; }
-.ouvir-lista { display: flex; flex-wrap: wrap; gap: 8px; }
-.conv-extra .ouvir-mantra { align-self: center; }
 .olho-fala { display: flex; gap: 12px; align-items: flex-start; }
 .olho-fala .guia-balao p { margin: 0; color: var(--areia); line-height: 1.55; }
 .modo-noite .olho-fala .guia-balao { background: transparent; border-color: var(--ceu-3); } .modo-noite .guia-olho { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.7); }
@@ -2057,25 +2052,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <span class="topo-dir">${chamaTopo()}</span></div>`;
   }
 
-  // O botão de ouvir um mantra (voz em hindi, para aprender a pronúncia); tocar de novo para, e pode ouvir quantas vezes quiser.
-  const botaoMantra = (id, nome) => `<button class="ouvir-mantra" type="button" data-mantra="${esc(id)}"><span class="om-ic">▶</span> Ouvir${nome ? ` · ${esc(nome)}` : " a pronúncia"}</button>`;
-  let somMantra = null, botaoTocando = null;
-  function tocarMantra(b) {
-    const id = b.dataset.mantra, mesmo = botaoTocando === b && somMantra && !somMantra.paused;
-    if (somMantra) { somMantra.pause(); somMantra = null; }
-    if (botaoTocando) { botaoTocando.classList.remove("tocando"); botaoTocando.querySelector(".om-ic").textContent = "▶"; botaoTocando = null; }
-    if (mesmo) return;
-    somMantra = new Audio(`audio/mantras/${id}.mp3`); botaoTocando = b;
-    b.classList.add("tocando"); b.querySelector(".om-ic").textContent = "■";
-    const fim = () => { if (botaoTocando === b) { b.classList.remove("tocando"); b.querySelector(".om-ic").textContent = "▶"; botaoTocando = null; } };
-    somMantra.onended = fim; somMantra.onerror = fim;
-    somMantra.play().catch(fim);
-  }
-  // pega o toque antes de tudo (nas conversas, o toque não passa para o próximo cartão)
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mantra]"); if (!b) return; e.stopPropagation(); e.preventDefault(); tocarMantra(b); }, true);
   function blocos(lista) {
     return `<div class="texto">${lista.map(b => {
-      if (b.p) return `<p class="${b.grande ? "grande-p" : ""}">${esc(b.p)}</p>${b.mantra ? botaoMantra(b.mantra) : ""}`;
+      if (b.p) return `<p class="${b.grande ? "grande-p" : ""}">${esc(b.p)}</p>`;
       if (b.afirm) return `<p class="afirm ${b.afirm.length > 120 ? "longa" : ""}">${esc(b.afirm)}${b.fonte ? `<small>${esc(b.fonte)}</small>` : ""}</p>`;
       if (b.passos) return passoAPasso(b.passos);
       if (b.lista) return `<ul class="lista">${b.lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -2128,7 +2107,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}${t.mantras ? `<div class="ouvir-lista">${t.mantras.map(m => botaoMantra(m.id, m.nome)).join("")}</div>` : ""}</section>
+      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
       ${passoAPasso(t.passos)}
       ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
@@ -3987,7 +3966,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         if (k.t === "abre") {
           corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
           fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
-        } else if (k.t === "fala") { balao(k.texto + (k.de ? "\n\n— " + k.de : ""), "", depois); if (k.mantra) mostra(botaoMantra(k.mantra)); }
+        } else if (k.t === "fala") balao(k.texto + (k.de ? "\n\n— " + k.de : ""), "", depois);
         else if (k.t === "olho") { corpo.querySelector(".conv-olho").classList.add("falando"); balao(k.texto, "olho", depois); }
         else if (k.t === "desenho" || k.t === "foto" || k.t === "traco") {
           mostra(k.t === "desenho" ? (DESENHOS[k.d] || "") : k.t === "foto" ? `<img class="conv-foto" src="${ILUS(k.ilus)}" alt="">` : `<img class="conv-foto traco" src="img/traco/${k.img}.svg" alt="">`);
