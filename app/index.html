@@ -1045,6 +1045,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ensaio-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
 .ensaio-box h2, .ensaio-box p { margin: 0; }
 .ensaio-pill { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 5px 12px; border-radius: 99px; border: 1px solid #f5c75b88; background: #1a1408ee; color: #f5c75b; font: inherit; font-size: 11.5px; white-space: nowrap; }
+.tour { position: absolute; inset: 0; z-index: 70; }
+.tour-fundo { position: absolute; inset: 0; background: rgba(5,6,14,.86); }
+.tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
+.tour-caixa { position: absolute; left: 16px; right: 16px; top: 28%; display: flex; gap: 12px; align-items: flex-start; }
+.tour-caixa.embaixo { top: auto; bottom: 118px; }
+.tour-caixa .guia-balao { background: #161833; }
+.tour-caixa .guia-balao p { margin: 0; color: var(--areia); line-height: 1.55; font-size: 16px; }
+.tour-bts { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.tour-bts .btn { padding: 10px 20px; }
+.tour-bts .link { background: none; border: 0; color: var(--areia-2); font: inherit; font-size: 14px; }
 .origem-trad { margin: 0; font-size: 14px; line-height: 1.6; color: var(--areia-2); }
 .origem-trad .rotulo { display: block; margin-bottom: 4px; }
 .lua-item.futura .lua-ic { display: grid; place-items: center; }
@@ -1918,8 +1928,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function cartaoConta() {
     if (!CFG) return "";
     const u = nuvem.usuario;
-    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${botaoAvisos()}<button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button>${botaoRecomecar()}</div>`
-      : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button>${botaoRecomecar()}</div>`;
+    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${botaoAvisos()}<button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button><button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button>${botaoRecomecar()}</div>`
+      : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button><button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button>${botaoRecomecar()}</div>`;
   }
   function cartaoConvite() {
     return `<div class="conta-card"><span class="rotulo">Convide alguém</span><p>Mande o Osirion para quem também quer sonhar acordado. O link abre uma página que ensina a instalar no celular.</p><button class="btn fantasma largo" data-acao="convidar">Enviar o convite</button><p class="nota-c" id="convite-res" hidden></p></div>`;
@@ -2532,7 +2542,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
     const dias = diasDeJornada(), g = est.guia || {};
-    if (dias >= 45) return null;
+    if (dias >= 45 || est.tourVisto === hojeIso) return null;
     // uma por dia: se hoje a pessoa já viu uma, a próxima fica para amanhã
     if (Object.values(g).includes(hojeIso)) return null;
     // os passos com condição (o teste, os avisos) esperam a hora deles; os outros acabam na segunda semana
@@ -2563,7 +2573,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function falaDeHoje() {
     if (!est.estiloVisto || !est.travessia) return null;
     const m = est.mestre || {};
-    if (Object.values(m).some(x => x.em === hojeIso)) return null;
+    if (Object.values(m).some(x => x.em === hojeIso || x.presenteEm === hojeIso)) return null;
     const f = MESTRE.FALAS.find(f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]());
     if (f) return f;
     const primeiro = m.alvo && m.alvo.sonho, novo = est.diario.find(d => alvoAlcancado(d) && d.id && d.id !== primeiro && !m["alvo:" + d.id]);
@@ -2607,7 +2617,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   let mestreMostrado = null;
   function mostrarMestre() {
-    if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna")) return;
+    if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna") || document.getElementById("tour")) return;
+    // a pergunta da manhã, o presente das boas-vindas, chega na primeira manhã, antes de anotar
+    { const ini = (est.mestre || {}).inicio, hr = new Date().getHours();
+      if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4 && hr < 15) { ini.adiado = false; ini.presenteEm = hojeIso; salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
     const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
@@ -2615,14 +2628,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">O mestre</span><h1>${esc(f.titulo)}</h1>
       <div class="mj-fala">${emLinhas(textoFala(f))}</div>
-      <button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`);
+      ${f.k === "inicio" ? '<button class="btn largo" data-acao="mestre-inicio">Conhecer o app</button>' : `<button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`}`);
   }
-  function abrirPresente(k) {
+  function abrirPresente(k, manha) {
     const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">Um presente do mestre</span><h1>${esc(f.presente.nome)}</h1>
+      <span class="rotulo">${manha ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
@@ -2631,12 +2644,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function palavrasDoMestre() {
     const m = est.mestre || {}, recebidas = falasRecebidas();
     if (!recebidas.length) return "";
-    const aberta = recebidas.filter(f => !m[f.k].cumpriu).pop();
+    const aberta = recebidas.filter(f => !m[f.k].cumpriu && !m[f.k].adiado).pop();
     return `<section class="ja-passou"><div class="momento-cab"><h2>As palavras do mestre</h2></div>
       ${aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : ""}
-      ${recebidas.map(f => `<details class="mestre-item"><summary><b>${esc(f.titulo)}</b><span class="suave">${m[f.k].cumpriu ? "missão cumprida" : "missão aberta"}</span></summary>
+      ${recebidas.map(f => `<details class="mestre-item"><summary><b>${esc(f.titulo)}</b><span class="suave">${m[f.k].adiado ? "boas-vindas" : m[f.k].cumpriu ? "missão cumprida" : "missão aberta"}</span></summary>
         <div class="mestre-fala">${emLinhas(textoFala(f))}</div>
-        <button class="alvo" data-acao="mestre-presente" data-k="${f.k}">${esc(f.presente.nome)} · o presente e a missão</button></details>`).join("")}</section>`;
+        ${m[f.k].adiado ? "" : `<button class="alvo" data-acao="mestre-presente" data-k="${f.k}">${esc(f.presente.nome)} · o presente e a missão</button>`}</details>`).join("")}</section>`;
   }
   function cartaoGuia() {
     const x = guiaDeHoje(); if (!x) return "";
@@ -3576,6 +3589,51 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (document.readyState === "complete") fim(); else addEventListener("load", fim, { once: true });
   }
 
+  // ---------- O olho apresenta o app ----------
+  // Primeiro ele ensina (a lembrança, a noite, o treino, a ordem, o acompanhamento), depois mostra onde aquilo fica.
+  const TOUR = [
+    { alvo: '#nav [data-aba="diario"]', rot: "A lembrança",
+      ensina: "Antes de tudo, a lembrança. Todo mundo sonha, todas as noites. O que falta é lembrar, e o sonho se apaga nos primeiros minutos depois de acordar.",
+      mostra: "Por isso existe o diário. Amanhã cedo, antes de levantar, toque aqui e conte o que lembrar, escrevendo ou com a voz. Mesmo um pedaço já serve." },
+    { alvo: "#nav .lua-nav", rot: "A noite",
+      ensina: "A noite também se prepara. O que você leva para a cama na hora de adormecer costuma voltar no sonho. Uma intenção clara já é meio caminho.",
+      mostra: "Quando for deitar, toque na lua. A tela fica vermelha, para não despertar os seus olhos, e ali estão a frase da noite, a técnica e o som." },
+    { alvo: '#nav [data-aba="hoje"]', rot: "O treino",
+      ensina: "O despertar não acontece numa noite só. Ele se treina aos poucos, com pequenos gestos, de dia e de noite.",
+      mostra: "No Agora fica o que é para hoje: anotar o sonho, a prática do dia e a técnica da noite. Venha aqui quando não souber o que fazer." },
+    { alvo: '#nav [data-aba="capsulas"]', rot: "O caminho",
+      ensina: "Existe uma ordem: primeiro lembrar, depois perceber, despertar dentro do sonho e, um dia, viajar. Cada passo abre o seguinte.",
+      mostra: "No Caminho estão os ensinamentos, um por dia, e os estágios que você vai atravessando." },
+    { alvo: '#nav [data-aba="atos"]', rot: "A jornada",
+      ensina: "E eu acompanho cada passo seu. Quando algo mudar em você, eu apareço.",
+      mostra: "Na Jornada ficam as suas conquistas, o mapa das noites e as palavras que eu te disser." },
+    { rot: "Por hoje", ensina: "Por hoje, é só isso. Esta noite, quando for deitar, toque na lua. Amanhã cedo, antes de levantar, abra o diário. Eu estarei aqui." }
+  ];
+  function abrirTour() {
+    document.getElementById("tour")?.remove();
+    const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
+    let i = 0, fase = "ensina";
+    const fim = () => { est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); };
+    const desenha = () => {
+      const t = TOUR[i], mostra = fase === "mostra", alvo = mostra && t.alvo && document.querySelector(t.alvo);
+      const ultimo = i === TOUR.length - 1;
+      let spot = "";
+      if (alvo) { const a = app.getBoundingClientRect(), r = alvo.getBoundingClientRect(), pad = 6;
+        spot = `<div class="tour-spot" style="left:${r.left - a.left - pad}px;top:${r.top - a.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>`; }
+      d.innerHTML = `${alvo ? "" : '<div class="tour-fundo"></div>'}${spot}
+        <div class="tour-caixa ${alvo ? "embaixo" : ""}"><img class="guia-olho" src="${IMG.marca}" alt="">
+          <div class="guia-balao"><span class="rotulo">${esc(t.rot)}${ultimo ? "" : ` · ${i + 1} de ${TOUR.length - 1}`}</span><p>${esc(mostra ? t.mostra : t.ensina)}</p>
+          <div class="tour-bts">${ultimo ? '<button class="btn" data-t="fim">Começar</button>' : `<button class="btn" data-t="seguir">${mostra ? "Seguir" : "Onde fica?"}</button><button class="link" data-t="fim">Pular</button>`}</div></div></div>`;
+    };
+    d.addEventListener("click", e => {
+      e.stopPropagation();
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      if (b.dataset.t === "fim") return fim();
+      if (fase === "ensina" && TOUR[i].alvo) fase = "mostra"; else { i++; fase = "ensina"; }
+      desenha();
+    });
+    desenha();
+  }
   // ---------- A travessia: a entrada no app ----------
   // A travessia da instalação: só o essencial (nome, o objetivo, quem é a pessoa, horário, conta).
   // Os lembretes vêm depois, quando a pessoa já anota e aprendeu o teste de realidade.
@@ -5328,6 +5386,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "ensaio") comecarEnsaio();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
+    else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
+    else if (acao === "tour") { fecharSobre(); abrirTour(); }
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
     else if (acao === "salvar-sonho") {
       // se ainda está ouvindo ou escrevendo a voz, espera o texto chegar e guarda em seguida
