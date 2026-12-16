@@ -2615,7 +2615,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
-    const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
+    const f = falaDeHoje();
+    if (!f) { const hr = new Date().getHours(); if (hr >= 5 && hr < 21 && est.travessia && est.estiloVisto && !(est.presDia && est.presDia.em === hojeIso && est.presDia.visto)) abrirPresenteDia(); return; }
+    if (mestreMostrado === f.k) return;
     mestreMostrado = f.k;
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">O mestre</span><h1>${esc(f.titulo)}</h1>
@@ -2632,20 +2634,35 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${f.quando === "noite" ? '<p class="suave miuda">Na hora de dormir, ele volta para você na tela da noite.</p>' : f.quando === "manha" ? '<p class="suave miuda">Antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : ""}
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
-      ${(() => { const x = dadoDoDia(falasRecebidas().findIndex(g => g.k === k) + 1); return x ? `<section class="presente-missao"><span class="rotulo">E o presente do dia</span><p><b>${esc(x.nome)}</b></p>${emLinhas(x.texto)}<p class="suave miuda">Ele fica no Agora, para você fazer durante o dia.</p></section>` : ""; })()}
+      ${(() => { const x = ((est.mestre || {})[k] || {}).em === hojeIso && new Date().getHours() >= 5 && new Date().getHours() < 21 ? presenteDiaHoje(true) : null; if (x) { est.presDia.visto = true; salvar(); } return x ? `<section class="presente-missao"><span class="rotulo">E o presente do dia</span><p><b>${esc(x.nome)}</b></p>${emLinhas(x.texto)}<p class="suave miuda">Ele fica no Agora até a noite.</p></section>` : ""; })()}
       <button class="btn largo" data-fechar>OK</button>`);
   }
-  // No Agora, durante o dia: o presente do dia, uma prática de presença. Cada fala recebida traz o seguinte da lista
-  // (primeiro os do caminho da pessoa, depois os de todos), e ele fica até a próxima fala.
+  // O presente do dia: uma prática de presença por dia, primeiro as do caminho da pessoa, depois as de todos.
+  // Chega numa janela à frente do app (ou dentro da fala do mestre, no dia em que ele fala) e fica no Agora até a noite.
   function dadoDoDia(n) {
     const D = MESTRE.DIA || {}, lista = (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []);
     return n > 0 && lista.length ? lista[(n - 1) % lista.length] : null;
   }
+  // o de hoje: ao virar o dia, passa para o seguinte
+  function presenteDiaHoje(avancar) {
+    const p = est.presDia || { n: 0 };
+    if (avancar && p.em !== hojeIso) { est.presDia = { n: (p.n || 0) + 1, em: hojeIso, visto: false }; salvar(); }
+    const q = est.presDia; return q && q.em === hojeIso ? dadoDoDia(q.n) : null;
+  }
+  function abrirPresenteDia() {
+    const x = presenteDiaHoje(true); if (!x) return;
+    est.presDia.visto = true; salvar();
+    janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1>${esc(x.nome)}</h1>
+      <div class="mj-fala">${emLinhas(x.texto)}</div>
+      <p class="suave miuda">Ele fica no Agora até a noite.</p>
+      <button class="btn largo" data-fechar>OK</button>`);
+  }
   function presenteDoDia() {
     const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
-    const x = dadoDoDia(falasRecebidas().length); if (!x) return "";
-    return `<section class="missao missao-mestre presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${x.texto.split("\n\n").map(esc).join("<br><br>")}</section>`;
+    const x = presenteDiaHoje(false); if (!x) return "";
+    return `<button class="missao missao-mestre presente-dia" data-acao="presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${x.texto.split("\n\n").map(esc).join("<br><br>")}</button>`;
   }
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   function presentesNaNoite() {
@@ -5400,6 +5417,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "recomecar-sim") recomecar();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
+    else if (acao === "presente-dia") abrirPresenteDia();
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
     else if (acao === "tour") { fecharSobre(); abrirTour(); }
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }

@@ -18,7 +18,7 @@ window.MESTRE = {
   },
   // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (também volta lá, como o que fazer ao acordar).
   // Os presentes do dia: práticas de presença para fazer acordado, que ficam no Agora.
-  // Cada fala recebida traz o próximo da lista: primeiro os do caminho da pessoa, depois os de todos.
+  // Um por dia, numa janela à frente do app: primeiro os do caminho da pessoa, depois os de todos, e a lista recomeça.
   // Os textos de tradição passam pela revisão da Vivian.
   DIA: {
     todos: [
@@ -27,6 +27,14 @@ window.MESTRE = {
       { nome: "As mãos", texto: "Olhe para as suas mãos como se fosse a primeira vez: as linhas, a cor, o peso.\n\nPergunte: estou sonhando? E responda com calma, olhando ao redor. Quem faz isso de dia acaba fazendo dentro do sonho." },
       { nome: "Os sons ao redor", texto: "Por um minuto, feche os olhos e escute: o som mais longe, o mais perto, o silêncio entre eles.\n\nNão dê nome aos sons. Só escute. A atenção que escuta sem julgar é a mesma que desperta no sonho." },
       { nome: "Os passos", texto: "Ao caminhar, sinta o pé tocar o chão: o calcanhar, a planta, os dedos.\n\nDez passos inteiros, presentes. A cada um, você volta para o agora." },
+      { nome: "As nuvens", texto: "Pare um instante e olhe as nuvens. Veja como mudam de forma devagar, sem pressa nenhuma.\n\nOs pensamentos também são assim: vêm, mudam e vão. Você só olha." },
+      { nome: "A cor do dia", texto: "Escolha uma cor agora. Durante o dia, sempre que ela aparecer, pare e pergunte: estou sonhando?\n\nOlhe ao redor com calma antes de responder. É um jeito leve de levar a pergunta para dentro dos sonhos." },
+      { nome: "O cheiro", texto: "Ao comer ou beber algo hoje, sinta primeiro o cheiro, de olhos fechados.\n\nO olfato traz você inteiro para o agora. E os cheiros também aparecem nos sonhos." },
+      { nome: "O espelho", texto: "Ao passar por um espelho, olhe nos próprios olhos por três respirações.\n\nSem julgar o rosto. Só encontre quem está ali, presente." },
+      { nome: "A árvore", texto: "Encontre uma árvore e fique um minuto perto dela. Veja o tronco firme e as folhas que se mexem.\n\nRespire como ela: raiz no chão, copa aberta para a luz." },
+      { nome: "A pausa da porta", texto: "Toda vez que passar por uma porta hoje, faça uma pausa de uma respiração.\n\nDe um lugar para outro, você atravessa acordado. É o que se aprende a fazer no sonho." },
+      { nome: "O sorriso de dentro", texto: "Feche os olhos e sorria de leve, só com o canto da boca.\n\nSinta o sorriso descer pelo rosto, pelo peito, pela barriga. O corpo relaxa e a mente clareia." },
+      { nome: "O céu da tarde", texto: "No fim da tarde, olhe a luz mudar: o dourado, o rosa, o primeiro escuro.\n\nDespeça-se do dia com calma. É a primeira porta para a noite." },
       { nome: "A água", texto: "Ao beber água ou no banho, sinta a temperatura, o peso, o caminho que ela faz no corpo.\n\nDeixe a água levar o cansaço. Muitas tradições começam e terminam o dia com a água, como uma limpeza." }
     ],
     arhat: [
