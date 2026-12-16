@@ -2625,9 +2625,18 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
+      ${f.quando === "noite" ? '<p class="suave miuda">Na hora de dormir, este presente volta para você na tela da noite.</p>' : f.quando === "manha" && new Date().getHours() >= 14 ? '<p class="suave miuda">Antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : ""}
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
       <button class="btn largo" data-fechar>OK</button>`);
+  }
+  // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
+  function presentesNaNoite() {
+    const m = est.mestre || {};
+    const abertas = falasRecebidas().filter(f => f.quando && !m[f.k].cumpriu && !m[f.k].adiado).slice(-2).sort((a, b) => (a.quando === "noite" ? 0 : 1) - (b.quando === "noite" ? 0 : 1));
+    if (!abertas.length) return "";
+    return abertas.map(f => `<section class="presente-noite"><span class="rotulo">${f.quando === "noite" ? "O presente do mestre · esta noite" : "O presente do mestre · ao acordar"}</span>
+      <p><b>${esc(f.presente.nome)}</b></p>${emLinhas(f.presente.texto)}</section>`).join("");
   }
   function palavrasDoMestre() {
     const m = est.mestre || {}, recebidas = falasRecebidas();
@@ -4836,6 +4845,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
+        ${presentesNaNoite()}
         ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}</section>` : ""}
         <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
