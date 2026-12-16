@@ -2629,20 +2629,23 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
-      ${f.quando === "noite" ? '<p class="suave miuda">Um presente da noite: na hora de dormir, ele volta para você na tela da noite.</p>' : f.quando === "manha" ? '<p class="suave miuda">Um presente da noite: antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : f.quando === "dia" ? '<p class="suave miuda">Um presente do dia: ele fica no Agora, para você fazer durante o dia.</p>' : ""}
+      ${f.quando === "noite" ? '<p class="suave miuda">Na hora de dormir, ele volta para você na tela da noite.</p>' : f.quando === "manha" ? '<p class="suave miuda">Antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : ""}
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
+      ${(() => { const x = dadoDoDia(falasRecebidas().findIndex(g => g.k === k) + 1); return x ? `<section class="presente-missao"><span class="rotulo">E o presente do dia</span><p><b>${esc(x.nome)}</b></p>${emLinhas(x.texto)}<p class="suave miuda">Ele fica no Agora, para você fazer durante o dia.</p></section>` : ""; })()}
       <button class="btn largo" data-fechar>OK</button>`);
   }
-  // No Agora, durante o dia: o presente do dia com a missão aberta (o mais recente).
+  // No Agora, durante o dia: o presente do dia, uma prática de presença. Cada fala recebida traz o seguinte da lista
+  // (primeiro os do caminho da pessoa, depois os de todos), e ele fica até a próxima fala.
+  function dadoDoDia(n) {
+    const D = MESTRE.DIA || {}, lista = (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []);
+    return n > 0 && lista.length ? lista[(n - 1) % lista.length] : null;
+  }
   function presenteDoDia() {
-    const m = est.mestre || {}, hr = new Date().getHours();
+    const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
-    const f = falasRecebidas().filter(f => f.quando === "dia" && !m[f.k].cumpriu && !m[f.k].adiado).pop();
-    if (!f) return "";
-    const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(f.k)));
-    const curto = texto.length <= 240 ? texto.split("\n\n").map(esc).join("<br><br>") : esc(texto.split("\n\n")[0]);
-    return `<button class="missao missao-mestre presente-dia" data-acao="mestre-presente" data-k="${f.k}"><span class="marca-m">✦</span><span><small>O presente do mestre · hoje</small><b>${esc(f.presente.nome)}</b>${curto}</span></button>`;
+    const x = dadoDoDia(falasRecebidas().length); if (!x) return "";
+    return `<section class="missao missao-mestre presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${x.texto.split("\n\n").map(esc).join("<br><br>")}</section>`;
   }
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   function presentesNaNoite() {

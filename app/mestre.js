@@ -16,8 +16,75 @@ window.MESTRE = {
     sufis: "Ibn Arabi falava do barzakh, o mundo entre dois mundos.",
     japao: "O monge Myōe guardou os seus sonhos por mais de trinta anos, como uma prática."
   },
-  // quando: "dia" (o presente fica no Agora, para fazer durante o dia), "noite" (volta na tela da noite, em Vou dormir)
-  // ou "manha" (também volta na tela da noite, como o que fazer ao acordar).
+  // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (também volta lá, como o que fazer ao acordar).
+  // Os presentes do dia: práticas de presença para fazer acordado, que ficam no Agora.
+  // Cada fala recebida traz o próximo da lista: primeiro os do caminho da pessoa, depois os de todos.
+  // Os textos de tradição passam pela revisão da Vivian.
+  DIA: {
+    todos: [
+      { nome: "Cinco respirações", texto: "Cinco vezes hoje, pare o que estiver fazendo e respire fundo cinco vezes.\n\nSinta o ar entrar frio e sair morno. Nesse instante, você está aqui, inteiro. É assim que a presença do dia chega à noite." },
+      { nome: "A luz do sol", texto: "Pela manhã, fique alguns minutos ao sol, de olhos fechados, com o rosto voltado para a luz. Nunca olhe direto para ele.\n\nSinta o calor na pele e imagine a luz entrando pelo alto da cabeça e descendo pelo corpo, limpando o que pesa. A luz da manhã também acerta o relógio do sono." },
+      { nome: "As mãos", texto: "Olhe para as suas mãos como se fosse a primeira vez: as linhas, a cor, o peso.\n\nPergunte: estou sonhando? E responda com calma, olhando ao redor. Quem faz isso de dia acaba fazendo dentro do sonho." },
+      { nome: "Os sons ao redor", texto: "Por um minuto, feche os olhos e escute: o som mais longe, o mais perto, o silêncio entre eles.\n\nNão dê nome aos sons. Só escute. A atenção que escuta sem julgar é a mesma que desperta no sonho." },
+      { nome: "Os passos", texto: "Ao caminhar, sinta o pé tocar o chão: o calcanhar, a planta, os dedos.\n\nDez passos inteiros, presentes. A cada um, você volta para o agora." },
+      { nome: "A água", texto: "Ao beber água ou no banho, sinta a temperatura, o peso, o caminho que ela faz no corpo.\n\nDeixe a água levar o cansaço. Muitas tradições começam e terminam o dia com a água, como uma limpeza." }
+    ],
+    arhat: [
+      { nome: "Desperto no dia", texto: "O Arhat é desperto no dia e na noite. Começa pelo dia.\n\nTrês vezes hoje, pare e diga por dentro: eu estou aqui. Sinta o corpo, o lugar, a hora. Esse instante de presença é a semente da lucidez." },
+      { nome: "O céu e as nuvens", texto: "Observe o que você sente como quem olha o céu: os pensamentos passam como nuvens, e o céu fica.\n\nVocê é o céu. Volte a ele sempre que uma nuvem pesar." },
+      { nome: "O sol no peito", texto: "Ao receber o sol, imagine a luz entrando pelo peito e acendendo ali um ponto claro.\n\nA cada respiração, ele cresce e limpa. Leve essa luz com você o dia inteiro." }
+    ],
+    guerreiro: [
+      { nome: "Parar o mundo", texto: "Dom Juan ensinava a calar o diálogo interno. Hoje, por um minuto, olhe uma árvore ou o céu sem pôr palavras.\n\nQuando a voz de dentro silencia, o mundo parece outro. Ele chamava isso de parar o mundo." },
+      { nome: "A morte como conselheira", texto: "Dom Juan dizia que a morte caminha à nossa esquerda, como conselheira.\n\nDiante de uma escolha pequena, pergunte: se fosse o meu último dia, como eu faria isto? A resposta traz o guerreiro para o presente." },
+      { nome: "A recapitulação", texto: "Os guerreiros recapitulam: relembram as cenas da vida respirando, para recolher a energia que ficou nelas.\n\nAo fim do dia, lembre um momento de hoje e respire devagar, virando o rosto de um ombro ao outro, até a cena ficar leve." }
+    ],
+    yoga: [
+      { nome: "O céu aberto", texto: "No Tibete, mistura-se a mente com o céu. Olhe o céu, relaxe os olhos e deixe a atenção se abrir até não ter borda.\n\nFique alguns instantes nessa amplidão, sem pensar nela." },
+      { nome: "O dia como sonho", texto: "No yoga dos sonhos tibetano, a prática começa de dia: lembre-se, ao longo das horas, de que tudo isto é como um sonho.\n\nAs formas, as falas, as emoções. Quem vê o dia como sonho passa a ver o sonho como sonho." },
+      { nome: "O sankalpa", texto: "No Yoga Nidra, escolhe-se um sankalpa: uma intenção curta e verdadeira, dita no presente.\n\nEscolha a sua e repita três vezes, com calma, ao meio-dia." }
+    ],
+    himalaia: [
+      { nome: "A água para o sol", texto: "Na Índia, ao nascer do sol, oferece-se água à luz: ela cai de um copo diante do sol, e os olhos veem o sol através dela.\n\nFaça o mesmo, ou só una as mãos no peito com o rosto voltado para a luz. Sinta a luz entrar e limpar." },
+      { nome: "Neti neti", texto: "As Upanishads ensinam neti neti: não é isto, não é isto.\n\nQuando um pensamento ou um incômodo chegar, diga por dentro: não sou isto. E sinta o que fica: a consciência que vê." },
+      { nome: "Mauna", texto: "Muitos sadhus guardam mauna, o silêncio.\n\nEscolha meia hora sem falar e sem celular. Escute o que o silêncio traz." }
+    ],
+    cosmico: [
+      { nome: "O teste do texto", texto: "Stephen LaBerge propôs testar a realidade de dia: ler um texto, desviar os olhos e ler de novo.\n\nNo sonho, as letras mudam. Faça isso cinco vezes hoje, perguntando de verdade: estou sonhando?" },
+      { nome: "Atenção plena", texto: "Estudos ligam a atenção plena a mais sonhos lúcidos.\n\nFaça uma tarefa simples, lavar a louça, escovar os dentes, com toda a atenção, como se fosse a primeira vez." },
+      { nome: "Corpo solto, mente desperta", texto: "Robert Monroe ensinava a soltar o corpo e manter a mente acordada.\n\nNo meio do dia, sente-se, solte os ombros, o rosto, as mãos, e conte dez respirações. O corpo descansa e você fica." }
+    ],
+    egito: [
+      { nome: "Khepri, o sol que nasce", texto: "No Egito, o sol da manhã era Khepri, o escaravelho que renasce a cada dia.\n\nAo ver a primeira luz, saúde o dia como um renascimento: o que ficou ontem, fica ontem." },
+      { nome: "A pena de Maat", texto: "Maat era a verdade e a ordem. No outro mundo, o coração era pesado contra a sua pena.\n\nAntes de falar, pergunte: isto é verdadeiro? Um coração leve é um coração em paz." },
+      { nome: "O voo do Ba", texto: "O Ba, a alma-pássaro, saía do corpo e voltava.\n\nAo ver um pássaro voando, acompanhe o voo com os olhos e sinta-se leve, como quem também pode sair e voltar." }
+    ],
+    grecia: [
+      { nome: "A luz de Apolo", texto: "Asclépio era filho de Apolo, o deus da luz.\n\nAo receber o sol, imagine a luz entrando pelo corpo como cura, e agradeça." },
+      { nome: "Conhece-te a ti mesmo", texto: "Na entrada do templo de Delfos estava escrito: conhece-te a ti mesmo.\n\nObserve uma reação sua como quem observa outra pessoa, com curiosidade e sem julgar." },
+      { nome: "O banho do peregrino", texto: "Antes de dormir no templo de Asclépio, o peregrino se purificava para chegar limpo.\n\nNo banho de hoje, imagine a água levando o que pesa, e diga: eu me preparo para os sonhos." }
+    ],
+    indigenas: [
+      { nome: "A escuta da floresta", texto: "Os povos da floresta aprendem cedo a escutar: o vento, os pássaros, a chuva que vem.\n\nPerto de árvores ou plantas, escute por três minutos. Encontre um som que nunca tinha notado." },
+      { nome: "Pés na terra", texto: "Pise descalço na terra, na grama ou na areia por alguns minutos.\n\nSinta o chão sustentando você. Tudo o que vive está ligado a ele." },
+      { nome: "O sonho contado", texto: "Em muitos povos da floresta, os sonhos são contados de manhã, para a família.\n\nConte um sonho a alguém de confiança. O sonho dito em voz alta fica vivo." }
+    ],
+    aborigenes: [
+      { nome: "Dadirri", texto: "Os povos aborígenes falam de dadirri: a escuta profunda e quieta, estar inteiro onde se está.\n\nSente-se ao ar livre e só esteja ali, escutando, sem pressa nenhuma." },
+      { nome: "A terra que conta", texto: "Para os aborígenes, a terra é viva: cada pedra, cada rio guarda uma história do Dreaming.\n\nOlhe um lugar conhecido como se ele tivesse uma história para contar a você." },
+      { nome: "O caminho cantado", texto: "As songlines são caminhos cantados que atravessam a terra.\n\nAo caminhar, cantarole baixinho e sinta o caminho como uma canção." }
+    ],
+    sufis: [
+      { nome: "O dhikr", texto: "Os sufis praticam o dhikr, a lembrança: repetir um nome sagrado junto com a respiração.\n\nA cada respiração, lembre-se do que é sagrado para você. Lembrar é despertar." },
+      { nome: "Presença no respirar", texto: "Os sufis naqshbandi ensinam hosh dar dam: presença em cada respiração.\n\nA cada porta que atravessar hoje, sinta uma respiração inteira." },
+      { nome: "Morrer antes de morrer", texto: "Os sufis dizem: morra antes de morrer.\n\nPor um minuto, solte o que você acha que é: o nome, a história, os planos. O que fica é o que está presente." }
+    ],
+    japao: [
+      { nome: "O banho de floresta", texto: "No Japão, o shinrin-yoku, o banho de floresta, é andar entre árvores com todos os sentidos.\n\nPerto de uma árvore, respire fundo, toque a casca, sinta o cheiro. Deixe a natureza limpar você." },
+      { nome: "Apenas sentar", texto: "No zen, senta-se e apenas se senta.\n\nCinco minutos, costas retas, olhos baixos. Quando um pensamento vier, volte para a respiração." },
+      { nome: "Ichigo ichie", texto: "Ichigo ichie: um encontro, uma vez. Cada momento acontece uma só vez.\n\nNum encontro qualquer de hoje, esteja inteiro, como se ele nunca mais fosse se repetir." }
+    ]
+  },
   // k: a chave do momento (a condição fica no index.html). {tradicao} é trocado pela linha do caminho.
   // Os textos são em parágrafos curtos (separados por uma linha em branco), sem quebras dentro deles.
   FALAS: [
@@ -27,7 +94,7 @@ window.MESTRE = {
       missao: "Por três manhãs, anote o que voltar, mesmo que seja só uma cor, uma sensação, uma imagem. Às vezes, algo aleatório pode se desenrolar em uma longa história." },
     { k: "primeiro-sonho", titulo: "A primeira página",
       fala: "Você trouxe o primeiro sonho.\n\nParece pouco. Mas a mente percebe quando alguém começa a prestar atenção nela, e passa a guardar mais.\n\nDaqui a algumas semanas, esta página vai parecer o começo de um mapa.",
-      quando: "dia", presente: { nome: "O sinal de sonho", texto: "Releia o que escreveu e procure o que só poderia acontecer num sonho: um lugar que muda, alguém que já partiu, uma luz estranha.\n\nIsso é um sinal de sonho. Quando ele voltar, vai ser o seu aviso." },
+      presente: { nome: "O sinal de sonho", texto: "Releia o que escreveu e procure o que só poderia acontecer num sonho: um lugar que muda, alguém que já partiu, uma luz estranha.\n\nIsso é um sinal de sonho. Quando ele voltar, vai ser o seu aviso." },
       missao: "Anote o sonho por três manhãs seguidas, nem que seja um pedaço." },
     { k: "tres-dias", titulo: "A chama acesa",
       fala: "Três dias seguidos.\n\nOlhe a chama, no alto da tela. Ela cresce com a constância, e é a constância que abre as portas deste caminho.\n\nUm gesto pequeno, repetido todos os dias, vale mais do que um grande esforço de vez em quando.",
@@ -39,7 +106,7 @@ window.MESTRE = {
       missao: "Por sete noites, faça a técnica da semana antes de dormir." },
     { k: "dez-sonhos", titulo: "O mapa das noites",
       fala: "Dez sonhos guardados.\n\nJá dá para ver um desenho. Lugares que se repetem, pessoas que voltam, uma emoção que insiste.\n\nEsses retornos são as portas das suas noites. Conhecê-las é o começo da lucidez.",
-      quando: "dia", presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos, aparecem as palavras que mais voltam.\n\nEscolha uma. Durante o dia, sempre que encontrá-la, pare e pergunte: estou sonhando?" },
+      presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos, aparecem as palavras que mais voltam.\n\nEscolha uma. Durante o dia, sempre que encontrá-la, pare e pergunte: estou sonhando?" },
       missao: "Escolha o seu sinal de sonho e leve-o com você esta semana." },
     { k: "lucidez", titulo: "O olho entreaberto",
       fala: "Por um instante, você soube que sonhava.\n\nTalvez tenha durado um segundo e a cena tenha se desfeito logo em seguida. Acontece com quase todo mundo no começo.\n\nEsse instante é uma semente. Ele volta, e a cada vez fica um pouco mais.",
@@ -51,7 +118,7 @@ window.MESTRE = {
       missao: "No próximo sonho lúcido, olhe as mãos e respire fundo três vezes antes de qualquer coisa." },
     { k: "estagio", titulo: "Um novo estágio",
       fala: "Você atravessou um estágio.\n\nO que foi praticado até aqui não se perde. Fica no corpo, como um caminho que o pé já conhece.\n\nAgora o chão muda um pouco. Vá devagar e deixe o novo se mostrar.",
-      quando: "dia", presente: { nome: "A releitura", texto: "Na Jornada, em O que já passou, está tudo o que você recebeu até aqui.\n\nVolte a um ensinamento antigo. Hoje ele vai dizer outra coisa." },
+      presente: { nome: "A releitura", texto: "Na Jornada, em O que já passou, está tudo o que você recebeu até aqui.\n\nVolte a um ensinamento antigo. Hoje ele vai dizer outra coisa." },
       missao: "Leia hoje o primeiro ensinamento do novo estágio." },
     { k: "pesadelo", titulo: "O medo",
       fala: "Veio uma noite difícil.\n\nO pesadelo também é um mensageiro. Ele chega com tanta força que muitas vezes é ali que alguém percebe, pela primeira vez, que está sonhando.\n\nDa próxima vez, em vez de fugir, fique. E olhe.",
@@ -59,7 +126,7 @@ window.MESTRE = {
       missao: "Releia o pesadelo e escreva como ele terminaria se você tivesse ficado." },
     { k: "alvo", titulo: "O alvo acertado",
       fala: "Você acertou o alvo.\n\nO sonho começou a ouvir a sua intenção. É assim que nascem as viagens.\n\nEu li o seu sonho ao lado do alvo. Abra o presente.",
-      quando: "dia", presente: { nome: "A leitura do alvo", texto: "{leitura}" },
+      presente: { nome: "A leitura do alvo", texto: "{leitura}" },
       missao: "Sorteie um novo alvo e durma com ele por três noites." },
     { k: "trinta", titulo: "Um mês",
       fala: "Trinta dias no caminho.\n\nVocê já não dorme do mesmo jeito. O sono deixou de ser um apagão e virou um território, com lugares, rostos e trilhas que você reconhece.\n\nE quem conhece um território pode escolher para onde ir.",
@@ -73,6 +140,6 @@ window.MESTRE = {
   // Quando a pessoa chega a um alvo de novo, o mestre volta a falar (uma vez por sonho).
   OUTRO_ALVO: { titulo: "Mais um alvo acertado",
     fala: "Você acertou mais um alvo.\n\nA cada viagem, o caminho entre a intenção e o sonho fica mais curto.\n\nVeja o que esta noite trouxe.",
-    quando: "dia", presente: { nome: "A leitura do alvo", texto: "{leitura}" },
+    presente: { nome: "A leitura do alvo", texto: "{leitura}" },
     missao: "Releia o sonho e anote um detalhe do lugar que ainda não estava escrito." }
 };
