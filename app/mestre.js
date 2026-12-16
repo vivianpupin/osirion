@@ -18,7 +18,7 @@ window.MESTRE = {
   },
   // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (também volta lá, como o que fazer ao acordar).
   // Os presentes do dia: práticas de presença para fazer acordado, que ficam no Agora.
-  // Um por dia, numa janela à frente do app: primeiro os do caminho da pessoa, depois os de todos, e a lista recomeça.
+  // Um a cada fala do mestre, junto com o presente da noite: primeiro os do caminho da pessoa, depois os de todos.
   // Os textos de tradição passam pela revisão da Vivian.
   DIA: {
     todos: [
