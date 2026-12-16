@@ -16,7 +16,8 @@ window.MESTRE = {
     sufis: "Ibn Arabi falava do barzakh, o mundo entre dois mundos.",
     japao: "O monge Myōe guardou os seus sonhos por mais de trinta anos, como uma prática."
   },
-  // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (volta lá como o que fazer ao acordar).
+  // quando: "dia" (o presente fica no Agora, para fazer durante o dia), "noite" (volta na tela da noite, em Vou dormir)
+  // ou "manha" (também volta na tela da noite, como o que fazer ao acordar).
   // k: a chave do momento (a condição fica no index.html). {tradicao} é trocado pela linha do caminho.
   // Os textos são em parágrafos curtos (separados por uma linha em branco), sem quebras dentro deles.
   FALAS: [
@@ -26,7 +27,7 @@ window.MESTRE = {
       missao: "Por três manhãs, anote o que voltar, mesmo que seja só uma cor, uma sensação, uma imagem. Às vezes, algo aleatório pode se desenrolar em uma longa história." },
     { k: "primeiro-sonho", titulo: "A primeira página",
       fala: "Você trouxe o primeiro sonho.\n\nParece pouco. Mas a mente percebe quando alguém começa a prestar atenção nela, e passa a guardar mais.\n\nDaqui a algumas semanas, esta página vai parecer o começo de um mapa.",
-      presente: { nome: "O sinal de sonho", texto: "Releia o que escreveu e procure o que só poderia acontecer num sonho: um lugar que muda, alguém que já partiu, uma luz estranha.\n\nIsso é um sinal de sonho. Quando ele voltar, vai ser o seu aviso." },
+      quando: "dia", presente: { nome: "O sinal de sonho", texto: "Releia o que escreveu e procure o que só poderia acontecer num sonho: um lugar que muda, alguém que já partiu, uma luz estranha.\n\nIsso é um sinal de sonho. Quando ele voltar, vai ser o seu aviso." },
       missao: "Anote o sonho por três manhãs seguidas, nem que seja um pedaço." },
     { k: "tres-dias", titulo: "A chama acesa",
       fala: "Três dias seguidos.\n\nOlhe a chama, no alto da tela. Ela cresce com a constância, e é a constância que abre as portas deste caminho.\n\nUm gesto pequeno, repetido todos os dias, vale mais do que um grande esforço de vez em quando.",
@@ -38,7 +39,7 @@ window.MESTRE = {
       missao: "Por sete noites, faça a técnica da semana antes de dormir." },
     { k: "dez-sonhos", titulo: "O mapa das noites",
       fala: "Dez sonhos guardados.\n\nJá dá para ver um desenho. Lugares que se repetem, pessoas que voltam, uma emoção que insiste.\n\nEsses retornos são as portas das suas noites. Conhecê-las é o começo da lucidez.",
-      presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos, aparecem as palavras que mais voltam.\n\nEscolha uma. Durante o dia, sempre que encontrá-la, pare e pergunte: estou sonhando?" },
+      quando: "dia", presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos, aparecem as palavras que mais voltam.\n\nEscolha uma. Durante o dia, sempre que encontrá-la, pare e pergunte: estou sonhando?" },
       missao: "Escolha o seu sinal de sonho e leve-o com você esta semana." },
     { k: "lucidez", titulo: "O olho entreaberto",
       fala: "Por um instante, você soube que sonhava.\n\nTalvez tenha durado um segundo e a cena tenha se desfeito logo em seguida. Acontece com quase todo mundo no começo.\n\nEsse instante é uma semente. Ele volta, e a cada vez fica um pouco mais.",
@@ -50,7 +51,7 @@ window.MESTRE = {
       missao: "No próximo sonho lúcido, olhe as mãos e respire fundo três vezes antes de qualquer coisa." },
     { k: "estagio", titulo: "Um novo estágio",
       fala: "Você atravessou um estágio.\n\nO que foi praticado até aqui não se perde. Fica no corpo, como um caminho que o pé já conhece.\n\nAgora o chão muda um pouco. Vá devagar e deixe o novo se mostrar.",
-      presente: { nome: "A releitura", texto: "Na Jornada, em O que já passou, está tudo o que você recebeu até aqui.\n\nVolte a um ensinamento antigo. Hoje ele vai dizer outra coisa." },
+      quando: "dia", presente: { nome: "A releitura", texto: "Na Jornada, em O que já passou, está tudo o que você recebeu até aqui.\n\nVolte a um ensinamento antigo. Hoje ele vai dizer outra coisa." },
       missao: "Leia hoje o primeiro ensinamento do novo estágio." },
     { k: "pesadelo", titulo: "O medo",
       fala: "Veio uma noite difícil.\n\nO pesadelo também é um mensageiro. Ele chega com tanta força que muitas vezes é ali que alguém percebe, pela primeira vez, que está sonhando.\n\nDa próxima vez, em vez de fugir, fique. E olhe.",
@@ -58,7 +59,7 @@ window.MESTRE = {
       missao: "Releia o pesadelo e escreva como ele terminaria se você tivesse ficado." },
     { k: "alvo", titulo: "O alvo acertado",
       fala: "Você acertou o alvo.\n\nO sonho começou a ouvir a sua intenção. É assim que nascem as viagens.\n\nEu li o seu sonho ao lado do alvo. Abra o presente.",
-      presente: { nome: "A leitura do alvo", texto: "{leitura}" },
+      quando: "dia", presente: { nome: "A leitura do alvo", texto: "{leitura}" },
       missao: "Sorteie um novo alvo e durma com ele por três noites." },
     { k: "trinta", titulo: "Um mês",
       fala: "Trinta dias no caminho.\n\nVocê já não dorme do mesmo jeito. O sono deixou de ser um apagão e virou um território, com lugares, rostos e trilhas que você reconhece.\n\nE quem conhece um território pode escolher para onde ir.",
@@ -72,6 +73,6 @@ window.MESTRE = {
   // Quando a pessoa chega a um alvo de novo, o mestre volta a falar (uma vez por sonho).
   OUTRO_ALVO: { titulo: "Mais um alvo acertado",
     fala: "Você acertou mais um alvo.\n\nA cada viagem, o caminho entre a intenção e o sonho fica mais curto.\n\nVeja o que esta noite trouxe.",
-    presente: { nome: "A leitura do alvo", texto: "{leitura}" },
+    quando: "dia", presente: { nome: "A leitura do alvo", texto: "{leitura}" },
     missao: "Releia o sonho e anote um detalhe do lugar que ainda não estava escrito." }
 };

@@ -1394,6 +1394,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mestre-item .suave { font-size: 12px; }
 .mestre-fala p { margin: 8px 0; color: var(--areia-2); line-height: 1.6; }
 .missao-mestre { width: 100%; text-align: left; color: inherit; background: none; border: 0; padding: 0; }
+.missao.presente-dia { display: block; border: 1px solid rgba(201,163,95,.35); border-radius: 18px; padding: 16px; background: rgba(245,199,91,.05); line-height: 1.55; }
+.missao.presente-dia .marca-m { display: none; }
+.presente-dia b { display: block; font-size: 17px; margin: 4px 0 2px; }
 .missao-mestre small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cristal); }
 .guia-olho { flex: none; width: 46px; height: auto; margin-top: 6px; filter: var(--olho-filtro, hue-rotate(0deg)) drop-shadow(0 0 10px rgba(245,199,91,.25)); animation: conv-flutua 9s ease-in-out infinite; }
 .guia-balao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(201,163,95,.22); }
@@ -2505,6 +2508,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${atalhoAnotar()}
       ${cartaoAgora()}
       ${cartaoGuia()}
+      ${presenteDoDia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
       ${mundosBotao()}
       <details class="rito-todo"><summary><span><b>De olhos abertos, rumo ao sonho</b><span>As práticas do dia</span></span></summary>${ritoDoDia()}</details>
@@ -2625,15 +2629,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
-      ${f.quando === "noite" ? '<p class="suave miuda">Na hora de dormir, este presente volta para você na tela da noite.</p>' : f.quando === "manha" && new Date().getHours() >= 14 ? '<p class="suave miuda">Antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : ""}
+      ${f.quando === "noite" ? '<p class="suave miuda">Um presente da noite: na hora de dormir, ele volta para você na tela da noite.</p>' : f.quando === "manha" ? '<p class="suave miuda">Um presente da noite: antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : f.quando === "dia" ? '<p class="suave miuda">Um presente do dia: ele fica no Agora, para você fazer durante o dia.</p>' : ""}
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
       <button class="btn largo" data-fechar>OK</button>`);
   }
+  // No Agora, durante o dia: o presente do dia com a missão aberta (o mais recente).
+  function presenteDoDia() {
+    const m = est.mestre || {}, hr = new Date().getHours();
+    if (hr < 5 || hr >= 21) return "";
+    const f = falasRecebidas().filter(f => f.quando === "dia" && !m[f.k].cumpriu && !m[f.k].adiado).pop();
+    if (!f) return "";
+    const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(f.k)));
+    const curto = texto.length <= 240 ? texto.split("\n\n").map(esc).join("<br><br>") : esc(texto.split("\n\n")[0]);
+    return `<button class="missao missao-mestre presente-dia" data-acao="mestre-presente" data-k="${f.k}"><span class="marca-m">✦</span><span><small>O presente do mestre · hoje</small><b>${esc(f.presente.nome)}</b>${curto}</span></button>`;
+  }
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   function presentesNaNoite() {
     const m = est.mestre || {};
-    const abertas = falasRecebidas().filter(f => f.quando && !m[f.k].cumpriu && !m[f.k].adiado).slice(-2).sort((a, b) => (a.quando === "noite" ? 0 : 1) - (b.quando === "noite" ? 0 : 1));
+    const abertas = falasRecebidas().filter(f => (f.quando === "noite" || f.quando === "manha") && !m[f.k].cumpriu && !m[f.k].adiado).slice(-2).sort((a, b) => (a.quando === "noite" ? 0 : 1) - (b.quando === "noite" ? 0 : 1));
     if (!abertas.length) return "";
     return abertas.map(f => `<section class="presente-noite"><span class="rotulo">${f.quando === "noite" ? "O presente do mestre · esta noite" : "O presente do mestre · ao acordar"}</span>
       <p><b>${esc(f.presente.nome)}</b></p>${emLinhas(f.presente.texto)}</section>`).join("");
