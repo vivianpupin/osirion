@@ -1304,8 +1304,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .cab-noite { display: flex; align-items: center; gap: 9px; }
 .cab-noite svg { width: 18px; height: 18px; fill: none; stroke: #c25a5e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .modo-noite .tit-noite { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: #eba0a2; margin: 0; }
-.modo-noite .sec-pausa { background: none; border-style: dashed; }
-.modo-noite .sec-pausa .tit-noite { font-size: 18px; opacity: .8; }
+.modo-noite .escolha-noite { margin: 26px 0 -4px !important; text-wrap: balance; text-align: center; font-size: 13.5px; color: #a65558; }
+.modo-noite .check:disabled { opacity: .35; }
 /* O presente do mestre na noite: um ápice, um extra. Dourado de vela, com o olho. */
 .modo-noite .presente-noite { position: relative; align-items: center; text-align: center; padding: 24px 20px 22px; border: 1px solid #8a6a2e; background: radial-gradient(120% 90% at 50% 0%, rgba(245,190,90,.20), transparent 65%), #1c1206; box-shadow: 0 0 40px rgba(245,180,80,.12); }
 .modo-noite .presente-noite .rotulo { color: #e6b45c; }
@@ -2697,7 +2697,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${esc(f.presente.nome)}</span><h1 class="pres-tit">A sua missão</h1>
       <div class="pres-missao">${emBlocos(f.missao)}</div>
-      ${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : f.noites ? `<p class="pres-nota">Nas próximas ${f.noites} noites, ele é o foco da tela da noite. A técnica da semana espera por você, com as noites guardadas.</p>`
+      ${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : f.noites ? `<p class="pres-nota">Ele aparece na tela da noite, ao lado da técnica da semana. A cada noite, você escolhe qual fazer.</p>`
         : `<div class="pres-bts"><button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button></div>`}
       <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
       return;
@@ -2731,8 +2731,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<button class="missao missao-mestre presente-dia" data-acao="presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${x.texto.split("\n\n").map(esc).join("<br><br>")}</button>`;
   }
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
-  // Uma noite, um foco: a técnica da semana. Nos ápices, um presente do mestre com missão de noites (campo noites)
-  // toma o lugar dela por essas noites; a técnica espera, sem perder as noites contadas. Um presente por vez.
+  // Toda noite, a técnica da semana. Nos ápices, um presente do mestre com missão de noites (campo noites) aparece ao lado:
+  // a pessoa escolhe um dos dois para a noite, e o app conta o que ela fez. Um presente por vez.
   // O cabeçalho de cada cartão da noite: um ícone pequeno e o nome do que é
   const IC_NOITE = {
     lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -2746,13 +2746,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const m = est.mestre || {};
     return falasRecebidas().find(f => f.noites && m[f.k] && !m[f.k].cumpriu && !m[f.k].adiado) || null;
   }
+  const mestreFeitoHoje = () => Object.values(est.mestre || {}).some(m => (m.noites || []).includes(hojeIso));
   function presentesNaNoite() {
     const f = focoDoMestre(); if (!f) return "";
     const r = est.mestre[f.k], feitas = (r.noites || []).length, hoje = (r.noites || []).includes(hojeIso);
-    return `<section class="presente-noite"><img class="pn-olho" src="${IMG.marca}" alt=""><span class="rotulo">Um presente do mestre · o foco desta noite</span>
+    return `<p class="escolha-noite">Esta noite, escolha um: o presente do mestre ou a técnica.</p><section class="presente-noite"><img class="pn-olho" src="${IMG.marca}" alt=""><span class="rotulo">Um presente do mestre</span>
       <h3 class="pn-tit">${esc(f.presente.nome)}</h3><div class="pn-txt">${emLinhas(f.presente.texto)}</div>
       <div class="missao-noite"><span class="rotulo">A sua missão · noite ${Math.min(f.noites, feitas + (hoje ? 0 : 1))} de ${f.noites}</span><p>${esc(f.missao)}</p>
-      <button class="check" data-foco-noite="${f.k}" aria-pressed="${hoje}"><i></i>${hoje ? "Feito esta noite" : "Vou fazer esta noite"}</button></div></section>`;
+      <button class="check" data-foco-noite="${f.k}" aria-pressed="${hoje}" ${!hoje && tecFeitaHoje() ? "disabled" : ""}><i></i>${hoje ? "Feito esta noite" : "Vou fazer o presente"}</button></div></section>`;
   }
   function palavrasDoMestre() {
     const m = est.mestre || {}, recebidas = falasRecebidas();
@@ -5016,8 +5017,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
-        ${NOITE.length && focoDoMestre() ? `<section class="sec-pausa">${cabNoite("lua", "A técnica da semana")}<h3 class="tit-noite">${esc(tecnicaDaNoite().nome)}</h3><p class="suave">Descansa enquanto você faz o presente do mestre. As noites dela ficam guardadas.</p></section>` : ""}
-        ${NOITE.length && !focoDoMestre() ? `<section class="sec-tec">${cabNoite("lua", "A técnica da semana")}<h3 class="tit-noite">${esc(tecnicaDaNoite().nome)}</h3>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}"><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
+        ${NOITE.length ? `<section class="sec-tec">${cabNoite("lua", "A técnica da semana")}<h3 class="tit-noite">${esc(tecnicaDaNoite().nome)}</h3>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
         <section class="ritual" id="ritual">${cartaoRitual()}</section>
         ${a ? `<section>${cabNoite("alvo", "Alvo desta noite")}<p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
           : livre("sorteio") ? '<section>' + cabNoite("alvo", "Alvo desta noite") + '<button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
@@ -5093,8 +5093,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           const h = est.hist[hojeIso] = est.hist[hojeIso] || {}; h.ritual = 1;
           salvar(); $("#ritual").innerHTML = cartaoRitual();
         }
-        else if (b.dataset.focoNoite) { const f = falaPorK(b.dataset.focoNoite), m = (est.mestre || {})[b.dataset.focoNoite]; if (f && m && !(m.noites || []).includes(hojeIso)) { m.noites = (m.noites || []).concat(hojeIso); if (m.noites.length >= f.noites) m.cumpriu = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = m && m.cumpriu ? "Missão cumprida" : "Feito esta noite"; }
-        else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); } }
+        else if (b.dataset.focoNoite) { const t = $("[data-tec-check]"); if (t && t.getAttribute("aria-pressed") !== "true") t.disabled = true; const f = falaPorK(b.dataset.focoNoite), m = (est.mestre || {})[b.dataset.focoNoite]; if (f && m && !(m.noites || []).includes(hojeIso)) { m.noites = (m.noites || []).concat(hojeIso); if (m.noites.length >= f.noites) m.cumpriu = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = m && m.cumpriu ? "Missão cumprida" : "Feito esta noite"; }
+        else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); const f = $("[data-foco-noite]"); if (f && f.getAttribute("aria-pressed") !== "true") f.disabled = true; } }
         else if (b.dataset.tambor) {
           // tocar de novo no mesmo tambor pausa e continua
           if (tambor && tambor.dataset.k === b.dataset.tambor) { tambor.paused ? continuarTambor() : pausarTambor(); return; }
