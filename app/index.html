@@ -424,6 +424,14 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .clima { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px 6px; border-radius: 14px; min-width: 0; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia-2); }
 .clima .ic-noite { width: 24px; height: 24px; opacity: .75; }
 .clima small { font-size: 10.5px; white-space: nowrap; }
+.antes-painel { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
+.antes-painel p { margin: 0; }
+.ap-linha { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.ap-n { color: var(--areia); }
+.ap-barra { position: relative; height: 8px; border-radius: 4px; background: var(--ceu-3); display: block; }
+.ap-barra > i:first-child { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--cristal); }
+.ap-media { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--areia); opacity: .7; }
+.ap-v { font-size: 12.5px; color: var(--areia-2); white-space: nowrap; } .ap-v b { color: var(--areia); font-weight: 600; }
 .clima[aria-pressed="true"] { border-color: var(--cristal); color: var(--cristal); background: color-mix(in srgb, var(--cristal) 10%, var(--ceu-2)); }
 .clima[aria-pressed="true"] .ic-noite { opacity: 1; }
 .d1-clima { display: inline-flex; align-items: center; gap: 3px; }
@@ -3111,7 +3119,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<svg class="lua-grau" viewBox="0 0 96 96" width="${tam}" height="${tam}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="48" cy="48" r="30"/></clipPath></defs><circle cx="48" cy="48" r="30" fill="#f5c75b" style="filter:drop-shadow(0 0 ${(2 + 12 * k).toFixed(1)}px #f5c75b)"/><circle cx="${(40 - 56 * k).toFixed(1)}" cy="48" r="31" fill="#2a2f55" clip-path="url(#${id})"/></svg>`;
   }
   const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
-  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null;
+  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set();
+  // Antes de dormir: o que a pessoa comeu e bebeu na noite anterior. Com o tempo, o painel mostra o que vem antes das noites lúcidas.
+  const ANTES = [["leve", "Jantar leve"], ["pesado", "Comida pesada"], ["tarde", "Comi tarde"], ["jejum", "Sem jantar"], ["doce", "Doce"], ["alcool", "Álcool"], ["cafe", "Café à tarde ou à noite"], ["cha", "Chá calmante"], ["agua", "Bastante água"]];
+  const botoesAntes = (attr, sel) => `<div class="alvos">${ANTES.map(([k, n]) => `<button class="alvo" ${attr}="${k}" aria-pressed="${sel.has(k)}">${n}</button>`).join("")}</div>`;
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
   // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um sonho que parece avisar algo.
@@ -3341,13 +3352,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
-      <details class="mais"><summary><span><b>Mais detalhes</b><span>a emoção, o que aconteceu, o alvo, o sono</span></span></summary>
+      <details class="mais"><summary><span><b>Mais detalhes</b><span>a emoção, o que aconteceu, o alvo, o sono, o que comeu</span></span></summary>
       <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima", climaSel)}
       <span class="rotulo">O que aconteceu</span>
       <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
       ${a ? `<div class="cheguei"><span class="rotulo">O alvo desta noite</span><b>${esc(a.nome)}</b><span class="suave">Você acertou o alvo?</span>
         <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>` : ""}
+      <span class="rotulo">Antes de dormir · comi e bebi</span>
+      ${botoesAntes("data-antes", antesSel)}
       <span class="rotulo">O sono</span>
       <div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>
       </details>
@@ -4688,7 +4701,21 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
       <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
         ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: aqui vai aparecer qual prática vem antes das suas noites lúcidas.</span>`}</div>
+      ${painelAntes()}
       ${DEMO ? '<p class="exemplo">O painel inclui as noites de exemplo do protótipo.</p>' : ""}</section>`;
+  }
+  // O que vem antes das noites: para cada coisa que a pessoa marcou em "Antes de dormir" (em 3 noites ou mais),
+  // quantas dessas noites tiveram lucidez, comparado com a média dela. Só os números dela, sem conclusão pronta.
+  function painelAntes() {
+    const todas = est.diario.filter(d => d.antes && d.antes.length), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const base = est.diario.length ? pct(est.diario.filter(d => d.tipo >= 2).length, est.diario.length) : 0;
+    const linhas = ANTES.map(([k, n]) => { const c = todas.filter(d => d.antes.includes(k)); return { n, tot: c.length, luc: c.filter(d => d.tipo >= 2).length, lem: c.filter(d => d.tipo >= 1).length }; })
+      .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
+    return `<div class="antes-painel"><span class="rotulo">O que vem antes das suas noites</span>
+      ${linhas.length ? `<p class="suave miuda">Noites com lucidez, de todas as noites anotadas: ${base}% em média.</p>
+      ${linhas.map(x => { const p = pct(x.luc, x.tot); return `<div class="ap-linha"><span class="ap-n">${esc(x.n)}</span><i class="ap-barra"><i style="width:${p}%"></i><i class="ap-media" style="left:${base}%"></i></i><span class="ap-v"><b>${p}%</b> · ${x.luc} de ${x.tot}</span></div>`; }).join("")}
+      <p class="suave miuda">A linha fina marca a sua média. Quanto mais noites anotadas, mais claro fica o que ajuda você.</p>`
+      : `<p class="suave">Ao anotar o sonho, marque em “Mais detalhes” o que comeu e bebeu antes de dormir. Depois de algumas noites, aqui aparece o que vem antes das suas noites lúcidas.</p>`}</div>`;
   }
 
   // ---------- Sinais de sonho ----------
@@ -5204,7 +5231,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let tipoEd = 1, climaEd = null;
   function abrirEdicao(i) {
     const d = est.diario[i]; if (!d) return;
-    tipoEd = d.tipo || 0; climaEd = d.clima || null;
+    tipoEd = d.tipo || 0; climaEd = d.clima || null; antesEd = new Set(d.antes || []);
     const q = deIso(d.iso || hojeIso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
     abrirSobre(`<div class="tela diario editar-tela">${voltar}<span class="rotulo">Editar o sonho · ${esc(q)}</span>
       <input id="titulo-ed" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(d.titulo || "")}" autocomplete="off">
@@ -5216,6 +5243,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
       <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima-ed", climaEd)}
+      <span class="rotulo">Antes de dormir · comi e bebi</span>
+      ${botoesAntes("data-antes-ed", antesEd)}
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
       <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
       x => { const a = x.querySelector("#sonho-ed"); acompanhar(a, true); aoFechar = () => { if (rec) rec.parar(); }; });
@@ -5518,6 +5547,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.clima || b.dataset.climaEd) { const ed = !!b.dataset.climaEd, k = ed ? b.dataset.climaEd : b.dataset.clima, at = ed ? climaEd : climaSel, novo = at === k ? null : k;
       if (ed) climaEd = novo; else climaSel = novo;
       b.closest(".climas").querySelectorAll(".clima").forEach(x => x.setAttribute("aria-pressed", (ed ? x.dataset.climaEd : x.dataset.clima) === novo)); return; }
+    if (b.dataset.antes || b.dataset.antesEd) { const ed = !!b.dataset.antesEd, k = ed ? b.dataset.antesEd : b.dataset.antes, S = ed ? antesEd : antesSel; S.has(k) ? S.delete(k) : S.add(k); b.setAttribute("aria-pressed", S.has(k)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
     if (b.dataset.vez) { const [k, v] = b.dataset.vez.split(":"); marcarVez(k, v, vezFeita(k, v)); render(); return; }
@@ -5551,6 +5581,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       d.texto = document.getElementById("sonho-ed").value.trim(); d.tipo = tipoEd;
       { const ti = document.getElementById("titulo-ed").value.trim(); if (ti) d.titulo = ti; else delete d.titulo; }
       if (climaEd) d.clima = climaEd; else delete d.clima;
+      if (antesEd.size) d.antes = [...antesEd]; else delete d.antes;
       { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
       salvar(); fecharSobre(); render();
@@ -5604,6 +5635,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const noite = { id: novoId(), iso: hojeIso, texto, tipo: tipoEscolhido, cor: tipoEscolhido > 0 ? nomeCor().toLowerCase() : "", exp: [...expSel].filter(k => k !== "ponte") };
       if (titulo) noite.titulo = titulo;
       if (climaSel) noite.clima = climaSel;
+      if (antesSel.size) noite.antes = [...antesSel];
       if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
@@ -5614,7 +5646,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       }
       est.diario.push(noite); apagarRascunho(); guardarTitulo(""); grauSel = 50;
       const ato = ATOS[est.ato].id; est.feitos[ato] = est.feitos[ato] || {}; est.feitos[ato].diario = true;
-      salvar(); expSel = new Set(); chegou = null; climaSel = null; manha = false;
+      salvar(); expSel = new Set(); antesSel = new Set(); chegou = null; climaSel = null; manha = false;
       modoDiario = "lista"; diaSel = hojeIso; busca = ""; filtro = null;
       mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render();
       // de manhã o app abre direto no diário; a pergunta do nevoeiro (enquanto a pessoa ainda não viu) vem depois de guardar
