@@ -1396,6 +1396,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .pres-bloco { margin: 0; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(169,178,240,.14); color: var(--areia); font-size: 15px; line-height: 1.6; text-align: center; text-wrap: pretty; }
 .pres-bloco .dito { color: #f5c75b; font-family: var(--display); font-size: 17px; }
 .pres-missao { align-self: stretch; }
+.pres-dia { align-self: stretch; }
+.pres-dia .pres-bloco { font-size: 13.5px; line-height: 1.55; padding: 12px 14px; }
+.mj-cartao .pres-tit-dia { font-size: 26px; }
 .pres-missao .pres-bloco { background: rgba(245,199,91,.06); border-color: rgba(201,163,95,.35); font-size: 15.5px; }
 .pres-nota { margin: 2px 8px 0; text-wrap: balance; font-size: 13px; line-height: 1.5; color: var(--areia); opacity: .6; }
 .pres-bts { align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
@@ -2697,8 +2700,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (presenteDiaChega()) { est.presDia.pendente = false; est.presDia.em = hojeIso; salvar(); render(); }
     const x = presenteDiaAtual(); if (!x) return;
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1 class="pres-tit">${esc(x.nome)}</h1>
-      ${emBlocos(x.texto)}
+      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1 class="pres-tit pres-tit-dia">${esc(x.nome)}</h1>
+      <div class="pres-dia">${emBlocos(x.texto)}</div>
       <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
   }
   function presenteDoDia() {
