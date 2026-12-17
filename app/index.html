@@ -3145,9 +3145,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const botoesAntes = (attr, sel) => `<div class="climas antes-tiles" role="group" aria-label="Hábitos antes de dormir">${ANTES.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel.has(k)}"><svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC_ANTES[k]}</svg><small>${n}</small></button>`).join("")}</div>`;
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
-  // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um sonho que parece avisar algo.
+  // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um ensinamento recebido no sonho (vai para as Pontes entre os mundos).
   // O que aconteceu: na ordem da noite (ao adormecer, dentro do sonho, fora do corpo, sinais)
-  const EXPS = [["nevoeiro", "Nevoeiro"], ["sons", "Sons fortes"], ["vibra", "Vibrações"], ["paralisia", "Paralisia do sono"], ["saida", "Saí do corpo"], ["falso", "Falso despertar"], ["maos", "Olhei as mãos"], ["teste", "Teste de realidade"], ["voo", "Voei"], ["mudei", "Mudei o sonho"], ["luzes", "Luzes"]];
+  const EXPS = [["nevoeiro", "Nevoeiro"], ["sons", "Sons fortes"], ["vibra", "Vibrações"], ["paralisia", "Paralisia do sono"], ["direto", "Entrei direto no sonho"], ["saida", "Saí do corpo"], ["falso", "Falso despertar"], ["sinal", "Sinal de sonho"], ["teste", "Teste de realidade"], ["maos", "Olhei as mãos"], ["estab", "Estabilizei o sonho"], ["voo", "Voei"], ["mudei", "Mudei o sonho"], ["luzes", "Luzes"], ["presenca", "Senti uma presença"], ["ponte", "Recebi um ensinamento"]];
   const IC_EXP = {
     hipna: '<path d="M4 12c2.5-4 5.5-6 8-6s5.5 2 8 6c-2.5 4-5.5 6-8 6s-5.5-2-8-6z"/><path d="M9 12l2-2 2 3 2-2"/>',
     sons: '<path d="M5 10v4M9 7v10M13 9v6M17 5v14M21 10v4"/>',
@@ -3162,7 +3162,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     nevoeiro: '<path d="M4 9h12M7 13h13M4 17h10"/>',
     luzes: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
     nome: '<path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
-    ponte: '<path d="M12 4l2.2 5 5.3.5-4 3.6 1.2 5.2L12 15.6 7.3 18.3l1.2-5.2-4-3.6 5.3-.5z"/>' };
+    ponte: '<path d="M12 7c-2.5-1.5-5.5-2-8-1.5v12c2.5-.5 5.5 0 8 1.5 2.5-1.5 5.5-2 8-1.5v-12c-2.5-.5-5.5 0-8 1.5zM12 7v12"/>',
+    direto: '<path d="M3 12h10M9 8l4 4-4 4M15 4h4v16h-4"/>',
+    sinal: '<path d="M12 4l9 16H3zM12 10v4M12 17v.4"/>',
+    estab: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 11h8M5 14a7 7 0 0 0 14 0"/>',
+    presenca: '<circle cx="9" cy="8" r="2.5"/><path d="M4 19c0-3 2.2-5 5-5s5 2 5 5"/><circle cx="16" cy="8" r="2.5" stroke-dasharray="2 1.6"/><path d="M14 14.5c3 0 6 1.5 6 4.5" stroke-dasharray="2 1.6"/>' };
   const botoesExp = sel => `<div class="climas antes-tiles" role="group" aria-label="O que aconteceu">${EXPS.map(([k, n]) => `<button class="clima" data-exp="${k}" aria-pressed="${sel.has(k)}"><svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC_EXP[k]}</svg><small>${n}</small></button>`).join("")}</div>`;
   let modoDiario = "lista", mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1), diaSel = hojeIso, busca = "", filtro = null;
 
@@ -4447,7 +4451,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { id: "saida", nome: "Fora do corpo", como: "A primeira saída do corpo", ilus: "salto-figura", ok: () => temExp("saida") || est.diario.some(d => d.tipo === 4) },
     { id: "madrugada", nome: "As 4 da manhã", como: "Fazer a prática da madrugada", ilus: "estrela-cadente", ok: () => fezTec("madrugada") },
     { id: "alvo", nome: "Acertei o alvo", como: "Acertar o alvo sorteado", ilus: "rio", ok: () => Object.values(est.album).includes("sim") },
-    { id: "ponte", nome: "A ponte", como: "Um sonho que depois aconteceu", ilus: "figura-fio", ok: () => est.diario.some(d => d.ponte && d.ponte.aconteceu) },
+    { id: "ponte", nome: "A ponte", como: "Um ensinamento recebido em sonho, ou um sonho que depois aconteceu", ilus: "figura-fio", ok: () => est.diario.some(d => d.ponte && (d.ponte.aconteceu || d.ponte.ensino)) },
     { id: "capsulas", nome: "Sete ensinamentos", como: "Abrir 7 cápsulas", ilus: "meditacao-fita", ok: () => Object.keys(est.vistas).length >= 7 },
     { id: "lua", nome: "Sonho de lua cheia", como: "Anotar um sonho numa noite de lua cheia", ilus: "lua", ok: () => est.diario.some(d => d.tipo >= 1 && luaCheia(deIso(isoNoite(d)))) },
     { id: "semana", nome: "A semana inteira", como: "Cumprir as três missões de uma semana", ilus: "estrela-sol", ok: () => Object.keys(est.semanas).length > 0 }
@@ -4765,12 +4769,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function icDeja(v) { if (v === "moeda") return '<svg class="ic-deja-moeda" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13a8.5 8.5 0 0 1 17 0"/><path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="13" r="1.5"/></svg>'; return '<svg class="ic-deja" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.3"/></svg>'; }
   function pontes() {
     const sonhos = est.diario.map((d, i) => ({ d, i })).filter(x => x.d.ponte);
-    const lista = sonhos.map(({ d, i }) => `<div class="cartao ponte"><div class="data"><span>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">${d.ponte.aconteceu ? "aconteceu" : "aguardando"}</span></div>
+    const lista = sonhos.map(({ d, i }) => `<div class="cartao ponte"><div class="data"><span>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">${d.ponte.ensino ? "ensinamento" : d.ponte.aconteceu ? "aconteceu" : "aguardando"}</span></div>
         <p>${esc(d.texto || "Sonho sem texto")}</p>
-        ${d.ponte.aconteceu ? `<span class="suave">Em ${esc(deIso(d.ponte.aconteceu).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}: ${esc(d.ponte.como || "")}</span>` : `<button class="btn fantasma" data-aconteceu="${i}">Aconteceu</button>`}</div>`).join("");
+        ${d.ponte.ensino ? "" : d.ponte.aconteceu ? `<span class="suave">Em ${esc(deIso(d.ponte.aconteceu).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}: ${esc(d.ponte.como || "")}</span>` : `<button class="btn fantasma" data-aconteceu="${i}">Aconteceu</button>`}</div>`).join("");
     const deja = est.dejavus.slice().reverse().map(x => `<div class="cartao ponte deja"><div class="data"><span>${esc(deIso(x.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">déjà vu</span></div><p>${esc(x.texto)}</p></div>`).join("");
     return `<section class="pontes"><div class="momento-cab"><h2>Pontes entre os mundos</h2><span class="hora">${sonhos.length + est.dejavus.length}</span></div>
-      <p class="suave">Sonhos que pareciam avisar algo e déjà vus: momentos em que uma realidade toca a outra. Guarde a data; com o tempo você vê o desenho.</p>
+      <p class="suave">Ensinamentos recebidos em sonho, sonhos que pareciam avisar algo e déjà vus: momentos em que uma realidade toca a outra. Guarde a data; com o tempo você vê o desenho.</p>
       ${lista}${deja}
       <button class="btn fantasma largo" data-acao="dejavu">Tive um déjà vu agora</button></section>`;
   }
@@ -5681,7 +5685,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (htx) noite.habitos = htx;
       if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
-      if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
+      if (expSel.has("ponte")) noite.ponte = { aconteceu: null, ensino: true };
       const l = est.alvo, a = alvoDe(l);
       if (a && chegou) {
         noite.alvo = { nome: a.nome, chegou, cena: a.cena };
