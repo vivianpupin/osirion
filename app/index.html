@@ -1453,6 +1453,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .pres-bloco .dito { color: #f5c75b; font-family: var(--display); font-size: 17px; }
 .pres-missao { align-self: stretch; }
 .pres-dia { align-self: stretch; }
+.presente-dia .pd-ler { display: block; margin-top: 8px; color: var(--cristal); font-size: 13px; }
 .pres-dia .pres-bloco { font-size: 13.5px; line-height: 1.55; padding: 12px 14px; }
 .mj-cartao .pres-tit-dia { font-size: 26px; }
 .pres-missao .pres-bloco { background: rgba(245,199,91,.06); border-color: rgba(201,163,95,.35); font-size: 15.5px; }
@@ -2768,7 +2769,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
     const x = presenteDiaAtual(); if (!x) return "";
-    return `<button class="missao missao-mestre presente-dia" data-acao="presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${x.texto.split("\n\n").map(esc).join("<br><br>")}</button>`;
+    return `<button class="missao missao-mestre presente-dia" data-acao="presente-dia"><small>O presente do dia</small><b>${esc(x.nome)}</b>${esc(x.texto.split("\n\n")[0])}<span class="pd-ler">Ler o ensinamento →</span></button>`;
   }
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   // Toda noite, a técnica da semana. Nos ápices, um presente do mestre com missão de noites (campo noites) aparece ao lado:
