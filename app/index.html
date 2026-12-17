@@ -2653,17 +2653,24 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="mj-fala">${emLinhas(textoFala(f))}</div>
       ${f.k === "inicio" ? '<button class="btn largo" data-acao="mestre-inicio">Conhecer o app</button>' : `<button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`}`);
   }
-  function abrirPresente(k, manha) {
+  // O presente em duas janelas, uma coisa de cada vez: primeiro o ensinamento, depois (em "Continuar") a missão.
+  function abrirPresente(k, manha, parte) {
     const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
+    if (parte === 2) {
+      janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">${esc(f.presente.nome)}</span><h1>A sua missão</h1>
+      <div class="mj-fala"><p>${esc(f.missao)}</p></div>
+      ${f.quando === "noite" ? '<p class="suave miuda">O presente volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="suave miuda">O presente volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
+      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}
+      <button class="btn largo" data-fechar>OK</button>`);
+      return;
+    }
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
-      ${f.quando === "noite" ? '<p class="suave miuda">Ele volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="suave miuda">Ele volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
-      <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
-      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
-      <button class="btn largo" data-fechar>OK</button>`);
+      <button class="btn largo" data-acao="presente-missao" data-k="${k}">Continuar</button>`);
   }
   // O presente do dia: uma prática de presença. Chega no dia seguinte a cada fala do mestre, sozinho, numa janela
   // (uma coisa por dia), e depois fica no Agora, durante o dia, até o próximo. Primeiro os do caminho, depois os de todos.
@@ -5499,6 +5506,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "recomecar-sim") recomecar();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = { n: ((est.presDia || {}).n || 0) + 1, pendente: true, desde: hojeIso }; est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
+    else if (acao === "presente-missao") abrirPresente(b.dataset.k, false, 2);
     else if (acao === "presente-dia") abrirPresenteDia();
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
     else if (acao === "tour") { fecharSobre(); abrirTour(); }
