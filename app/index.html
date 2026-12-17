@@ -1113,8 +1113,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .chama-topo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -12px 4px 0 0; padding: 0; background: none; border: 0; cursor: pointer; }
 .chama-topo .chama-templo { width: 40px; height: 64px; overflow: visible; }
 /* a chama do topo cresce com a prática: da brasa ao fogo do templo */
-.chama-topo .chama-templo { transform-origin: 50% 85%; transform: scale(var(--tam, 1)); transition: transform 1.2s ease; }
-.chama-topo.n0 { --tam: 1; } .chama-topo.n1 { --tam: 1.08; } .chama-topo.n2 { --tam: 1.17; } .chama-topo.n3 { --tam: 1.27; } .chama-topo.n4 { --tam: 1.4; }
+/* quanto maior a chama, mais ela sobe, para a base não encostar no cartão de baixo */
+.chama-topo .chama-templo { transform-origin: 50% 85%; transform: translateY(var(--sobe, 0px)) scale(var(--tam, 1)); transition: transform 1.2s ease; }
+.chama-topo.n0 { --tam: 1; } .chama-topo.n1 { --tam: 1.08; --sobe: -2px; } .chama-topo.n2 { --tam: 1.17; --sobe: -5px; } .chama-topo.n3 { --tam: 1.27; --sobe: -9px; } .chama-topo.n4 { --tam: 1.4; --sobe: -14px; }
 .reserva { transition: opacity .5s ease; }
 .reserva.oculto { visibility: hidden; opacity: 0; }
 .mesmo-lugar { display: grid; align-items: center; }
@@ -1219,8 +1220,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .deja-sonho .ic-noite.mini { width: 16px; height: 16px; flex: none; }
 .lista-topo { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 /* o déjà vu tem o seu canto: um círculo dourado no alto, à direita de Meus sonhos.
-   Fica um pouco à esquerda, fora da linha da chama, para que ela possa crescer sem encostar nele. */
-.bt-deja { flex: none; width: 58px; height: 58px; margin-right: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
+   A chama sobe quando cresce (--sobe), para não encostar nele. */
+.bt-deja { flex: none; width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
   background: radial-gradient(circle at 50% 35%, color-mix(in srgb, #f0c987 22%, var(--ceu-2)), var(--ceu-2)); border: 1px solid color-mix(in srgb, #f0c987 55%, transparent); color: #f0c987;
   box-shadow: 0 0 18px color-mix(in srgb, #f0c987 22%, transparent); }
 .bt-deja .ic-deja { width: 22px; height: 22px; }
