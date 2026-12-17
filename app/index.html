@@ -1218,12 +1218,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .deja-sonho span { display: flex; flex-direction: column; } .deja-sonho b { font-weight: 500; font-size: 15px; } .deja-sonho small { color: var(--areia-2); font-size: 12px; }
 .deja-sonho .ic-noite.mini { width: 16px; height: 16px; flex: none; }
 .lista-topo { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-/* o déjà vu tem o seu canto: um círculo dourado no alto, à direita de Meus sonhos */
-.bt-deja { flex: none; width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
-  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, #f0c987 22%, var(--ceu-2)), var(--ceu-2)); border: 1px solid color-mix(in srgb, #f0c987 55%, transparent); color: #f0c987;
-  box-shadow: 0 0 18px color-mix(in srgb, #f0c987 22%, transparent); }
-.bt-deja .ic-deja { width: 22px; height: 22px; }
-.bt-deja small { font-size: 10px; letter-spacing: .03em; line-height: 1; }
+/* o déjà vu tem o seu canto: uma pílula dourada na linha de Meus sonhos, longe da chama */
+.lista-topo { align-items: center; gap: 12px; margin-top: 14px; }
+.bt-deja { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px; cursor: pointer; font: inherit;
+  background: color-mix(in srgb, #f0c987 10%, transparent); border: 1px solid color-mix(in srgb, #f0c987 50%, transparent); color: #f0c987; }
+.bt-deja .ic-deja { width: 17px; height: 17px; }
+.bt-deja small { font-size: 14px; letter-spacing: .01em; line-height: 1; }
 .ic-deja { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
 .d1-meta .ic-deja { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; color: #f0c987; }
 .d1-meta .d1-tipo.deja { color: #f0c987; }
