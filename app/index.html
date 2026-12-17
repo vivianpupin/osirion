@@ -1388,6 +1388,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mj-fala { text-align: left; align-self: stretch; }
 .mj-fala p { margin: 0 0 12px; color: var(--areia); line-height: 1.65; font-size: 16px; }
 .mj-cartao .presente-missao { width: 100%; box-sizing: border-box; }
+.mj-cartao .pres-tit { font-size: 30px; line-height: 1.15; margin: 2px 0 6px; }
+.pres-blocos { align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
+.pres-bloco { margin: 0; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(169,178,240,.14); color: var(--areia); font-size: 15px; line-height: 1.6; text-align: center; text-wrap: pretty; }
+.pres-bloco .dito { color: #f5c75b; font-family: var(--display); font-size: 17px; }
+.pres-missao { align-self: stretch; }
+.pres-missao .pres-bloco { background: rgba(245,199,91,.06); border-color: rgba(201,163,95,.35); font-size: 15.5px; }
+.pres-nota { margin: 2px 8px 0; font-size: 13px; line-height: 1.5; color: var(--areia); opacity: .6; }
+.pres-bts { align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 @keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 .ensino-teste section h2 { font-size: 20px; margin: 6px 0 4px; }
 .ensino-teste section p + p { margin-top: 10px; }
@@ -2654,23 +2662,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${f.k === "inicio" ? '<button class="btn largo" data-acao="mestre-inicio">Conhecer o app</button>' : `<button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`}`);
   }
   // O presente em duas janelas, uma coisa de cada vez: primeiro o ensinamento, depois (em "Continuar") a missão.
+  // O texto de um presente em blocos: cada parágrafo num quadradinho, e o que se diz em voz alta (entre aspas) em destaque.
+  const emBlocos = t => `<div class="pres-blocos">${String(t).split(/\n\n+/).map(x => `<p class="pres-bloco">${esc(x).replace(/“([^”]+)”/g, '<span class="dito">“$1”</span>')}</p>`).join("")}</div>`;
   function abrirPresente(k, manha, parte) {
     const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
     if (parte === 2) {
       janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">${esc(f.presente.nome)}</span><h1>A sua missão</h1>
-      <div class="mj-fala"><p>${esc(f.missao)}</p></div>
-      ${f.quando === "noite" ? '<p class="suave miuda">O presente volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="suave miuda">O presente volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
-      ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}
-      <button class="btn largo" data-fechar>OK</button>`);
+      <span class="rotulo">${esc(f.presente.nome)}</span><h1 class="pres-tit">A sua missão</h1>
+      <div class="pres-missao">${emBlocos(f.missao)}</div>
+      ${f.quando === "noite" ? '<p class="pres-nota">O presente volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="pres-nota">O presente volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
+      <div class="pres-bts">${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}
+      <button class="btn largo" data-fechar>OK</button></div>`);
       return;
     }
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
-      <div class="mj-fala">${emLinhas(texto)}</div>
-      <button class="btn largo" data-acao="presente-missao" data-k="${k}">Continuar</button>`);
+      <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1 class="pres-tit">${esc(f.presente.nome)}</h1>
+      ${emBlocos(texto)}
+      <div class="pres-bts"><button class="btn largo" data-acao="presente-missao" data-k="${k}">Continuar</button></div>`);
   }
   // O presente do dia: uma prática de presença. Chega no dia seguinte a cada fala do mestre, sozinho, numa janela
   // (uma coisa por dia), e depois fica no Agora, durante o dia, até o próximo. Primeiro os do caminho, depois os de todos.
@@ -2684,10 +2694,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (presenteDiaChega()) { est.presDia.pendente = false; est.presDia.em = hojeIso; salvar(); render(); }
     const x = presenteDiaAtual(); if (!x) return;
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
-      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1>${esc(x.nome)}</h1>
-      <div class="mj-fala">${emLinhas(x.texto)}</div>
-      <p class="suave miuda">Ele fica no Agora, para você praticar durante o dia.</p>
-      <button class="btn largo" data-fechar>OK</button>`);
+      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1 class="pres-tit">${esc(x.nome)}</h1>
+      ${emBlocos(x.texto)}
+      <p class="pres-nota">Ele fica no Agora, para você praticar durante o dia.</p>
+      <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
   }
   function presenteDoDia() {
     const hr = new Date().getHours();
