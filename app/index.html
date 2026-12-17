@@ -2151,11 +2151,20 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // ---------- As tradições (programa.js → ESTILOS): a pessoa escolhe uma e segue tudo dela ----------
   // No Arhat, o livro: os atos (ESTAGIOS), cada um com as suas técnicas. Nas outras tradições, as técnicas vêm em ordem,
   // uma por semana: depois de 7 noites dormidas com o Osirion, a próxima se revela e passa a ser a técnica da noite.
-  const passoDe = s => { est.passos = est.passos || {}; return (est.passos[s.id] = est.passos[s.id] || { k: 0, noites: 0, desde: hojeIso }); };
+  const passoDe = s => { est.passos = est.passos || {}; const c = est.passos[s.id] = est.passos[s.id] || { k: 0, noites: 0, desde: hojeIso, marcada: 1 };
+    if (!c.marcada) { c.marcada = 1; c.noites = 0; c.ultima = null; } return c; };
   function passoAtual() { const s = estiloAtual(); return s ? Math.min(passoDe(s).k, s.tecnicas.length - 1) : estagioAtual(); }
   function tecnicasReveladas() {
     const s = estiloAtual(); if (s) return s.tecnicas.slice(0, passoAtual() + 1);
     const E = ESTAGIOS[estagioAtual()]; return E && E.tecnicas ? E.tecnicas : NOITE.map((_, k) => k);
+  }
+  // A noite só conta para a técnica quando a pessoa marca, no modo noite, que vai fazer a técnica.
+  const tecFeitaHoje = () => !!(est.hist[hojeIso] || {}).tecnoite;
+  function marcarTecnicaHoje() {
+    if (tecFeitaHoje()) return;
+    registrar("tecnoite"); contarNoiteDaTradicao();
+    if (NOITE.length && est.tecnica) { est.tecFeitas = est.tecFeitas || {}; est.tecFeitas[est.tecnica.i] = hojeIso; }
+    salvar();
   }
   function contarNoiteDaTradicao() {
     const s = estiloAtual(); if (!s) return;
@@ -2177,7 +2186,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const s = estiloAtual(); if (!s) return "";
     const k = passoAtual(), c = passoDe(s);
     const tecs = s.tecnicas.filter(t => NOITE[t]).map((t, i) => `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
-        <span><b>${esc(NOITE[t].nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? `A técnica de agora · ${Math.min(7, c.noites || 0)} de 7 noites` : "Chega com as noites"}</span></span></button>`);
+        <span><b>${esc(NOITE[t].nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? (c.noites ? `A técnica de agora · ${Math.min(7, c.noites)} de 7 noites` : "A técnica de agora · conta quando você marcar, à noite") : "Chega com as noites"}</span></span></button>`);
     return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}
       <span class="rotulo">As técnicas da noite</span>${aosPoucos(tecs, k, "Ver todas as técnicas")}</section>${ensinamentosTradicao(s)}`;
   }
@@ -2220,12 +2229,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     vibra: { nome: "Sentir as vibrações", ilus: "ondas", texto: "As vibrações são a porta da saída do corpo. Você chegou à beira dela.", ok: () => est.diario.some(d => (d.exp || []).includes("vibra")) },
     astral: { nome: "A viagem astral", ilus: "figura-voo", texto: "Você saiu do corpo e voltou lembrando. É o caminho do Arhat.", ok: () => est.diario.some(d => d.tipo >= 4 || (d.exp || []).includes("saida")) }
   };
+  const NOITE_MARCADA = "2026-12-17"; // antes disso, a noite contava sozinha
   const estagioAtual = () => Math.max(0, Math.min(est.estagio || 0, ESTAGIOS.length - 1));
   const diasDesde = (iso, pred) => Object.entries(est.hist).filter(([d, h]) => d >= iso && pred(h)).length;
   function progressoEstagio(k) {
     const E = ESTAGIOS[k], desde = k === estagioAtual() ? est.estagioDesde : "0";
     const lidos = E.ensinamentos.filter(n => est.vistas[n]).length;
-    const med = diasDesde(desde, h => (h.tec || []).includes(E.meditacao)), noites = diasDesde(desde, h => h.dormir > 0);
+    const med = diasDesde(desde, h => (h.tec || []).includes(E.meditacao)), noites = Object.entries(est.hist).filter(([d, h]) => d >= desde && (h.tecnoite > 0 || (d < NOITE_MARCADA && h.dormir > 0))).length;
     return { lidos, total: E.ensinamentos.length, med, medMeta: E.dias || 5, noites, noiteMeta: E.noites || 7,
       pronto: k < estagioAtual() || (lidos >= E.ensinamentos.length && med >= (E.dias || 5) && noites >= (E.noites || 7)) };
   }
@@ -4916,8 +4926,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     let contou = !!soOuvir;
     const contarNoite = () => {
       if (contou || !document.querySelector("#sobre .modo-noite")) return; contou = true;
-      registrar("dormir"); est.ultimaNoite = hojeIso; est.dormiuAs = agoraHM(); contarNoiteDaTradicao();
-      if (NOITE.length && est.tecnica) { est.tecFeitas = est.tecFeitas || {}; est.tecFeitas[est.tecnica.i] = hojeIso; }
+      registrar("dormir"); est.ultimaNoite = hojeIso; est.dormiuAs = agoraHM();
       salvar();
     };
     if (!soOuvir) setTimeout(contarNoite, 180000);
@@ -4929,7 +4938,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
-        ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}</section>` : ""}
+        ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}"><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
         <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
           : livre("sorteio") ? '<section><span class="rotulo">Alvo desta noite</span><button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
@@ -5001,6 +5010,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         const b = e.target.closest("button"); if (!b) return;
         destravaSom(); somDeFundo(true);
         if (b.dataset.check) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+        else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); } }
         else if (b.dataset.tambor) {
           // tocar de novo no mesmo tambor pausa e continua
           if (tambor && tambor.dataset.k === b.dataset.tambor) { tambor.paused ? continuarTambor() : pausarTambor(); return; }
