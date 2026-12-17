@@ -82,7 +82,12 @@ html, body { margin: 0; }
   html, body { height: var(--altura, 100%); }
   .celular { position: absolute; top: 0; left: 0; right: 0; height: var(--altura, 100%); min-height: 0; max-width: none; border-radius: 0; border: 0; box-shadow: none;
     /* embaixo: as abas descem até perto da barrinha do iPhone, sem uma faixa vazia sobrando */
-    padding-top: env(safe-area-inset-top, 0px); padding-bottom: 0; }
+    padding-top: 0; padding-bottom: 0; }
+  /* a área da barra de status fica dentro da tela que rola: a chama pode crescer até ela. Quando a tela rola, uma
+     faixa da cor do céu cobre essa área, para o texto não passar por baixo do relógio. */
+  .telas { padding-top: env(safe-area-inset-top, 0px); }
+  .celular::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--ceu); z-index: 5; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  .celular.rolou::before { opacity: 1; }
   .nav { padding-bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
   .sobre, .caverna, .abertura-app, .modo-noite { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
@@ -1118,7 +1123,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 /* a chama do topo cresce com a prática: da brasa ao fogo do templo */
 /* quanto maior a chama, mais ela sobe, para a base não encostar no cartão de baixo */
 .chama-topo .chama-templo { transform-origin: 50% 85%; transform: translateY(var(--sobe, 0px)) scale(var(--tam, 1)); transition: transform 1.2s ease; }
-.chama-topo.n0 { --tam: 1; } .chama-topo.n1 { --tam: 1.02; --sobe: -1px; } .chama-topo.n2 { --tam: 1.04; --sobe: -2px; } .chama-topo.n3 { --tam: 1.06; --sobe: -3px; } .chama-topo.n4 { --tam: 1.08; --sobe: -4px; }
+.chama-topo.n0 { --tam: 1; } .chama-topo.n1 { --tam: 1.1; --sobe: -2px; } .chama-topo.n2 { --tam: 1.2; --sobe: -4px; } .chama-topo.n3 { --tam: 1.3; --sobe: -7px; } .chama-topo.n4 { --tam: 1.42; --sobe: -10px; }
 .reserva { transition: opacity .5s ease; }
 .reserva.oculto { visibility: hidden; opacity: 0; }
 .mesmo-lugar { display: grid; align-items: center; }
@@ -1137,7 +1142,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .nevoa-chama i:nth-child(3) { right: 0; top: 10%; width: 55%; height: 45%; background: radial-gradient(closest-side, rgba(225, 220, 255, .45), transparent); animation-duration: 18s; }
 .nevoa-chama i:nth-child(4) { left: 25%; top: 0; width: 50%; height: 35%; animation-duration: 10s; animation-direction: alternate-reverse; }
 @keyframes nevoa-passa { 0% { transform: translate(-8px, 3px) scale(.9); opacity: .7; } 50% { opacity: 1; } 100% { transform: translate(8px, -4px) scale(1.12); opacity: .75; } }
-@keyframes ct-sobe { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes ct-sobe { 0% { transform: translate(0, 6px); opacity: 0; } 25% { opacity: 1; } 60% { transform: translate(1.5px, -6px); } 100% { transform: translate(-1px, -16px); opacity: 0; } }
 .pe-estagio { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .objetivo { display: flex; align-items: center; gap: 10px; margin: 2px 0; font-size: 15px; color: var(--areia); }
 .objetivo img { width: 34px; height: 34px; object-fit: contain; opacity: .55; filter: grayscale(.6); }
@@ -1937,6 +1942,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   let aba = "hoje";
   const telas = document.getElementById("telas");
   const app = document.getElementById("app");
+  // quando a tela rola, a faixa da barra de status se cobre (ver .celular.rolou no CSS)
+  telas.addEventListener("scroll", () => app.classList.toggle("rolou", telas.scrollTop > 6), { passive: true });
 
   // Cada caminho tem o seu céu: o mesmo escuro do Osirion, numa cor que lembra a tradição.
   // [fundo, superfícies, bordas, a luz no alto do céu, o giro de cor do olho]
@@ -4179,7 +4186,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const formas = GESTO.map(([dh, ds, db]) => lingua(h * (1 + (dh - 1) * (1.4 - amp)), w * (1.5 - dh * .5), ds * w * amp * 1.3, db * amp)), todas = [...formas, formas[0]];
       return `d="${formas[0]}"><animate attributeName="d" dur="3.4s" begin="-${atraso}s" repeatCount="indefinite" calcMode="spline" keySplines="${todas.slice(1).map(() => ".42 0 .58 1").join(";")}" values="${todas.join(";")}"/>`;
     };
-    const fagulhas = nivel >= 3 ? [[-7, 6], [6, 12], [-2, 20], [9, 2]].slice(0, nivel === 4 ? 4 : 2).map(([dx, dy], i) => `<circle class="ct-faisca" style="animation-delay:${i * .7}s" cx="${cx + dx}" cy="${base - H - dy}" r="${.7 + (i % 2) * .4}" fill="${P.mid}"/>`).join("") : "";
+    // os estalinhos de fogo: mais faíscas conforme a frequência, subindo em ritmos diferentes
+    const FAG = [[-6, 4], [6, 10], [-2, 16], [9, 1], [-10, 12], [3, 22], [-5, 26], [11, 18], [0, 8]];
+    const fagulhas = FAG.slice(0, [0, 2, 3, 6, 9][nivel]).map(([dx, dy], i) => `<circle class="ct-faisca" style="animation-delay:${(i * .53).toFixed(2)}s;animation-duration:${(1.7 + (i % 4) * .35).toFixed(2)}s" cx="${cx + dx}" cy="${(base - H * .7 - dy * .6).toFixed(1)}" r="${(.6 + (i % 3) * .35).toFixed(2)}" fill="${i % 3 === 2 ? P.core : P.mid}"/>`).join("");
     return `<svg class="chama-templo" viewBox="0 0 60 96" style="filter:brightness(${(.85 + .2 * i).toFixed(2)})" aria-hidden="true"><defs>
       <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${P.mid}"/><stop offset=".45" stop-color="${P.edge}"/><stop offset="1" stop-color="${P.tip}" stop-opacity=".2"/></linearGradient>
       <linearGradient id="${id}m" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${P.core}"/><stop offset=".55" stop-color="${P.mid}"/><stop offset="1" stop-color="${P.edge}" stop-opacity=".3"/></linearGradient>
