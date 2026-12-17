@@ -1711,10 +1711,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   ];
   const TIPOS = [
     { k: 0, nome: "Noite negra, sem lembranças" }, { k: 1, nome: "Noite com sonhos" },
-    { k: 2, nome: "Algum grau de lucidez" }, { k: 3, nome: "Sonho lúcido" }, { k: 4, nome: "Viagem astral" }
+    { k: 2, nome: "Lucidez parcial" }, { k: 3, nome: "Sonho lúcido" }, { k: 4, nome: "Viagem astral" }
   ];
   // Os símbolos das noites: a lua nova, quase invisível (noite negra), vários pontinhos (sonhos),
-  // o olho entreaberto (algum grau de lucidez), o terceiro olho aberto (sonho lúcido) e a estrelinha (viagem astral).
+  // o olho entreaberto (lucidez parcial), o terceiro olho aberto (sonho lúcido) e a estrelinha (viagem astral).
   const ICONES_NOITE = [
     '<circle cx="24" cy="24" r="11.5" class="lua-nova"/>',
     '<circle cx="24" cy="24" r="2.8" class="f"/><circle cx="13" cy="18.5" r="2.1" class="f"/><circle cx="35" cy="16.5" r="2.3" class="f"/><circle cx="16" cy="33" r="2" class="f"/><circle cx="33" cy="32" r="2.1" class="f"/><circle cx="24" cy="10" r="1.4" class="f"/>',
@@ -3030,7 +3030,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<section class="cal-inicio">
       <div class="grade-dias">${letras}</div>
       <div class="grade-olhos">${celulas}</div>
-      <div class="placar">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>
+      <div class="placar">${["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>
       <button class="ver-cal" data-ver-dia="${hojeIso}" aria-label="Ver o calendário todo"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></section>`;
   }
   function telaCeu() {
@@ -3235,7 +3235,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${gradeMes(false)}
       <div id="lista-cal" style="display:flex;flex-direction:column;gap:10px">${listaCalendario()}</div>
       <p class="suave" style="text-align:center">${anotadas} ${anotadas === 1 ? "noite anotada" : "noites anotadas"} neste mês</p>
-      <div class="alvos">${TIPOS.map(t => `<button class="alvo" data-filtro="${t.k}" aria-pressed="${filtro === t.k}">${iconeNoite(t.k, "peq")} ${["Sem lembrança", "Sonhos", "Lucidez", "Sonho lúcido", "Viagem astral"][t.k]}</button>`).join("")}</div>
+      <div class="alvos">${TIPOS.map(t => `<button class="alvo" data-filtro="${t.k}" aria-pressed="${filtro === t.k}">${iconeNoite(t.k, "peq")} ${["Sem lembrança", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"][t.k]}</button>`).join("")}</div>
       ${pontes()}
 `;
   }
@@ -3328,7 +3328,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="cal-lista">${gradeMes(true)}</div>
       ${climaDaSemana()}
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
-        return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Algum grau de lucidez", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
+        return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
       <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
         : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar. Até um fragmento conta.</p></div>'}</div>
       <button class="btn largo" data-modo="gravar">Anotar um sonho</button>`;
@@ -3373,7 +3373,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${primeiras ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
-      <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
+      <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez parcial", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
       <div class="abas-mais"><span class="rotulo">Se quiser, mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
@@ -4423,7 +4423,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { id: "lembrou", nome: "A primeira lembrança", como: "Anotar a primeira noite com sonho", ilus: "figura-deitada", ok: () => est.diario.some(d => d.tipo >= 1) },
     { id: "desperto", nome: "Dia desperto", como: "Fazer 7 testes de realidade num dia", ilus: "olho", ok: () => Object.values(est.hist).some(h => (h.testes || 0) >= 7) },
     { id: "sete", nome: "Sete noites", como: "Anotar 7 noites seguidas", ilus: "fita-estrela-2", ok: () => seguidas() >= 7 },
-    { id: "lampejo", nome: "Algum grau de lucidez", como: "A primeira noite com algum grau de lucidez", ilus: "estrela-lilas", ok: () => est.diario.some(d => d.tipo >= 2) },
+    { id: "lampejo", nome: "Lucidez parcial", como: "A primeira noite com lucidez parcial", ilus: "estrela-lilas", ok: () => est.diario.some(d => d.tipo >= 2) },
     { id: "lucido", nome: "O primeiro sonho lúcido", como: "Um sonho lúcido", ilus: "estrela-dourada", ok: () => est.diario.some(d => d.tipo >= 3) },
     { id: "vibra", nome: "As vibrações", como: "Sentir as vibrações do corpo", ilus: "espiral-figura", ok: () => temExp("vibra") },
     { id: "voo", nome: "O primeiro voo", como: "Voar dentro do sonho", ilus: "voo-figura", ok: () => temExp("voo") },
