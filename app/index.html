@@ -3146,7 +3146,24 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
   // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um sonho que parece avisar algo.
-  const EXPS = [["voo", "Voei"], ["saida", "Saí do corpo"], ["vibra", "Vibrações"], ["nevoeiro", "Vi o nevoeiro"], ["nome", "Ouvi meu nome"], ["paralisia", "Paralisia do sono"], ["ponte", "Parece um aviso"], ["falso", "Falso despertar"], ["sons", "Sons fortes ao adormecer"]];
+  // O que aconteceu: na ordem da noite (ao adormecer, dentro do sonho, fora do corpo, sinais)
+  const EXPS = [["hipna", "Imagens hipnagógicas"], ["sons", "Sons fortes"], ["vibra", "Vibrações"], ["paralisia", "Paralisia do sono"], ["saida", "Saí do corpo"], ["falso", "Falso despertar"], ["maos", "Olhei as mãos"], ["teste", "Teste de realidade"], ["voo", "Voei"], ["mudei", "Mudei o sonho"], ["nevoeiro", "Vi o nevoeiro"], ["luzes", "Vi luzes"], ["nome", "Ouvi meu nome"], ["ponte", "Parece um aviso"]];
+  const IC_EXP = {
+    hipna: '<path d="M4 12c2.5-4 5.5-6 8-6s5.5 2 8 6c-2.5 4-5.5 6-8 6s-5.5-2-8-6z"/><path d="M9 12l2-2 2 3 2-2"/>',
+    sons: '<path d="M5 10v4M9 7v10M13 9v6M17 5v14M21 10v4"/>',
+    vibra: '<path d="M3 12h3l2-5 3 10 3-8 2 3h5"/>',
+    paralisia: '<rect x="6" y="11" width="12" height="8" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>',
+    saida: '<path d="M3 20h18M8.5 16.5h10"/><circle cx="6" cy="16.5" r="1.8"/><circle cx="12" cy="5.5" r="2"/><path d="M12 8v4.5M9 10h6" stroke-dasharray="2 1.6"/>',
+    falso: '<path d="M3 17h18M5 17v-4h14v4"/><path d="M14 4l3 3M17 4l-3 3"/>',
+    maos: '<path d="M8 13V6a1.3 1.3 0 0 1 2.6 0v5M10.6 10V4.5a1.3 1.3 0 0 1 2.6 0V10M13.2 10V5.5a1.3 1.3 0 0 1 2.6 0V11M15.8 11V8a1.3 1.3 0 0 1 2.6 0v5c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L5 13.5a1.3 1.3 0 0 1 2.2-1.4L8 13"/>',
+    teste: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9 11h4M11 9v4"/>',
+    voo: '<path d="M3 14c4-1 6-5 9-5s5 4 9 5"/><path d="M8 18c2-1 3-2 4-2s2 1 4 2"/>',
+    mudei: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    nevoeiro: '<path d="M4 9h12M7 13h13M4 17h10"/>',
+    luzes: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    nome: '<path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+    ponte: '<path d="M12 4l2.2 5 5.3.5-4 3.6 1.2 5.2L12 15.6 7.3 18.3l1.2-5.2-4-3.6 5.3-.5z"/>' };
+  const botoesExp = sel => `<div class="climas antes-tiles" role="group" aria-label="O que aconteceu">${EXPS.map(([k, n]) => `<button class="clima" data-exp="${k}" aria-pressed="${sel.has(k)}"><svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC_EXP[k]}</svg><small>${n}</small></button>`).join("")}</div>`;
   let modoDiario = "lista", mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1), diaSel = hojeIso, busca = "", filtro = null;
 
   const semAcento = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -3377,7 +3394,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${grauLua("", grauSel, tipoEscolhido)}
       <div class="abas-mais"><span class="rotulo">Se quiser, mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
-      ${abaMais("O que aconteceu", "voo, vibrações, nevoeiro…", `<div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>`)}
+      ${abaMais("O que aconteceu", "vibrações, voo, falso despertar…", botoesExp(expSel))}
       ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
         <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>`) : ""}
       ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "o que comeu e bebeu antes de dormir", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
