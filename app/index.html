@@ -2647,7 +2647,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1>${esc(f.presente.nome)}</h1>
       <div class="mj-fala">${emLinhas(texto)}</div>
-      ${f.quando === "noite" ? '<p class="suave miuda">Na hora de dormir, ele volta para você na tela da noite.</p>' : f.quando === "manha" ? '<p class="suave miuda">Antes de dormir, ele volta na tela da noite, para você lembrar ao acordar.</p>' : ""}
+      ${f.quando === "noite" ? '<p class="suave miuda">Ele volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="suave miuda">Ele volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
       <section class="presente-missao"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p>
       ${r.cumpriu ? '<p class="suave">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}</section>
       <button class="btn largo" data-fechar>OK</button>`);

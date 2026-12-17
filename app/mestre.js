@@ -43,7 +43,7 @@ window.MESTRE = {
       { nome: "O sol no peito", texto: "Ao receber o sol, imagine a luz entrando pelo peito e acendendo ali um ponto claro.\n\nA cada respiração, ele cresce e limpa. Leve essa luz com você o dia inteiro." }
     ],
     guerreiro: [
-      { nome: "Parar o mundo", texto: "Dom Juan ensinava a calar o diálogo interno. Hoje, por um minuto, olhe uma árvore ou o céu sem pôr palavras.\n\nQuando a voz de dentro silencia, o mundo parece outro. Ele chamava isso de parar o mundo." },
+      { nome: "Parar o mundo", texto: "Dom Juan, o mestre de Castaneda, ensinava a calar a voz que fala sem parar dentro da cabeça.\n\nHoje, escolha uma árvore ou um pedaço de céu e olhe por um minuto sem dar nome a nada: nem folha, nem nuvem, nem bonito. Só olhe.\n\nQuando essa voz se cala, o mundo parece diferente. Ele chamava isso de parar o mundo." },
       { nome: "A morte como conselheira", texto: "Dom Juan dizia que a morte caminha à nossa esquerda, como conselheira.\n\nDiante de uma escolha pequena, pergunte: se fosse o meu último dia, como eu faria isto? A resposta traz o guerreiro para o presente." },
       { nome: "A recapitulação", texto: "Os guerreiros recapitulam: relembram as cenas da vida respirando, para recolher a energia que ficou nelas.\n\nAo fim do dia, lembre um momento de hoje e respire devagar, virando o rosto de um ombro ao outro, até a cena ficar leve." }
     ],
@@ -118,8 +118,8 @@ window.MESTRE = {
       missao: "Escolha o seu sinal de sonho e leve-o com você esta semana." },
     { k: "lucidez", titulo: "O olho entreaberto",
       fala: "Por um instante, você soube que sonhava.\n\nTalvez tenha durado um segundo e a cena tenha se desfeito logo em seguida. Acontece com quase todo mundo no começo.\n\nEsse instante é uma semente. Ele volta, e a cada vez fica um pouco mais.",
-      quando: "noite", presente: { nome: "Clareza, agora!", texto: "Quando perceber que sonha e a cena começar a se desfazer, esfregue as mãos dentro do sonho e diga com firmeza: “Clareza, agora!”\n\nO toque e a voz ancoram você no sonho." },
-      missao: "Nas próximas três noites, antes de dormir, lembre do instante em que você soube." },
+      quando: "noite", presente: { nome: "Clareza, agora!", texto: "Quando você percebe que está sonhando, a cena costuma tremer e se apagar: a emoção da descoberta puxa o corpo para acordar.\n\nPara ficar no sonho, esfregue as mãos uma na outra e diga com firmeza: “Clareza, agora!”\n\nSentir as mãos e ouvir a própria voz prende a atenção lá dentro, e a cena volta a ficar nítida." },
+      missao: "Nas próximas três noites, antes de dormir, lembre o momento em que percebeu que sonhava e imagine-se ali, esfregando as mãos e dizendo: “Clareza, agora!”" },
     { k: "lucido", titulo: "Desperto no sonho",
       fala: "Você despertou dentro do sonho, sabendo onde estava.\n\nPoucas pessoas vivem isso. Guarde cada detalhe: a luz, o chão, o que o corpo sentiu.\n\nO próximo passo é ficar. Com calma, sem pressa de fazer nada.",
       quando: "noite", presente: { nome: "O giro", texto: "Se a cena começar a escapar, gire o corpo como um pião.\n\nO movimento firma o sonho ou abre um lugar novo. Nos dois casos, você continua lá." },
