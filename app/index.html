@@ -4849,21 +4849,21 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // ---------- Modo noite ----------
   // A purificação: um ritual curto por noite, sorteado a cada dia. A pessoa marca quando fez.
   const RITUAIS = [
-    { nome: "A chuva", texto: "Feche os olhos e imagine uma chuva fina caindo no quarto. Ela lava as paredes, o chão, a cama, e deixa todo o ambiente limpo para a noite." },
-    { nome: "O mar", texto: "Imagine-se de frente para o mar. A cada onda que chega e volta, o quarto e você ficam mais limpos, até ficar só o som das ondas." },
-    { nome: "A luz dourada", texto: "Imagine uma luz dourada entrando pelo alto da cabeça e descendo devagar até os pés." },
-    { nome: "O círculo", texto: "Imagine um círculo de luz em volta da cama. Dentro dele, você está seguro para sonhar." },
-    { nome: "O dia ao contrário", texto: "Lembre o seu dia de trás para frente, da cama até o acordar, sem julgar nada." },
-    { nome: "O corpo que pesa", texto: "Solte o corpo parte por parte: pés, pernas, barriga, ombros, rosto. Cada parte fica pesada." },
-    { nome: "A água", texto: "Lave o rosto e as mãos com água fria, com a intenção de deixar o dia na pia." },
-    { nome: "Três agradecimentos", texto: "Lembre três coisas boas de hoje, por menores que sejam, e agradeça cada uma." },
-    { nome: "O ar novo", texto: "Abra a janela por um minuto e respire fundo. O ar novo renova o quarto." },
-    { nome: "O seu nevoeiro", texto: "Deitado, imagine o seu nevoeiro em volta do corpo, com a cor que é sua." }
+    { nome: "A chuva", texto: "Feche os olhos e imagine uma chuva fina começando a cair dentro do quarto. Ouça o som das gotas, sinta o ar ficar fresco.\n\nA água escorre pelas paredes, pelo chão, pela cama, e leva tudo o que ficou do dia. Quando a chuva para, o quarto está limpo, leve, com cheiro de terra molhada." },
+    { nome: "O mar", texto: "Imagine-se de pé na areia, de frente para o mar, ao entardecer. Sinta a brisa no rosto e a areia fria sob os pés.\n\nCada onda que chega lava um pouco do quarto e de você, e cada onda que volta leva o que não é mais seu. Fique ali, respirando no ritmo das ondas, até restar só o som do mar." },
+    { nome: "A luz dourada", texto: "Deitado, imagine acima da cabeça uma pequena esfera de luz dourada, morna como o sol da tarde.\n\nDevagar, ela desce: pela testa, pelo rosto, pelo peito, pela barriga, até os pés. Depois se espalha pelo quarto e enche cada canto de luz, até não sobrar nenhum lugar escuro." },
+    { nome: "O círculo", texto: "Imagine uma linha de luz desenhando um círculo no chão, em volta da cama. Ela gira devagar e vai subindo, até formar uma cúpula clara sobre você.\n\nDentro dela o ar é calmo e limpo. Só o que é bom pode entrar. Diga por dentro: aqui estou seguro para sonhar." },
+    { nome: "O dia ao contrário", texto: "Deitado, volte o filme do dia de trás para frente: agora, o jantar, a tarde, o almoço, a manhã, até o momento em que acordou.\n\nNão pare em nenhuma cena. Veja cada uma passar e se apagar, como luzes de um corredor que você deixa para trás. O dia fica lá, e você chega leve à noite." },
+    { nome: "O corpo que pesa", texto: "Leve a atenção aos pés e deixe que fiquem pesados, afundando no colchão. Depois as pernas, o quadril, a barriga, o peito.\n\nOs ombros se soltam, os braços ficam pesados, o rosto se desmancha. O corpo inteiro descansa, como areia molhada, e a mente fica acordada, tranquila, olhando." },
+    { nome: "A água", texto: "Antes de deitar, lave o rosto e as mãos com água fria, devagar.\n\nSinta a água na pele e imagine que ela leva embora os rostos, as vozes e as pressas do dia. Ao secar o rosto, você chega ao quarto novo, limpo, pronto para a noite." },
+    { nome: "Três agradecimentos", texto: "Deitado, lembre três momentos bons de hoje, por menores que sejam: uma luz, uma conversa, um gosto.\n\nPara cada um, veja a cena de novo por um instante e agradeça. Sinta o peito aquecer e esse calor se espalhar pelo quarto, deixando o ar mais leve." },
+    { nome: "O ar novo", texto: "Abra a janela por um minuto. Sinta o ar da noite entrar, fresco, e o ar parado do dia sair.\n\nRespire fundo três vezes, imaginando o quarto inteiro se renovar a cada respiração. Feche a janela com o quarto limpo e calmo." },
+    { nome: "O seu nevoeiro", texto: "Deitado, imagine o seu nevoeiro surgindo devagar em volta do corpo, com a cor que é sua.\n\nEle se espalha pela cama, pelo chão, até encher o quarto inteiro, macio e silencioso. Dentro dele, tudo fica quieto e limpo, e a porta dos sonhos fica mais perto." }
   ];
   // sorteado pela data: o mesmo a noite inteira, outro na noite seguinte (às vezes repete)
   const ritualDaNoite = () => { let h = 2166136261; for (const c of hojeIso) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return RITUAIS[(h >>> 0) % RITUAIS.length]; };
   const cartaoRitual = () => { const r = ritualDaNoite(), feito = !!(est.hist[hojeIso] || {}).ritual;
-    return `<span class="rotulo">O ritual desta noite</span><h3 class="ritual-nome">${esc(r.nome)}</h3><p>${esc(r.texto)}</p>
+    return `<span class="rotulo">O ritual desta noite</span><h3 class="ritual-nome">${esc(r.nome)}</h3>${emLinhas(r.texto)}
       <div class="ritual-bts"><button class="check" data-ritual aria-pressed="${feito}"><i></i>${feito ? "Feito" : "Fiz"}</button></div>`; };
   const SONS_GRUPOS = [
     ["Natureza", [["chuva", "Chuva", "Chuva constante nos dois ouvidos, com um rumor grave por baixo e o estalo das gotas. O ruído uniforme cobre os barulhos da casa e ajuda a adormecer."], ["mar", "Mar", "Ruído grave de mar, com uma onda chegando a cada 12 segundos, mais ou menos. Acompanhe a onda com a respiração para soltar o corpo."], ["mata", "Noite na mata", "Grilos em vários pontos do espaço, folhas ao vento e um sapo ao longe. Um fundo baixo e natural, sem tons, para adormecer sem fone."]]],
