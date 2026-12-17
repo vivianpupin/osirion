@@ -424,6 +424,11 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .clima { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px 6px; border-radius: 14px; min-width: 0; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia-2); }
 .clima .ic-noite { width: 24px; height: 24px; opacity: .75; }
 .clima small { font-size: 10.5px; white-space: nowrap; }
+.hab-txt { width: 100%; font: inherit; font-size: 15px; color: var(--areia); background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 12px; padding: 10px 12px; }
+.hab-txt::placeholder { color: var(--areia-2); opacity: .7; }
+.antes-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.antes-tiles .clima { padding: 9px 2px 7px; gap: 4px; }
+.antes-tiles .clima small { white-space: normal; text-align: center; line-height: 1.2; }
 .antes-painel { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
 .antes-painel p { margin: 0; }
 .ap-linha { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
@@ -894,6 +899,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .modo-noite .trancado b { color: #e08a8b; }
 .mais { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--ceu-3); border-radius: 16px; padding: 0 14px; background: color-mix(in srgb, var(--ceu-2) 70%, transparent); }
 .mais[open] { padding-bottom: 14px; }
+.abas-mais { display: flex; flex-direction: column; gap: 8px; }
+.abas-mais .mais summary { padding: 8px 0; }
+.abas-mais .mais summary span span { display: block; line-height: 1.3; }
 .mais > * + * { margin-top: 10px; }
 .mais summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; }
 .mais summary::-webkit-details-marker { display: none; }
@@ -3119,14 +3127,26 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<svg class="lua-grau" viewBox="0 0 96 96" width="${tam}" height="${tam}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="48" cy="48" r="30"/></clipPath></defs><circle cx="48" cy="48" r="30" fill="#f5c75b" style="filter:drop-shadow(0 0 ${(2 + 12 * k).toFixed(1)}px #f5c75b)"/><circle cx="${(40 - 56 * k).toFixed(1)}" cy="48" r="31" fill="#2a2f55" clip-path="url(#${id})"/></svg>`;
   }
   const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
-  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set();
+  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set(), habitosTxt = "";
   // Antes de dormir: o que a pessoa comeu e bebeu na noite anterior. Com o tempo, o painel mostra o que vem antes das noites lúcidas.
-  const ANTES = [["leve", "Jantar leve"], ["pesado", "Comida pesada"], ["tarde", "Comi tarde"], ["jejum", "Sem jantar"], ["doce", "Doce"], ["alcool", "Álcool"], ["cafe", "Café à tarde ou à noite"], ["cha", "Chá calmante"], ["agua", "Bastante água"]];
-  const botoesAntes = (attr, sel) => `<div class="alvos">${ANTES.map(([k, n]) => `<button class="alvo" ${attr}="${k}" aria-pressed="${sel.has(k)}">${n}</button>`).join("")}</div>`;
+  const ANTES = [["leve", "Jantar leve"], ["pesado", "Refeição pesada"], ["tarde", "Comi tarde"], ["jejum", "Jejum"], ["alcool", "Álcool"], ["cafe", "Cafeína"], ["doce", "Açúcar"], ["agua", "Hidratação"]];
+  const IC_ANTES = {
+    leve: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>',
+    pesado: '<path d="M6 9h12l-1.5 10h-9z"/><path d="M9 9a3 3 0 0 1 6 0"/>',
+    tarde: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+    jejum: '<circle cx="12" cy="12" r="7"/><path d="M7 17L17 7"/>',
+    alcool: '<path d="M8 4h8c0 5-1.5 7-4 7s-4-2-4-7z"/><path d="M12 11v8M9 19h6"/>',
+    cafe: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2 2 0 0 1 0 4H16M9 4v2M12 4v2"/>',
+    doce: '<rect x="8" y="8" width="8" height="8" rx="2" transform="rotate(45 12 12)"/>',
+    agua: '<path d="M12 4c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 10.5 9 8 12 4z"/>' };
+  document.addEventListener("input", e => { if (e.target.id === "habitos-txt") habitosTxt = e.target.value; });
+  // cada parte de "Mais detalhes" abre e fecha sozinha: a pessoa preenche só o que quiser
+  const abaMais = (tit, dica, corpo) => `<details class="mais"><summary><span><b>${tit}</b><span>${dica}</span></span></summary>${corpo}</details>`;
+  const botoesAntes = (attr, sel) => `<div class="climas antes-tiles" role="group" aria-label="Hábitos antes de dormir">${ANTES.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel.has(k)}"><svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC_ANTES[k]}</svg><small>${n}</small></button>`).join("")}</div>`;
   // os 7 primeiros dias depois da travessia: o app ainda ensina como fazer
   const primeiraSemana = () => !/^\d{4}-\d\d-\d\d$/.test(est.travessia || "") || (deIso(hojeIso) - deIso(est.travessia)) / 864e5 < 7;
   // O que aconteceu na noite: vira selos e ajuda a ver o caminho. "ponte" marca um sonho que parece avisar algo.
-  const EXPS = [["voo", "Voei"], ["saida", "Saí do corpo"], ["vibra", "Vibrações"], ["nevoeiro", "Vi o nevoeiro"], ["nome", "Ouvi meu nome"], ["paralisia", "Paralisia do sono"], ["ponte", "Parece um aviso"]];
+  const EXPS = [["voo", "Voei"], ["saida", "Saí do corpo"], ["vibra", "Vibrações"], ["nevoeiro", "Vi o nevoeiro"], ["nome", "Ouvi meu nome"], ["paralisia", "Paralisia do sono"], ["ponte", "Parece um aviso"], ["falso", "Falso despertar"], ["sons", "Sons fortes ao adormecer"]];
   let modoDiario = "lista", mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1), diaSel = hojeIso, busca = "", filtro = null;
 
   const semAcento = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -3343,6 +3363,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const ensina = manha;
     // nas três primeiras vezes que a pessoa anota, o app ensina como contar; depois sai
     const primeiras = est.diario.length < 3;
+    // os hábitos valem para a noite toda: no segundo sonho da mesma noite, já vêm marcados
+    const antesHoje = est.diario.find(d => d.iso === hojeIso && (d.antes || d.habitos));
+    if (antesHoje && !antesSel.size && !habitosTxt) { antesSel = new Set(antesHoje.antes || []); habitosTxt = antesHoje.habitos || ""; }
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}
       ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
@@ -3352,18 +3375,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
-      <details class="mais"><summary><span><b>Mais detalhes</b><span>a emoção, o que aconteceu, o alvo, o sono, o que comeu</span></span></summary>
-      <span class="rotulo">Emoção do sonho</span>
-      ${botoesClima("data-clima", climaSel)}
-      <span class="rotulo">O que aconteceu</span>
-      <div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>
-      ${a ? `<div class="cheguei"><span class="rotulo">O alvo desta noite</span><b>${esc(a.nome)}</b><span class="suave">Você acertou o alvo?</span>
-        <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>` : ""}
-      <span class="rotulo">Antes de dormir · comi e bebi</span>
-      ${botoesAntes("data-antes", antesSel)}
-      <span class="rotulo">O sono</span>
-      <div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>
-      </details>
+      <div class="abas-mais"><span class="rotulo">Se quiser, mais detalhes</span>
+      ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
+      ${abaMais("O que aconteceu", "voo, vibrações, nevoeiro…", `<div class="alvos">${EXPS.map(([k, n]) => `<button class="alvo" data-exp="${k}" aria-pressed="${expSel.has(k)}">${n}</button>`).join("")}</div>`)}
+      ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
+        <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>`) : ""}
+      ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "o que comeu e bebeu antes de dormir", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
+      ${abaMais("O sono", "a hora que dormiu e acordou", `<div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>`)}
+      </div>
       <button class="btn largo" data-acao="salvar-sonho">Guardar a noite</button>
     </div>`;
   }
@@ -4707,15 +4726,18 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // O que vem antes das noites: para cada coisa que a pessoa marcou em "Antes de dormir" (em 3 noites ou mais),
   // quantas dessas noites tiveram lucidez, comparado com a média dela. Só os números dela, sem conclusão pronta.
   function painelAntes() {
-    const todas = est.diario.filter(d => d.antes && d.antes.length), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
-    const base = est.diario.length ? pct(est.diario.filter(d => d.tipo >= 2).length, est.diario.length) : 0;
-    const linhas = ANTES.map(([k, n]) => { const c = todas.filter(d => d.antes.includes(k)); return { n, tot: c.length, luc: c.filter(d => d.tipo >= 2).length, lem: c.filter(d => d.tipo >= 1).length }; })
+    // conta por noite: vários sonhos da mesma noite viram uma noite só (com o melhor tipo e todos os hábitos marcados)
+    const pct = (a, b) => b ? Math.round(a / b * 100) : 0, noites = {};
+    est.diario.forEach(d => { const n = noites[d.iso] || (noites[d.iso] = { tipo: 0, antes: new Set() }); n.tipo = Math.max(n.tipo, d.tipo || 0); (d.antes || []).forEach(k => n.antes.add(k)); });
+    const lista = Object.values(noites), todas = lista.filter(n => n.antes.size);
+    const base = lista.length ? pct(lista.filter(n => n.tipo >= 2).length, lista.length) : 0;
+    const linhas = ANTES.map(([k, n]) => { const c = todas.filter(x => x.antes.has(k)); return { n, tot: c.length, luc: c.filter(x => x.tipo >= 2).length }; })
       .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
     return `<div class="antes-painel"><span class="rotulo">O que vem antes das suas noites</span>
       ${linhas.length ? `<p class="suave miuda">Noites com lucidez, de todas as noites anotadas: ${base}% em média.</p>
       ${linhas.map(x => { const p = pct(x.luc, x.tot); return `<div class="ap-linha"><span class="ap-n">${esc(x.n)}</span><i class="ap-barra"><i style="width:${p}%"></i><i class="ap-media" style="left:${base}%"></i></i><span class="ap-v"><b>${p}%</b> · ${x.luc} de ${x.tot}</span></div>`; }).join("")}
       <p class="suave miuda">A linha fina marca a sua média. Quanto mais noites anotadas, mais claro fica o que ajuda você.</p>`
-      : `<p class="suave">Ao anotar o sonho, marque em “Mais detalhes” o que comeu e bebeu antes de dormir. Depois de algumas noites, aqui aparece o que vem antes das suas noites lúcidas.</p>`}</div>`;
+      : `<p class="suave">Ao anotar o sonho, abra “Hábitos” e marque o que comeu e bebeu antes de dormir. Depois de algumas noites, aqui aparece o que vem antes das suas noites lúcidas.</p>`}</div>`;
   }
 
   // ---------- Sinais de sonho ----------
@@ -5243,8 +5265,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
       <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima-ed", climaEd)}
-      <span class="rotulo">Antes de dormir · comi e bebi</span>
+      <span class="rotulo">Hábitos antes de dormir</span>
       ${botoesAntes("data-antes-ed", antesEd)}
+      <input id="habitos-ed" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(d.habitos || "")}" autocomplete="off">
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
       <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
       x => { const a = x.querySelector("#sonho-ed"); acompanhar(a, true); aoFechar = () => { if (rec) rec.parar(); }; });
@@ -5582,6 +5605,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       { const ti = document.getElementById("titulo-ed").value.trim(); if (ti) d.titulo = ti; else delete d.titulo; }
       if (climaEd) d.clima = climaEd; else delete d.clima;
       if (antesEd.size) d.antes = [...antesEd]; else delete d.antes;
+      const hed = ((document.getElementById("habitos-ed") || {}).value || "").trim(); if (hed) d.habitos = hed; else delete d.habitos;
       { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
       salvar(); fecharSobre(); render();
@@ -5635,7 +5659,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const noite = { id: novoId(), iso: hojeIso, texto, tipo: tipoEscolhido, cor: tipoEscolhido > 0 ? nomeCor().toLowerCase() : "", exp: [...expSel].filter(k => k !== "ponte") };
       if (titulo) noite.titulo = titulo;
       if (climaSel) noite.clima = climaSel;
+      const htx = ((document.getElementById("habitos-txt") || {}).value || "").trim();
       if (antesSel.size) noite.antes = [...antesSel];
+      if (htx) noite.habitos = htx;
       if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null };
@@ -5646,7 +5672,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       }
       est.diario.push(noite); apagarRascunho(); guardarTitulo(""); grauSel = 50;
       const ato = ATOS[est.ato].id; est.feitos[ato] = est.feitos[ato] || {}; est.feitos[ato].diario = true;
-      salvar(); expSel = new Set(); antesSel = new Set(); chegou = null; climaSel = null; manha = false;
+      salvar(); expSel = new Set(); antesSel = new Set(); habitosTxt = ""; chegou = null; climaSel = null; manha = false;
       modoDiario = "lista"; diaSel = hojeIso; busca = ""; filtro = null;
       mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render();
       // de manhã o app abre direto no diário; a pergunta do nevoeiro (enquanto a pessoa ainda não viu) vem depois de guardar
