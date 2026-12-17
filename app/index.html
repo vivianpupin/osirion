@@ -3396,7 +3396,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez parcial", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
       ${grauLua("", grauSel, tipoEscolhido)}
-      <div class="abas-mais"><span class="rotulo">Se quiser, mais detalhes</span>
+      <div class="abas-mais"><span class="rotulo">Mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
       ${abaMais("O que aconteceu", "nevoeiro, vibrações, voo…", botoesExp(expSel))}
       ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
