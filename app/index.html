@@ -1841,6 +1841,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       return daNuvem;
     }).catch(() => { nuvem.sincronizado = true; if (nuvem.pendente) { nuvem.pendente = false; enviarNuvem(); } return false; });
   }
+  // Sem internet, tudo segue guardado no celular. Quando o sinal volta, a jornada se junta à da nuvem sozinha.
+  window.addEventListener("online", () => { if (nuvem.usuario) sincronizar(); });
   function entrarConta(email, senha, criar) {
     return iniciarNuvem().then(() => {
       if (!nuvem.pronta) throw { code: "auth/network-request-failed" };
