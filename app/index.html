@@ -4368,15 +4368,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       salvar(); const lib = () => { sino(); avisoSelo(abertos.map(k => ({ nome: LIBERA[k].nome, ilus: LIBERA[k].ilus })), "Liberado"); };
       if (novos.length) setTimeout(lib, 4700); else lib();
     }
-    // a sala dos sons e os sons que se abrem com a frequência: um aviso quando algo novo se abre
+    // os sons que se abrem com a frequência: um aviso quando um grupo novo se abre
     { const n = sonsAbertos();
-      if (est.sonsVistos === undefined) { est.sonsVistos = est.diario.length >= 5 ? n : 0; salvar(); } // quem já tinha a sala não recebe aviso dos sons antigos
-      const antes = est.sonsVistos || 0;
-      if (n > antes) {
+      if (est.sonsVistos === undefined) { est.sonsVistos = n; salvar(); }
+      if (n > est.sonsVistos) {
         const nomeSom = k => (somDe(k) || DESTAQUES.concat(TAMBORES).find(x => x[0] === k) || [k, k])[1];
-        const sons = antes === 0 ? [{ nome: "A sala dos sons" }] : SONS_ORDEM.filter(somAberto).slice(Math.max(0, antes - SONS_BASE.length)).map(k => ({ nome: nomeSom(k) }));
+        const leva = SONS_LEVAS.filter((l, i) => i * DIAS_LEVA <= diasDePratica()).pop() || [];
         est.sonsVistos = n; salvar();
-        if (sons.length) setTimeout(() => { sino(); avisoSelo(sons, antes === 0 ? "Liberado" : "Som liberado"); }, novos.length || abertos.length ? 5200 : 300);
+        if (leva.length) setTimeout(() => { sino(); avisoSelo(leva.map(k => ({ nome: nomeSom(k) })), "Sons liberados"); }, novos.length || abertos.length ? 5200 : 300);
       } }
     marcaIcone();
     setTimeout(mostrarMestre, 900);
@@ -4824,13 +4823,19 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const SONS = SONS_GRUPOS.flatMap(g => g[1]);
   const agoraHM = () => new Date().toTimeString().slice(0, 5);
   // ---------- A sala dos sons: todos os sons, de qualquer caminho, agrupados por estilo ----------
-  // Abre com 7 dias de prática (a frequência, não a sequência). Alguns sons já vêm abertos; os outros se abrem,
-  // um a cada novo dia de prática. O som da técnica da noite fica sempre aberto (e sempre à mão, na própria técnica).
-  const SALA_DIAS = 7;
-  const SONS_BASE = ["chuva", "mar", "mata", "tacas", "chuvabin", "sono", "tambor-1", "destaque-cosmico.mp3", "foco10"];
-  const SONS_ORDEM = ["foco12", "destaque-caverna.mp3", "vazio", "tambor-2", "foco21", "destaque-abismo.m4a", "vialactea", "limiar", "destaque-xama.m4a", "nebulosa",
-    "vibracoes", "tambor-3", "pulsar", "zumbido", "destaque-espirito.m4a", "esferas", "desprendimento", "orbita", "destaque-templo.m4a", "elevar",
-    "vazioprofundo", "poeira", "alem", "cosmos", "destaque-terra.m4a", "buraco", "aurora", "tempo"];
+  // A sala está aberta desde o início com um som simples (a chuva). A cada 7 dias de prática (a frequência, não a
+  // sequência) abre um novo grupo de sons. O som da técnica da noite fica sempre aberto (e à mão, na própria técnica),
+  // e a Mente desperta também (é o som do botão de dormir com binaural).
+  const SONS_LEVAS = [
+    ["chuva"],
+    ["mar", "mata", "tacas", "chuvabin", "sono", "tambor-1"],
+    ["destaque-cosmico.mp3", "destaque-caverna.mp3", "foco10", "foco12", "tambor-2", "vazio"],
+    ["foco21", "limiar", "destaque-abismo.m4a", "vialactea", "nebulosa", "tambor-3"],
+    ["vibracoes", "zumbido", "destaque-xama.m4a", "pulsar", "esferas", "orbita"],
+    ["desprendimento", "elevar", "destaque-espirito.m4a", "vazioprofundo", "poeira", "cosmos"],
+    ["alem", "destaque-templo.m4a", "destaque-terra.m4a", "buraco", "aurora", "tempo"]
+  ];
+  const DIAS_LEVA = 7;
   let diasCache = null;
   function diasDePratica() {
     const chave = hojeIso + "|" + est.diario.length + "|" + JSON.stringify(est.hist[hojeIso] || {});
@@ -4839,11 +4844,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     for (let i = 0; i < 1500 && d <= hojeIso; i++, d = isoMais(d, 1)) if (diaAtivo(d)) n++;
     diasCache = { chave, n }; return n;
   }
-  const salaLiberada = () => diasDePratica() >= SALA_DIAS;
-  // com quantos dias de prática o som se abre (Mente desperta fica sempre aberto: é o som do botão de dormir com binaural)
-  const diaDoSom = k => { if (SONS_BASE.includes(k)) return SALA_DIAS; const i = SONS_ORDEM.indexOf(k); return i < 0 ? SALA_DIAS : SALA_DIAS + i + 1; };
+  const salaLiberada = () => true;
+  // com quantos dias de prática o som se abre
+  const diaDoSom = k => { const i = SONS_LEVAS.findIndex(l => l.includes(k)); return (i < 0 ? 0 : i) * DIAS_LEVA; };
   const somAberto = k => k === "foco10" || diasDePratica() >= diaDoSom(k) || (NOITE.length && est.tecnica && tecnicaDaNoite().somSug === k);
-  const sonsAbertos = () => salaLiberada() ? SONS_BASE.length + SONS_ORDEM.filter(somAberto).length : 0;
+  const sonsAbertos = () => SONS_LEVAS.flat().filter(k => diasDePratica() >= diaDoSom(k)).length;
   function salaDosSons() {
     // cada som tem ao lado o botão de baixar para o celular (para tocar sem internet)
     const faixa = (attr, nome, det, arqs) => { const k = (attr.match(/="([^"]+)"/) || [])[1];
@@ -4857,7 +4862,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<div class="sala-sons"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo">${voltar}</div>
       <h1 class="sala-tit">A sala dos sons</h1>
-      <p class="sala-sub">Deite, feche os olhos e escolha um som. A cada dia de prática, um som novo se abre.</p>
+      <p class="sala-sub">Deite, feche os olhos e escolha um som. A cada 7 dias de prática, novos sons se abrem.</p>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       <p class="sala-baixar">Toque em <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg> para guardar um som no celular: ele toca mesmo sem internet. <button class="link-conta" data-acao="baixar-todos">Baixar todos os sons da noite</button></p>
       ${grupo("Jornadas gravadas", "Gravações longas, para atravessar a noite.", DESTAQUES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min${DESC_GRAV[k] ? " · " + DESC_GRAV[k] : ""}`, [arqTambor(k)])))}
