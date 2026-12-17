@@ -1310,6 +1310,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .modo-noite .passos-noite li { line-height: 1.65; font-size: 15.5px; padding-left: 4px; }
 .modo-noite .checks { gap: 10px; }
 .modo-noite .check { padding: 14px; font-size: 15px; }
+.ritual-nome { margin: 6px 0 4px; font-weight: 400; }
+.ritual-bts { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.ritual-bts .check { flex: none; padding: 10px 18px; }
 .modo-noite .sons { gap: 8px; }
 .modo-noite .sons + .sons { margin-top: 2px; }
 .modo-noite .comando { line-height: 1.55; padding: 4px 0 4px 14px; }
@@ -4821,7 +4824,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     ["destaque-xama.m4a", "O xamã", 49], ["destaque-espirito.m4a", "A jornada do espírito", 53], ["destaque-templo.m4a", "O templo fora do tempo", 59], ["destaque-terra.m4a", "Dentro da Terra", 71]];
 
   // ---------- Modo noite ----------
-  const PURIF = ["Uma chuva imaginária limpa o quarto", "Celular em modo avião, longe da cama", "Diário e caneta ao lado", "Deitado de barriga para cima", "A mente no seu nevoeiro"];
+  // A purificação: um ritual curto por noite, que muda a cada dia. A pessoa pode trocar e marca quando fez.
+  const RITUAIS = [
+    { nome: "A chuva", texto: "Feche os olhos e imagine uma chuva fina caindo no quarto. Ela leva embora o peso do dia." },
+    { nome: "A luz dourada", texto: "Imagine uma luz dourada entrando pelo alto da cabeça e descendo devagar até os pés." },
+    { nome: "O círculo", texto: "Imagine um círculo de luz em volta da cama. Dentro dele, você está seguro para sonhar." },
+    { nome: "O dia ao contrário", texto: "Lembre o seu dia de trás para frente, da cama até o acordar, sem julgar nada." },
+    { nome: "O corpo que pesa", texto: "Solte o corpo parte por parte: pés, pernas, barriga, ombros, rosto. Cada parte fica pesada." },
+    { nome: "A água", texto: "Lave o rosto e as mãos com água fria, com a intenção de deixar o dia na pia." },
+    { nome: "Três agradecimentos", texto: "Lembre três coisas boas de hoje, por menores que sejam, e agradeça cada uma." },
+    { nome: "O ar novo", texto: "Abra a janela por um minuto e respire fundo. O ar novo renova o quarto." },
+    { nome: "O seu nevoeiro", texto: "Deitado, imagine o seu nevoeiro em volta do corpo, com a cor que é sua." }
+  ];
+  const ritualDaNoite = () => { const h = est.hist[hojeIso] || {}, n = Math.floor(deIso(hojeIso).getTime() / 864e5) + (h.ritualK || 0); return RITUAIS[((n % RITUAIS.length) + RITUAIS.length) % RITUAIS.length]; };
+  const cartaoRitual = () => { const r = ritualDaNoite(), feito = !!(est.hist[hojeIso] || {}).ritual;
+    return `<span class="rotulo">O ritual desta noite</span><h3 class="ritual-nome">${esc(r.nome)}</h3><p>${esc(r.texto)}</p>
+      <div class="ritual-bts"><button class="check" data-ritual aria-pressed="${feito}"><i></i>${feito ? "Feito" : "Fiz"}</button>${feito ? "" : '<button class="link" data-ritual-troca>Outro ritual</button>'}</div>`; };
   const SONS_GRUPOS = [
     ["Natureza", [["chuva", "Chuva", "Chuva constante nos dois ouvidos, com um rumor grave por baixo e o estalo das gotas. O ruído uniforme cobre os barulhos da casa e ajuda a adormecer."], ["mar", "Mar", "Ruído grave de mar, com uma onda chegando a cada 12 segundos, mais ou menos. Acompanhe a onda com a respiração para soltar o corpo."], ["mata", "Noite na mata", "Grilos em vários pontos do espaço, folhas ao vento e um sapo ao longe. Um fundo baixo e natural, sem tons, para adormecer sem fone."]]],
     ["Para adormecer · com fone", [["tacas", "Taças tibetanas", "Taças tibetanas soam a cada 8 a 14 segundos sobre tons graves e um ruído de ondas. A batida desce de 8 para 6 Hz, rumo ao theta, o ritmo do sono leve."], ["chuvabin", "Chuva e binaural", "Três tons em camadas com a chuva por baixo. A batida desce de 7 para 4 Hz em 20 minutos e fica no theta, o ritmo do sono leve e das imagens."], ["sono", "Sono profundo", "Tons graves com uma batida que desce de 3 para 1,5 Hz em 30 minutos, no delta, o ritmo do sono profundo. Para as noites em que o corpo pede descanso."]]],
@@ -4939,7 +4957,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
         ${NOITE.length ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}"><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
-        <section><span class="rotulo">Purificação</span><div class="checks">${PURIF.map((t, i) => `<button class="check" data-check="${i}" aria-pressed="false"><i></i>${esc(t)}</button>`).join("")}</div></section>
+        <section class="ritual" id="ritual">${cartaoRitual()}</section>
         ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
           : livre("sorteio") ? '<section><span class="rotulo">Alvo desta noite</span><button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
         ${NOITE.length ? cartaoSomSug(tecnicaDaNoite()) : ""}
@@ -5010,6 +5028,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         const b = e.target.closest("button"); if (!b) return;
         destravaSom(); somDeFundo(true);
         if (b.dataset.check) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+        else if (b.hasAttribute("data-ritual") || b.hasAttribute("data-ritual-troca")) {
+          const h = est.hist[hojeIso] = est.hist[hojeIso] || {};
+          if (b.hasAttribute("data-ritual")) h.ritual = 1; else h.ritualK = (h.ritualK || 0) + 1;
+          salvar(); $("#ritual").innerHTML = cartaoRitual();
+        }
         else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); } }
         else if (b.dataset.tambor) {
           // tocar de novo no mesmo tambor pausa e continua
