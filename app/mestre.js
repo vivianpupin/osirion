@@ -16,6 +16,7 @@ window.MESTRE = {
     sufis: "Ibn Arabi falava do barzakh, o mundo entre dois mundos.",
     japao: "O monge Myōe guardou os seus sonhos por mais de trinta anos, como uma prática."
   },
+  // noites: N = a missão é uma prática de N noites; nessas noites ela é o foco da tela da noite, no lugar da técnica.
   // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (também volta lá, como o que fazer ao acordar).
   // Os presentes do dia: práticas de presença para fazer acordado, que ficam no Agora.
   // Um a cada fala do mestre, junto com o presente da noite: primeiro os do caminho da pessoa, depois os de todos.
@@ -117,10 +118,10 @@ window.MESTRE = {
       fala: "Dez sonhos guardados.\n\nJá dá para ver um desenho. Lugares que se repetem, pessoas que voltam, uma emoção que insiste.\n\nEsses retornos são as portas das suas noites. Conhecê-las é o começo da lucidez.",
       presente: { nome: "Os sonhos repetidos", texto: "No Diário, em Sonhos repetidos, aparecem as palavras que mais voltam.\n\nEscolha uma. Durante o dia, sempre que encontrá-la, pare e pergunte: estou sonhando?" },
       missao: "Escolha o seu sinal de sonho e leve-o com você esta semana." },
-    { k: "lucidez", titulo: "O olho entreaberto",
+    { k: "lucidez", noites: 3, titulo: "O olho entreaberto",
       fala: "Por um instante, você soube que sonhava.\n\nTalvez tenha durado um segundo e a cena tenha se desfeito logo em seguida. Acontece com quase todo mundo no começo.\n\nEsse instante é uma semente. Ele volta, e a cada vez fica um pouco mais.",
       quando: "noite", presente: { nome: "Clareza, agora!", texto: "Quando você percebe que está sonhando, a cena costuma tremer e se apagar: a emoção da descoberta puxa o corpo para acordar.\n\nPara ficar no sonho, esfregue as mãos uma na outra e diga com firmeza: “Clareza, agora!”\n\nSentir as mãos e ouvir a própria voz prende a atenção lá dentro, e a cena volta a ficar nítida." },
-      missao: "Nas próximas três noites, antes de dormir, lembre o momento em que percebeu que sonhava e imagine-se ali, esfregando as mãos e dizendo: “Clareza, agora!”" },
+      missao: "Por três noites, antes de dormir, lembre o momento em que percebeu que sonhava e imagine-se ali, esfregando as mãos e dizendo: “Clareza, agora!”" },
     { k: "lucido", titulo: "Desperto no sonho",
       fala: "Você despertou dentro do sonho, sabendo onde estava.\n\nPoucas pessoas vivem isso. Guarde cada detalhe: a luz, o chão, o que o corpo sentiu.\n\nO próximo passo é ficar. Com calma, sem pressa de fazer nada.",
       quando: "noite", presente: { nome: "O giro", texto: "Se a cena começar a escapar, gire o corpo como um pião.\n\nO movimento firma o sonho ou abre um lugar novo. Nos dois casos, você continua lá." },
@@ -133,7 +134,7 @@ window.MESTRE = {
       fala: "Veio uma noite difícil.\n\nO pesadelo também é um mensageiro. Ele chega com tanta força que muitas vezes é ali que alguém percebe, pela primeira vez, que está sonhando.\n\nDa próxima vez, em vez de fugir, fique. E olhe.",
       quando: "noite", presente: { nome: "A pergunta ao medo", texto: "Se o pesadelo voltar e você perceber que sonha, vire-se para o que assusta e pergunte: “Quem é você?” ou “O que você veio me mostrar?”\n\nMuitas vezes a figura muda diante da pergunta." },
       missao: "Releia o pesadelo e escreva como ele terminaria se você tivesse ficado." },
-    { k: "alvo", titulo: "O alvo acertado",
+    { k: "alvo", noites: 3, titulo: "O alvo acertado",
       fala: "Você acertou o alvo.\n\nO sonho começou a ouvir a sua intenção. É assim que nascem as viagens.\n\nEu li o seu sonho ao lado do alvo. Abra o presente.",
       presente: { nome: "A leitura do alvo", texto: "{leitura}" },
       missao: "Sorteie um novo alvo e durma com ele por três noites." },
