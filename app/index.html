@@ -1343,6 +1343,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 /* O presente do mestre na noite: um ápice, um extra. Dourado de vela, com o olho. */
 .modo-noite .presente-noite { position: relative; border: 1px solid #8a6a2e; background: radial-gradient(120% 90% at 50% 0%, rgba(245,190,90,.20), transparent 65%), #1c1206; box-shadow: 0 0 40px rgba(245,180,80,.12); }
 .modo-noite .presente-noite .rotulo { color: #e6b45c; }
+.pd-dia { border: 1px solid #8a6a2e; border-radius: 20px; background: radial-gradient(120% 90% at 50% 0%, rgba(245,190,90,.20), transparent 65%), #1c1206; box-shadow: 0 0 40px rgba(245,180,80,.12); }
+.pd-dia > summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 16px 18px; cursor: pointer; }
+.pd-dia > summary::-webkit-details-marker { display: none; }
+.pd-dia .rotulo { color: #e6b45c; }
+.pd-dia .d-txt b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: #f5cd7d; }
+.pd-dia .d-st { color: #e6b45c; }
+.pd-dia .d-seta { border-color: #b08a3e; }
+.pd-dia .d-corpo { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 18px; text-align: center; }
+.pd-parte { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(230,180,92,.3); background: rgba(245,190,90,.06); }
+.pd-parte .rotulo { font-size: 10.5px; letter-spacing: .14em; }
+.pd-dia .pn-txt { display: flex; flex-direction: column; gap: 10px; }
+.pd-dia .pn-txt p { margin: 0; color: #ecd2a4; font-size: 15px; line-height: 1.65; }
+.pd-dia .check { align-self: center; border-color: #8a6a2e; background: #2a1a08; color: #f5cd7d; }
+.pd-dia .check i { border-color: #b08a3e; }
+.pd-dia .check[aria-pressed="true"] { border-color: #b08a3e; color: #f5cd7d; }
+.pd-dia .check[aria-pressed="true"] i { background: #e6b45c; border-color: #e6b45c; box-shadow: 0 0 8px #e6b45c; }
 .d-olho { width: 34px; flex: none; filter: sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 10px rgba(245,190,90,.5)); }
 .modo-noite .presente-noite .d-txt b { color: #f5cd7d; }
 .modo-noite .presente-noite .d-st { color: #e6b45c; }
@@ -2763,39 +2779,24 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   const presenteDiaAtual = () => { const p = est.presDia || {}; return p.pendente ? dadoDoDia((p.n || 1) - 1) : dadoDoDia(p.n || 0); };
   const presenteDiaChega = () => { const p = est.presDia, hr = new Date().getHours(); return !!(p && p.pendente && p.desde !== hojeIso && hr >= 5 && hr < 21); };
-  // O presente do dia abre como as práticas: uma tela por vez (dois parágrafos), com Próximo e, no fim, Feito.
+  // O presente do dia, no Agora: o mesmo cartão dourado do presente do mestre na noite (o olho, o nome, abre e fecha).
+  // Dentro, o texto em três partes: o porquê, a prática de hoje e o que ela abre. No fim, a pessoa marca que fez.
   function abrirPresenteDia() {
-    if (presenteDiaChega()) { est.presDia.pendente = false; est.presDia.em = hojeIso; salvar(); render(); }
-    const x = presenteDiaAtual(); if (!x) return;
-    const ps = x.texto.split("\n\n"), passos = [];
-    for (let n = 0; n < ps.length; n += 2) passos.push(ps.slice(n, n + 2));
-    abrirSobre(`<div class="tela leitura">${voltar}
-      <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · o presente do dia" : "O presente do dia"}</span><h1>${esc(x.nome)}</h1>
-      <div class="passo-wrap" id="passo"></div>
-      <div class="pontos" id="pontos"></div>
-      <div class="story-pe"><button class="btn fantasma voltar-c" id="ant" aria-label="Anterior">‹</button><button class="btn largo" id="prox"></button></div></div>`, d => {
-      let i = 0;
-      const mostra = () => {
-        const bl = passos[i] || [], g = bl.join("").length < 400;
-        d.querySelector("#passo").innerHTML = (i === 0 ? `<img class="presente-olho" src="${IMG.marca}" alt="">` : "") + blocos(bl.map(t => ({ p: t, grande: g })));
-        d.querySelector("#pontos").innerHTML = passos.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
-        d.querySelector("#ant").disabled = i === 0;
-        d.querySelector("#prox").textContent = i < passos.length - 1 ? "Próximo" : "Feito";
-      };
-      d.querySelector("#ant").onclick = () => { if (i > 0) { i--; mostra(); } };
-      d.querySelector("#prox").onclick = () => {
-        if (i < passos.length - 1) { i++; mostra(); d.scrollTop = 0; return; }
-        est.presDia = est.presDia || {}; est.presDia.feito = hojeIso; salvar(); fecharSobre(); render();
-      };
-      mostra();
-    });
+    if (presenteDiaChega()) { est.presDia.pendente = false; est.presDia.em = hojeIso; salvar(); }
+    aba = "hoje"; render();
+    const d = document.getElementById("pd-dia"); if (d) { d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); }
   }
   function presenteDoDia() {
     const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
     const x = presenteDiaAtual(); if (!x) return "";
-    return `<section><div class="momento-cab"><h3>O presente do dia</h3></div>${linhaRito('data-acao="presente-dia"', "luz", x.nome, "do mestre · uma prática para hoje", (est.presDia || {}).feito === hojeIso)}</section>`;
+    const feito = (est.presDia || {}).feito === hojeIso, ps = x.texto.split("\n\n"), n = Math.ceil(ps.length / 3); // os textos têm 6 parágrafos: 2 de porquê, 2 de prática, 2 do que ela abre
+    const partes = [["O porquê", ps.slice(0, n)], ["A prática de hoje", ps.slice(n, 2 * n)], ["O que ela abre", ps.slice(2 * n)]].filter(([, t]) => t.length);
+    return dobraNoite({ cls: "presente-noite pd-dia", id: "pd-dia", olho: true, rot: "O presente do dia", tit: x.nome, st: feito ? "feito" : "" },
+      `${partes.map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt">${emLinhas(t.join("\n\n"))}</div></div>`).join("")}
+      <button class="check" data-pd-feito aria-pressed="${feito}"><i></i>${feito ? "Feito hoje" : "Fiz o presente hoje"}</button>`);
   }
+
 
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   // Toda noite, a técnica da semana. Nos ápices, um presente do mestre com missão de noites (campo noites) aparece ao lado:
@@ -5633,6 +5634,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.clima || b.dataset.climaEd) { const ed = !!b.dataset.climaEd, k = ed ? b.dataset.climaEd : b.dataset.clima, at = ed ? climaEd : climaSel, novo = at === k ? null : k;
       if (ed) climaEd = novo; else climaSel = novo;
       b.closest(".climas").querySelectorAll(".clima").forEach(x => x.setAttribute("aria-pressed", (ed ? x.dataset.climaEd : x.dataset.clima) === novo)); return; }
+    if (b.hasAttribute("data-pd-feito")) { if ((est.presDia || {}).feito !== hojeIso) { est.presDia = est.presDia || {}; est.presDia.feito = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = "Feito hoje"; const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = "feito"; return; }
     if (b.dataset.antes || b.dataset.antesEd) { const ed = !!b.dataset.antesEd, k = ed ? b.dataset.antesEd : b.dataset.antes, S = ed ? antesEd : antesSel; S.has(k) ? S.delete(k) : S.add(k); b.setAttribute("aria-pressed", S.has(k)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
