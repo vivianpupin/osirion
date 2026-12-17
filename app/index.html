@@ -1576,6 +1576,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .sala-sons .apagar { margin-top: 34px; background: rgba(245,199,91,.12); color: #f0d79b; border: 1px solid rgba(201,163,95,.5); }
 .tocador { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 18px; border: 1px solid rgba(201,163,95,.45); background: #0a0a19; box-shadow: 0 -10px 30px 6px rgba(3,3,10,.85), 0 12px 34px rgba(0,0,0,.65); color: #eee5d4; }
 .tocador[hidden] { display: none; }
+.sala-na-noite { position: fixed; z-index: 1; }
+.sobre:has(> #tocador:not([hidden])) .modo-noite .tela { padding-bottom: 120px; }
+.sala-na-noite[hidden] { display: none; }
 .toc-pp { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f0cd82; background: rgba(245,199,91,.12); color: #f0cd82; display: grid; place-items: center; padding: 0; }
 .toc-pp .pp { width: auto; height: auto; border: 0; margin: 0; font-size: 13px; }
 .tocador[data-estado="preparando"] .toc-pp { animation: gravando 1.4s ease-in-out infinite; }
@@ -5097,6 +5100,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     catch (e) { b.classList.remove("indo"); b.classList.add("erro"); setTimeout(() => b.classList.remove("erro"), 2500); }
   }
   let apagouEm = 0;
+  let abrirSalaNaNoite = () => {};
   function abrirModoNoite(somInicial, soOuvir) {
     const sala = soOuvir === "sala";
     // A noite só conta quando a pessoa vai mesmo dormir: ao apagar a luz ou depois de 3 minutos nesta tela.
@@ -5189,6 +5193,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       d.addEventListener("click", e => {
         const b = e.target.closest("button"); if (!b) return;
         destravaSom(); somDeFundo(true);
+        if (b.dataset.acao === "sala-sons" && d.querySelector(".modo-noite")) { e.stopPropagation(); abrirSalaNaNoite(); return; }
+        if (b.hasAttribute("data-sala-voltar") || b.hasAttribute("data-sala-apagar")) { e.stopPropagation(); const s = d.querySelector(".sala-sons"); if (s) s.hidden = true; if (b.hasAttribute("data-sala-apagar") && $("#apagar")) $("#apagar").click(); return; }
         if (b.dataset.check) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
         else if (b.hasAttribute("data-ritual")) {
           const h = est.hist[hojeIso] = est.hist[hojeIso] || {}; h.ritual = 1;
@@ -5238,7 +5244,21 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       });
       // de manhã, depois de uma noite de sono com a tela apagada, o toque leva direto para anotar o sonho
       if ($("#breu")) $("#breu").addEventListener("click", () => { if (apagouEm && Date.now() - apagouEm > 3 * 3600e3 && manhaDoSonho()) return irAnotarSonho(); cobre("#breu", false); });
-      const barra = $("#toc-barra"); if (barra) barra.addEventListener("click", e => { if (!tambor || !isFinite(tambor.duration)) return; const r = barra.getBoundingClientRect(); tambor.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * tambor.duration; atualizaTocador(); });
+      const ligaBarra = barra => { if (barra) barra.addEventListener("click", e => { if (!tambor || !isFinite(tambor.duration)) return; const r = barra.getBoundingClientRect(); tambor.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * tambor.duration; atualizaTocador(); }); };
+      ligaBarra($("#toc-barra"));
+      // Da noite, a sala dos sons abre por cima da própria noite: o "voltar" volta para a noite e o som escolhido segue tocando.
+      abrirSalaNaNoite = () => {
+        let s = d.querySelector(".sala-sons");
+        if (!s) {
+          const w = document.createElement("div"); w.innerHTML = salaDosSons(); s = w.firstElementChild; s.classList.add("sala-na-noite");
+          const v = s.querySelector("[data-fechar]"); if (v) { v.removeAttribute("data-fechar"); v.setAttribute("data-sala-voltar", ""); v.textContent = "← voltar para a noite"; }
+          const br = s.querySelector("#breu"); if (br) br.remove();
+          const ap = s.querySelector("#apagar"); if (ap) { ap.removeAttribute("id"); ap.setAttribute("data-sala-apagar", ""); }
+          const toc = s.querySelector("#tocador"); d.appendChild(s); if (toc) { d.appendChild(toc); ligaBarra(toc.querySelector("#toc-barra")); }
+          ceuFundo(s.querySelector(".ceu-fundo"), s, true); marcarBaixados(s); marca(estadoSom);
+        }
+        s.hidden = false; s.scrollTop = 0;
+      };
     });
   }
 
