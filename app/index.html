@@ -1311,6 +1311,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .modo-noite .checks { gap: 10px; }
 .modo-noite .check { padding: 14px; font-size: 15px; }
 .ritual-nome { margin: 6px 0 4px; font-weight: 400; }
+.missao-noite { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.missao-noite p { margin: 0; }
+.missao-noite .check { align-self: flex-start; padding: 10px 18px; }
 .ritual-bts { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
 .ritual-bts .check { flex: none; padding: 10px 18px; }
 .modo-noite .sons { gap: 8px; }
@@ -2672,8 +2675,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <span class="rotulo">${esc(f.presente.nome)}</span><h1 class="pres-tit">A sua missão</h1>
       <div class="pres-missao">${emBlocos(f.missao)}</div>
       ${f.quando === "noite" ? '<p class="pres-nota">O presente volta para você na tela da noite, quando for dormir.</p>' : f.quando === "manha" ? '<p class="pres-nota">O presente volta para você na tela da noite, para lembrar ao acordar.</p>' : ""}
-      <div class="pres-bts">${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button>`}
-      <button class="btn largo" data-fechar>OK</button></div>`);
+      ${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : ""}
+      <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
       return;
     }
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
@@ -2696,7 +2699,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${new Date().getHours() < 12 ? "Bom dia · um presente do dia" : "Um presente do dia"}</span><h1 class="pres-tit">${esc(x.nome)}</h1>
       ${emBlocos(x.texto)}
-      <p class="pres-nota">Ele fica no Agora, para você praticar durante o dia.</p>
       <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
   }
   function presenteDoDia() {
@@ -2711,7 +2713,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const abertas = falasRecebidas().filter(f => (f.quando === "noite" || f.quando === "manha") && !m[f.k].cumpriu && !m[f.k].adiado).slice(-2).sort((a, b) => (a.quando === "noite" ? 0 : 1) - (b.quando === "noite" ? 0 : 1));
     if (!abertas.length) return "";
     return abertas.map(f => `<section class="presente-noite"><span class="rotulo">${f.quando === "noite" ? "O presente do mestre · esta noite" : "O presente do mestre · ao acordar"}</span>
-      <p><b>${esc(f.presente.nome)}</b></p>${emLinhas(f.presente.texto)}</section>`).join("");
+      <p><b>${esc(f.presente.nome)}</b></p>${emLinhas(f.presente.texto)}
+      <div class="missao-noite"><span class="rotulo">A sua missão</span><p>${esc(f.missao)}</p><button class="check" data-cumpri-noite="${f.k}" aria-pressed="false"><i></i>Cumpri a missão</button></div></section>`).join("");
   }
   function palavrasDoMestre() {
     const m = est.mestre || {}, recebidas = falasRecebidas();
@@ -5050,6 +5053,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           if (b.hasAttribute("data-ritual")) h.ritual = 1; else h.ritualK = (h.ritualK || 0) + 1;
           salvar(); $("#ritual").innerHTML = cartaoRitual();
         }
+        else if (b.dataset.cumpriNoite) { const m = (est.mestre || {})[b.dataset.cumpriNoite]; if (m && !m.cumpriu) { m.cumpriu = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = "Missão cumprida"; }
         else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); } }
         else if (b.dataset.tambor) {
           // tocar de novo no mesmo tambor pausa e continua
