@@ -1299,7 +1299,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 /* A página da noite com respiro: cada parte separada por uma linha fina e espaço, letras maiores e entrelinha folgada. */
 .modo-noite .tela { gap: 0; padding-bottom: 40px; }
 .modo-noite .tela > * + * { margin-top: 22px; }
-.modo-noite section { display: flex; flex-direction: column; gap: 14px; padding-top: 28px; margin-top: 28px !important; border-top: 1px solid #2a0c0e; }
+.modo-noite section { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px; margin-top: 16px !important; border: 1px solid #2e0d10; border-radius: 22px; background: #140506; }
+.modo-noite .som-sug { margin-top: 16px !important; }
+.cab-noite { display: flex; align-items: center; gap: 9px; }
+.cab-noite svg { width: 18px; height: 18px; fill: none; stroke: #c25a5e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.modo-noite .tit-noite { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: #eba0a2; margin: 0; }
+.modo-noite .sec-pausa { background: none; border-style: dashed; }
+.modo-noite .sec-pausa .tit-noite { font-size: 18px; opacity: .8; }
+/* O presente do mestre na noite: um ápice, um extra. Dourado de vela, com o olho. */
+.modo-noite .presente-noite { position: relative; align-items: center; text-align: center; padding: 24px 20px 22px; border: 1px solid #8a6a2e; background: radial-gradient(120% 90% at 50% 0%, rgba(245,190,90,.20), transparent 65%), #1c1206; box-shadow: 0 0 40px rgba(245,180,80,.12); }
+.modo-noite .presente-noite .rotulo { color: #e6b45c; }
+.pn-olho { width: 54px; filter: sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 12px rgba(245,190,90,.45)); }
+.modo-noite .pn-tit { font-family: var(--display); font-weight: 400; font-size: 26px; color: #f5cd7d; margin: 0; }
+.modo-noite .pn-txt p { color: #e8c99a; font-size: 15px; line-height: 1.65; margin: 0 0 10px; }
+.modo-noite .pn-txt p:last-child { margin: 0; }
+.modo-noite .presente-noite .missao-noite { align-self: stretch; align-items: center; margin-top: 6px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(230,180,92,.35); background: rgba(245,190,90,.07); }
+.modo-noite .presente-noite .missao-noite p { color: #f0d6a6; }
+.modo-noite .presente-noite .check { align-self: center; border-color: #8a6a2e; background: #2a1a08; color: #f5cd7d; }
+.modo-noite .presente-noite .check i { border-color: #b08a3e; }
+.modo-noite .presente-noite .check[aria-pressed="true"] i { background: #e6b45c; border-color: #e6b45c; box-shadow: 0 0 8px #e6b45c; }
 .modo-noite section > .rotulo { letter-spacing: .14em; }
 .modo-noite section p { margin: 0; line-height: 1.7; font-size: 15.5px; }
 .modo-noite .relogio { margin-top: 10px; }
@@ -2715,6 +2733,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // Na tela da noite: os presentes com missão aberta que servem para esta noite ou para a manhã seguinte.
   // Uma noite, um foco: a técnica da semana. Nos ápices, um presente do mestre com missão de noites (campo noites)
   // toma o lugar dela por essas noites; a técnica espera, sem perder as noites contadas. Um presente por vez.
+  // O cabeçalho de cada cartão da noite: um ícone pequeno e o nome do que é
+  const IC_NOITE = {
+    lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    gota: '<path d="M12 3c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.8 9 7 12 3z"/>',
+    alvo: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    som: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+    sino: '<path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9M10 20a2 2 0 0 0 4 0"/>'
+  };
+  const cabNoite = (ic, rot) => `<div class="cab-noite"><svg viewBox="0 0 24 24" aria-hidden="true">${IC_NOITE[ic]}</svg><span class="rotulo">${rot}</span></div>`;
   function focoDoMestre() {
     const m = est.mestre || {};
     return falasRecebidas().find(f => f.noites && m[f.k] && !m[f.k].cumpriu && !m[f.k].adiado) || null;
@@ -2722,8 +2749,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function presentesNaNoite() {
     const f = focoDoMestre(); if (!f) return "";
     const r = est.mestre[f.k], feitas = (r.noites || []).length, hoje = (r.noites || []).includes(hojeIso);
-    return `<section class="presente-noite"><span class="rotulo">O foco desta noite · o presente do mestre</span>
-      <p><b>${esc(f.presente.nome)}</b></p>${emLinhas(f.presente.texto)}
+    return `<section class="presente-noite"><img class="pn-olho" src="${IMG.marca}" alt=""><span class="rotulo">Um presente do mestre · o foco desta noite</span>
+      <h3 class="pn-tit">${esc(f.presente.nome)}</h3><div class="pn-txt">${emLinhas(f.presente.texto)}</div>
       <div class="missao-noite"><span class="rotulo">A sua missão · noite ${Math.min(f.noites, feitas + (hoje ? 0 : 1))} de ${f.noites}</span><p>${esc(f.missao)}</p>
       <button class="check" data-foco-noite="${f.k}" aria-pressed="${hoje}"><i></i>${hoje ? "Feito esta noite" : "Vou fazer esta noite"}</button></div></section>`;
   }
@@ -4871,7 +4898,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // sorteado pela data: o mesmo a noite inteira, outro na noite seguinte (às vezes repete)
   const ritualDaNoite = () => { let h = 2166136261; for (const c of hojeIso) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return RITUAIS[(h >>> 0) % RITUAIS.length]; };
   const cartaoRitual = () => { const r = ritualDaNoite(), feito = !!(est.hist[hojeIso] || {}).ritual;
-    return `<span class="rotulo">O ritual desta noite</span><h3 class="ritual-nome">${esc(r.nome)}</h3>${emLinhas(r.texto)}
+    return `${cabNoite("gota", "O ritual desta noite")}<h3 class="tit-noite">${esc(r.nome)}</h3>${emLinhas(r.texto)}
       <div class="ritual-bts"><button class="check" data-ritual aria-pressed="${feito}"><i></i>${feito ? "Feito" : "Fiz"}</button></div>`; };
   const SONS_GRUPOS = [
     ["Natureza", [["chuva", "Chuva", "Chuva constante nos dois ouvidos, com um rumor grave por baixo e o estalo das gotas. O ruído uniforme cobre os barulhos da casa e ajuda a adormecer."], ["mar", "Mar", "Ruído grave de mar, com uma onda chegando a cada 12 segundos, mais ou menos. Acompanhe a onda com a respiração para soltar o corpo."], ["mata", "Noite na mata", "Grilos em vários pontos do espaço, folhas ao vento e um sapo ao longe. Um fundo baixo e natural, sem tons, para adormecer sem fone."]]],
@@ -4989,14 +5016,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
-        ${NOITE.length && focoDoMestre() ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span><p class="suave">Descansa enquanto você faz o presente do mestre. As noites dela ficam guardadas.</p></section>` : ""}
-        ${NOITE.length && !focoDoMestre() ? `<section><span class="rotulo">A técnica da semana · ${esc(tecnicaDaNoite().nome)}</span>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}"><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
+        ${NOITE.length && focoDoMestre() ? `<section class="sec-pausa">${cabNoite("lua", "A técnica da semana")}<h3 class="tit-noite">${esc(tecnicaDaNoite().nome)}</h3><p class="suave">Descansa enquanto você faz o presente do mestre. As noites dela ficam guardadas.</p></section>` : ""}
+        ${NOITE.length && !focoDoMestre() ? `<section class="sec-tec">${cabNoite("lua", "A técnica da semana")}<h3 class="tit-noite">${esc(tecnicaDaNoite().nome)}</h3>${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}"><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p></section>` : ""}
         <section class="ritual" id="ritual">${cartaoRitual()}</section>
-        ${a ? `<section><span class="rotulo">Alvo desta noite</span><p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
-          : livre("sorteio") ? '<section><span class="rotulo">Alvo desta noite</span><button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
+        ${a ? `<section>${cabNoite("alvo", "Alvo desta noite")}<p><b>${esc(a.nome)}</b> · ${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p></section>`
+          : livre("sorteio") ? '<section>' + cabNoite("alvo", "Alvo desta noite") + '<button class="btn fantasma largo" data-acao="sortear">Sortear um alvo</button></section>' : ""}
         ${NOITE.length ? cartaoSomSug(tecnicaDaNoite()) : ""}
-        ${salaLiberada() ? '<section><span class="rotulo">Sons para dormir</span><button class="btn fantasma largo" data-acao="sala-sons">Abrir a sala dos sons</button></section>' : ""}
-        ${!livre("despertar") ? "" : `<section><span class="rotulo">Despertar de madrugada</span>
+        ${salaLiberada() ? '<section>' + cabNoite("som", "Sons para dormir") + '<button class="btn fantasma largo" data-acao="sala-sons">Abrir a sala dos sons</button></section>' : ""}
+        ${!livre("despertar") ? "" : `<section>${cabNoite("sino", "Despertar de madrugada")}
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
           <p class="suave miuda">Funciona com o Osirion aberto nesta tela, o celular carregando e o som ligado. A tela fica escura, mas acordada. <button class="link" id="ouvir-sino">Ouvir o sino</button></p></section>`}
         <button class="btn largo apagar" id="apagar">Apagar a luz</button>
