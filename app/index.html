@@ -1266,6 +1266,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
 .ceu-card { display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; padding: 16px; border-radius: 22px; border: 1px solid rgba(201,163,95,.45); background: radial-gradient(120% 120% at 0% 0%, #23224a 0%, #12122a 60%, #0b0b1c 100%); color: var(--areia); font: inherit; cursor: pointer; }
 .ceu-nut { width: 82%; align-self: center; margin: 2px 0 0; opacity: .95; }
+.ceu-nut-topo { display: block; width: 78%; margin: 4px auto 0; }
 .ceu-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ceu-txt b { font-size: 19px; font-weight: 600; }
 .ceu-txt .suave { font-size: 13.5px; line-height: 1.45; }
@@ -3087,12 +3088,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<div class="tela">${topo()}
       <button class="fechar" data-aba="atos" style="align-self:flex-start">← Jornada</button>
       <div><span class="rotulo">Duat · o mundo da noite</span><h1>O céu das suas noites</h1></div>
-      <p class="suave">Duat era, para os egípcios, o céu por onde o sol viaja à noite até renascer. Ali reinava Osíris, que eles viam no céu na constelação de Órion. Aqui é o seu diagrama de vivências: cada manhã vira um ponto. O terceiro olho é um sonho lúcido; a estrela, uma viagem astral. Com os meses, a sua constelação aparece.</p>
-      <div class="ceu-box"><canvas id="ceu" width="720" height="560" aria-label="Céu com ${todas.length} noites registradas"></canvas></div>
-      <div class="numeros"><div><b>${todas.length}</b><span>noites</span></div><div><b>${cont[2]}</b><span>com lucidez</span></div><div><b>${cont[3] + cont[4]}</b><span>lúcidos e viagens</span></div></div>
-      <div class="legenda">${TIPOS.map(t => `<div><canvas width="28" height="28" data-ponto="${t.k}"></canvas>${t.nome}</div>`).join("")}</div>
-      ${DEMO ? '<p class="exemplo">As primeiras 56 noites são de exemplo. As que você salvar no Diário entram no fim do céu.</p>' : todas.length ? "" : '<p class="suave" style="text-align:center">O seu céu começa vazio. Cada noite anotada no Diário acende um ponto aqui.</p>'}
-      ${livre("painel") ? painelMes() : trancado("painel")}
+      <img class="ceu-nut ceu-nut-topo" src="${ILUS("nut-estrelas")}" alt="">
+      <p class="suave">Duat era, para os egípcios, o céu por onde o sol viaja à noite até renascer. Ali reinava Osíris, que eles viam no céu na constelação de Órion. Aqui ficam os seus resultados: as noites que você anotou e o que vem antes das suas noites lúcidas.</p>
+      <div class="numeros"><div><b>${todas.length}</b><span>noites</span></div><div><b>${cont[2] + cont[3] + cont[4]}</b><span>com lucidez</span></div><div><b>${cont[4]}</b><span>${cont[4] === 1 ? "viagem astral" : "viagens astrais"}</span></div></div>
+      ${DEMO ? '<p class="exemplo">Os números incluem as noites de exemplo.</p>' : ""}
+      ${livre("painel") ? painelMes() : `<p class="suave">O painel do mês aparece aqui quando você tiver 7 noites anotadas. Faltam ${7 - noitesAnotadas()}.</p>`}
     </div>`;
   }
 
