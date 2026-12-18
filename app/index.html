@@ -4916,8 +4916,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const expL = EXPS.map(([k, n]) => { const c = todos.filter(d => tem(d, k)); return { k, n, tot: c.length, luc: c.filter(d => d.tipo >= 2).length }; })
       .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
     if (expL.length) {
-      html += `<div class="pv-bloco"><span class="rotulo">O que acompanha a lucidez</span><p class="suave miuda">Das noites em que cada coisa apareceu, quantas tiveram lucidez. Média: ${base}%.</p>
-        ${expL.map(x => { const p = pct(x.luc, x.tot); return `<div class="ap-linha"><span class="pv-n">${icS(IC_EXP, x.k)}${esc(x.n)}</span><i class="ap-barra"><i style="width:${p}%"></i><i class="ap-media" style="left:${base}%"></i></i><span class="ap-v"><b>${p}%</b> · ${x.luc} de ${x.tot}</span></div>`; }).join("")}</div>`;
+      html += `<div class="pv-bloco"><span class="rotulo">O que acompanha a lucidez</span>
+        <div class="hab-graf"><i class="hab-media" style="bottom:${base}%"></i>
+          ${expL.map(x => { const p = pct(x.luc, x.tot); return `<div class="hab-col ${p > base ? "acima" : ""}"><span class="hab-barra" style="height:${Math.max(p, 2)}%"><b>${p}%</b></span></div>`; }).join("")}</div>
+        <div class="hab-nomes">${expL.map(x => `<span>${icS(IC_EXP, x.k)}${esc(x.n)}<small>${x.luc} de ${x.tot} noites</small></span>`).join("")}</div>
+        <p class="suave miuda">Das noites em que cada coisa apareceu, quantas tiveram lucidez. A linha tracejada é a sua média, ${base}%. Em dourado, as que ficam acima dela.</p></div>`;
     }
     return html;
   }
@@ -4934,10 +4937,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const melhor = linhas[0], pM = pct(melhor.luc, melhor.tot);
     return `<div class="antes-painel"><span class="rotulo">Os hábitos e a lucidez</span>
       ${pM > base ? `<div class="pv-d hab-top">${ic(melhor.k)}<span><small class="hab-tag">Segundo as suas noites</small><b>O melhor hábito para ter lucidez: ${esc(melhor.n)}</b><span>${pM}% das noites com ${esc(melhor.n.toLowerCase())} tiveram lucidez. A sua média é ${base}%.</span></span></div>` : ""}
-      <div class="hab-graf"><i class="hab-media" style="bottom:${base}%"><span>média ${base}%</span></i>
+      <div class="hab-graf"><i class="hab-media" style="bottom:${base}%"></i>
         ${linhas.map(x => { const p = pct(x.luc, x.tot); return `<div class="hab-col ${p > base ? "acima" : ""}"><span class="hab-barra" style="height:${Math.max(p, 2)}%"><b>${p}%</b></span></div>`; }).join("")}</div>
       <div class="hab-nomes">${linhas.map(x => `<span>${ic(x.k)}${esc(x.n)}<small>${x.luc} de ${x.tot} noites</small></span>`).join("")}</div>
-      <p class="suave miuda">Cada coluna mostra, das noites com aquele hábito, quantas tiveram lucidez. Em dourado, os que ficam acima da sua média.</p></div>`;
+      <p class="suave miuda">Cada coluna mostra, das noites com aquele hábito, quantas tiveram lucidez. A linha tracejada é a sua média, ${base}%. Em dourado, os que ficam acima dela.</p></div>`;
   }
 
   // ---------- Sinais de sonho ----------
