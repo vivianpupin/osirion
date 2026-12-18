@@ -447,6 +447,17 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .pv-tab b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .pv-tn { display: inline-flex; align-items: center; gap: 8px; color: var(--areia); }
 .pv-tn i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pv-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: start; }
+.pv-col { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.pv-par { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 150px; width: 100%; padding-top: 20px; }
+.pv-c { position: relative; width: 42%; max-width: 22px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--c); }
+.pv-c.todos { opacity: .38; }
+.pv-c b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 3px; font-size: 10.5px; font-weight: 600; color: var(--areia); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pv-c.todos b { color: var(--areia-2); font-weight: 500; }
+.pv-cn { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; white-space: nowrap; letter-spacing: -.01em; color: var(--areia-2); text-align: center; }
+.pv-cn .ic-noite.mini { width: 18px; height: 18px; }
+.pv-leg i.todos { background: var(--areia); opacity: .38; border-radius: 3px; }
+.pv-leg i.luc { background: var(--areia); border-radius: 3px; }
 .pv-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--areia-2); }
 .pv-leg span { display: inline-flex; align-items: center; gap: 6px; }
 .pv-leg i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -4868,11 +4879,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const mistura = lista => { const c = {}; lista.forEach(d => { if (d.clima && CORES_EMO[d.clima]) c[d.clima] = (c[d.clima] || 0) + 1; }); const t = Object.values(c).reduce((a, b) => a + b, 0); return { c, t }; };
     const mT = mistura(todos), mL = mistura(lucidos);
     if (mT.t >= 5) {
-      const barra = (m, rot) => `<div class="pv-mix"><span class="pv-mix-r">${rot}<small>${m.t} ${m.t === 1 ? "sonho" : "sonhos"}</small></span><i class="pv-mix-b">${CLIMAS.filter(([k]) => m.c[k]).map(([k]) => `<i style="width:${m.c[k] / m.t * 100}%;background:${CORES_EMO[k]}"></i>`).join("")}</i></div>`;
+      const ks = CLIMAS.filter(([k]) => mT.c[k] || mL.c[k]), pT = k => pct(mT.c[k] || 0, mT.t), pL = k => pct(mL.c[k] || 0, mL.t);
+      const max = Math.max(...ks.map(([k]) => Math.max(pT(k), mL.t ? pL(k) : 0)), 1);
       html += `<div class="pv-bloco"><span class="rotulo">A emoção dos sonhos</span>
-        ${barra(mT, "Todos")}${mL.t ? barra(mL, "Com lucidez") : ""}
-        <div class="pv-tab"><span></span><small>Todos</small>${mL.t ? "<small>Com lucidez</small>" : "<small></small>"}
-          ${CLIMAS.filter(([k]) => mT.c[k] || mL.c[k]).map(([k, n]) => `<span class="pv-tn"><i style="background:${CORES_EMO[k]}"></i>${esc(n)}</span><b>${pct(mT.c[k] || 0, mT.t)}%</b><b>${mL.t ? `${pct(mL.c[k] || 0, mL.t)}%` : ""}</b>`).join("")}</div></div>`;
+        <div class="pv-cols">${ks.map(([k, n]) => `<div class="pv-col"><div class="pv-par">
+          <span class="pv-c todos" style="height:${pT(k) / max * 100}%;--c:${CORES_EMO[k]}"><b>${pT(k)}%</b></span>
+          ${mL.t ? `<span class="pv-c luc" style="height:${pL(k) / max * 100}%;--c:${CORES_EMO[k]}"><b>${pL(k)}%</b></span>` : ""}</div>
+          <span class="pv-cn">${iconeClima(k, "mini")}${esc(n)}</span></div>`).join("")}</div>
+        <div class="pv-leg"><span><i class="todos"></i>Todos os sonhos · ${mT.t}</span>${mL.t ? `<span><i class="luc"></i>Com lucidez · ${mL.t}</span>` : ""}</div></div>`;
     }
     // as experiências: das noites em que cada uma apareceu, quantas tiveram lucidez, contra a média
     const tem = (d, k) => k === "ponte" ? !!(d.ponte && d.ponte.ensino) : (d.exp || []).includes(k);
