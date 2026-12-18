@@ -437,6 +437,19 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .pv-apice b { font-weight: 600; }
 .pv-apice .suave { font-size: 13px; }
 .pv-linha { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.pv-mix { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; }
+.pv-mix-r { color: var(--areia); line-height: 1.2; }
+.pv-mix-r small { display: block; font-size: 11.5px; color: var(--areia-2); }
+.pv-mix-b { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--ceu-3); gap: 2px; }
+.pv-mix-b > i { display: block; height: 100%; }
+.pv-tab { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em 6.5em; gap: 6px 8px; font-size: 13.5px; align-items: center; }
+.pv-tab small { font-size: 11.5px; color: var(--areia-2); text-align: right; }
+.pv-tab b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pv-tn { display: inline-flex; align-items: center; gap: 8px; color: var(--areia); }
+.pv-tn i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pv-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--areia-2); }
+.pv-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.pv-leg i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .pv-v { text-align: right; line-height: 1.3; }
 .pv-v small { display: block; font-size: 11.5px; }
 .pv-n { display: flex; align-items: center; gap: 6px; color: var(--areia); min-width: 0; }
@@ -4833,12 +4846,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   // O que vem antes das noites: para cada coisa que a pessoa marcou em "Antes de dormir" (em 3 noites ou mais),
   // quantas dessas noites tiveram lucidez, comparado com a média dela. Só os números dela, sem conclusão pronta.
-  // O que a pessoa viveu no mês: o ápice, as emoções e o que aconteceu nos sonhos, no mês e nos últimos 7 dias.
-  // Só contagem dos dados dela, para ir aprendendo; sem interpretação.
+  // O ápice do mês e os padrões de todas as noites (emoção e experiências), sempre comparados com a lucidez.
+  // Só os números dela, sem interpretação.
   function painelViveu(ano, mes) {
     const doMes = d => { const x = deIso(d.iso); return x.getFullYear() === ano && x.getMonth() === mes; };
-    const ini7 = isoMais(hojeIso, -6), na7 = d => d.iso >= ini7 && d.iso <= hojeIso;
-    const mesL = est.diario.filter(doMes), semL = est.diario.filter(na7);
+    const mesL = est.diario.filter(doMes);
     const icS = (svg, k) => `<svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg[k] || ""}</svg>`;
     let html = "";
     // o ápice: a noite mais alta do mês (tipo, depois grau de lucidez)
@@ -4848,21 +4860,27 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const nome = apice.titulo || (apice.texto || "").slice(0, 60).replace(/\s+\S*$/, "") + "…";
       html += `<div class="pv-bloco"><span class="rotulo">O ápice do mês</span><div class="pv-apice">${iconeNoite(apice.tipo, "mini")}<span><b>${esc(cap(nome))}</b><span class="suave">${esc(quando)} · ${esc(TIPOS[Math.min(4, apice.tipo)].nome)}${apice.grau != null ? ` · lucidez ${Math.round(apice.grau)}%` : ""}</span></span></div></div>`;
     }
-    // as emoções do mês, da mais presente para a menos
-    const emo = {}; mesL.forEach(d => { if (d.clima && nomeClima(d.clima)) emo[d.clima] = (emo[d.clima] || 0) + 1; });
-    const emoL = Object.entries(emo).sort((a, b) => b[1] - a[1]);
-    if (emoL.length) {
-      const tot = emoL.reduce((t, [, n]) => t + n, 0), sem = {}; semL.forEach(d => { if (d.clima) sem[d.clima] = (sem[d.clima] || 0) + 1; });
-      html += `<div class="pv-bloco"><span class="rotulo">As emoções dos sonhos</span><p class="suave miuda">A mais presente no mês: ${esc(nomeClima(emoL[0][0]))}.</p>
-        ${emoL.map(([k, n]) => `<div class="pv-linha"><span class="pv-n">${iconeClima(k, "mini")}${esc(nomeClima(k))}</span><i class="ap-barra"><i style="width:${Math.round(n / tot * 100)}%"></i></i><span class="ap-v pv-v"><b>${n}</b> no mês<small>${sem[k] || 0} na semana</small></span></div>`).join("")}</div>`;
+    // padrões de todas as noites anotadas, sempre comparados com a lucidez (como um app de sono)
+    const todos = est.diario, lucidos = todos.filter(d => d.tipo >= 2), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const base = pct(lucidos.length, todos.length);
+    // as emoções: a mistura em todos os sonhos e nos sonhos com lucidez
+    const CORES_EMO = { leve: "#9fd3c7", tranquilo: "#8fa8e8", vibrante: "#f5c75b", inquieto: "#d99a6c", perturbador: "#b26b8f" };
+    const mistura = lista => { const c = {}; lista.forEach(d => { if (d.clima && CORES_EMO[d.clima]) c[d.clima] = (c[d.clima] || 0) + 1; }); const t = Object.values(c).reduce((a, b) => a + b, 0); return { c, t }; };
+    const mT = mistura(todos), mL = mistura(lucidos);
+    if (mT.t >= 5) {
+      const barra = (m, rot) => `<div class="pv-mix"><span class="pv-mix-r">${rot}<small>${m.t} ${m.t === 1 ? "sonho" : "sonhos"}</small></span><i class="pv-mix-b">${CLIMAS.filter(([k]) => m.c[k]).map(([k]) => `<i style="width:${m.c[k] / m.t * 100}%;background:${CORES_EMO[k]}"></i>`).join("")}</i></div>`;
+      html += `<div class="pv-bloco"><span class="rotulo">A emoção dos sonhos</span>
+        ${barra(mT, "Todos")}${mL.t ? barra(mL, "Com lucidez") : ""}
+        <div class="pv-tab"><span></span><small>Todos</small>${mL.t ? "<small>Com lucidez</small>" : "<small></small>"}
+          ${CLIMAS.filter(([k]) => mT.c[k] || mL.c[k]).map(([k, n]) => `<span class="pv-tn"><i style="background:${CORES_EMO[k]}"></i>${esc(n)}</span><b>${pct(mT.c[k] || 0, mT.t)}%</b><b>${mL.t ? `${pct(mL.c[k] || 0, mL.t)}%` : ""}</b>`).join("")}</div></div>`;
     }
-    // o que aconteceu: quantas vezes cada experiência no mês e na semana
-    const conta = (lista, k) => lista.filter(d => k === "ponte" ? d.ponte && d.ponte.ensino : (d.exp || []).includes(k)).length;
-    const expL = EXPS.map(([k, n]) => ({ k, n, m: conta(mesL, k), s: conta(semL, k) })).filter(x => x.m).sort((a, b) => b.m - a.m);
+    // as experiências: das noites em que cada uma apareceu, quantas tiveram lucidez, contra a média
+    const tem = (d, k) => k === "ponte" ? !!(d.ponte && d.ponte.ensino) : (d.exp || []).includes(k);
+    const expL = EXPS.map(([k, n]) => { const c = todos.filter(d => tem(d, k)); return { k, n, tot: c.length, luc: c.filter(d => d.tipo >= 2).length }; })
+      .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
     if (expL.length) {
-      const max = expL[0].m;
-      html += `<div class="pv-bloco"><span class="rotulo">O que aconteceu nos sonhos</span>
-        ${expL.map(x => `<div class="pv-linha"><span class="pv-n">${icS(IC_EXP, x.k)}${esc(x.n)}</span><i class="ap-barra"><i style="width:${Math.round(x.m / max * 100)}%"></i></i><span class="ap-v pv-v"><b>${x.m}</b> no mês<small>${x.s} na semana</small></span></div>`).join("")}</div>`;
+      html += `<div class="pv-bloco"><span class="rotulo">O que acompanha a lucidez</span><p class="suave miuda">Das noites em que cada coisa apareceu, quantas tiveram lucidez. Média: ${base}%.</p>
+        ${expL.map(x => { const p = pct(x.luc, x.tot); return `<div class="ap-linha"><span class="pv-n">${icS(IC_EXP, x.k)}${esc(x.n)}</span><i class="ap-barra"><i style="width:${p}%"></i><i class="ap-media" style="left:${base}%"></i></i><span class="ap-v"><b>${p}%</b> · ${x.luc} de ${x.tot}</span></div>`; }).join("")}</div>`;
     }
     return html;
   }
