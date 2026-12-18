@@ -1229,7 +1229,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-item.novo-dia { border-top-color: var(--ceu-3); }
 .d1-grupo > .d1-item:first-child { border-top: 0; }
 .d1-item:not(.novo-dia) .d1-corpo { border-top: 0; }
-.d1-item summary { list-style: none; display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 12px 16px 12px 10px; cursor: pointer; }
+.d1-item summary { list-style: none; display: grid; grid-template-columns: 52px 1fr auto; gap: 6px; padding: 12px 16px 12px 10px; cursor: pointer; }
 .d1-item summary::-webkit-details-marker { display: none; }
 .d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
@@ -1257,6 +1257,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-ic { display: block; margin-top: 4px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 26px; height: 26px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
+.d1-emo { padding-top: 4px; line-height: 0; }
+.d1-emo .ic-noite.mini { width: 22px; height: 22px; }
 .d1-corpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .d1-tit { font-size: 16.5px; line-height: 1.3; color: var(--areia); }
 .d1-txt { font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--areia) 82%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -3326,12 +3328,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const dj = d._dj !== undefined, semNada = !dj && !t && !d.titulo, tipoNome = TIPOS[Math.min(4, d.tipo || 0)].nome;
       const titulo = d.titulo ? realcar(cap(d.titulo), termo) : "";
       const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [];
-      if (d.clima && nomeClima(d.clima)) meta.push(`<span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
-          ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span></summary>
+          ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span>${d.clima && nomeClima(d.clima) ? `<span class="d1-emo" title="${esc(nomeClima(d.clima))}">${iconeClima(d.clima, "mini")}</span>` : ""}</summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d.grau != null ? `<p class="d1-mais">${luaGrau(d.grau, 18)}Lucidez ${Math.round(d.grau)}%</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
