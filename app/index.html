@@ -1253,7 +1253,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ic-deja { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
 .d1-meta .ic-deja { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; color: #f0c987; }
 .d1-meta .d1-tipo.deja { color: #f0c987; }
-.d1-mais { display: flex; align-items: center; gap: 8px; margin: -4px 0 0; padding: 0 16px 12px 68px; font-size: 13px; color: var(--areia-2); }
+.d1-info { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; padding: 4px 16px 14px 68px; font-size: 13.5px; }
+.d1-info dt { color: var(--areia-2); padding-top: 1px; }
+.d1-info dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--areia); min-width: 0; }
+.d1-info .ic-noite.mini, .d1-info .ic-noite { width: 18px; height: 18px; flex: none; }
+.d1-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.d1-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; border: 1px solid var(--ceu-3); background: var(--ceu-2); font-size: 12.5px; }
+.d1-chip .ic-noite { width: 15px; height: 15px; color: #f0c987; }
+.d1-hab { flex-basis: 100%; color: var(--areia-2); }
 .d1-ic { display: block; margin-top: 4px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 26px; height: 26px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
@@ -3234,6 +3241,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra. Continue praticando com convicção.</span>'}</p></div>`;
   }
 
+  // o que abre ao tocar no sonho: tudo o que a pessoa marcou naquela noite, em linhas curtas
+  function infoNoite(d) {
+    const ic = (svg, k) => `<svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg[k] || ""}</svg>`;
+    const chip = (i, n) => `<span class="d1-chip">${i}${esc(n)}</span>`;
+    const exp = (d.exp || []).map(k => EXPS.find(e => e[0] === k)).filter(Boolean).map(([k, n]) => chip(ic(IC_EXP, k), n));
+    if (d.ponte && d.ponte.ensino) exp.push(chip(ic(IC_EXP, "ponte"), "Recebi um ensinamento"));
+    const antes = (d.antes || []).map(k => ANTES.find(e => e[0] === k)).filter(Boolean).map(([k, n]) => chip(ic(IC_ANTES, k), n));
+    const linhas = [
+      ["A noite", `${iconeNoite(d.tipo, "mini")}${esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}`],
+      d.grau != null ? ["Lucidez", `${luaGrau(d.grau, 18)}${Math.round(d.grau)}%`] : null,
+      d.clima && nomeClima(d.clima) ? ["Emoção", `${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}`] : null,
+      d.cor ? ["Nevoeiro", esc(d.cor)] : null,
+      exp.length ? ["O que aconteceu", `<span class="d1-chips">${exp.join("")}</span>`] : null,
+      d.alvo && d.alvo.nome ? ["O alvo", `${esc(d.alvo.nome)}${d.alvo.chegou === "sim" ? " · cheguei" : d.alvo.chegou === "quase" ? " · quase" : ""}`] : null,
+      antes.length || d.habitos ? ["Hábitos", `<span class="d1-chips">${antes.join("")}${d.habitos ? `<span class="d1-hab">${esc(d.habitos)}</span>` : ""}</span>`] : null,
+      d.sono ? ["O sono", `${esc(d.sono.dormi)} às ${esc(d.sono.acordei)}${d.h ? ` · ${String(d.h).replace(".", ",")}h` : ""}`] : null
+    ].filter(Boolean);
+    return `<dl class="d1-info">${linhas.map(([r, v]) => `<dt>${r}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  }
   function listaCalendario() {
     const todas = todasEntradas();
     const termo = busca.trim().toLowerCase();
@@ -3333,7 +3359,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span>${d.clima && nomeClima(d.clima) ? `<span class="d1-emo" title="${esc(nomeClima(d.clima))}">${iconeClima(d.clima, "mini")}</span>` : ""}</summary>
-        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d.grau != null ? `<p class="d1-mais">${luaGrau(d.grau, 18)}Lucidez ${Math.round(d.grau)}%</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
+        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
   }
