@@ -1382,6 +1382,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .item-sonho { border: 1px solid var(--ceu-3); border-radius: 16px; background: var(--ceu-2); }
 .item-sonho summary { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; cursor: pointer; }
 .item-sonho summary::-webkit-details-marker { display: none; }
+.ic-dj-busca { flex: none; width: 28px; height: 28px; display: grid; place-items: center; }
+.ic-dj-busca svg { width: 24px; height: 24px; fill: none; stroke: var(--cristal); stroke-width: 1.6; stroke-linecap: round; }
 .item-sonho summary > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .item-sonho .quando { font-size: 12px; letter-spacing: .04em; color: var(--areia-2); }
 .item-sonho .comeco { font-size: 15px; line-height: 1.45; }
@@ -3351,7 +3353,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const palavraSinal = w => { const s = semAcento(w); if (s.length === 3) return CURTAS.has(s); return s.length >= 4 && !PARADAS.has(s) && (!VERBAL.test(s) || NOMES_VERB.has(s)) && (!INFINITIVO.test(s) || NOMES_AR.has(s)); };
   function palavrasQueSeRepetem() {
     const conta = {};
-    todasEntradas().forEach(d => {
+    comDejavus(todasEntradas()).forEach(d => {
       const vistas = new Set((d.texto || "").toLowerCase().match(/[\p{L}]{3,}/gu) || []);
       vistas.forEach(w => { if (palavraSinal(w)) conta[w] = (conta[w] || 0) + 1; });
     });
@@ -3459,9 +3461,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       comeco = (ini > 0 ? "…" : "") + realcar(t.slice(ini, ini + 130).trim(), termo) + (ini + 130 < t.length ? "…" : "");
       aberto = t.length > 130;
     } else { const n = d.titulo ? 80 : 110; comeco = t ? esc(t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t) : (d.titulo ? "" : '<span class="suave">Noite negra.</span>'); }
-    return `<details class="item-sonho" ${aberto ? "open" : ""}><summary>${iconeNoite(d.tipo, "peq")}<span><span class="quando">${esc(quando)} · ${esc(TIPOS[Math.min(4, d.tipo)].nome)}${d.grau != null ? luaGrau(d.grau, 16) : ""}</span>
+    const dj = d._dj !== undefined;
+    return `<details class="item-sonho" ${aberto ? "open" : ""}><summary>${dj ? `<span class="ic-dj-busca">${icDeja()}</span>` : iconeNoite(d.tipo, "peq")}<span><span class="quando">${esc(quando)} · ${dj ? "Déjà vu" : esc(TIPOS[Math.min(4, d.tipo || 0)].nome)}${!dj && d.grau != null ? luaGrau(d.grau, 16) : ""}</span>
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, termo)}</b>` : ""}${comeco ? `<span class="comeco">${comeco}</span>` : ""}</span></summary>
-      ${t ? `<p>${realcar(t, termo)}</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
+      ${t ? `<p>${realcar(t, termo)}</p>` : ""}${!dj && d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}</details>`;
   }
   // A lista dos sonhos como no Day One: o mês numa faixa, o dia da semana e o número à esquerda,
   // e à direita o título, o começo do sonho e uma linha com o tipo da noite, o grau e o alvo.
@@ -3533,26 +3536,31 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       <div class="cal-lista">${gradeMes(true)}</div>
-      ${climaDaSemana()}
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
+      ${climaDaSemana()}
       <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
         : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar. Até um fragmento conta.</p></div>'}</div>
       <button class="btn largo" data-modo="gravar">Anotar um sonho</button>`;
   }
   // Buscar: só a busca nos sonhos
+  // a busca passa pelos sonhos e pelos déjà vus
+  const achados = t => t ? comDejavus(todasEntradas()).filter(d => chave(textoBusca(d)).includes(chave(t))) : [];
+  const contaAchados = (ach, t) => { const nd = ach.filter(d => d._dj !== undefined).length, ns = ach.length - nd;
+    const p = [ns ? `${ns} ${ns === 1 ? "sonho" : "sonhos"}` : "", nd ? `${nd} ${nd === 1 ? "déjà vu" : "déjà vus"}` : ""].filter(Boolean);
+    return p.length ? `${p.join(" e ")} com “${t}”` : `Nada com “${t}”`; };
   function telaBuscar() {
-    const todas = todasEntradas(), t = busca.trim(), ach = t ? todas.filter(d => chave(textoBusca(d)).includes(chave(t))) : [];
+    const t = busca.trim(), ach = achados(t);
     return `<h1 style="margin:0">Buscar</h1>
       <input class="busca" id="busca-lista" type="search" placeholder="água, avó, Egito…" value="${esc(busca)}" aria-label="Buscar nos sonhos">
-      <span class="suave" id="busca-conta" style="font-size:13px">${t ? `${ach.length} ${ach.length === 1 ? "sonho com" : "sonhos com"} “${esc(t)}”` : ""}</span>
-      <div class="lista-sonhos" id="lista-sonhos">${t ? (ach.length ? ach.map(itemSonho).join("") : '<p class="suave" style="text-align:center">Nenhum sonho com essa palavra.</p>') : ""}</div>`;
+      <span class="suave" id="busca-conta" style="font-size:13px">${t ? esc(contaAchados(ach, t)) : ""}</span>
+      <div class="lista-sonhos" id="lista-sonhos">${t ? (ach.length ? ach.map(itemSonho).join("") : '<p class="suave" style="text-align:center">Nada com essa palavra.</p>') : ""}</div>`;
   }
   // Sonhos repetidos: as palavras que voltam nos sonhos e o sinal de sonho
   function telaRepetidos() {
     const ps = palavrasQueSeRepetem(), si = ps.find(([, n]) => n >= 3);
     return `<h1 style="margin:0">Sonhos repetidos</h1>
-      <p class="suave" style="margin:0">As palavras que voltam nos seus sonhos. Toque numa delas para ver os sonhos em que ela aparece.</p>
+      <p class="suave" style="margin:0">As palavras que voltam nos seus sonhos e déjà vus. Toque numa delas para ver onde ela aparece.</p>
       ${si ? `<p class="sinal-diario"><b>Sinal de sonho: “${esc(si[0])}”.</b> Toda vez que encontrar ${esc(si[0])} acordado, pare e pergunte: será que estou sonhando? Quando aparecer de novo no sonho, você vai perceber.</p>` : ""}
       ${ps.length ? `<div class="alvos">${ps.map(([w, n]) => `<button class="alvo" data-palavra="${esc(w)}">${esc(w)} <span class="suave" style="font-size:12px">${n}</span></button>`).join("")}</div>`
         : '<p class="suave">Quando uma mesma palavra aparecer em mais de um sonho anotado, ela aparece aqui. A que voltar em três sonhos vira o seu sinal de sonho.</p>'}`;
@@ -3607,7 +3615,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const todos = comDejavus(sonhos), n = todos.length;
     return `<div class="tela deja-tela">${seg}<span class="rotulo">Pontes entre os mundos</span><h1>Déjà vu</h1>
       <p class="suave">Anote agora, enquanto está vivo: onde você estava, o que viu ou ouviu, e se lembra de ter sonhado com isso.</p>
-      <textarea id="deja-tx" placeholder="Estava na fila do mercado e a conversa ao lado eu já tinha ouvido…"></textarea>
+      <textarea id="deja-tx" placeholder="Escreva aqui…"></textarea>
       <button class="btn largo" data-acao="salvar-dejavu">Guardar</button>
       <span class="rotulo" style="margin-top:14px">Os seus déjà vus${n ? " · " + n : ""}</span>
       ${n ? `<div class="lista-sonhos d1">${listaDayOne(todos)}</div>` : '<p class="suave">Os déjà vus que você guardar aparecem aqui, com a data.</p>'}</div>`;
@@ -5866,7 +5874,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (!a.gratis && !pago()) { fecharSobre(); aba = "atos"; render(); const o = document.querySelector(".oferta"); if (o) o.scrollIntoView({ block: "center" }); return; }
       est.ato = a.id; salvar(); aba = "hoje"; render(); return;
     }
-    if (b.dataset.modo) { if (b.dataset.modo === "gravar") manha = false; modoDiario = b.dataset.modo; render(); return; }
+    if (b.dataset.modo) { if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
     if (b.dataset.acao === "tecnica-sorte") {
       // o livro escolhe: uma técnica desta página que ainda não é a de agora
@@ -6007,9 +6015,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (e.target.id === "sonho") { acompanhar(e.target); return; }
     if (e.target.id === "busca-lista") {
       busca = e.target.value;
-      const todas = todasEntradas(), t = busca.trim(), ach = t ? todas.filter(d => chave(textoBusca(d)).includes(chave(t))) : [];
-      document.getElementById("lista-sonhos").innerHTML = !t ? "" : ach.length ? ach.map(itemSonho).join("") : '<p class="suave" style="text-align:center">Nenhum sonho com essa palavra.</p>';
-      const c = document.getElementById("busca-conta"); if (c) c.textContent = t ? `${ach.length} ${ach.length === 1 ? "sonho com" : "sonhos com"} “${t}”` : "";
+      const t = busca.trim(), ach = achados(t);
+      document.getElementById("lista-sonhos").innerHTML = !t ? "" : ach.length ? ach.map(itemSonho).join("") : '<p class="suave" style="text-align:center">Nada com essa palavra.</p>';
+      const c = document.getElementById("busca-conta"); if (c) c.textContent = t ? contaAchados(ach, t) : "";
       return;
     }
     if (e.target.id === "busca") {
