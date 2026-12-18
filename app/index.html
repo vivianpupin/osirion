@@ -437,6 +437,11 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .pv-apice b { font-weight: 600; }
 .pv-apice .suave { font-size: 13px; }
 .pv-linha { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.pv-desc { display: flex; flex-direction: column; gap: 8px; }
+.pv-d { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--ceu-2); border: 1px solid var(--ceu-3); }
+.pv-d > .ic-noite { width: 22px; height: 22px; flex: none; margin-top: 1px; color: #f0c987; }
+.pv-d > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 13.5px; line-height: 1.45; color: var(--areia-2); }
+.pv-d b { color: var(--areia); font-weight: 600; font-size: 14px; }
 .pv-mix { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; }
 .pv-mix-r { color: var(--areia); line-height: 1.2; }
 .pv-mix-r small { display: block; font-size: 11.5px; color: var(--areia-2); }
@@ -4874,6 +4879,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     // padrões de todas as noites anotadas, sempre comparados com a lucidez (como um app de sono)
     const todos = est.diario, lucidos = todos.filter(d => d.tipo >= 2), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
     const base = pct(lucidos.length, todos.length);
+    // suas descobertas: o que mais se liga à lucidez dela, em frases curtas (só com dados suficientes)
+    const desc = [];
+    { const noites = {}; todos.forEach(d => { const n = noites[d.iso] || (noites[d.iso] = { tipo: 0, antes: new Set() }); n.tipo = Math.max(n.tipo, d.tipo || 0); (d.antes || []).forEach(k => n.antes.add(k)); });
+      const L = Object.values(noites), bN = pct(L.filter(n => n.tipo >= 2).length, L.length);
+      const hab = ANTES.map(([k, n]) => { const c = L.filter(x => x.antes.has(k)); return { k, n, tot: c.length, p: pct(c.filter(x => x.tipo >= 2).length, c.length) }; }).filter(x => x.tot >= 3).sort((a, b) => b.p - a.p);
+      if (hab.length && hab[0].p > bN) desc.push([icS(IC_ANTES, hab[0].k), "O hábito que mais trouxe lucidez", `${hab[0].n}: ${hab[0].p}% das noites tiveram lucidez, contra ${bN}% na média.`]);
+      const pior = hab[hab.length - 1]; if (hab.length > 1 && pior.p < bN) desc.push([icS(IC_ANTES, pior.k), "O hábito com menos lucidez", `${pior.n}: ${pior.p}% das noites tiveram lucidez, contra ${bN}% na média.`]); }
+    { const ex = EXPS.map(([k, n]) => { const c = todos.filter(d => k === "ponte" ? d.ponte && d.ponte.ensino : (d.exp || []).includes(k)); return { k, n, tot: c.length, p: pct(c.filter(d => d.tipo >= 2).length, c.length) }; }).filter(x => x.tot >= 3).sort((a, b) => b.p - a.p);
+      if (ex.length && ex[0].p > base) desc.push([icS(IC_EXP, ex[0].k), "O sinal que mais vem com a lucidez", `${ex[0].n}: em ${ex[0].p}% das vezes a noite teve lucidez.`]); }
+    { const h = l => { const c = l.filter(d => d.h); return c.length >= 3 ? c.reduce((t, d) => t + d.h, 0) / c.length : 0; }, hL = h(lucidos), hO = h(todos.filter(d => d.tipo < 2));
+      const fmt = x => `${Math.floor(x)}h${String(Math.round((x % 1) * 60)).padStart(2, "0")}`;
+      if (hL && hO) desc.push([`<svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`, "O sono das noites lúcidas", `${fmt(hL)} em média, contra ${fmt(hO)} nas outras noites.`]); }
+    { const mT2 = {}, mL2 = {}; let tT = 0, tL = 0; todos.forEach(d => { if (d.clima && nomeClima(d.clima)) { mT2[d.clima] = (mT2[d.clima] || 0) + 1; tT++; if (d.tipo >= 2) { mL2[d.clima] = (mL2[d.clima] || 0) + 1; tL++; } } });
+      if (tT >= 5 && tL >= 3) { const up = Object.keys(mT2).map(k => ({ k, d: pct(mL2[k] || 0, tL) - pct(mT2[k], tT) })).sort((a, b) => b.d - a.d)[0];
+        if (up && up.d > 0) desc.push([iconeClima(up.k, "mini"), "A emoção da lucidez", `${nomeClima(up.k)} aparece mais nos sonhos lúcidos: ${pct(mL2[up.k] || 0, tL)}% deles, contra ${pct(mT2[up.k], tT)}% de todos.`]); } }
+    if (desc.length) html += `<div class="pv-bloco"><span class="rotulo">Suas descobertas</span><div class="pv-desc">${desc.map(([ic, t, x]) => `<div class="pv-d">${ic}<span><b>${t}</b><span>${esc(x)}</span></span></div>`).join("")}</div></div>`;
     // as emoções: a mistura em todos os sonhos e nos sonhos com lucidez
     const CORES_EMO = { leve: "#9fd3c7", tranquilo: "#8fa8e8", vibrante: "#f5c75b", inquieto: "#d99a6c", perturbador: "#b26b8f" };
     const mistura = lista => { const c = {}; lista.forEach(d => { if (d.clima && CORES_EMO[d.clima]) c[d.clima] = (c[d.clima] || 0) + 1; }); const t = Object.values(c).reduce((a, b) => a + b, 0); return { c, t }; };
