@@ -1264,8 +1264,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-ic { display: block; margin-top: 4px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 26px; height: 26px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
-.d1-emo { padding-top: 4px; line-height: 0; }
-.d1-emo .ic-noite.mini { width: 22px; height: 22px; }
+.d1-emo { padding-top: 3px; white-space: nowrap; }
 .d1-corpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .d1-tit { font-size: 16.5px; line-height: 1.3; color: var(--areia); }
 .d1-txt { font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--areia) 82%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1275,7 +1274,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-meta .d1-tipo { color: var(--nevoeiro); font-weight: 600; }
 .d1-item[open] .d1-txt { display: none; }
 .d1-todo { margin: 0; padding: 0 16px 12px 68px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
-.d1-item .editar-sonho { margin: -4px 16px 12px 68px; }
+.d1-item .editar-sonho { margin: 0 16px 14px 68px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--cristal); color: #231a07; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .d1-item.marcado { background: color-mix(in srgb, var(--nevoeiro) 9%, transparent); }
 .item-sonho { border: 1px solid var(--ceu-3); border-radius: 16px; background: var(--ceu-2); }
 .item-sonho summary { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; cursor: pointer; }
@@ -3358,7 +3357,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
-          ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span>${d.clima && nomeClima(d.clima) ? `<span class="d1-emo" title="${esc(nomeClima(d.clima))}">${iconeClima(d.clima, "mini")}</span>` : ""}</summary>
+          ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span>${d.clima && nomeClima(d.clima) ? `<span class="d1-emo d1-meta"><span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span></span>` : ""}</summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
