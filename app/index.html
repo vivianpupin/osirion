@@ -5676,11 +5676,20 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function gravarAparelho(b, area, tx, rotulo) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, t = b.querySelector(".gravar-t");
     if (!SR || vozTeclado()) return ditarPeloTeclado(area, tx);
-    let quer = true, atual = null, comecou = false, falhou = false;
+    let quer = true, atual = null, comecou = false, falhou = false, editando = false, volta = 0;
+    // a pessoa corrigiu o texto no meio da gravação: o reconhecimento em curso para de escrever (senão ele
+    // reescreveria a caixa com o texto errado) e volta a ouvir logo que ela para de digitar, a partir do texto corrigido
+    const aoEditar = e => {
+      if (rec !== este || !e.target || e.target.id !== area.id) return;
+      editando = true; clearTimeout(volta);
+      const r = atual; atual = null; try { r && r.abort(); } catch (x) {}
+      volta = setTimeout(() => { editando = false; if (quer && rec === este) try { ouvir(); } catch (x) { falha(); } }, 1200);
+    };
+    document.addEventListener("input", aoEditar, true);
     // falhou: fecha a gravação e passa para o teclado (o que já foi escrito fica)
     const falha = () => {
       if (falhou || rec !== este) return; falhou = true; quer = false; contarFalhaVoz(false);
-      try { atual.abort(); } catch (e) {} fim(); ditarPeloTeclado(area, tx);
+      try { atual && atual.abort(); } catch (e) {} fim(); ditarPeloTeclado(area, tx);
     };
     const ouvir = () => {
       // contínuo: segue ouvindo nas pausas de quem lembra o sonho
@@ -5694,6 +5703,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       // manda o texto acumulado em pedaços), fica só o mais completo
       r.onresult = e => {
         comecou = true; este.abrindo = false;
+        if (r !== atual || editando) return;
         const partes = [];
         for (let i = 0; i < e.results.length; i++) {
           const t = (e.results[i][0].transcript || "").trim(); if (!t) continue;
@@ -5713,13 +5723,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") falha();
       };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
-      r.onend = () => { if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { falha(); } }, 60); } else fim(); };
+      r.onend = () => { if (r !== atual && editando) return; if (quer) { setTimeout(() => { if (quer) try { ouvir(); } catch (e) { falha(); } }, 60); } else fim(); };
       r.start();
     };
     // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
     const somAntes = AUDIO && AUDIO.state === "running"; if (somAntes) AUDIO.suspend().catch(() => {});
-    const fim = () => { if (rec && rec !== este) return; rec = null; vozLivreEm = performance.now() + 900; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
-    const este = rec = { abrindo: true, parar() { quer = false; try { atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
+    const fim = () => { if (rec && rec !== este) return; rec = null; clearTimeout(volta); document.removeEventListener("input", aoEditar, true); vozLivreEm = performance.now() + 900; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
+    const este = rec = { abrindo: true, parar() { quer = false; clearTimeout(volta); try { atual && atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
     try { ouvir(); } catch (e) { rec = null; return ditarPeloTeclado(area, tx); }
     // o microfone não abriu em 3 segundos: este celular não deixa → teclado
     setTimeout(() => { if (rec === este && !comecou) falha(); }, 3000);
