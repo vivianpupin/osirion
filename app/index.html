@@ -1229,7 +1229,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-item.novo-dia { border-top-color: var(--ceu-3); }
 .d1-grupo > .d1-item:first-child { border-top: 0; }
 .d1-item:not(.novo-dia) .d1-corpo { border-top: 0; }
-.d1-item summary { list-style: none; display: grid; grid-template-columns: 52px 1fr auto; gap: 6px; padding: 12px 16px 12px 10px; cursor: pointer; }
+.d1-item summary { list-style: none; display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 12px 16px 12px 10px; cursor: pointer; }
 .d1-item summary::-webkit-details-marker { display: none; }
 .d1-data { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .d1-data small { font-size: 11px; letter-spacing: .04em; color: var(--areia-2); }
@@ -1264,7 +1264,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-ic { display: block; margin-top: 4px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 26px; height: 26px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
-.d1-emo { padding-top: 3px; white-space: nowrap; }
+.ceu-card { display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; padding: 16px; border-radius: 22px; border: 1px solid rgba(201,163,95,.45); background: radial-gradient(120% 120% at 0% 0%, #23224a 0%, #12122a 60%, #0b0b1c 100%); color: var(--areia); font: inherit; cursor: pointer; }
+.ceu-nut { width: 82%; align-self: center; margin: 2px 0 0; opacity: .95; }
+.ceu-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ceu-txt b { font-size: 19px; font-weight: 600; }
+.ceu-txt .suave { font-size: 13.5px; line-height: 1.45; }
+.ceu-ir { margin-top: 6px; align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: var(--cristal); color: #231a07; font-weight: 600; font-size: 13.5px; }
+.d1-meta.d1-pe { display: flex; align-items: baseline; gap: 10px; }
+.d1-pe .d1-emo { margin-left: auto; white-space: nowrap; }
 .d1-corpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .d1-tit { font-size: 16.5px; line-height: 1.3; color: var(--areia); }
 .d1-txt { font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--areia) 82%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -2654,7 +2661,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { k: "diario", tit: "O seu diário", txt: "Tudo começa pela lembrança. Amanhã, ao acordar, fique parado e anote o que lembrar, mesmo que seja só um pedaço. Você pode escrever ou gravar com a voz.", bt: 'data-aba="diario"', rot: "Abrir o diário" },
     { k: "dormir", tit: "A hora de dormir", txt: "Ao deitar, toque na lua no meio da barra de baixo. A tela fica vermelha, para não despertar os olhos, e ali estão a afirmação, a técnica e o som da noite.", bt: 'data-acao="dormir"', rot: "Conhecer o Dormir" },
     { k: "som", tit: "O som da técnica", txt: "Cada técnica da noite tem um som que combina com ela. Guarde o som no celular e ele toca mesmo sem internet.", bt: () => est.tecnicaEscolhida ? 'data-acao="tecnica"' : 'data-acao="escolher-tecnica"', rot: "Ver a técnica e o som" },
-    { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica no Diário, no botão Céu.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
+    { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica na Jornada, em “Seus resultados”.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
     { k: "teste", tit: "O teste de realidade", txt: "Uma semana de sonhos anotados. Chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => testeLiberado() },
     { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
     { k: "mundos", tit: "O dia e a noite", txt: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica, os sons e o oráculo dos alvos.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
@@ -3078,7 +3085,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const todas = ex.concat(minhas);
     const cont = [0, 0, 0, 0, 0]; todas.forEach(t => cont[t]++);
     return `<div class="tela">${topo()}
-      <button class="fechar" data-aba="diario" style="align-self:flex-start">← Meus sonhos</button>
+      <button class="fechar" data-aba="atos" style="align-self:flex-start">← Jornada</button>
       <div><span class="rotulo">Duat · o mundo da noite</span><h1>O céu das suas noites</h1></div>
       <p class="suave">Duat era, para os egípcios, o céu por onde o sol viaja à noite até renascer. Ali reinava Osíris, que eles viam no céu na constelação de Órion. Aqui é o seu diagrama de vivências: cada manhã vira um ponto. O terceiro olho é um sonho lúcido; a estrela, uma viagem astral. Com os meses, a sua constelação aparece.</p>
       <div class="ceu-box"><canvas id="ceu" width="720" height="560" aria-label="Céu com ${todas.length} noites registradas"></canvas></div>
@@ -3357,7 +3364,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
-          ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span>${d.clima && nomeClima(d.clima) ? `<span class="d1-emo d1-meta"><span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span></span>` : ""}</summary>
+          ${(() => { const emo = d.clima && nomeClima(d.clima) ? `<span class="d1-clima d1-emo">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>` : "";
+            return semNada || (!meta.length && !emo) ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${meta.join(" · ")}</span>${emo}</span>`; })()}</span></summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
@@ -3399,7 +3407,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   function telaLista() {
     const todas = todasEntradas(), achadas = comDejavus(todas);
-    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-aba="ceu"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>Céu</button><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
+    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       <div class="cal-lista">${gradeMes(true)}</div>
@@ -3487,7 +3495,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${cartaoCeu()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4632,6 +4640,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 </div>
       <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div></section>`;
   }
+  // os resultados: o céu das noites e o painel do mês, abertos pela Jornada
+  function cartaoCeu() {
+    const n = est.diario.length, luc = est.diario.filter(d => d.tipo >= 2).length;
+    return `<button class="ceu-card" data-aba="ceu">
+      <img class="ceu-nut" src="${ILUS("nut-estrelas")}" alt="">
+      <span class="ceu-txt"><span class="rotulo">Seus resultados</span><b>O céu das suas noites</b>
+        <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez. ` : ""}As noites viram estrelas, e o painel mostra a lucidez por semana e o que vem antes das suas noites lúcidas.</span>
+        <span class="ceu-ir">Ver meus resultados →</span></span>
+    </button>`;
+  }
   function cartaoChama() {
     const c = chama(), dias = ["S", "T", "Q", "Q", "S", "S", "D"], hoje = (new Date().getDay() + 6) % 7;
     return `<section class="chama-card">${svgChama(c.forca)}
@@ -5559,7 +5577,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
     if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
-    document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "diario")) ? "page" : "false"));
+    document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "atos")) ? "page" : "false"));
     pintarCeu();
     checarConquistas();
     checarMarcos();
