@@ -3324,7 +3324,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       else resumo = t ? esc(t.length > 120 ? t.slice(0, 120).replace(/\s+\S*$/, "") + "…" : t) : "";
       // sem título e sem texto: o próprio tipo da noite vira o título (ex.: "Noite negra"), sem repetir embaixo
       const dj = d._dj !== undefined, semNada = !dj && !t && !d.titulo, tipoNome = TIPOS[Math.min(4, d.tipo || 0)].nome;
-      const titulo = d.titulo ? realcar(cap(d.titulo), termo) : semNada ? esc(tipoNome.split(",")[0]) : "";
+      const titulo = d.titulo ? realcar(cap(d.titulo), termo) : "";
       const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [];
       if (d.clima && nomeClima(d.clima)) meta.push(`<span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
