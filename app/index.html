@@ -1253,7 +1253,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ic-deja { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
 .d1-meta .ic-deja { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; color: #f0c987; }
 .d1-meta .d1-tipo.deja { color: #f0c987; }
-.d1-mais { margin: -4px 0 0; padding: 0 16px 12px 68px; font-size: 13px; color: var(--areia-2); }
+.d1-mais { display: flex; align-items: center; gap: 8px; margin: -4px 0 0; padding: 0 16px 12px 68px; font-size: 13px; color: var(--areia-2); }
 .d1-ic { display: block; margin-top: 3px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 15px; height: 15px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
@@ -3329,10 +3329,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (d.clima && nomeClima(d.clima)) meta.push(`<span class="d1-clima">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>`);
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
       html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
-        <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}${d.grau != null ? `<i class="d1-lua">${luaGrau(d.grau, 30)}</i>` : ""}</span>
+        <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${semNada || !meta.length ? "" : `<span class="d1-meta">${dj ? icDeja() : ""}${meta.join(" · ")}</span>`}</span></summary>
-        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d.grau != null ? `<p class="d1-mais">Lucidez ${Math.round(d.grau)}%</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
+        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${d.grau != null ? `<p class="d1-mais">${luaGrau(d.grau, 18)}Lucidez ${Math.round(d.grau)}%</p>` : ""}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
   }
