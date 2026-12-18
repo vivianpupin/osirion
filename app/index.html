@@ -429,6 +429,18 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .antes-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .antes-tiles .clima { padding: 9px 2px 7px; gap: 4px; }
 .antes-tiles .clima small { white-space: normal; text-align: center; line-height: 1.2; }
+.pv-bloco { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
+.pv-bloco p { margin: 0; }
+.pv-apice { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(201,163,95,.45); background: rgba(245,199,91,.07); }
+.pv-apice .ic-noite.mini { width: 30px; height: 30px; flex: none; }
+.pv-apice > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pv-apice b { font-weight: 600; }
+.pv-apice .suave { font-size: 13px; }
+.pv-linha { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.pv-v { text-align: right; line-height: 1.3; }
+.pv-v small { display: block; font-size: 11.5px; }
+.pv-n { display: flex; align-items: center; gap: 6px; color: var(--areia); min-width: 0; }
+.pv-n .ic-noite { width: 16px; height: 16px; flex: none; color: #f0c987; }
 .antes-painel { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ceu-3); }
 .antes-painel p { margin: 0; }
 .ap-linha { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
@@ -4815,11 +4827,45 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
       <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
         ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: aqui vai aparecer qual prática vem antes das suas noites lúcidas.</span>`}</div>
+      ${painelViveu(ano, mes)}
       ${painelAntes()}
       ${DEMO ? '<p class="exemplo">O painel inclui as noites de exemplo do protótipo.</p>' : ""}</section>`;
   }
   // O que vem antes das noites: para cada coisa que a pessoa marcou em "Antes de dormir" (em 3 noites ou mais),
   // quantas dessas noites tiveram lucidez, comparado com a média dela. Só os números dela, sem conclusão pronta.
+  // O que a pessoa viveu no mês: o ápice, as emoções e o que aconteceu nos sonhos, no mês e nos últimos 7 dias.
+  // Só contagem dos dados dela, para ir aprendendo; sem interpretação.
+  function painelViveu(ano, mes) {
+    const doMes = d => { const x = deIso(d.iso); return x.getFullYear() === ano && x.getMonth() === mes; };
+    const ini7 = isoMais(hojeIso, -6), na7 = d => d.iso >= ini7 && d.iso <= hojeIso;
+    const mesL = est.diario.filter(doMes), semL = est.diario.filter(na7);
+    const icS = (svg, k) => `<svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg[k] || ""}</svg>`;
+    let html = "";
+    // o ápice: a noite mais alta do mês (tipo, depois grau de lucidez)
+    const apice = mesL.filter(d => d.tipo >= 2).sort((a, b) => (b.tipo - a.tipo) || ((b.grau || 0) - (a.grau || 0)))[0];
+    if (apice) {
+      const quando = deIso(apice.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+      const nome = apice.titulo || (apice.texto || "").slice(0, 60).replace(/\s+\S*$/, "") + "…";
+      html += `<div class="pv-bloco"><span class="rotulo">O ápice do mês</span><div class="pv-apice">${iconeNoite(apice.tipo, "mini")}<span><b>${esc(cap(nome))}</b><span class="suave">${esc(quando)} · ${esc(TIPOS[Math.min(4, apice.tipo)].nome)}${apice.grau != null ? ` · lucidez ${Math.round(apice.grau)}%` : ""}</span></span></div></div>`;
+    }
+    // as emoções do mês, da mais presente para a menos
+    const emo = {}; mesL.forEach(d => { if (d.clima && nomeClima(d.clima)) emo[d.clima] = (emo[d.clima] || 0) + 1; });
+    const emoL = Object.entries(emo).sort((a, b) => b[1] - a[1]);
+    if (emoL.length) {
+      const tot = emoL.reduce((t, [, n]) => t + n, 0), sem = {}; semL.forEach(d => { if (d.clima) sem[d.clima] = (sem[d.clima] || 0) + 1; });
+      html += `<div class="pv-bloco"><span class="rotulo">As emoções dos sonhos</span><p class="suave miuda">A mais presente no mês: ${esc(nomeClima(emoL[0][0]))}.</p>
+        ${emoL.map(([k, n]) => `<div class="pv-linha"><span class="pv-n">${iconeClima(k, "mini")}${esc(nomeClima(k))}</span><i class="ap-barra"><i style="width:${Math.round(n / tot * 100)}%"></i></i><span class="ap-v pv-v"><b>${n}</b> no mês<small>${sem[k] || 0} na semana</small></span></div>`).join("")}</div>`;
+    }
+    // o que aconteceu: quantas vezes cada experiência no mês e na semana
+    const conta = (lista, k) => lista.filter(d => k === "ponte" ? d.ponte && d.ponte.ensino : (d.exp || []).includes(k)).length;
+    const expL = EXPS.map(([k, n]) => ({ k, n, m: conta(mesL, k), s: conta(semL, k) })).filter(x => x.m).sort((a, b) => b.m - a.m);
+    if (expL.length) {
+      const max = expL[0].m;
+      html += `<div class="pv-bloco"><span class="rotulo">O que aconteceu nos sonhos</span>
+        ${expL.map(x => `<div class="pv-linha"><span class="pv-n">${icS(IC_EXP, x.k)}${esc(x.n)}</span><i class="ap-barra"><i style="width:${Math.round(x.m / max * 100)}%"></i></i><span class="ap-v pv-v"><b>${x.m}</b> no mês<small>${x.s} na semana</small></span></div>`).join("")}</div>`;
+    }
+    return html;
+  }
   function painelAntes() {
     // conta por noite: vários sonhos da mesma noite viram uma noite só (com o melhor tipo e todos os hábitos marcados)
     const pct = (a, b) => b ? Math.round(a / b * 100) : 0, noites = {};
@@ -4828,11 +4874,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const base = lista.length ? pct(lista.filter(n => n.tipo >= 2).length, lista.length) : 0;
     const linhas = ANTES.map(([k, n]) => { const c = todas.filter(x => x.antes.has(k)); return { n, tot: c.length, luc: c.filter(x => x.tipo >= 2).length }; })
       .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
+    if (!linhas.length) return "";
     return `<div class="antes-painel"><span class="rotulo">O que vem antes das suas noites</span>
       ${linhas.length ? `<p class="suave miuda">Noites com lucidez, de todas as noites anotadas: ${base}% em média.</p>
       ${linhas.map(x => { const p = pct(x.luc, x.tot); return `<div class="ap-linha"><span class="ap-n">${esc(x.n)}</span><i class="ap-barra"><i style="width:${p}%"></i><i class="ap-media" style="left:${base}%"></i></i><span class="ap-v"><b>${p}%</b> · ${x.luc} de ${x.tot}</span></div>`; }).join("")}
       <p class="suave miuda">A linha fina marca a sua média. Quanto mais noites anotadas, mais claro fica o que ajuda você.</p>`
-      : `<p class="suave">Ao anotar o sonho, abra “Hábitos” e marque o que comeu e bebeu antes de dormir. Depois de algumas noites, aqui aparece o que vem antes das suas noites lúcidas.</p>`}</div>`;
+      : ""}</div>`;
   }
 
   // ---------- Sinais de sonho ----------
