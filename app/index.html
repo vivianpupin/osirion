@@ -437,6 +437,15 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .pv-apice b { font-weight: 600; }
 .pv-apice .suave { font-size: 13px; }
 .pv-linha { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.pizzas { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 14px 8px; }
+.pizza-it { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.pizza { position: relative; width: 76px; height: 76px; border-radius: 50%; background: conic-gradient(color-mix(in srgb, var(--areia) 45%, transparent) calc(var(--p) * 1%), var(--ceu-3) 0); display: grid; place-items: center; }
+.pizza-it.acima .pizza { background: conic-gradient(#f0c35e calc(var(--p) * 1%), var(--ceu-3) 0); box-shadow: 0 0 16px rgba(245,199,91,.25); }
+.pizza::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: var(--ceu-2); }
+.pizza b { position: relative; z-index: 1; font-size: 14px; font-weight: 600; color: var(--areia); }
+.pizza-n { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 12px; line-height: 1.2; color: var(--areia); }
+.pizza-n .ic-noite { width: 17px; height: 17px; color: #f0c987; }
+.pizza-n small { font-size: 10.5px; color: var(--areia-2); }
 .hab-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; background: rgba(245,199,91,.16); color: #f0cd82; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .hab-top { border-color: rgba(201,163,95,.45); background: rgba(245,199,91,.07); }
 .hab-graf { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; height: 96px; margin-top: 18px; border-bottom: 1px solid var(--ceu-3); }
@@ -4917,10 +4926,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       .filter(x => x.tot >= 3).sort((a, b) => pct(b.luc, b.tot) - pct(a.luc, a.tot));
     if (expL.length) {
       html += `<div class="pv-bloco"><span class="rotulo">O que acompanha a lucidez</span>
-        <div class="hab-graf"><i class="hab-media" style="bottom:${base}%"></i>
-          ${expL.map(x => { const p = pct(x.luc, x.tot); return `<div class="hab-col ${p > base ? "acima" : ""}"><span class="hab-barra" style="height:${Math.max(p, 2)}%"><b>${p}%</b></span></div>`; }).join("")}</div>
-        <div class="hab-nomes">${expL.map(x => `<span>${icS(IC_EXP, x.k)}${esc(x.n)}<small>${x.luc} de ${x.tot} noites</small></span>`).join("")}</div>
-        <p class="suave miuda">Das noites em que cada coisa apareceu, quantas tiveram lucidez. A linha tracejada é a sua média, ${base}%. Em dourado, as que ficam acima dela.</p></div>`;
+        <div class="pizzas">${expL.map(x => { const p = pct(x.luc, x.tot); return `<div class="pizza-it ${p > base ? "acima" : ""}"><span class="pizza" style="--p:${p}"><b>${p}%</b></span><span class="pizza-n">${icS(IC_EXP, x.k)}${esc(x.n)}<small>${x.luc} de ${x.tot} noites</small></span></div>`; }).join("")}</div>
+        <p class="suave miuda">A parte colorida de cada círculo mostra, das noites em que aquilo apareceu, quantas tiveram lucidez. A sua média é ${base}%. Em dourado, as que ficam acima dela.</p></div>`;
     }
     return html;
   }
