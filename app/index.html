@@ -1382,6 +1382,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .item-sonho { border: 1px solid var(--ceu-3); border-radius: 16px; background: var(--ceu-2); }
 .item-sonho summary { list-style: none; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; cursor: pointer; }
 .item-sonho summary::-webkit-details-marker { display: none; }
+.pn-txt.passos { text-align: left; }
 .ic-dj-busca { flex: none; width: 28px; height: 28px; display: grid; place-items: center; }
 .ic-dj-busca svg { width: 24px; height: 24px; fill: none; stroke: var(--cristal); stroke-width: 1.6; stroke-linecap: round; }
 .item-sonho summary > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -2909,7 +2910,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const feito = (est.presDia || {}).feito === hojeIso, ps = x.texto.split("\n\n"), n = Math.ceil(ps.length / 3); // os textos têm 6 parágrafos: 2 de porquê, 2 de prática, 2 do que ela abre
     const partes = [["O porquê", ps.slice(0, n)], ["A prática de hoje", ps.slice(n, 2 * n)], ["O que ela abre", ps.slice(2 * n)]].filter(([, t]) => t.length);
     return dobraNoite({ cls: "presente-noite pd-dia", id: "pd-dia", olho: true, rot: "O presente do dia", tit: x.nome, st: feito ? "feito" : "" },
-      `${partes.map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt">${emLinhas(t.join("\n\n"))}</div></div>`).join("")}
+      `${partes.map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt${/(^|\n)\d\. /.test(t.join("\n\n")) ? " passos" : ""}">${emLinhas(t.join("\n\n"))}</div></div>`).join("")}
       <button class="check" data-pd-feito aria-pressed="${feito}"><i></i>${feito ? "Feito hoje" : "Fiz o presente hoje"}</button>`);
   }
 
