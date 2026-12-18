@@ -5138,7 +5138,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (!soOuvir) setTimeout(contarNoite, 180000);
     const a = est.alvoNoite === hojeIso ? alvoDe(est.alvo) : null, temMadrugada = !!acharPratica("madrugada");
     abrirSobre(sala ? salaDosSons() : `<div class="modo-noite"><div class="tela">
-        <div class="topo">${voltar}${salaLiberada() ? `<button class="topo-sons" data-acao="sala-sons"><svg viewBox="0 0 24 24">${IC_NOITE.som}</svg>Sala dos sons</button>` : '<span class="rotulo">Modo noite</span>'}</div>
+        <div class="topo">${voltar}<span class="rotulo">Modo noite</span></div>
         <div class="relogio" id="relogio">${agoraHM()}</div>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
@@ -5152,6 +5152,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${!livre("despertar") ? "" : dobraNoite({ ic: "sino", rot: "Despertar de madrugada", tit: "Um sino suave" }, `
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
           <p class="suave miuda">Funciona com o Osirion aberto nesta tela, o celular carregando e o som ligado. A tela fica escura, mas acordada. <button class="link" id="ouvir-sino">Ouvir o sino</button></p>`)}
+        ${salaLiberada() ? linhaNoite("som", "Sons para dormir", "A sala dos sons", 'data-acao="sala-sons"') : ""}
         <button class="btn largo apagar" id="apagar">Apagar a luz</button>
       </div>
       <div class="breu" id="breu" hidden><div class="relogio" id="relogio2"></div><span id="breu-desp"></span><span class="miuda">toque para acender</span></div>
