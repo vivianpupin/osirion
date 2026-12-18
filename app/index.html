@@ -476,6 +476,7 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .sono-bars > div > i { height: 10px; border-radius: 5px; background: var(--ceu-3); display: block; }
 .sono-bars > div > i > i { display: block; height: 100%; border-radius: 5px; background: color-mix(in srgb, var(--areia) 35%, transparent); }
 .sono-bars > div > i > i.acima { background: #f0c35e; }
+.sono-bars > div > i > i.geral { background: #8fa8e8; }
 .sono-bars b { color: var(--areia); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .hab-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; background: rgba(245,199,91,.16); color: #f0cd82; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .hab-top { border-color: rgba(201,163,95,.45); background: rgba(245,199,91,.07); }
@@ -4929,6 +4930,19 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const pct = (a, b) => b ? Math.round(a / b * 100) : 0, todos = est.diario, lucidos = todos.filter(d => d.tipo >= 2);
     const base = pct(lucidos.length, todos.length);
     let html = "";
+    // a evolução: noites com lucidez em cada um dos últimos 6 meses (uma noite conta uma vez)
+    { const meses = Array.from({ length: 6 }, (_, i) => { const d = new Date(ano, mes - 5 + i, 1); return { a: d.getFullYear(), m: d.getMonth() }; });
+      const daqui = (d, x) => { const y = deIso(d.iso); return y.getFullYear() === x.a && y.getMonth() === x.m; };
+      meses.forEach(x => { const l = todos.filter(d => daqui(d, x)); x.luc = new Set(l.filter(d => d.tipo >= 2).map(d => d.iso)).size; x.anot = new Set(l.map(d => d.iso)).size; x.nome = new Date(x.a, x.m, 1).toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""); });
+      const usados = meses.filter((x, i) => x.anot || meses.slice(0, i).some(y => y.anot));
+      if (usados.filter(x => x.anot).length >= 2) {
+        const at = usados[usados.length - 1], ant = usados[usados.length - 2], mx = Math.max(...usados.map(x => x.luc), 1), dif = at.luc - ant.luc;
+        const nomeLongo = x => new Date(x.a, x.m, 1).toLocaleDateString("pt-BR", { month: "long" });
+        html += pvSecao("A sua evolução", `${cap(nomeLongo(at))}: <b>${at.luc} ${at.luc === 1 ? "noite" : "noites"} com lucidez</b>${dif ? `, ${Math.abs(dif)} a ${dif > 0 ? "mais" : "menos"} que ${nomeLongo(ant)}` : `, o mesmo que ${nomeLongo(ant)}`}.`,
+          `<div class="pvg"><div class="pvg-area">${usados.map((x, i) => `<div class="pvg-col"><span class="pvg-barra ${i === usados.length - 1 ? "acima" : ""}" style="height:${Math.max(x.luc / mx * 100, 2)}%"><b>${x.luc}</b></span></div>`).join("")}</div>
+          <div class="pvg-nomes">${usados.map(x => `<span><em>${esc(x.nome)}</em><small>${x.anot} ${x.anot === 1 ? "noite" : "noites"}</small></span>`).join("")}</div></div>`,
+          "Noites com lucidez em cada mês. Embaixo, quantas noites você anotou.");
+      } }
     // o ápice: a noite mais alta do mês (tipo, depois grau de lucidez)
     const apice = todos.filter(doMes).filter(d => d.tipo >= 2).sort((a, b) => (b.tipo - a.tipo) || ((b.grau || 0) - (a.grau || 0)))[0];
     if (apice) {
@@ -4956,14 +4970,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         `<div class="aneis">${expL.map(x => `<div class="anel-it">${anel(x)}<span class="pvg-n">${icSvg(IC_EXP, x.k)}<em>${esc(x.n)}</em><small>${x.luc} de ${x.tot} noites</small></span></div>`).join("")}</div>`,
         `Das noites em que cada coisa apareceu, quantas tiveram lucidez. Sua média: ${base}%. Em dourado, o que fica acima dela.`);
     }
-    // o sono das noites lúcidas
-    const hM = l => { const c = l.filter(d => d.h); return c.length >= 3 ? c.reduce((t, d) => t + d.h, 0) / c.length : 0; }, hL = hM(lucidos), hO = hM(todos.filter(d => d.tipo < 2));
-    if (hL && hO) {
-      const fmt = x => `${Math.floor(x)}h${String(Math.round((x % 1) * 60)).padStart(2, "0")}`, dif = hL - hO, mx = Math.max(hL, hO, 1);
-      html += pvSecao("O sono e a lucidez", Math.abs(dif) >= 0.25 ? `Nas noites com lucidez você dorme <b>${fmt(Math.abs(dif))} ${dif > 0 ? "a mais" : "a menos"}</b>.` : "Você dorme quase o mesmo nas noites com e sem lucidez.",
-        `<div class="sono-bars"><div><span>Com lucidez</span><i><i class="acima" style="width:${hL / mx * 100}%"></i></i><b>${fmt(hL)}</b></div><div><span>Sem lucidez</span><i><i style="width:${hO / mx * 100}%"></i></i><b>${fmt(hO)}</b></div></div>`,
-        "Média de horas dormidas, nas noites em que você anotou o horário.");
-    }
+    // o sono: a média geral e, com dados, a comparação com e sem lucidez
+    { const hM = (l, n) => { const c = l.filter(d => d.h); return c.length >= n ? c.reduce((t, d) => t + d.h, 0) / c.length : 0; };
+      const hT = hM(todos, 3), hL = hM(lucidos, 3), hO = hM(todos.filter(d => d.tipo < 2), 3);
+      if (hT) {
+        const fmt = x => { const m = Math.round(x * 60); return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`; }, mx = Math.max(hT, hL, hO, 1), dif = hL - hO;
+        const linha = (r, v, cls) => `<div><span>${r}</span><i><i class="${cls || ""}" style="width:${v / mx * 100}%"></i></i><b>${fmt(v)}</b></div>`;
+        html += pvSecao("O sono", hL && hO && Math.abs(dif) >= 0.25 ? `Você dorme <b>${fmt(hT)}</b> em média. Nas noites com lucidez, <b>${fmt(Math.abs(dif))} ${dif > 0 ? "a mais" : "a menos"}</b>.` : `Você dorme <b>${fmt(hT)}</b> por noite, em média.`,
+          `<div class="sono-bars">${linha("Média geral", hT, "geral")}${hL && hO ? linha("Com lucidez", hL, "acima") + linha("Sem lucidez", hO) : ""}</div>`,
+          "Horas dormidas nas noites em que você anotou o horário de dormir e de acordar.");
+      } }
     return html;
   }
   function painelAntes() {
