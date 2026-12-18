@@ -3323,13 +3323,40 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     return saida + esc(texto.slice(i));
   }
-  const PARADAS = new Set("para pelo pela pelos pelas como mais muito muita sobre entre quando onde estava estavam tinha tinham minha minhas meus meu nossa nosso ainda depois antes porque cada outra outro outras outros isso esse essa este esta numa num uma umas uns com sem que não nao sim era eram foi fui vez vezes tudo toda todo todos todas mim ela ele elas eles logo perdi senti percebi sonhei sonho sonhos sonhando sonhava estou estamos estao estive tava tavam aqui havia lembro lembrei acho achei parecia algum alguma alguem nada coisa coisas".split(" "));
+  // só ficam as palavras que podem ser um sinal: objetos, lugares, seres, cores. Saem as palavras de ligação,
+  // os verbos, as quantidades e as palavras vagas (algo, várias, meio, tive...)
+  const PARADAS = new Set(("para pelo pela pelos pelas como mais menos muito muita muitos muitas sobre entre quando onde aonde estava estavam tinha tinham "
+    + "minha minhas meus meu teus tuas seus suas nossa nosso nossos nossas dela dele delas deles ainda depois antes porque cada outra outro outras outros isso isto aquilo "
+    + "esse essa esses essas este esta estes estas aquele aquela aqueles aquelas numa num uma umas uns com sem que não nao sim era eram foi fui foram fomos vez vezes "
+    + "tudo toda todo todos todas mim ela ele elas eles logo nada coisa coisas algo algum alguma alguns algumas alguem ninguem nenhum nenhuma varios varias "
+    + "meio meia mesmo mesma mesmos mesmas tipo assim entao tambem porem pois enquanto ate apenas somente quase sempre nunca talvez quem qual quais quanto quanta "
+    + "tanto tanta tantos tantas pouco pouca poucos poucas bastante demais grande grandes pequeno pequena pequenos pequenas enorme enormes novo nova novos novas "
+    + "velho velha velhos velhas bonito bonita feio feia certo certa certeza estranho estranha estranhos estranhas igual diferente diferentes normal real "
+    + "primeiro primeira segundo segunda terceiro terceira ultimo ultima dois duas tres quatro cinco seis sete oito nove cento "
+    + "agora hoje ontem amanha cedo tarde noite noites momento momentos hora horas tempo vezes parte partes jeito forma modo lado lados frente dentro fora perto "
+    + "longe cima baixo atras embaixo encima junto juntos juntas volta voltas meio fim inicio comeco lugar lugares local gente pessoa pessoas alguem cara caras "
+    + "aqui ali "
+    + "tive teve tivemos tinha tinham tava tavam estou estamos estao estive esteve estavamos estar sendo sido seria seriam fosse fossem "
+    + "havia haviam houve tenho temos tem tens sou somos sao fiz fez fazia faziam feito feita vi viu via vimos visto vista vou vai vamos vao ia iam "
+    + "dava deu dei dar dado disse dizia falou falei falava fala falar quis queria queriam quero posso pode podia podiam poderia devia deve sabia sei sabe "
+    + "consegui conseguia conseguiu lembro lembrei lembrava lembrar acho achei achava parecia parece pareceu percebi percebia senti sentia sentiu "
+    + "perdi olhei olhava olhar fiquei ficou ficava ficar comecei comecou comecava voltei voltou voltava passei passou passava chegou cheguei chegava "
+    + "sonhei sonho sonhos sonhando sonhava sonhar acordei acordou acordar dormi dormir lucido lucida lucidez "
+    + "entrei entrou saiu sai andei andava andou peguei pegou corri correu sabe saber ter ser fazer ver vir veio vinha tentei tentava tentou "
+    + "coisa negocio parecido parecida algumas mesmo realmente simplesmente").split(" "));
+  // verbos conjugados e advérbios (andando, voava, falaram, rapidamente...)
+  const VERBAL = /(ando|endo|indo|ondo|avam|ava|ivam|iam|aram|eram|iram|asse|isse|mente)$/, NOMES_VERB = new Set("lava cava fava trava mente semente serpente mundo fundo".split(" "));
+  const INFINITIVO = /(ar|er|ir)$/, NOMES_AR = new Set("lugar altar mulher colher talher luar jantar colar sonar polar solar avatar nectar elixir faquir safir".split(" "));
+  const CURTAS = new Set("rio mar ceu sol lua pai mae avo cao boi rei lar luz cor ovo pao mel fio veu".split(" "));
+  const palavraSinal = w => { const s = semAcento(w); if (s.length === 3) return CURTAS.has(s); return s.length >= 4 && !PARADAS.has(s) && (!VERBAL.test(s) || NOMES_VERB.has(s)) && (!INFINITIVO.test(s) || NOMES_AR.has(s)); };
   function palavrasQueSeRepetem() {
     const conta = {};
     todasEntradas().forEach(d => {
-      const vistas = new Set((d.texto || "").toLowerCase().match(/[\p{L}]{4,}/gu) || []);
-      vistas.forEach(w => { if (!PARADAS.has(semAcento(w))) conta[w] = (conta[w] || 0) + 1; });
+      const vistas = new Set((d.texto || "").toLowerCase().match(/[\p{L}]{3,}/gu) || []);
+      vistas.forEach(w => { if (palavraSinal(w)) conta[w] = (conta[w] || 0) + 1; });
     });
+    // plural e singular contam juntos (porta e portas)
+    Object.keys(conta).forEach(w => { const u = w.replace(/s$/, ""); if (u !== w && conta[u]) { conta[u] += conta[w]; delete conta[w]; } });
     return Object.entries(conta).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
   }
 
