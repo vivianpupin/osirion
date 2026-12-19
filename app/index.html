@@ -1373,7 +1373,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .livro-pres .sala-sub { color: rgba(240,222,190,.82); }
 .livro-pres .lv-t small { color: rgba(240,222,190,.62); }
 .livro-pres .lv-item { border-bottom-color: rgba(245,199,91,.1); }
-.livro-pres .lv-faltam { color: rgba(240,222,190,.5); }
+.livro-pres .check { align-self: center; border-color: #8a6a2e; background: #2a1a08; color: #f5cd7d; }
+.livro-pres .check i { border-color: #b08a3e; }
+.livro-pres .check[aria-pressed="true"] i { background: #e6b45c; border-color: #e6b45c; box-shadow: 0 0 8px #e6b45c; }
+.livro-pres .check[aria-pressed="true"] { border-color: #b08a3e; color: #f5cd7d; }
+.lv-nota { margin: 0; font-size: 13px; text-align: center; color: rgba(240,222,190,.7); }
+.lv-faltam { color: rgba(240,222,190,.5); }
 .livro-pres .ceu-fundo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
 .livro-pres .tela { position: relative; gap: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 60px); }
 .lv-lista { display: flex; flex-direction: column; }
@@ -2885,7 +2890,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     { const hr = new Date().getHours(); if ((est.mestre || {}).inicio && hr >= 4 && hr < 14 && !est.diario.some(d => isoNoite(d) === hojeIso)) return; }
     // a pergunta da manhã, o presente das boas-vindas, chega na primeira manhã, depois de anotar
     { const ini = (est.mestre || {}).inicio, hr = new Date().getHours();
-      if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; if (MESTRE.DIA && !ini.dia) { est.presDia = { n: ((est.presDia || {}).n || 0) + 1, pendente: true, desde: hojeIso }; ini.dia = est.presDia.n; } salvar(); abrirPresente("inicio", true); return; } }
+      if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; if (MESTRE.DIA && !ini.dia) { est.presDia = novoPresDia(); ini.dia = est.presDia.n; } salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
     if (presenteDiaChega()) { abrirPresenteDia(); return; }
@@ -2939,6 +2944,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       .map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt${/(^|\n)\d\. /.test(t.join("\n\n")) ? " passos" : ""}">${emLinhas(t.join("\n\n"))}</div></div>`).join("");
   }
   // os presentes do dia que já chegaram (o número de cada um) e se a pessoa já fez
+  // um novo presente do dia a caminho: guarda o que já foi feito (feitos) antes de trocar o número
+  function novoPresDia() { const p = est.presDia || {}, feitos = Object.assign({}, p.feitos || {}), u = ultimoPresente();
+    if (u && p.feito && !feitos[u]) feitos[u] = p.feito;
+    return { n: (p.n || 0) + 1, pendente: true, desde: hojeIso, feitos }; }
   const ultimoPresente = () => { const p = est.presDia || {}; return p.pendente ? (p.n || 1) - 1 : (p.n || 0); };
   const presenteFeito = n => { const p = est.presDia || {}; return !!((p.feitos || {})[n] || (n === ultimoPresente() && p.feito)); };
   function presenteDoDia() {
@@ -4814,34 +4823,54 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const listaPresentes = () => { const D = MESTRE.DIA || {}; return (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []); };
   const MESES_C = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const diaCurto = iso => { const m = /^(\d+)-(\d+)-(\d+)/.exec(iso || ""); return m ? `${+m[3]} ${MESES_C[+m[2] - 1]}` : ""; };
+  // todos os presentes do mestre que já chegaram: os das palavras do mestre (com missão) e os presentes do dia, com a data de cada um
+  const maisUmDia = iso => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + 1); return isoDe(d); };
+  function presentesRecebidos() {
+    const m = est.mestre || {}, L = listaPresentes().length, u = Math.min(ultimoPresente(), L), feitos = (est.presDia || {}).feitos || {}, itens = [];
+    falasRecebidas().forEach((f, i) => { const r = m[f.k]; if (!r || r.adiado || !f.presente) return;
+      itens.push({ tipo: "fala", id: "m" + i, f, r, em: r.presenteEm || r.em, feito: !!r.cumpriu }); });
+    for (let n = 1; n <= u; n++) { const fala = falasRecebidas().find(f => m[f.k] && m[f.k].dia === n), r = fala && m[fala.k];
+      itens.push({ tipo: "dia", id: "d" + n, n, em: r ? maisUmDia(r.presenteEm || r.em) : "", feito: presenteFeito(n), quando: feitos[n] }); }
+    // do mais novo ao mais antigo; os sem data (de antes de o app guardar) ficam no fim, na ordem em que chegaram
+    return itens.sort((a, b) => (a.em && b.em) ? (a.em < b.em ? 1 : a.em > b.em ? -1 : (a.tipo === "dia" ? -1 : 1)) : a.em ? -1 : b.em ? 1 : (b.n || 0) - (a.n || 0));
+  }
   function cartaoMapa() {
-    const u = Math.min(ultimoPresente(), listaPresentes().length); if (!u) return "";
-    let esp = 0; for (let n = 1; n <= u; n++) if (!presenteFeito(n)) esp++;
+    const it = presentesRecebidos(); if (!it.length) return "";
+    const esp = it.filter(x => !x.feito).length;
     return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic"><img src="${IMG.marca}" alt=""></span>
-      <span class="mapa-txt"><span class="rotulo">Um por dia, guardados aqui</span><b>Os presentes do mestre</b>
-        <span class="suave">${u} ${u === 1 ? "presente" : "presentes"}${esp ? ` · ${esp} esperando por você` : " · todos feitos"}</span></span>
+      <span class="mapa-txt"><span class="rotulo">Todos guardados aqui</span><b>Os presentes do mestre</b>
+        <span class="suave">${it.length} ${it.length === 1 ? "presente" : "presentes"}${esp ? ` · ${esp} esperando por você` : " · todos feitos"}</span></span>
       <span class="mapa-ir" aria-hidden="true">›</span></button>`;
   }
+  const MESES_L = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
   function abrirMapaPresentes(aberto) {
-    const L = listaPresentes().length, u = Math.min(ultimoPresente(), L), feitos = (est.presDia || {}).feitos || {};
-    const item = n => { const x = dadoDoDia(n), f = presenteFeito(n), quando = feitos[n] ? `Feito em ${diaCurto(feitos[n])}` : f ? "Feito" : "Esperando por você";
-      return `<details class="lv-item${f ? " feito" : " espera"}" id="lv-${n}"${n === aberto ? " open" : ""}><summary>
-        <span class="lv-marca" aria-hidden="true">${f ? '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#f5c75b"/><path d="M8 13.5l3.2 3.2L18 10" fill="none" stroke="#141224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#f5c75b" stroke-width="1.4"/><circle cx="13" cy="13" r="3" fill="#f5c75b"/></svg>'}</span>
-        <span class="lv-t"><b>${esc(x.nome)}</b><small>${quando}</small></span></summary>
-        <div class="lv-corpo">${partesPresente(x, "A prática")}
-          <button class="check" data-mp-feito="${n}" aria-pressed="${f}"><i></i>${f ? "Feito" : "Fiz este presente"}</button></div></details>`; };
-    let semanas = "";
-    for (let w = Math.ceil(u / 7); w >= 1; w--) { const ns = []; for (let n = Math.min(u, w * 7); n > (w - 1) * 7; n--) ns.push(n);
-      semanas += `<section class="sala-grupo"><div class="sala-cab"><h2>Semana ${w}</h2></div><div class="lv-lista">${ns.map(item).join("")}</div></section>`; }
+    const itens = presentesRecebidos(), L = listaPresentes().length, u = Math.min(ultimoPresente(), L);
+    const marca = f => f ? '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#f5c75b"/><path d="M8 13.5l3.2 3.2L18 10" fill="none" stroke="#141224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#f5c75b" stroke-width="1.4"/><circle cx="13" cy="13" r="3" fill="#f5c75b"/></svg>';
+    const linha = (x, nome, sub, corpo) => `<details class="lv-item${x.feito ? " feito" : " espera"}" id="lv-${x.id}"${x.id === aberto ? " open" : ""}><summary>
+        <span class="lv-marca" aria-hidden="true">${marca(x.feito)}</span><span class="lv-t"><b>${esc(nome)}</b><small>${sub}</small></span></summary><div class="lv-corpo">${corpo}</div></details>`;
+    const item = x => {
+      if (x.tipo === "dia") { const p = dadoDoDia(x.n); if (!p) return "";
+        return linha(x, p.nome, `Presente do dia · ${x.quando ? `feito em ${diaCurto(x.quando)}` : x.feito ? "feito" : "esperando por você"}`,
+          `${partesPresente(p, "A prática")}<button class="check" data-mp-feito="${x.n}" aria-pressed="${x.feito}"><i></i>${x.feito ? "Feito" : "Fiz este presente"}</button>`); }
+      const { f, r } = x, texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(f.k)));
+      return linha(x, f.presente.nome, `Presente com missão · ${r.cumpriu ? `missão cumprida em ${diaCurto(r.cumpriu)}` : f.noites ? "missão de noites" : "missão aberta"}`,
+        `<div class="pd-parte"><span class="rotulo">${esc(f.titulo)}</span><div class="pn-txt">${emLinhas(texto)}</div></div>
+         ${f.missao ? `<div class="pd-parte"><span class="rotulo">A missão</span><div class="pn-txt">${emLinhas(f.missao)}</div></div>` : ""}
+         ${r.cumpriu ? "" : f.noites ? '<p class="lv-nota">Ele aparece na tela da noite, ao lado da técnica da semana.</p>' : `<button class="check" data-lv-cumpri="${esc(f.k)}" data-lv-id="${x.id}" aria-pressed="false"><i></i>Cumpri a missão</button>`}`);
+    };
+    let grupos = "", mes = null, buf = [];
+    const fecha = () => { if (buf.length) grupos += `<section class="sala-grupo"><div class="sala-cab"><h2>${mes}</h2></div><div class="lv-lista">${buf.join("")}</div></section>`; buf = []; };
+    itens.forEach(x => { const m = /^(\d+)-(\d+)/.exec(x.em || ""), t = m ? MESES_L[+m[2] - 1] : "Os primeiros"; if (t !== mes) { fecha(); mes = t; } buf.push(item(x)); });
+    fecha();
     const faltam = L - u;
     abrirSobre(`<div class="livro-pres"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo"><button class="fechar" data-fechar>← Jornada</button></div>
       <img class="lv-olho" src="${IMG.marca}" alt="">
       <h1 class="sala-tit">Os presentes do mestre</h1>
-      <p class="sala-sub">Todo dia o mestre deixa um presente: uma prática para levar ao longo do dia. Aqui ficam todos os que já chegaram. Toque em um para rever.</p>
+      <p class="sala-sub">Os presentes que o mestre entrega com as palavras dele, cada um com a sua missão, e os presentes do dia, que chegam na manhã seguinte. Toque em um para rever.</p>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-      ${u ? semanas : '<p class="sala-sub">Os presentes chegam com as palavras do mestre.</p>'}
-      ${faltam > 0 ? `<p class="lv-faltam">Mais ${faltam} ${faltam === 1 ? "presente vai chegar" : "presentes vão chegar"}.</p>` : ""}</div></div>`,
+      ${itens.length ? grupos : '<p class="sala-sub">Os presentes chegam com as palavras do mestre.</p>'}
+      ${faltam > 0 && itens.length ? `<p class="lv-faltam">Mais presentes vão chegar com as próximas palavras do mestre.</p>` : ""}</div></div>`,
       d => { const box = d.querySelector(".livro-pres"); ceuFundo(d.querySelector(".ceu-fundo"), box, true);
         if (aberto) setTimeout(() => { const el = d.querySelector("#lv-" + aberto); if (el) el.scrollIntoView({ block: "start" }); }, 30); });
   }
@@ -5964,7 +5993,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       b.closest(".climas").querySelectorAll(".clima").forEach(x => x.setAttribute("aria-pressed", (ed ? x.dataset.climaEd : x.dataset.clima) === novo)); return; }
     if (b.dataset.mpFeito) { const n = +b.dataset.mpFeito; est.presDia = est.presDia || {}; est.presDia.feitos = est.presDia.feitos || {};
       if (est.presDia.feitos[n]) { delete est.presDia.feitos[n]; if (n === ultimoPresente()) delete est.presDia.feito; } else { est.presDia.feitos[n] = hojeIso; if (n === ultimoPresente()) est.presDia.feito = hojeIso; }
-      salvar(); abrirMapaPresentes(n); return; }
+      salvar(); abrirMapaPresentes("d" + n); return; }
+    if (b.dataset.lvCumpri) { const k = b.dataset.lvCumpri; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } abrirMapaPresentes(b.dataset.lvId); return; }
     if (b.hasAttribute("data-pd-feito")) { if ((est.presDia || {}).feito !== hojeIso) { est.presDia = est.presDia || {}; est.presDia.feito = hojeIso; const u = ultimoPresente(); if (u) { est.presDia.feitos = est.presDia.feitos || {}; est.presDia.feitos[u] = hojeIso; } salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = "Feito hoje"; const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = "feito"; return; }
     if (b.dataset.antes || b.dataset.antesEd) { const ed = !!b.dataset.antesEd, k = ed ? b.dataset.antesEd : b.dataset.antes, S = ed ? antesEd : antesSel; S.has(k) ? S.delete(k) : S.add(k); b.setAttribute("aria-pressed", S.has(k)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
@@ -6039,7 +6069,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
-    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = { n: ((est.presDia || {}).n || 0) + 1, pendente: true, desde: hojeIso }; est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
+    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = novoPresDia(); est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mapa-presentes") abrirMapaPresentes();
     else if (acao === "presente-missao") abrirPresente(b.dataset.k, false, 2);
