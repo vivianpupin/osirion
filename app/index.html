@@ -1364,27 +1364,23 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mapa-card b { font-family: var(--display); font-size: 19px; font-weight: 400; color: #f5d58c; }
 .mapa-card .suave { font-size: 13px; }
 .mapa-ir { font-size: 26px; color: #f5c75b; line-height: 1; }
-.quebra { display: block; overflow: visible; }
-.quebra.mini { width: 64px; flex: none; }
-.quebra-moldura { margin-top: 8px; padding: 10px; border-radius: 22px; border: 1px solid rgba(201,163,95,.35); background: rgba(10,12,30,.45); }
-.quebra.grande { width: 100%; }
-.pz .pz-borda { fill: none; stroke: rgba(233,201,122,.55); stroke-width: 1.4; }
-.pz.vazia .pz-borda { fill: rgba(255,255,255,.025); stroke: rgba(233,201,122,.25); stroke-dasharray: 3 4; }
-.pz.apagada use { opacity: .26; filter: grayscale(.8); }
-.pz.apagada .pz-borda { stroke: rgba(233,201,122,.5); }
-.pz.acesa .pz-borda { stroke: #f5c75b; stroke-width: 1.6; }
-.pz[data-pz] { cursor: pointer; }
-.pz.sel .pz-borda { stroke: #fff3cf; stroke-width: 3.5; }
-.pz text { fill: #f5d58c; font-size: 26px; font-family: var(--display); }
-.quebra.mini .pz .pz-borda { stroke-width: 3; }
-.pz-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--nevoeiro); }
-.pz-legenda b { margin-left: auto; color: #f5d58c; font-weight: 600; }
-.pz-legenda .lg { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.lg.acesa { background: #f5c75b; }
-.lg.apagada { background: rgba(233,201,122,.28); }
-.lg.vazia { border: 1px dashed rgba(233,201,122,.5); }
-.pz-presente { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; scroll-margin-top: 12px; }
-.pz-presente h2 { margin: 0; font-family: var(--display); font-weight: 400; color: #f5d58c; }
+.livro-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: radial-gradient(90% 90% at 50% 20%, #1d1f45, #0a0a18); border: 1px solid rgba(201,163,95,.35); }
+.livro-ic svg { width: 36px; height: 36px; }
+.livro-pres { position: absolute; inset: 0; overflow-y: auto; background: radial-gradient(90% 60% at 50% 12%, #17183a 0%, #0a0a18 55%, #030308 100%); }
+.livro-pres .ceu-fundo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
+.livro-pres .tela { position: relative; gap: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 60px); }
+.lv-lista { display: flex; flex-direction: column; }
+.lv-item { border-bottom: 1px solid rgba(255,255,255,.06); scroll-margin-top: 16px; }
+.lv-item summary { display: flex; align-items: center; gap: 14px; padding: 14px 2px; cursor: pointer; list-style: none; }
+.lv-item summary::-webkit-details-marker { display: none; }
+.lv-marca svg { display: block; width: 26px; height: 26px; }
+.lv-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lv-t b { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.25; color: #eee5d4; }
+.lv-item.espera .lv-t b { color: #f0d79b; }
+.lv-t small { font-size: 12.5px; color: rgba(214,208,226,.65); }
+.lv-corpo { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 20px; }
+.lv-corpo .pd-parte { background: rgba(10,10,24,.55); border-color: rgba(201,163,95,.25); }
+.lv-faltam { margin: 26px 0 0; text-align: center; font-size: 13px; color: rgba(214,208,226,.5); }
 .ceu-card { display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; padding: 16px; border-radius: 22px; border: 1px solid rgba(201,163,95,.45); background: radial-gradient(120% 120% at 0% 0%, #23224a 0%, #12122a 60%, #0b0b1c 100%); color: var(--areia); font: inherit; cursor: pointer; }
 .ceu-nut { width: 82%; align-self: center; margin: 2px 0 0; opacity: .95; }
 .ceu-nut-topo { display: block; width: 78%; margin: 4px auto 0; }
@@ -4806,79 +4802,41 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div></section>`;
   }
   // os resultados: o céu das noites e o painel do mês, abertos pela Jornada
-  // O mapa dos presentes: um quebra-cabeça. Cada presente do dia é uma peça; juntas, elas formam um mapa do céu.
-  // Peça vazia: o presente ainda não chegou. Peça apagada, com o número: chegou e ainda não foi feito. Peça acesa: feito.
-  // Na Jornada, o quebra-cabeça em miniatura; ao tocar, ele abre grande e cada peça abre o seu presente.
+  // O livro dos presentes: todos os presentes do dia que já chegaram, por semana, do mais novo ao mais antigo.
+  // Cada um mostra o nome e se foi feito (com a data) ou se ainda espera; tocando, o presente abre ali mesmo.
   const listaPresentes = () => { const D = MESTRE.DIA || {}; return (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []); };
-  function pecasPresentes() {
-    const L = listaPresentes().length, u = ultimoPresente(), C = 4, R = Math.max(3, Math.ceil(L / C));
-    // cada presente cai numa casa sorteada (sempre a mesma), para o mapa ir se completando aos pedaços
-    let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-    const casas = [...Array(C * R).keys()]; for (let k = casas.length - 1; k > 0; k--) { const z = Math.floor(rnd() * (k + 1)); [casas[k], casas[z]] = [casas[z], casas[k]]; }
-    const H = [...Array(R + 1)].map(() => [...Array(C)].map(() => rnd() < .5 ? 1 : -1)), V = [...Array(R)].map(() => [...Array(C + 1)].map(() => rnd() < .5 ? 1 : -1));
-    const pecas = [...Array(C * R)].map((_, k) => ({ c: k % C, r: Math.floor(k / C), n: 0 }));
-    for (let n = 1; n <= L; n++) pecas[casas[n - 1]].n = n;
-    pecas.forEach(pc => { pc.chegou = !pc.n || pc.n <= u; pc.feito = !pc.n || presenteFeito(pc.n); pc.fixa = !pc.n; });
-    return { C, R, H, V, pecas, L, u };
-  }
-  // a borda de uma peça: reta nas beiradas do mapa, com o encaixe redondo por dentro
-  function bordaPeca(x0, y0, x1, y1, t) {
-    if (!t) return `L${x1} ${y1}`;
-    const dx = x1 - x0, dy = y1 - y0, nx = -dy, ny = dx, P = (u, v) => `${(x0 + u * dx + v * t * nx).toFixed(1)} ${(y0 + u * dy + v * t * ny).toFixed(1)}`;
-    return `L${P(.36, 0)} C${P(.44, 0)} ${P(.3, .24)} ${P(.5, .24)} C${P(.7, .24)} ${P(.56, 0)} ${P(.64, 0)} L${x1} ${y1}`;
-  }
-  // o desenho do mapa do céu que as peças vão revelando
-  function arteMapa(W, Hh) {
-    let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-    const est_ = [...Array(90)].map(() => `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * Hh).toFixed(0)}" r="${(rnd() * 1.6 + .4).toFixed(1)}" opacity="${(rnd() * .6 + .35).toFixed(2)}"/>`).join("");
-    const rosa = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r * .62}" fill="none" stroke="#e9c97a" stroke-width="1.2" opacity=".7"/><path d="M0 ${-r}L${r * .16} 0 0 ${r} ${-r * .16} 0Z M${-r} 0L0 ${r * .16} ${r} 0 0 ${-r * .16}Z" fill="#e9c97a"/><path d="M0 ${-r * .7}L${r * .1} 0 0 ${r * .7} ${-r * .1} 0Z" fill="#fff3cf" transform="rotate(45)"/><text y="${-r - 6}" text-anchor="middle" font-size="13" fill="#e9c97a" font-family="serif">N</text></g>`;
-    const ilha = (x, y, k) => `<path d="M${x} ${y}c${18 * k} ${-22 * k} ${52 * k} ${-26 * k} ${70 * k} ${-6 * k}c${16 * k} ${-14 * k} ${46 * k} ${-6 * k} ${44 * k} ${14 * k}c${10 * k} ${8 * k} ${4 * k} ${24 * k} ${-14 * k} ${24 * k}h${-92 * k}c${-18 * k} 0 ${-22 * k} ${-24 * k} ${-8 * k} ${-32 * k}z" fill="rgba(169,178,240,.16)" stroke="rgba(169,178,240,.45)" stroke-width="1"/>`;
-    return `<defs><linearGradient id="mpz-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26305e"/><stop offset="1" stop-color="#12162f"/></linearGradient>
-      <radialGradient id="mpz-lua" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e9c97a"/></radialGradient></defs>
-      <rect width="${W}" height="${Hh}" fill="url(#mpz-ceu)"/><g fill="#fff6dc">${est_}</g>
-      <rect x="8" y="8" width="${W - 16}" height="${Hh - 16}" rx="10" fill="none" stroke="#e9c97a" stroke-width="1.5" stroke-dasharray="2 5" opacity=".6"/>
-      ${ilha(40, Hh * .3, 1.1)}${ilha(W * .55, Hh * .62, 1)}${ilha(W * .12, Hh * .86, .8)}
-      <path d="M${W * .14} ${Hh * .08}l40 30 28 -8 34 40 M${W * .62} ${Hh * .44}l36 -18 30 26 -20 34" fill="none" stroke="#a9b2f0" stroke-width="1" opacity=".7"/>
-      <g fill="#cfd5ff">${[[W * .14, Hh * .08], [W * .14 + 40, Hh * .08 + 30], [W * .14 + 68, Hh * .08 + 22], [W * .14 + 102, Hh * .08 + 62], [W * .62, Hh * .44], [W * .62 + 36, Hh * .44 - 18], [W * .62 + 66, Hh * .44 + 8], [W * .62 + 46, Hh * .44 + 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
-      <circle cx="${W * .8}" cy="${Hh * .16}" r="34" fill="url(#mpz-lua)"/><circle cx="${W * .8 + 14}" cy="${Hh * .16 - 8}" r="30" fill="#232c58"/>
-      ${rosa(W * .2, Hh * .52, 38)}
-      <path d="M${W * .12} ${Hh * .95} C${W * .4} ${Hh * .9} ${W * .1} ${Hh * .7} ${W * .38} ${Hh * .68} S${W * .9} ${Hh * .7} ${W * .72} ${Hh * .5} S${W * .3} ${Hh * .36} ${W * .5} ${Hh * .26} S${W * .86} ${Hh * .3} ${W * .78} ${Hh * .36}" fill="none" stroke="#f5c75b" stroke-width="2.6" stroke-dasharray="3 7" stroke-linecap="round"/>
-      <path d="M${W * .78 - 11} ${Hh * .36 - 11}l22 22 M${W * .78 + 11} ${Hh * .36 - 11}l-22 22" stroke="#e8754f" stroke-width="5" stroke-linecap="round"/>`;
-  }
-  function tabuleiro(cls, sel) {
-    const { C, R, H, V, pecas } = pecasPresentes(), w = 100, W = C * w, Hh = R * w, m = 28;
-    const caminho = ({ c, r }) => { const x = c * w, y = r * w;
-      return `M${x} ${y} ${bordaPeca(x, y, x + w, y, r ? H[r][c] : 0)} ${bordaPeca(x + w, y, x + w, y + w, c < C - 1 ? -V[r][c + 1] : 0)} ${bordaPeca(x + w, y + w, x, y + w, r < R - 1 ? -H[r + 1][c] : 0)} ${bordaPeca(x, y + w, x, y, c ? V[r][c] : 0)}Z`; };
-    const p = cls === "mini" ? "mpm" : "mpg";
-    return `<svg class="quebra ${cls}" viewBox="${-m} ${-m} ${W + 2 * m} ${Hh + 2 * m}" role="img" aria-label="O quebra-cabeça dos presentes">
-      <defs>${pecas.map((pc, k) => `<clipPath id="${p}-${k}"><path d="${caminho(pc)}"/></clipPath>`).join("")}<g id="${p}-arte">${arteMapa(W, Hh)}</g></defs>
-      ${pecas.map((pc, k) => { const d = caminho(pc), st = pc.feito ? "acesa" : pc.chegou ? "apagada" : "vazia";
-        return `<g class="pz ${st} ${pc.n && pc.n === sel ? "sel" : ""}" ${pc.n && pc.chegou ? `data-pz="${pc.n}"` : ""}>
-          ${pc.chegou ? `<use href="#${p}-arte" clip-path="url(#${p}-${k})"/>` : ""}<path class="pz-borda" d="${d}"/>
-          ${pc.n && !pc.feito && cls !== "mini" ? `<text x="${pc.c * w + w / 2}" y="${pc.r * w + w / 2 + 8}" text-anchor="middle">${pc.chegou ? pc.n : ""}</text>` : ""}</g>`; }).join("")}</svg>`;
-  }
+  const MESES_C = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const diaCurto = iso => { const m = /^(\d+)-(\d+)-(\d+)/.exec(iso || ""); return m ? `${+m[3]} ${MESES_C[+m[2] - 1]}` : ""; };
+  const ICONE_LIVRO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-3-10-4-16-3v25c6-1 12 0 16 3 4-3 10-4 16-3V10c-6-1-12 0-16 3z" fill="rgba(245,199,91,.08)" stroke="#e9c97a" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 13v25" stroke="#e9c97a" stroke-width="1.2"/><path d="M33 17l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#f5d58c"/></svg>';
   function cartaoMapa() {
-    const u = ultimoPresente(); if (!u) return "";
-    const L = listaPresentes().length; let feitos = 0; for (let n = 1; n <= Math.min(u, L); n++) if (presenteFeito(n)) feitos++;
-    return `<button class="mapa-card" data-acao="mapa-presentes">${tabuleiro("mini")}
-      <span class="mapa-txt"><span class="rotulo">Os presentes do dia</span><b>O mapa dos presentes</b>
-        <span class="suave">${feitos} de ${L} peças · ${Math.min(u, L) - feitos ? `${Math.min(u, L) - feitos} esperando por você` : "monte o mapa do céu"}</span></span>
+    const u = Math.min(ultimoPresente(), listaPresentes().length); if (!u) return "";
+    let esp = 0; for (let n = 1; n <= u; n++) if (!presenteFeito(n)) esp++;
+    return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic">${ICONE_LIVRO}</span>
+      <span class="mapa-txt"><span class="rotulo">Os presentes do dia</span><b>O livro dos presentes</b>
+        <span class="suave">${u} ${u === 1 ? "presente" : "presentes"}${esp ? ` · ${esp} esperando por você` : " · todos feitos"}</span></span>
       <span class="mapa-ir" aria-hidden="true">›</span></button>`;
   }
-  function abrirMapaPresentes(sel) {
-    const { pecas, L, u } = pecasPresentes();
-    if (sel === undefined) { const ab = pecas.filter(pc => pc.n && pc.chegou && !pc.feito).map(pc => pc.n).sort((a, b) => b - a); sel = ab[0] || null; }
-    const x = sel ? dadoDoDia(sel) : null, f = sel && presenteFeito(sel);
-    const feitos = pecas.filter(pc => pc.n && pc.feito).length;
-    abrirSobre(`<div class="tela mapa-tela"><button class="fechar" data-fechar style="align-self:flex-start">← Jornada</button>
-      <span class="rotulo">Os presentes do dia</span><h1>O mapa dos presentes</h1>
-      <p class="suave">Cada presente é uma peça do mapa do céu. Quando você faz o presente, a peça acende. Toque numa peça apagada para abrir o presente dela.</p>
-      <div class="quebra-moldura">${tabuleiro("grande", sel)}</div>
-      <div class="pz-legenda"><span><i class="lg acesa"></i>feito</span><span><i class="lg apagada"></i>esperando</span><span><i class="lg vazia"></i>ainda vai chegar</span><b>${feitos} de ${L}</b></div>
-      ${x ? `<section class="pz-presente" id="pz-presente"><span class="rotulo">Peça ${sel}</span><h2>${esc(x.nome)}</h2>${partesPresente(x, "A prática")}
-        <button class="check" data-mp-feito="${sel}" aria-pressed="${f}"><i></i>${f ? "Feito: a peça acendeu" : "Fiz este presente"}</button></section>`
-        : `<p class="suave" style="text-align:center">${u ? "Toque numa peça para abrir o presente." : "As peças chegam com as palavras do mestre."}</p>`}</div>`,
-      d => { d.querySelector(".quebra.grande").addEventListener("click", e => { const g = e.target.closest("[data-pz]"); if (!g) return; abrirMapaPresentes(+g.dataset.pz); setTimeout(() => { const s2 = document.getElementById("pz-presente"); if (s2) s2.scrollIntoView({ block: "start", behavior: "smooth" }); }, 120); }); });
+  function abrirMapaPresentes(aberto) {
+    const L = listaPresentes().length, u = Math.min(ultimoPresente(), L), feitos = (est.presDia || {}).feitos || {};
+    const item = n => { const x = dadoDoDia(n), f = presenteFeito(n), quando = feitos[n] ? `Feito em ${diaCurto(feitos[n])}` : f ? "Feito" : "Esperando por você";
+      return `<details class="lv-item${f ? " feito" : " espera"}" id="lv-${n}"${n === aberto ? " open" : ""}><summary>
+        <span class="lv-marca" aria-hidden="true">${f ? '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#f5c75b"/><path d="M8 13.5l3.2 3.2L18 10" fill="none" stroke="#141224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#f5c75b" stroke-width="1.4"/><circle cx="13" cy="13" r="3" fill="#f5c75b"/></svg>'}</span>
+        <span class="lv-t"><b>${esc(x.nome)}</b><small>${quando}</small></span></summary>
+        <div class="lv-corpo">${partesPresente(x, "A prática")}
+          <button class="check" data-mp-feito="${n}" aria-pressed="${f}"><i></i>${f ? "Feito" : "Fiz este presente"}</button></div></details>`; };
+    let semanas = "";
+    for (let w = Math.ceil(u / 7); w >= 1; w--) { const ns = []; for (let n = Math.min(u, w * 7); n > (w - 1) * 7; n--) ns.push(n);
+      semanas += `<section class="sala-grupo"><div class="sala-cab"><h2>Semana ${w}</h2></div><div class="lv-lista">${ns.map(item).join("")}</div></section>`; }
+    const faltam = L - u;
+    abrirSobre(`<div class="livro-pres"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div class="sala-topo"><button class="fechar" data-fechar>← Jornada</button></div>
+      <h1 class="sala-tit">O livro dos presentes</h1>
+      <p class="sala-sub">Todos os presentes do dia que já chegaram. Toque em um para rever.</p>
+      <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+      ${u ? semanas : '<p class="sala-sub">Os presentes chegam com as palavras do mestre.</p>'}
+      ${faltam > 0 ? `<p class="lv-faltam">Mais ${faltam} ${faltam === 1 ? "presente vai chegar" : "presentes vão chegar"}.</p>` : ""}</div></div>`,
+      d => { const box = d.querySelector(".livro-pres"); ceuFundo(d.querySelector(".ceu-fundo"), box, true);
+        if (aberto) setTimeout(() => { const el = d.querySelector("#lv-" + aberto); if (el) el.scrollIntoView({ block: "start" }); }, 30); });
   }
   function cartaoCeu() {
     const n = est.diario.length, luc = est.diario.filter(d => d.tipo >= 2).length;
