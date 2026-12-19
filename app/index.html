@@ -1359,6 +1359,39 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-ic { display: block; margin-top: 4px; line-height: 0; }
 .d1-ic .ic-noite.mini { width: 26px; height: 26px; }
 .d1-lua { display: block; margin-top: 4px; line-height: 0; }
+.mapa-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 16px 12px 12px; border-radius: 20px; border: 1px solid rgba(201,163,95,.4); background: linear-gradient(180deg, rgba(233,201,122,.08), rgba(233,201,122,.02)); color: var(--areia); }
+.mapa-card .mapa-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.mapa-card b { font-family: var(--display); font-size: 19px; font-weight: 400; color: #f5d58c; }
+.mapa-card .suave { font-size: 13px; }
+.mapa-ir { font-size: 26px; color: #f5c75b; line-height: 1; }
+.mapa-mini { width: 54px; height: 54px; flex: none; }
+.mapa-mini .mm-folha { fill: rgba(233,201,122,.10); stroke: rgba(233,201,122,.55); stroke-width: 1.2; }
+.mapa-mini .mm-trilha { fill: none; stroke: #e9c97a; stroke-width: 1.6; stroke-dasharray: 2.5 3; stroke-linecap: round; }
+.mapa-mini .mm-pt { fill: #f5c75b; }
+.mapa-mini .mm-x { stroke: #f5c75b; stroke-width: 2.4; stroke-linecap: round; }
+.mapa-mini .mm-rosa { fill: none; stroke: rgba(233,201,122,.8); stroke-width: 1; }
+.mapa-tela h1 { margin: 0; }
+.mapa { position: relative; display: flex; flex-direction: column; gap: 30px; margin-top: 10px; padding: 18px 14px 22px; border-radius: 22px; border: 1px solid rgba(201,163,95,.35); background: radial-gradient(120% 80% at 50% 0%, rgba(233,201,122,.10), rgba(233,201,122,.02) 60%), rgba(10,12,30,.4); }
+.mp { width: 100%; }
+.mp.dir:not([open]) { margin-left: 40%; width: 60%; }
+.mp summary { list-style: none; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.mp summary::-webkit-details-marker { display: none; }
+.mp-pt { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.5px dashed rgba(233,201,122,.7); color: #f5d58c; font-size: 14px; background: #100f1c; }
+.mp.feito .mp-pt { border: 0; background: radial-gradient(circle, #5a4626, #2a2216); }
+.mp-pt svg { width: 20px; height: 20px; fill: #f5c75b; }
+.mp-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.mp-txt small { font-size: 12px; color: var(--nevoeiro); }
+.mp-txt b { font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--areia); line-height: 1.25; }
+.mp.feito .mp-st { color: #f5c75b; }
+.mp-corpo { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 6px; }
+.mp-trilha { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.mp-trilha path { fill: none; stroke: rgba(233,201,122,.6); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round; }
+.mp, .mp-fim { position: relative; }
+.mp-x { background: #100f1c; border-radius: 50%; }
+.mp-fim { display: flex; align-items: center; gap: 12px; }
+.mp-fim.dir { margin-left: 40%; }
+.mp-x { flex: none; width: 36px; height: 36px; display: grid; place-items: center; color: #f5c75b; font-size: 22px; font-weight: 700; }
+.mp-fim .suave { font-size: 13px; }
 .ceu-card { display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; padding: 16px; border-radius: 22px; border: 1px solid rgba(201,163,95,.45); background: radial-gradient(120% 120% at 0% 0%, #23224a 0%, #12122a 60%, #0b0b1c 100%); color: var(--areia); font: inherit; cursor: pointer; }
 .ceu-nut { width: 82%; align-self: center; margin: 2px 0 0; opacity: .95; }
 .ceu-nut-topo { display: block; width: 78%; margin: 4px auto 0; }
@@ -2903,14 +2936,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     aba = "hoje"; render();
     const d = document.getElementById("pd-dia"); if (d) { d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); }
   }
+  // o texto do presente em três partes (os textos têm 6 parágrafos: 2 de porquê, 2 de prática, 2 do que ela abre)
+  function partesPresente(x, pratica) {
+    const ps = x.texto.split("\n\n"), n = Math.ceil(ps.length / 3);
+    return [["O porquê", ps.slice(0, n)], [pratica || "A prática de hoje", ps.slice(n, 2 * n)], ["O que ela abre", ps.slice(2 * n)]].filter(([, t]) => t.length)
+      .map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt${/(^|\n)\d\. /.test(t.join("\n\n")) ? " passos" : ""}">${emLinhas(t.join("\n\n"))}</div></div>`).join("");
+  }
+  // os presentes do dia que já chegaram (o número de cada um) e se a pessoa já fez
+  const ultimoPresente = () => { const p = est.presDia || {}; return p.pendente ? (p.n || 1) - 1 : (p.n || 0); };
+  const presenteFeito = n => { const p = est.presDia || {}; return !!((p.feitos || {})[n] || (n === ultimoPresente() && p.feito)); };
   function presenteDoDia() {
     const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
     const x = presenteDiaAtual(); if (!x) return "";
-    const feito = (est.presDia || {}).feito === hojeIso, ps = x.texto.split("\n\n"), n = Math.ceil(ps.length / 3); // os textos têm 6 parágrafos: 2 de porquê, 2 de prática, 2 do que ela abre
-    const partes = [["O porquê", ps.slice(0, n)], ["A prática de hoje", ps.slice(n, 2 * n)], ["O que ela abre", ps.slice(2 * n)]].filter(([, t]) => t.length);
+    const feito = (est.presDia || {}).feito === hojeIso;
     return dobraNoite({ cls: "presente-noite pd-dia", id: "pd-dia", olho: true, rot: "O presente do dia", tit: x.nome, st: feito ? "feito" : "" },
-      `${partes.map(([r, t]) => `<div class="pd-parte"><span class="rotulo">${r}</span><div class="pn-txt${/(^|\n)\d\. /.test(t.join("\n\n")) ? " passos" : ""}">${emLinhas(t.join("\n\n"))}</div></div>`).join("")}
+      `${partesPresente(x)}
       <button class="check" data-pd-feito aria-pressed="${feito}"><i></i>${feito ? "Feito hoje" : "Fiz o presente hoje"}</button>`);
   }
 
@@ -3626,7 +3667,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoCeu()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4772,6 +4813,38 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div></section>`;
   }
   // os resultados: o céu das noites e o painel do mês, abertos pela Jornada
+  // O mapa dos presentes: todos os presentes do dia que já chegaram, como as paradas de um mapa do céu.
+  // Na Jornada, um cartão pequeno; ao abrir, a trilha pontilhada do primeiro presente até o próximo, que ainda vem.
+  const SVG_MAPA = '<svg class="mapa-mini" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="9" width="54" height="46" rx="6" class="mm-folha"/><path d="M14 46c6-2 6-12 14-12s8 10 16 6 4-16 10-18" class="mm-trilha"/><circle cx="14" cy="46" r="2.6" class="mm-pt"/><circle cx="28" cy="34" r="2.2" class="mm-pt"/><circle cx="44" cy="40" r="2.2" class="mm-pt"/><path d="M50 18l6 6M56 18l-6 6" class="mm-x"/><path d="M14 16l2.5 4-2.5 4-2.5-4z" class="mm-rosa"/></svg>';
+  function cartaoMapa() {
+    const u = ultimoPresente(); if (!u) return "";
+    let feitos = 0; for (let n = 1; n <= u; n++) if (presenteFeito(n)) feitos++;
+    return `<button class="mapa-card" data-acao="mapa-presentes">${SVG_MAPA}
+      <span class="mapa-txt"><span class="rotulo">Os presentes do dia</span><b>O mapa dos presentes</b>
+        <span class="suave">${u} ${u === 1 ? "presente recebido" : "presentes recebidos"} · ${feitos} ${feitos === 1 ? "feito" : "feitos"}</span></span>
+      <span class="mapa-ir" aria-hidden="true">›</span></button>`;
+  }
+  function abrirMapaPresentes(abrirN) {
+    const u = ultimoPresente(), est_ = [];
+    for (let n = 1; n <= u; n++) { const x = dadoDoDia(n); if (x) est_.push({ n, x }); }
+    const estrela = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.8l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z"/></svg>';
+    const paradas = est_.map(({ n, x }, i) => { const f = presenteFeito(n);
+      return `<details class="mp ${i % 2 ? "dir" : "esq"} ${f ? "feito" : ""}" ${n === abrirN ? "open" : ""} data-mp="${n}"><summary><span class="mp-pt">${f ? estrela : n}</span>
+        <span class="mp-txt"><small>Presente ${n}</small><b>${esc(x.nome)}</b><small class="mp-st">${f ? "feito" : "ainda não feito"}</small></span></summary>
+        <div class="mp-corpo">${partesPresente(x, "A prática")}<button class="check" data-mp-feito="${n}" aria-pressed="${f}"><i></i>${f ? "Feito" : "Fiz este presente"}</button></div></details>`; }).join("");
+    abrirSobre(`<div class="tela mapa-tela"><button class="fechar" data-fechar style="align-self:flex-start">← Jornada</button>
+      <span class="rotulo">Os presentes do dia</span><h1>O mapa dos presentes</h1>
+      <p class="suave">Cada presente que chegou fica marcado no mapa. Volte a qualquer um, leia de novo e faça quando puder.</p>
+      <div class="mapa"><svg class="mp-trilha" aria-hidden="true"><path/></svg>${paradas}<div class="mp-fim ${est_.length % 2 ? "dir" : "esq"}"><span class="mp-x" aria-hidden="true">✕</span><span class="suave">O próximo presente chega com a próxima palavra do mestre.</span></div></div></div>`,
+      d => {
+        // a trilha pontilhada passa pelo centro de cada parada, do primeiro presente até o X do próximo
+        const m = d.querySelector(".mapa"), sv = m.querySelector(".mp-trilha"), pa = sv.querySelector("path");
+        const tracar = () => { const r = m.getBoundingClientRect(); sv.setAttribute("width", r.width); sv.setAttribute("height", r.height);
+          const pts = [...m.querySelectorAll(".mp-pt, .mp-x")].map(e => { const b = e.getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2]; });
+          pa.setAttribute("d", pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, c] = pts[i - 1], h = (y - c) / 2; return `C${a} ${c + h} ${x} ${y - h} ${x} ${y}`; }).join(" ")); };
+        tracar(); setTimeout(tracar, 300); m.addEventListener("toggle", tracar, true); window.addEventListener("resize", tracar);
+        const a = d.querySelector(".mp[open]"); if (a) setTimeout(() => a.scrollIntoView({ block: "start", behavior: "smooth" }), 200); });
+  }
   function cartaoCeu() {
     const n = est.diario.length, luc = est.diario.filter(d => d.tipo >= 2).length;
     return `<button class="ceu-card" data-aba="ceu">
@@ -5889,7 +5962,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.clima || b.dataset.climaEd) { const ed = !!b.dataset.climaEd, k = ed ? b.dataset.climaEd : b.dataset.clima, at = ed ? climaEd : climaSel, novo = at === k ? null : k;
       if (ed) climaEd = novo; else climaSel = novo;
       b.closest(".climas").querySelectorAll(".clima").forEach(x => x.setAttribute("aria-pressed", (ed ? x.dataset.climaEd : x.dataset.clima) === novo)); return; }
-    if (b.hasAttribute("data-pd-feito")) { if ((est.presDia || {}).feito !== hojeIso) { est.presDia = est.presDia || {}; est.presDia.feito = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = "Feito hoje"; const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = "feito"; return; }
+    if (b.dataset.mpFeito) { const n = +b.dataset.mpFeito; est.presDia = est.presDia || {}; est.presDia.feitos = est.presDia.feitos || {};
+      if (est.presDia.feitos[n]) { delete est.presDia.feitos[n]; if (n === ultimoPresente()) delete est.presDia.feito; } else { est.presDia.feitos[n] = hojeIso; if (n === ultimoPresente()) est.presDia.feito = hojeIso; }
+      salvar(); abrirMapaPresentes(n); return; }
+    if (b.hasAttribute("data-pd-feito")) { if ((est.presDia || {}).feito !== hojeIso) { est.presDia = est.presDia || {}; est.presDia.feito = hojeIso; const u = ultimoPresente(); if (u) { est.presDia.feitos = est.presDia.feitos || {}; est.presDia.feitos[u] = hojeIso; } salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = "Feito hoje"; const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = "feito"; return; }
     if (b.dataset.antes || b.dataset.antesEd) { const ed = !!b.dataset.antesEd, k = ed ? b.dataset.antesEd : b.dataset.antes, S = ed ? antesEd : antesSel; S.has(k) ? S.delete(k) : S.add(k); b.setAttribute("aria-pressed", S.has(k)); return; }
     if (b.dataset.exp) { const k = b.dataset.exp; expSel.has(k) ? expSel.delete(k) : expSel.add(k); b.setAttribute("aria-pressed", expSel.has(k)); return; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
@@ -5965,6 +6041,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "recomecar-sim") recomecar();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = { n: ((est.presDia || {}).n || 0) + 1, pendente: true, desde: hojeIso }; est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
+    else if (acao === "mapa-presentes") abrirMapaPresentes();
     else if (acao === "presente-missao") abrirPresente(b.dataset.k, false, 2);
     else if (acao === "presente-dia") abrirPresenteDia();
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
