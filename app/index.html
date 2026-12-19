@@ -4838,7 +4838,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const it = presentesRecebidos(); if (!it.length) return "";
     const esp = it.filter(x => !x.feito).length;
     return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic"><img src="${IMG.marca}" alt=""></span>
-      <span class="mapa-txt"><span class="rotulo">Todos guardados aqui</span><b>Os presentes do mestre</b>
+      <span class="mapa-txt"><b>Os presentes do mestre</b>
         <span class="suave">${it.length} ${it.length === 1 ? "presente" : "presentes"}${esp ? ` · ${esp} esperando por você` : " · todos feitos"}</span></span>
       <span class="mapa-ir" aria-hidden="true">›</span></button>`;
   }
