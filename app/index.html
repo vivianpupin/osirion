@@ -1365,7 +1365,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mapa-card .suave { font-size: 13px; }
 .mapa-ir { font-size: 26px; color: #f5c75b; line-height: 1; }
 .livro-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: radial-gradient(90% 90% at 50% 20%, #1d1f45, #0a0a18); border: 1px solid rgba(201,163,95,.35); }
-.livro-ic svg { width: 36px; height: 36px; }
+.livro-ic img { width: 38px; filter: sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 10px rgba(245,190,90,.5)); }
+.lv-olho { display: block; width: 64px; margin: 10px auto 0; filter: sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 16px rgba(245,190,90,.55)); }
 .livro-pres { position: absolute; inset: 0; overflow-y: auto; background: radial-gradient(90% 60% at 50% 12%, #17183a 0%, #0a0a18 55%, #030308 100%); }
 .livro-pres .ceu-fundo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
 .livro-pres .tela { position: relative; gap: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 60px); }
@@ -4802,17 +4803,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="degraus">${NIVEIS.map((n, k) => `<span class="${k < nv.i ? "feito" : k === nv.i ? "aqui" : ""}">${esc(n.nome)}</span>`).join("")}</div></section>`;
   }
   // os resultados: o céu das noites e o painel do mês, abertos pela Jornada
-  // O livro dos presentes: todos os presentes do dia que já chegaram, por semana, do mais novo ao mais antigo.
+  // Os presentes do mestre: todos os presentes do dia que já chegaram, por semana, do mais novo ao mais antigo.
   // Cada um mostra o nome e se foi feito (com a data) ou se ainda espera; tocando, o presente abre ali mesmo.
   const listaPresentes = () => { const D = MESTRE.DIA || {}; return (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []); };
   const MESES_C = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const diaCurto = iso => { const m = /^(\d+)-(\d+)-(\d+)/.exec(iso || ""); return m ? `${+m[3]} ${MESES_C[+m[2] - 1]}` : ""; };
-  const ICONE_LIVRO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-3-10-4-16-3v25c6-1 12 0 16 3 4-3 10-4 16-3V10c-6-1-12 0-16 3z" fill="rgba(245,199,91,.08)" stroke="#e9c97a" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 13v25" stroke="#e9c97a" stroke-width="1.2"/><path d="M33 17l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#f5d58c"/></svg>';
   function cartaoMapa() {
     const u = Math.min(ultimoPresente(), listaPresentes().length); if (!u) return "";
     let esp = 0; for (let n = 1; n <= u; n++) if (!presenteFeito(n)) esp++;
-    return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic">${ICONE_LIVRO}</span>
-      <span class="mapa-txt"><span class="rotulo">Os presentes do dia</span><b>O livro dos presentes</b>
+    return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic"><img src="${IMG.marca}" alt=""></span>
+      <span class="mapa-txt"><span class="rotulo">Um por dia, guardados aqui</span><b>Os presentes do mestre</b>
         <span class="suave">${u} ${u === 1 ? "presente" : "presentes"}${esp ? ` · ${esp} esperando por você` : " · todos feitos"}</span></span>
       <span class="mapa-ir" aria-hidden="true">›</span></button>`;
   }
@@ -4830,8 +4830,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const faltam = L - u;
     abrirSobre(`<div class="livro-pres"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo"><button class="fechar" data-fechar>← Jornada</button></div>
-      <h1 class="sala-tit">O livro dos presentes</h1>
-      <p class="sala-sub">Todos os presentes do dia que já chegaram. Toque em um para rever.</p>
+      <img class="lv-olho" src="${IMG.marca}" alt="">
+      <h1 class="sala-tit">Os presentes do mestre</h1>
+      <p class="sala-sub">Todo dia o mestre deixa um presente: uma prática para levar ao longo do dia. Aqui ficam todos os que já chegaram. Toque em um para rever.</p>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       ${u ? semanas : '<p class="sala-sub">Os presentes chegam com as palavras do mestre.</p>'}
       ${faltam > 0 ? `<p class="lv-faltam">Mais ${faltam} ${faltam === 1 ? "presente vai chegar" : "presentes vão chegar"}.</p>` : ""}</div></div>`,
