@@ -2927,8 +2927,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   // O presente do dia: uma prática de presença. Chega no dia seguinte a cada fala do mestre, sozinho, numa janela
   // (uma coisa por dia), e depois fica no Agora, durante o dia, até o próximo. Primeiro os do caminho, depois os de todos.
+  // a ordem dos presentes do dia: os do caminho, os de todos e, no fim, os que entraram depois (DIA_MAIS),
+  // para quem já recebeu presentes não ver os nomes trocarem de lugar
+  function listaPresentes() { const D = MESTRE.DIA || {}, M = MESTRE.DIA_MAIS || {}, e = est.estilo || "arhat";
+    return (D[e] || D.arhat || []).concat(D.todos || [], M[e] || (D[e] ? [] : M.arhat || []), M.todos || []); }
   function dadoDoDia(n) {
-    const D = MESTRE.DIA || {}, lista = (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []);
+    const lista = listaPresentes();
     return n > 0 && lista.length ? lista[(n - 1) % lista.length] : null;
   }
   const presenteDiaAtual = () => { const p = est.presDia || {}; return p.pendente ? dadoDoDia((p.n || 1) - 1) : dadoDoDia(p.n || 0); };
@@ -4823,7 +4827,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // os resultados: o céu das noites e o painel do mês, abertos pela Jornada
   // Os presentes do mestre: todos os presentes do dia que já chegaram, por semana, do mais novo ao mais antigo.
   // Cada um mostra o nome e se foi feito (com a data) ou se ainda espera; tocando, o presente abre ali mesmo.
-  const listaPresentes = () => { const D = MESTRE.DIA || {}; return (D[est.estilo || "arhat"] || D.arhat || []).concat(D.todos || []); };
+
   const MESES_C = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const diaCurto = iso => { const m = /^(\d+)-(\d+)-(\d+)/.exec(iso || ""); return m ? `${+m[3]} ${MESES_C[+m[2] - 1]}` : ""; };
   // todos os presentes do mestre que já chegaram: os das palavras do mestre (com missão) e os presentes do dia, com a data de cada um
