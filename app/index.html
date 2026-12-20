@@ -5810,7 +5810,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const a = vivo(area); a.focus(); try { a.setSelectionRange(a.value.length, a.value.length); } catch (e) {}
     const t = vivo(tx); if (t) t.textContent = "Toque no texto e no 🎤 do teclado para falar.";
   }
-  let vozLivreEm = 0;
+  let vozLivreEm = 0, micAberto = null;
+  const soltarMic = () => { const st = micAberto; micAberto = null; if (st) try { st.getTracks().forEach(x => x.stop()); } catch (e) {} };
   function gravarAparelho(b, area, tx, rotulo) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, t = b.querySelector(".gravar-t");
     if (!SR || vozTeclado()) return ditarPeloTeclado(area, tx);
@@ -5858,6 +5859,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       r.onerror = e => {
         if (e.error === "no-speech" || e.error === "aborted") return;
         // o iPhone recusou o microfone (ou recusou recomeçar depois de uma pausa): segue pelo teclado
+        if (e.error === "audio-capture" && micAberto) { soltarMic(); return; }
         if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") falha();
       };
       // o aparelho para sozinho depois de um tempo ou de um silêncio: recomeça e continua o texto, até a pessoa parar
@@ -5866,12 +5868,20 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     };
     // outro som do app tocando atrapalha o microfone no iPhone: fica pausado enquanto a pessoa fala
     const somAntes = AUDIO && AUDIO.state === "running"; if (somAntes) AUDIO.suspend().catch(() => {});
-    const fim = () => { if (rec && rec !== este) return; rec = null; clearTimeout(volta); document.removeEventListener("input", aoEditar, true); vozLivreEm = performance.now() + 900; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
+    const fim = () => { if (rec && rec !== este) return; rec = null; clearTimeout(volta); soltarMic(); document.removeEventListener("input", aoEditar, true); vozLivreEm = performance.now() + 900; if (somAntes && AUDIO) AUDIO.resume().catch(() => {}); const bb = vivo(b), a = vivo(area); bb.classList.remove("ativo"); (bb.querySelector(".gravar-t") || t).textContent = rotulo; a.value = a.value.replace(/\s+$/, ""); guardarRascunho(a); };
     const este = rec = { abrindo: true, parar() { quer = false; clearTimeout(volta); try { atual && atual.stop(); } catch (e) {} setTimeout(() => { if (rec === este) fim(); }, 1500); } };
-    try { ouvir(); } catch (e) { rec = null; return ditarPeloTeclado(area, tx); }
-    // o microfone não abriu em 3 segundos: este celular não deixa → teclado
-    setTimeout(() => { if (rec === este && !comecou) falha(); }, 3000);
+    const comecar = () => {
+      if (rec !== este || !quer) return;
+      try { ouvir(); } catch (e) { rec = null; soltarMic(); return ditarPeloTeclado(area, tx); }
+      // o microfone não abriu em 3 segundos: este celular não deixa → teclado
+      setTimeout(() => { if (rec === este && !comecou) falha(); }, 3000);
+    };
     b.classList.add("ativo"); t.textContent = "Ouvindo… toque para parar"; tx.textContent = "";
+    // No iPhone, cada vez que o reconhecimento recomeça (depois de cada pausa) ele pode pedir a permissão de novo.
+    // Com o microfone aberto uma vez e seguro durante a gravação, a permissão é pedida só no começo.
+    if (!micAberto && navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { if (rec === este && quer) micAberto = st; else st.getTracks().forEach(x => x.stop()); }, () => {}).then(comecar);
+    else comecar();
   }
 
   // ---------- Navegação ----------
