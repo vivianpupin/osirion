@@ -2356,20 +2356,23 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function tecnicaAtual() {
     if (!est.tecnica) est.tecnica = { i: tecnicasReveladas()[0] || 0, desde: hojeIso };
     const t = NOITE[est.tecnica.i] || NOITE[0];
-    const dia = Math.max(1, Math.round((deIso(hojeIso) - deIso(est.tecnica.desde)) / 864e5) + 1);
-    return { t, i: est.tecnica.i, dia, completa: dia > 7 };
+    // conta só as noites em que a pessoa praticou (marcou "Vou fazer a técnica esta noite"), não os dias do calendário:
+    // quem não praticou não perde a técnica. "dia" é a noite da vez: a de hoje, se ainda não foi feita.
+    const desde = est.tecnica.desde || hojeIso, feitas = Object.keys(est.hist || {}).filter(k => k >= desde && (est.hist[k] || {}).tecnoite).length;
+    const dia = Math.max(1, tecFeitaHoje() ? feitas : feitas + 1);
+    return { t, i: est.tecnica.i, dia, feitas, completa: feitas >= 7 };
   }
   const tecnicaDaNoite = () => tecnicaAtual().t;
   function cartaoTecnica() {
     if (!NOITE.length) return "";
     const { t, dia, completa } = tecnicaAtual();
-    return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${completa ? "semana completa ✓" : `dia ${dia} de 7`}</small><b>${esc(t.nome)}</b>
+    return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${completa ? "semana completa ✓" : `noite ${dia} de 7`}</small><b>${esc(t.nome)}</b>
       <span class="suave">${esc(cap(t.de))}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
   function abrirTecnica() {
     const { t, i, dia, completa } = tecnicaAtual(), lista = tecnicasReveladas(), trad = estiloAtual();
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
-    abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `dia ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
+    abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `noite ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
       <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
       ${passoAPasso(t.passos)}
@@ -2697,7 +2700,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const pn = praticaDoAto(E.ato, "noite");
     if (pn) itens.push(linhaRito('data-pratica="noite"', pn.p.ico, pn.p.nome, "A prática da noite · " + pn.p.det, feitoHoje("noite")));
     const { t, dia } = tecnicaAtual();
-    itens.push(linhaRito(`data-acao="${est.tecnicaEscolhida ? "tecnica" : "escolher-tecnica"}"`, "espiral", est.tecnicaEscolhida ? t.nome : "Escolher a técnica da semana", est.tecnicaEscolhida ? `A técnica da semana · dia ${Math.min(dia, 7)} de 7` : "Uma técnica antes de dormir, por sete noites", false));
+    itens.push(linhaRito(`data-acao="${est.tecnicaEscolhida ? "tecnica" : "escolher-tecnica"}"`, "espiral", est.tecnicaEscolhida ? t.nome : "Escolher a técnica da semana", est.tecnicaEscolhida ? `A técnica da semana · noite ${Math.min(dia, 7)} de 7` : "Uma técnica antes de dormir, por sete noites", false));
     return `<section class="momento"><div class="momento-cab"><h3>O rito de hoje</h3></div>${itens.join("")}</section>`;
   }
 
@@ -3034,7 +3037,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
       txt: "Não levante.\nNão abra os olhos.\n\nOnde eu estava?\nO que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
     else if (noite) { const { t, dia } = tecnicaAtual();
-      c = est.tecnicaEscolhida ? { rot: `Esta noite · dia ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
+      c = est.tecnicaEscolhida ? { rot: `Esta noite · noite ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
         : { rot: "Esta noite", tit: "Escolher a técnica da semana", arte: `<img src="${ILUS("espiral-figura")}" alt="">`, txt: "Uma técnica antes de dormir, por sete noites. Você escolhe com qual começar.", bt: `<button class="btn largo" data-acao="escolher-tecnica">Escolher a técnica</button>` }; }
     else { const n = proximoAgora(k), med = praticaDoDia(E);
@@ -3135,7 +3138,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       { attr: 'data-acao="anotar-agora"', ilus: "fita-estrela", nome: "Anotar o sonho", det: est.diario.some(d => isoNoite(d) === hojeIso) ? "anotado hoje" : "ao acordar, antes de levantar" },
       prox ? capItem(prox, prox) : null,
       ...dia.filter(x => x.agora).map(itemPratica), temTeste ? null : itemPratica({ p: { k: "teste" }, hora: "ao longo do dia" }),
-      NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · dia ${Math.min(7, tecnicaAtual().dia)} de 7${somDe(tecnicaDaNoite().somSug) ? " · som: " + somDe(tecnicaDaNoite().somSug)[1] : ""}` } : null,
+      NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · noite ${Math.min(7, tecnicaAtual().dia)} de 7${somDe(tecnicaDaNoite().somSug) ? " · som: " + somDe(tecnicaDaNoite().somSug)[1] : ""}` } : null,
       ...noite.filter(x => x.agora).map(itemPratica), ...madr.filter(x => x.agora).map(itemPratica)];
     const paraNoite = [
       salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" } : null,
