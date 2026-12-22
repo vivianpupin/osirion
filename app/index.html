@@ -356,6 +356,18 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .tp-tx span { font-size: 14px; line-height: 1.5; color: var(--suave, #bfb7d6); }
 .tp-seta { width: 18px; height: 18px; fill: none; stroke: var(--cristal); stroke-width: 1.8; opacity: .7; }
 .descanso-noite { text-align: center; }
+.galaxia { display: flex; flex-direction: column; gap: 10px; }
+.gal-caixa { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 80% at 70% 10%, #1f2346, #0b0c18 75%); border: 1px solid var(--ceu-3); }
+.galaxia .gal-caixa canvas#ceu { display: block; width: 100%; height: min(112vw, 460px); max-height: none; aspect-ratio: auto; }
+.galaxia .gal-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gal-vazio { position: absolute; inset: auto 16px 16px; text-align: center; color: var(--suave, #bfb7d6); font-size: 14px; margin: 0; }
+.gal-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 16px; background: rgba(20,22,44,.94); border: 1px solid rgba(245,199,91,.4); font-size: 14.5px; line-height: 1.45; }
+.gal-card[hidden] { display: none; }
+.gal-card small { color: var(--cristal); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.gal-card .link { align-self: flex-start; color: var(--cristal); }
+.gal-leg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; font-size: 12.5px; color: var(--suave, #bfb7d6); }
+.gal-leg span { display: flex; align-items: center; gap: 4px; }
+.gal-leg canvas { width: 28px; height: 28px; flex: none; }
 .dific { display: flex; flex-direction: column; gap: 6px; }
 .dif { border-bottom: 1px solid var(--ceu-3); }
 .dif summary { list-style: none; cursor: pointer; padding: 12px 26px 12px 0; position: relative; font-size: 15.5px; color: var(--areia); }
@@ -3360,39 +3372,70 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div><span class="rotulo">Duat · o mundo da noite</span><h1>O céu das suas noites</h1></div>
       <img class="ceu-nut ceu-nut-topo" src="${ILUS("nut-estrelas")}" alt="">
       <p class="suave">Duat era, para os egípcios, o céu por onde o sol viaja à noite até renascer. Ali reinava Osíris, que eles viam no céu na constelação de Órion. Aqui ficam os seus resultados: as noites que você anotou e o que vem antes das suas noites lúcidas.</p>
+      ${galaxia()}
       <div class="numeros"><div><b>${todas.length}</b><span>noites</span></div><div><b>${cont[2] + cont[3] + cont[4]}</b><span>com lucidez</span></div><div><b>${cont[4]}</b><span>${cont[4] === 1 ? "viagem astral" : "viagens astrais"}</span></div></div>
       ${DEMO ? '<p class="exemplo">Os números incluem as noites de exemplo.</p>' : ""}
       ${livre("painel") ? painelMes() : `<p class="suave">O painel do mês aparece aqui quando você tiver 7 noites anotadas. Faltam ${7 - noitesAnotadas()}.</p>`}
     </div>`;
   }
 
+  // ---------- A galáxia das noites ----------
+  // Cada noite vira uma estrela: as primeiras no centro, as novas saindo em espiral. As noites com lucidez se ligam
+  // à vizinha mais próxima e formam constelações. Sem pontos nem números: só o desenho do caminho.
+  let ceuVer = "tudo", ceuPos = [];
+  const NOMES_ESTRELA = ["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"];
+  function noitesDoCeu() {
+    const ent = todasEntradas().slice().reverse(), comSonho = new Set(ent.map(d => d.iso));
+    const praticou = Object.keys(est.hist || {}).filter(k => (est.hist[k] || {}).tecnoite && !comSonho.has(k)).map(iso => ({ iso, tipo: -1 }));
+    let l = ent.map(d => ({ iso: d.iso, tipo: Math.min(4, d.tipo || 0), d })).concat(praticou).sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
+    if (ceuVer === "mes") l = l.filter(n => n.iso.slice(0, 7) === hojeIso.slice(0, 7));
+    else if (ceuVer === "ano") l = l.filter(n => n.iso.slice(0, 4) === hojeIso.slice(0, 4));
+    return l;
+  }
+  function galaxia() {
+    const n = noitesDoCeu().length;
+    return `<section class="galaxia">
+      <div class="seg gal-seg" role="group" aria-label="Período">${[["mes", "Mês"], ["ano", "Ano"], ["tudo", "Tudo"]].map(([k, t]) => `<button data-ceu-ver="${k}" aria-pressed="${ceuVer === k}">${t}</button>`).join("")}</div>
+      <div class="gal-caixa"><canvas id="ceu" aria-label="O céu das suas noites"></canvas>
+        ${n ? "" : `<p class="gal-vazio">${ceuVer === "tudo" ? "A primeira noite anotada acende a primeira estrela." : "Nenhuma noite neste período ainda."}</p>`}</div>
+      <div class="gal-card" id="gal-card" hidden></div>
+      <div class="gal-leg">${[[-1, "Praticou, sem lembrar"], [0, "Noite negra"], [1, "Sonhos"], [2, "Lucidez parcial"], [3, "Sonho lúcido"], [4, "Viagem astral"]].map(([t, nm]) => `<span><canvas data-estrela="${t}" width="56" height="56"></canvas>${nm}</span>`).join("")}</div>
+    </section>`;
+  }
+  function estrela(c, x, y, t, s, novo) {
+    const G = "#f5c75b"; c.save();
+    if (t === -1) { c.fillStyle = "rgba(238,229,212,.22)"; c.beginPath(); c.arc(x, y, 1.4 * s, 0, 7); c.fill(); }
+    else if (t === 0) { c.fillStyle = "rgba(238,229,212,.38)"; c.beginPath(); c.arc(x, y, 2 * s, 0, 7); c.fill(); }
+    else if (t === 1) { c.shadowColor = "#fff"; c.shadowBlur = 6 * s; c.fillStyle = "#f4efe6"; c.beginPath(); c.arc(x, y, 2.7 * s, 0, 7); c.fill(); }
+    else if (t === 2) { const g = c.createRadialGradient(x, y, 0, x, y, 10 * s); g.addColorStop(0, "rgba(169,178,240,.6)"); g.addColorStop(1, "rgba(169,178,240,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, 10 * s, 0, 7); c.fill(); c.fillStyle = "#dfe3ff"; c.beginPath(); c.arc(x, y, 3 * s, 0, 7); c.fill(); }
+    else if (t === 3) { c.shadowColor = G; c.shadowBlur = 14 * s; c.fillStyle = G; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 2 * s : 5.5 * s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill(); }
+    else { c.shadowColor = G; c.shadowBlur = 16 * s; c.fillStyle = "#ffe39a"; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, r = i % 2 ? 2 * s : 9 * s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill();
+      c.shadowBlur = 0; c.strokeStyle = "rgba(245,199,91,.6)"; c.lineWidth = .9 * s; c.beginPath(); c.ellipse(x, y, 13 * s, 5 * s, -.4, 0, 7); c.stroke(); c.beginPath(); c.ellipse(x, y, 17 * s, 7 * s, -.4, 0, 7); c.stroke(); }
+    if (novo) { c.shadowBlur = 0; c.strokeStyle = "#a9b2f0"; c.lineWidth = 1.4 * s; c.beginPath(); c.arc(x, y, 13 * s, 0, 7); c.stroke(); }
+    c.restore();
+  }
   function pintarCeu() {
-    const c = document.getElementById("ceu"); if (!c) return;
-    const ctx = c.getContext("2d"), W = c.width, H = c.height;
-    const cor = est.nevoeiro || "#a9b2f0";
-    const g = ctx.createRadialGradient(W * .7, H * .1, 10, W * .7, H * .1, W);
-    g.addColorStop(0, "#1f2346"); g.addColorStop(1, "#0b0c18");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    let s = 3; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < 160; i++) { ctx.fillStyle = `rgba(238,229,212,${.05 + rnd() * .1})`; ctx.fillRect(rnd() * W, rnd() * H, 1.2, 1.2); }
-    const todas = noitesExemplo().concat(est.diario.map(d => d.tipo));
-    // as noites se espalham do centro para fora, em espiral (a primeira no meio, as novas nas bordas):
-    // com poucas noites o céu já fica bonito, e nenhuma sai do desenho
-    const N = Math.max(todas.length, 14), cx = W / 2, cy = H / 2, rx = W / 2 - 46, ry = H / 2 - 40;
-    const pos = todas.map((t, i) => {
-      const ang = i * 2.39996 + 0.6, r = Math.sqrt((i + .6) / N);
-      const x = cx + Math.cos(ang) * r * rx + (rnd() - .5) * 14, y = cy + Math.sin(ang) * r * ry + (rnd() - .5) * 14;
-      return { x: Math.max(24, Math.min(W - 24, x)), y: Math.max(24, Math.min(H - 24, y)), t };
-    });
-    const estrelas = pos.filter(p => p.t >= 3);
-    ctx.strokeStyle = "rgba(245,199,91,.28)"; ctx.lineWidth = 1.2; ctx.beginPath();
-    estrelas.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-    pos.forEach(p => desenharPonto(ctx, p.x, p.y, p.t, cor, 1.6));
-    const nEx = noitesExemplo().length;
-    for (let i = nEx; i < pos.length; i++) { ctx.strokeStyle = cor; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(pos[i].x, pos[i].y, 16, 0, 7); ctx.stroke(); }
-    document.querySelectorAll("canvas[data-ponto]").forEach(cv => {
-      const x = cv.getContext("2d"); x.clearRect(0, 0, 28, 28); desenharPonto(x, 14, 14, +cv.dataset.ponto, cor, 1.1);
-    });
+    document.querySelectorAll("canvas[data-estrela]").forEach(cv => { const x = cv.getContext("2d"); x.clearRect(0, 0, 56, 56); estrela(x, 28, 28, +cv.dataset.estrela, 2); });
+    const cv = document.getElementById("ceu"); if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 340, H = cv.clientHeight || 380;
+    cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext("2d"); c.scale(dpr, dpr);
+    let sd = 3; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 140; i++) { c.fillStyle = `rgba(238,229,212,${.04 + rnd() * .09})`; c.fillRect(rnd() * W, rnd() * H, 1, 1); }
+    const l = noitesDoCeu(), N = Math.max(l.length, 14), cx = W / 2, cy = H / 2, rx = W / 2 - 26, ry = H / 2 - 24;
+    ceuPos = l.map((n, i) => { const a = i * 2.39996 + .6, r = Math.sqrt((i + .6) / N);
+      return Object.assign({ x: Math.max(16, Math.min(W - 16, cx + Math.cos(a) * r * rx + (rnd() - .5) * 10)), y: Math.max(16, Math.min(H - 16, cy + Math.sin(a) * r * ry + (rnd() - .5) * 10)) }, n); });
+    const luz = ceuPos.filter(p => p.tipo >= 2); c.strokeStyle = "rgba(245,199,91,.35)"; c.lineWidth = .9;
+    luz.forEach((p, i) => { if (!i) return; let m = null, d = 1e9; for (let j = 0; j < i; j++) { const e = Math.hypot(luz[j].x - p.x, luz[j].y - p.y); if (e < d) { d = e; m = luz[j]; } } if (d < W * .32) { c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(p.x, p.y); c.stroke(); } });
+    ceuPos.forEach((p, i) => estrela(c, p.x, p.y, p.tipo, 1, i === ceuPos.length - 1));
+    if (!cv.dataset.ok) { cv.dataset.ok = 1; cv.addEventListener("click", e => {
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let m = null, d = 26;
+      ceuPos.forEach(p => { const k = Math.hypot(p.x - x, p.y - y); if (k < d) { d = k; m = p; } });
+      const card = document.getElementById("gal-card"); if (!card) return; if (!m) { card.hidden = true; return; }
+      const q = deIso(m.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: m.iso.slice(0, 4) === hojeIso.slice(0, 4) ? undefined : "numeric" });
+      const tx = m.d ? (m.d.titulo || m.d.texto || "") : "";
+      card.innerHTML = `<small>${esc(q)} · ${m.tipo < 0 ? "praticou a técnica" : esc(NOMES_ESTRELA[m.tipo].toLowerCase())}</small>${tx ? `<span>“${esc(tx.slice(0, 110))}${tx.length > 110 ? "…" : ""}”</span>` : ""}${m.tipo >= 0 ? `<button class="link" data-ver-dia="${m.iso}">abrir a noite ›</button>` : ""}`;
+      card.hidden = false;
+    }); }
   }
 
   // ---------- Diário: gravar e calendário ----------
@@ -6173,6 +6216,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (!a.gratis && !pago()) { fecharSobre(); aba = "atos"; render(); const o = document.querySelector(".oferta"); if (o) o.scrollIntoView({ block: "center" }); return; }
       est.ato = a.id; salvar(); aba = "hoje"; render(); return;
     }
+    if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
     if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
