@@ -378,8 +378,9 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .dif-grupo > summary { list-style: none; cursor: pointer; padding: 10px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
 .dif-grupo > summary::-webkit-details-marker { display: none; }
 /* o gravador de madrugada: quase preto, só a pergunta, o medalhão e guardar */
-.tela.madrugada { gap: 16px; min-height: 100%; background: #05060c; }
-.madrugada .mad-perg { font-family: var(--display); font-size: 24px; text-align: center; color: var(--areia); margin: 34px 0 0; }
+.tela.madrugada { gap: 16px; min-height: calc(100svh - 60px - env(safe-area-inset-bottom, 0px)); background: #05060c; }
+.madrugada .mad-centro { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-bottom: 24px; }
+.madrugada .mad-perg { font-family: var(--display); font-size: 24px; text-align: center; color: var(--areia); margin: 0; }
 .madrugada .an-meio { display: flex; justify-content: center; padding: 18px 0 6px; }
 .madrugada .gravar .moeda-antiga { --tam: 132px; filter: brightness(.82); }
 .madrugada .gravar-t { color: #8c8699; }
@@ -391,7 +392,7 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .madrugada .mad-feitos { text-align: center; font-size: 13px; color: #6d6880; margin: 0; }
 .madrugada .mad-link { align-self: center; color: #6d6880; font-size: 14px; }
 .madrugada.mad-fim { justify-content: center; text-align: center; }
-.breu.madrugada { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 40px; margin: 0; justify-content: flex-start; }
+.breu.madrugada { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 40px; margin: 0; justify-content: center; }
 .rasc-cartao { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--cristal) 10%, var(--ceu)); border: 1px solid color-mix(in srgb, var(--cristal) 35%, transparent); }
 .rasc-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left; background: none; border: 0; color: var(--areia); padding: 6px 0; font: inherit; }
 .rasc-item b { font-family: var(--display); color: var(--cristal); }
@@ -3822,7 +3823,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <button class="btn fantasma largo" data-acao="mad-mais">Gravar outro</button>
       <button class="link mad-link" data-modo="lista">Ir para os sonhos</button></div>`;
     return `<div class="tela madrugada"><button class="fechar" data-modo="lista" style="align-self:flex-start">← Meus sonhos</button>
-      ${gravadorMadrugada("")}
+      <div class="mad-centro">${gravadorMadrugada("")}</div>
       <button class="link mad-link" data-acao="mad-completo">Anotar com todos os detalhes</button></div>`;
   }
   // de manhã: o que foi gravado de madrugada espera ser completado
