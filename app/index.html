@@ -2523,7 +2523,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <p class="tp-perg">Como você quer seguir?</p>
       ${op("ficar", ic('<path d="M15.5 4.5a8 8 0 1 0 4 11A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 3v4M17 5h4"/>'), "Continuar com esta", "Mais sete noites com a mesma técnica. Para quando ela ainda está sendo aprendida, ou quando começou a dar resultado e vale insistir.")}
       ${temProx ? op("prox", `<img class="tp-img" src="${ILUS(p.ilus)}" alt="">`, "Seguir para a próxima", `O próximo passo do caminho: “${esc(p.nome)}”. A técnica que você praticou continua guardada e pode voltar quando quiser.`) : ""}
-      ${op("escolher", ic('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'), "Escolher outra", "Ver todas as técnicas que já chegaram e voltar a uma que funcionou bem para você.")}
       ${op("descansar", ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 5h3.5L15 9h3.5"/>'), "Descansar três noites", `Três noites sem técnica, só dormindo bem. O descanso também faz parte do caminho.${temProx ? ` Depois, segue “${esc(p.nome)}”.` : ""}`)}
     </section>`;
   }
