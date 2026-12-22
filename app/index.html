@@ -350,6 +350,15 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .tec-op-b span { font-size: 13.5px; color: var(--suave, #bfb7d6); }
 .tec-op-b:active { border-color: var(--cristal); }
 .descanso-noite { text-align: center; }
+.dific { display: flex; flex-direction: column; gap: 6px; }
+.dif { border-bottom: 1px solid var(--ceu-3); }
+.dif summary { list-style: none; cursor: pointer; padding: 12px 26px 12px 0; position: relative; font-size: 15.5px; color: var(--areia); }
+.dif summary::-webkit-details-marker { display: none; }
+.dif summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 20px; color: var(--cristal); }
+.dif[open] summary::after { content: "–"; }
+.dif p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--suave, #bfb7d6); }
+.dif-grupo > summary { list-style: none; cursor: pointer; padding: 10px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+.dif-grupo > summary::-webkit-details-marker { display: none; }
 /* o gravador de madrugada: quase preto, só a pergunta, o medalhão e guardar */
 .tela.madrugada { gap: 16px; min-height: 100%; background: #05060c; }
 .madrugada .mad-perg { font-family: var(--display); font-size: 24px; text-align: center; color: var(--areia); margin: 34px 0 0; }
@@ -2399,6 +2408,45 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${descansando() ? `descanso até ${esc(dataCurta(est.tecDescanso))}` : completa ? "semana completa ✓" : `noite ${dia} de 7`}</small><b>${esc(t.nome)}</b>
       <span class="suave">${esc(cap(t.de))}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
+  // ---------- Se encontrar dificuldades ----------
+  // Respostas curtas para o que costuma travar a prática. Cada técnica recebe as do seu tipo e as que valem para todas.
+  const DIFIC = {
+    imagem: [["Não vejo nenhuma imagem", "Muita gente não vê imagens, sobretudo no começo, e a prática funciona do mesmo jeito. Sons, sensações no corpo, uma mudança na escuridão ou só um sentimento já são o mesmo caminho. Imagine do jeito que for natural para você: lembrar como uma coisa é já basta."],
+      ["Vejo só escuro ou manchas", "A escuridão de olhos fechados quase nunca é vazia: há pontos, manchas e névoas que mudam devagar. Observe sem querer transformar em nada. Muitas vezes é assim que as imagens começam."]],
+    som: [["Perco a contagem ou o mantra", "Acontece com todos. Quando perceber que se perdeu, recomece de onde lembrar, sem voltar ao início com irritação. E se adormecer no meio da repetição, tudo bem: é para lá que ela leva."],
+      ["A repetição fica mecânica", "Diga mais devagar e sinta o sentido ou a vibração de cada palavra. Poucas repetições com presença valem mais do que muitas no automático."]],
+    corpo: [["Sinto medo quando vêm as vibrações", "Vibrações, zumbidos e a sensação de peso ou de queda são comuns na passagem para o sono e não fazem mal. Se vier medo, respire devagar: é o corpo adormecendo enquanto a mente fica acordada. Se quiser sair, mexa um dedo do pé ou da mão e tudo se desfaz."],
+      ["Fico paralisado e não consigo me mexer", "É a paralisia do sono: o corpo já dorme e a mente acordou. Dura pouco e é inofensiva. Não lute com o corpo inteiro. Concentre-se em mexer um dedo ou em respirar devagar, e ela passa."],
+      ["Sinto as vibrações, mas não saio", "Isso já é um passo. Não force a saída: deixe as vibrações crescerem e imagine o movimento sem mexer o corpo físico. Muitas vezes a saída acontece numa das noites seguintes, quando a sensação já não assusta."]],
+    madrugada: [["Não consigo voltar a dormir", "Fique acordado o mínimo possível, com pouca luz e sem tela clara. Se o sono não voltar em uns vinte minutos, levante um instante e volte quando sentir sono. Se isso acontece sempre, guarde as técnicas da madrugada para as noites em que pode dormir mais."],
+      ["Não quero acordar de madrugada", "Despertar no meio da noite é uma escolha, não uma regra. Você pode fazer a técnica ao deitar e dormir a noite inteira, ou usar só os despertares que acontecerem naturalmente."]],
+    sonho: [["Só lembro da técnica depois de acordar", "É o começo de quase todo mundo, e mostra que a intenção está chegando perto. Durante o dia, faça os testes de realidade com atenção verdadeira: o hábito do dia é o que aparece no sonho."],
+      ["Fico lúcido e acordo logo", "A emoção da lucidez costuma acordar. Quando perceber que sonha, fique calmo e ocupe os sentidos dentro do sonho: olhe as mãos, toque o chão, esfregue uma mão na outra. Isso ajuda o sonho a ficar estável."]],
+    pedido: [["O sonho não responde ao pedido", "A resposta nem sempre vem na mesma noite, nem de forma direta. Repita o pedido por alguns dias, com as mesmas palavras. Anote o que sonhar, mesmo que pareça não ter relação, e releia depois de uma semana."]],
+    pesadelo: [["Tive um sonho ruim", "Ao acordar, respire fundo, acenda uma luz fraca se precisar e lembre onde você está. Se o mesmo pesadelo voltar, escreva o sonho e, durante o dia, imagine para ele um final diferente, com calma, alguns minutos por dia. É um método estudado e usado para pesadelos que se repetem."]],
+    todas: [["Adormeço antes de terminar", "Não é erro. Adormecer no meio da técnica é o caminho natural, e o que você levou até ali costuma voltar no sono. Se quiser ir mais longe na prática, faça-a um pouco mais cedo, antes de o cansaço pesar."],
+      ["Fico atento demais e perco o sono", "A técnica pede uma atenção leve, como quem olha a paisagem pela janela de um trem. Se perceber que está se esforçando, solte: respire mais devagar e faça só parte dos passos. Se o sono não vier, pare a técnica e simplesmente durma. A noite seguinte também conta."],
+      ["A mente não para", "Pensamentos vão e vêm em qualquer prática. Não brigue com eles: perceba que se distraiu e volte ao passo em que estava, sem se cobrar. Escrever as preocupações num papel antes de deitar ajuda a mente a soltá-las."],
+      ["Não lembro de nada pela manhã", "A lembrança cresce com a repetição, não com o esforço. Ao acordar, fique imóvel e de olhos fechados alguns instantes antes de pegar o celular, e anote qualquer coisa, mesmo uma cor ou uma sensação. Dias sem lembrança fazem parte: o hábito de procurar é o que traz os sonhos de volta."],
+      ["Quero parar no meio", "Pode parar a qualquer momento. Nenhuma técnica vale mais do que uma noite bem dormida. Vire de lado, solte a prática e durma."]]
+  };
+  // o tipo de cada técnica, pelo nome
+  const TIPO_TEC = {
+    imagem: ["A luz em Vishuddha", "Observar as imagens", "O alvo de três objetos", "O alvo emocional", "Elevar-se", "A mão que atravessa", "A mão guardada por Bes", "Os quatro cantos do quarto", "O ovo de luz", "O pássaro que sai e volta", "O barco do primeiro sonho", "A imagem que se desprende", "Os braços do ka", "A lua à meia-noite", "A caverna de Vasiṣṭha", "A viagem de Līlā", "Trāṭaka, a chama da vela", "O olho que se refaz", "A cripta de Dendera", "Do pilone ao santuário", "O crocodilo e o falcão", "As doze portas da noite", "O corpo de Nut", "O labirinto de Epidauro", "A travessia com Tārā", "A descida pela caverna", "A subida ao mundo de cima", "A viagem pelo mundo do meio", "Despertar o corpo de sonho", "A pūjā da noite", "O filho do vento", "Os portões do sonhar"],
+    som: ["A frase que abre a porta", "O sankalpa", "So Ham", "O som do AUM", "Contar até o sonho", "A recapitulação com a respiração", "Yoga Nidra completa", "Os sons e as vibrações", "A ressonância", "O OM dos quatro estados", "O japa que se cala", "Bhrāmarī, a abelha", "Nāḍī śodhana antes de dormir", "Os mantras da noite", "O canto da cigarra", "Kālarātri, a noite de Kālī", "As sílabas da coluna", "A tartaruga recolhe os sentidos", "Pedir um sonho a Kannon", "A travessia com Tārā"],
+    corpo: ["Agora eu estou fora do corpo", "Os sons e as vibrações", "Corpo dormindo, mente acordada", "A ressonância", "Rolar para fora", "Elevar-se", "A mão que atravessa", "Despertar o corpo de sonho", "A imagem que se desprende", "O pássaro que sai e volta", "O filho do vento", "O alvo de três objetos", "O terceiro portão"],
+    madrugada: ["A frase que abre a porta", "Acordar e voltar a dormir", "Agora eu estou fora do corpo", "Corpo dormindo, mente acordada", "A lua à meia-noite", "O crocodilo e o falcão"],
+    sonho: ["Procure as suas mãos", "Girar no sonho", "Os portões do sonhar", "O terceiro portão", "A frase que abre a porta", "O olho que se refaz", "As doze portas da noite", "Quem sonhou?", "Acordar e voltar a dormir", "Contar até o sonho"],
+    pedido: ["Pedir um sonho", "Escrever o pedido do sonho", "A mão guardada por Bes", "A oferenda à Memória", "Sonhar mais longe que você mesmo", "O sonho que pede um gesto", "Pedir um sonho a Kannon", "O nome do sonho", "O labirinto de Epidauro", "A descida pela caverna", "A subida ao mundo de cima", "A viagem pelo mundo do meio", "Receber e trabalhar"],
+    pesadelo: ["A proteção da noite", "Ao acordar de um sonho", "Entregar o pesadelo ao Baku"]
+  };
+  function dificuldades(t, cls) {
+    const tipos = Object.keys(TIPO_TEC).filter(k => TIPO_TEC[k].includes(t.nome)), vistos = new Set();
+    const itens = tipos.flatMap(k => DIFIC[k]).concat(DIFIC.todas).filter(([q]) => !vistos.has(q) && vistos.add(q));
+    const lista = itens.map(([q, r]) => `<details class="dif"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("");
+    return cls ? `<details class="dif-grupo ${cls}"><summary>Se encontrar dificuldades</summary>${lista}</details>`
+      : `<section class="dific"><span class="rotulo">Se encontrar dificuldades</span>${lista}</section>`;
+  }
   function abrirTecnica() {
     const { t, i, dia, completa } = tecnicaAtual(), lista = tecnicasReveladas(), trad = estiloAtual();
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
@@ -2406,6 +2454,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <span class="suave">${esc(cap(t.de))}</span>
       <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
       ${passoAPasso(t.passos)}
+      ${dificuldades(t)}
       ${est.tecPergunta ? perguntaTecnica(true) : completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
       ${t.nome === "O nome do sonho" ? `<button class="btn fantasma largo" data-acao="nome-sonho">${est.nomeSonho ? "O meu nome: " + esc(est.nomeSonho) : "Quando o nome chegar, guarde aqui"}</button>` : ""}${cartaoSomSug(t)}
@@ -5611,7 +5660,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${presentesNaNoite()}
         ${descansando() ? '<p class="suave miuda descanso-noite">Noites de descanso: sem técnica. Só durma bem.</p>' : ""}
         ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
-          `${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
+          `${passoAPasso(tecnicaDaNoite().passos, "noite")}${dificuldades(tecnicaDaNoite(), "dif-noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
         ${a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p>`)
           : livre("sorteio") ? linhaNoite("alvo", "O alvo desta noite", "Sortear um alvo", 'data-acao="sortear"') : ""}
