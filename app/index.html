@@ -340,6 +340,16 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 /* Diário */
 .diario { background: #0b0c18; }
 .anotar { gap: 14px; min-height: 100%; }
+.tec-perg { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; background: linear-gradient(180deg, color-mix(in srgb, var(--cristal) 12%, var(--ceu)), var(--ceu)); border: 1px solid color-mix(in srgb, var(--cristal) 35%, transparent); }
+.tec-perg img { width: 72px; height: 72px; object-fit: contain; align-self: center; }
+.tec-perg .rotulo { text-align: center; }
+.tec-perg h2 { font-family: var(--display); font-weight: 400; font-size: 23px; text-align: center; margin: 0; }
+.tec-perg > p { text-align: center; margin: 0 0 4px; }
+.tec-op-b { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.18); border: 1px solid var(--ceu-3); color: var(--areia); font: inherit; }
+.tec-op-b b { font-weight: 600; font-size: 15px; }
+.tec-op-b span { font-size: 13.5px; color: var(--suave, #bfb7d6); }
+.tec-op-b:active { border-color: var(--cristal); }
+.descanso-noite { text-align: center; }
 /* o gravador de madrugada: quase preto, só a pergunta, o medalhão e guardar */
 .tela.madrugada { gap: 16px; min-height: 100%; background: #05060c; }
 .madrugada .mad-perg { font-family: var(--display); font-size: 24px; text-align: center; color: var(--areia); margin: 34px 0 0; }
@@ -2017,7 +2027,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
   // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
-  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
+  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -2380,13 +2390,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     // quem não praticou não perde a técnica. "dia" é a noite da vez: a de hoje, se ainda não foi feita.
     const desde = est.tecnica.desde || hojeIso, feitas = Object.keys(est.hist || {}).filter(k => k >= desde && (est.hist[k] || {}).tecnoite).length;
     const dia = Math.max(1, tecFeitaHoje() ? feitas : feitas + 1);
-    return { t, i: est.tecnica.i, dia, feitas, completa: feitas >= 7 };
+    return { t, i: est.tecnica.i, dia, feitas, completa: feitas >= 7, descanso: descansando() };
   }
   const tecnicaDaNoite = () => tecnicaAtual().t;
   function cartaoTecnica() {
     if (!NOITE.length) return "";
     const { t, dia, completa } = tecnicaAtual();
-    return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${completa ? "semana completa ✓" : `noite ${dia} de 7`}</small><b>${esc(t.nome)}</b>
+    return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${descansando() ? `descanso até ${esc(dataCurta(est.tecDescanso))}` : completa ? "semana completa ✓" : `noite ${dia} de 7`}</small><b>${esc(t.nome)}</b>
       <span class="suave">${esc(cap(t.de))}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
   function abrirTecnica() {
@@ -2396,7 +2406,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <span class="suave">${esc(cap(t.de))}</span>
       <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
       ${passoAPasso(t.passos)}
-      ${completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
+      ${est.tecPergunta ? perguntaTecnica(true) : completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
       ${t.nome === "O nome do sonho" ? `<button class="btn fantasma largo" data-acao="nome-sonho">${est.nomeSonho ? "O meu nome: " + esc(est.nomeSonho) : "Quando o nome chegar, guarde aqui"}</button>` : ""}${cartaoSomSug(t)}
       ${t.som === "binaural" ? '<button class="btn largo" data-acao="dormir-binaural">Praticar com o som Mente desperta</button><p class="suave miuda" style="text-align:center">Com fone de ouvido.</p>' : ""}
@@ -2436,14 +2446,35 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (tecFeitaHoje()) return;
     registrar("tecnoite"); contarNoiteDaTradicao();
     if (NOITE.length && est.tecnica) { est.tecFeitas = est.tecFeitas || {}; est.tecFeitas[est.tecnica.i] = hojeIso; }
+    // no Arhat: completou as 7 noites, o mestre pergunta como foi (na tradição, contarNoiteDaTradicao já perguntou)
+    if (NOITE.length && est.tecnica && !estiloAtual() && !est.tecPergunta && tecnicaAtual().feitas >= 7) {
+      const i = est.tecnica.i, l = tecnicasReveladas(), prox = l[(l.indexOf(i) + 1) % l.length] ?? (i + 1) % NOITE.length;
+      est.tecPergunta = { de: i, prox, em: hojeIso };
+    }
     salvar();
+  }
+  // Ao fim das sete noites: ficar mais uma semana, seguir para a próxima, escolher outra ou descansar.
+  const descansando = () => !!(est.tecDescanso && hojeIso < est.tecDescanso);
+  const dataCurta = iso => deIso(iso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric" });
+  function perguntaTecnica(sempre) {
+    const q = est.tecPergunta, hr = new Date().getHours();
+    if (!q || !NOITE[q.de] || (!sempre && !(q.em < hojeIso || (hr >= 5 && hr < 18)))) return "";
+    const t = NOITE[q.de], p = NOITE[q.prox], temProx = p && q.prox !== q.de;
+    return `<section class="tec-perg"><img src="${ILUS(t.ilus)}" alt=""><span class="rotulo">Sete noites com a técnica</span>
+      <h2>${esc(t.nome)}</h2><p class="suave">Como foi? Uma técnica aprofunda com o tempo. Você escolhe o próximo passo.</p>
+      <button class="tec-op-b" data-tecp="ficar"><b>Ainda estou aprendendo</b><span>Mais uma semana com esta técnica</span></button>
+      ${temProx ? `<button class="tec-op-b" data-tecp="prox"><b>Seguir para a próxima</b><span>${esc(p.nome)}</span></button>` : ""}
+      <button class="tec-op-b" data-tecp="escolher"><b>Escolher outra</b><span>Ver as técnicas que já chegaram</span></button>
+      <button class="tec-op-b" data-tecp="descansar"><b>Descansar alguns dias</b><span>Três noites sem técnica${temProx ? `, depois “${esc(p.nome)}”` : ""}</span></button></section>`;
   }
   function contarNoiteDaTradicao() {
     const s = estiloAtual(); if (!s) return;
     const c = passoDe(s); if (c.ultima === hojeIso) return; c.ultima = hojeIso; c.noites = (c.noites || 0) + 1;
     if (c.noites >= 7 && c.k < s.tecnicas.length - 1) {
       c.k++; c.noites = 0; c.desde = hojeIso; const i = s.tecnicas[c.k];
-      est.tecnica = { i, desde: hojeIso }; est.tecnicaEscolhida = true; est.tecNova = NOITE[i] ? NOITE[i].nome : null;
+      // a próxima se revela, mas a pessoa escolhe se segue, fica mais uma semana ou descansa
+      est.tecNova = NOITE[i] ? NOITE[i].nome : null;
+      if (est.tecnica && !est.tecPergunta) est.tecPergunta = { de: est.tecnica.i, prox: i, em: hojeIso };
     }
   }
   // a trilha da tradição (aba Caminho): as técnicas que já vieram, a de agora e as que ainda estão escondidas
@@ -2799,6 +2830,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaHoje() {
     return `<div class="tela">${topo()}
       ${noites7()}
+      ${perguntaTecnica()}
       ${atalhoAnotar()}
       ${cartaoAgora()}
       ${cartaoGuia()}
@@ -3065,6 +3097,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       txt: rasc === 1 ? "Você gravou um sonho de madrugada.\nAgora conte como foi a noite." : `Você gravou ${rasc} sonhos de madrugada.\nAgora conte como foi a noite.`, bt: `<button class="btn largo" data-acao="anotar-agora">Completar</button>` };
     else if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
       txt: "Não levante.\nNão abra os olhos.\n\nOnde eu estava?\nO que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
+    else if (noite && descansando()) { const { t } = tecnicaAtual();
+      c = { rot: "Esta noite", tit: "Noite de descanso", arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: `Sem técnica até ${dataCurta(est.tecDescanso)}. Só durma bem. Depois, “${t.nome}”.`,
+        bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-tecp="voltar">Voltar à técnica agora</button>` }; }
     else if (noite) { const { t, dia } = tecnicaAtual();
       c = est.tecnicaEscolhida ? { rot: `Esta noite · noite ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
@@ -5574,7 +5609,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
-        ${NOITE.length ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
+        ${descansando() ? '<p class="suave miuda descanso-noite">Noites de descanso: sem técnica. Só durma bem.</p>' : ""}
+        ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
           `${passoAPasso(tecnicaDaNoite().passos, "noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
         ${a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p>`)
@@ -6086,7 +6122,18 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const pag = tecnicasReveladas().filter(k => k !== tecnicaAtual().i && NOITE[k]); if (!pag.length) return;
       b.dataset.tecnica = pag[Math.floor(Math.random() * pag.length)];
     }
-    if (b.dataset.tecnica) { est.tecnica = { i: +b.dataset.tecnica, desde: hojeIso }; est.tecnicaEscolhida = true; salvar(); fecharSobre(); render(); abrirTecnica(); return; }
+    if (b.dataset.tecp) {
+      const q = est.tecPergunta || {}, op = b.dataset.tecp, inicio = tecFeitaHoje() ? isoMais(hojeIso, 1) : hojeIso;
+      est.tecPergunta = null;
+      if (op === "ficar") est.tecnica = { i: q.de ?? est.tecnica.i, desde: inicio };
+      else if (op === "prox") est.tecnica = { i: q.prox, desde: inicio };
+      else if (op === "descansar") { est.tecDescanso = isoMais(hojeIso, 3); est.tecnica = { i: q.prox ?? est.tecnica.i, desde: est.tecDescanso }; }
+      else if (op === "voltar") { est.tecDescanso = null; est.tecnica.desde = inicio; }
+      est.tecnicaEscolhida = true; salvar(); fecharSobre(); render();
+      if (op === "escolher") abrirEscolhaTecnica();
+      return;
+    }
+    if (b.dataset.tecnica) { est.tecPergunta = null; est.tecDescanso = null; est.tecnica = { i: +b.dataset.tecnica, desde: hojeIso }; est.tecnicaEscolhida = true; salvar(); fecharSobre(); render(); abrirTecnica(); return; }
     if (b.dataset.jornada) { modoJornada = b.dataset.jornada; render(); return; }
     if (b.dataset.djMarca) { const k = b.dataset.djMarca; djSel.has(k) ? djSel.delete(k) : djSel.add(k); b.setAttribute("aria-pressed", djSel.has(k)); return; }
     if (b.dataset.djSonho !== undefined) { const i = +b.dataset.djSonho; djSonho = djSonho === i ? null : i; document.querySelectorAll("[data-dj-sonho]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.djSonho === djSonho)); return; }
