@@ -340,15 +340,21 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 /* Diário */
 .diario { background: #0b0c18; }
 .anotar { gap: 14px; min-height: 100%; }
-.tec-perg { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px; background: linear-gradient(180deg, color-mix(in srgb, var(--cristal) 12%, var(--ceu)), var(--ceu)); border: 1px solid color-mix(in srgb, var(--cristal) 35%, transparent); }
-.tec-perg img { width: 72px; height: 72px; object-fit: contain; align-self: center; }
-.tec-perg .rotulo { text-align: center; }
-.tec-perg h2 { font-family: var(--display); font-weight: 400; font-size: 23px; text-align: center; margin: 0; }
-.tec-perg > p { text-align: center; margin: 0 0 4px; }
-.tec-op-b { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.18); border: 1px solid var(--ceu-3); color: var(--areia); font: inherit; }
-.tec-op-b b { font-weight: 600; font-size: 15px; }
-.tec-op-b span { font-size: 13.5px; color: var(--suave, #bfb7d6); }
-.tec-op-b:active { border-color: var(--cristal); }
+.tec-perg { display: flex; flex-direction: column; gap: 10px; padding: 20px 16px 16px; border-radius: 22px; background: radial-gradient(90% 50% at 50% 0%, rgba(245,199,91,.16), transparent 70%), var(--ceu); border: 1px solid color-mix(in srgb, var(--cristal) 38%, transparent); }
+.tp-cab { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.tp-cab img { width: 84px; height: 84px; object-fit: contain; }
+.tp-cab h2 { font-family: var(--display); font-weight: 400; font-size: 25px; line-height: 1.15; margin: 0; }
+.tp-intro { margin: 4px 2px 0; font-size: 15px; line-height: 1.6; color: var(--suave, #bfb7d6); text-align: center; }
+.tp-perg { margin: 8px 0 2px; font-family: var(--display); font-size: 19px; text-align: center; color: var(--cristal); }
+.tp-op { display: grid; grid-template-columns: 52px 1fr 18px; gap: 14px; align-items: center; text-align: left; padding: 14px 12px 14px 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.18)); border: 1px solid color-mix(in srgb, var(--cristal) 22%, var(--ceu-3)); color: var(--areia); font: inherit; transition: border-color .2s, background .2s; }
+.tp-op:active { border-color: var(--cristal); background: rgba(245,199,91,.08); }
+.tp-ic, .tp-img { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, rgba(245,199,91,.28), rgba(245,199,91,.06) 70%); border: 1px solid rgba(245,199,91,.45); }
+.tp-img { object-fit: contain; padding: 6px; }
+.tp-ic svg { width: 26px; height: 26px; fill: none; stroke: var(--cristal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tp-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tp-tx b { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--areia); }
+.tp-tx span { font-size: 14px; line-height: 1.5; color: var(--suave, #bfb7d6); }
+.tp-seta { width: 18px; height: 18px; fill: none; stroke: var(--cristal); stroke-width: 1.8; opacity: .7; }
 .descanso-noite { text-align: center; }
 .dific { display: flex; flex-direction: column; gap: 6px; }
 .dif { border-bottom: 1px solid var(--ceu-3); }
@@ -2509,12 +2515,17 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const q = est.tecPergunta, hr = new Date().getHours();
     if (!q || !NOITE[q.de] || (!sempre && !(q.em < hojeIso || (hr >= 5 && hr < 18)))) return "";
     const t = NOITE[q.de], p = NOITE[q.prox], temProx = p && q.prox !== q.de;
-    return `<section class="tec-perg"><img src="${ILUS(t.ilus)}" alt=""><span class="rotulo">Sete noites com a técnica</span>
-      <h2>${esc(t.nome)}</h2><p class="suave">Como foi? Uma técnica aprofunda com o tempo. Você escolhe o próximo passo.</p>
-      <button class="tec-op-b" data-tecp="ficar"><b>Ainda estou aprendendo</b><span>Mais uma semana com esta técnica</span></button>
-      ${temProx ? `<button class="tec-op-b" data-tecp="prox"><b>Seguir para a próxima</b><span>${esc(p.nome)}</span></button>` : ""}
-      <button class="tec-op-b" data-tecp="escolher"><b>Escolher outra</b><span>Ver as técnicas que já chegaram</span></button>
-      <button class="tec-op-b" data-tecp="descansar"><b>Descansar alguns dias</b><span>Três noites sem técnica${temProx ? `, depois “${esc(p.nome)}”` : ""}</span></button></section>`;
+    const ic = d => `<span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+    const op = (k, icone, tit, txt) => `<button class="tp-op" data-tecp="${k}">${icone}<span class="tp-tx"><b>${tit}</b><span>${txt}</span></span><svg class="tp-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    return `<section class="tec-perg">
+      <div class="tp-cab"><img src="${ILUS(t.ilus)}" alt=""><span class="rotulo">Sete noites completas</span><h2>${esc(t.nome)}</h2></div>
+      <p class="tp-intro">Você praticou esta técnica por sete noites. É o tempo que a mente leva para aprender um gesto novo, mas nem sempre basta para ele dar fruto. Não há pressa no caminho: aprofundar uma técnica vale tanto quanto conhecer uma nova.</p>
+      <p class="tp-perg">Como você quer seguir?</p>
+      ${op("ficar", ic('<path d="M15.5 4.5a8 8 0 1 0 4 11A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 3v4M17 5h4"/>'), "Continuar com esta", "Mais sete noites com a mesma técnica. Para quando ela ainda está sendo aprendida, ou quando começou a dar resultado e vale insistir.")}
+      ${temProx ? op("prox", `<img class="tp-img" src="${ILUS(p.ilus)}" alt="">`, "Seguir para a próxima", `O próximo passo do caminho: “${esc(p.nome)}”. A técnica que você praticou continua guardada e pode voltar quando quiser.`) : ""}
+      ${op("escolher", ic('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'), "Escolher outra", "Ver todas as técnicas que já chegaram e voltar a uma que funcionou bem para você.")}
+      ${op("descansar", ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 5h3.5L15 9h3.5"/>'), "Descansar três noites", `Três noites sem técnica, só dormindo bem. O descanso também faz parte do caminho.${temProx ? ` Depois, segue “${esc(p.nome)}”.` : ""}`)}
+    </section>`;
   }
   function contarNoiteDaTradicao() {
     const s = estiloAtual(); if (!s) return;
