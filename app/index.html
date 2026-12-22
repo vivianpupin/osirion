@@ -340,6 +340,26 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 /* Diário */
 .diario { background: #0b0c18; }
 .anotar { gap: 14px; min-height: 100%; }
+/* o gravador de madrugada: quase preto, só a pergunta, o medalhão e guardar */
+.tela.madrugada { gap: 16px; min-height: 100%; background: #05060c; }
+.madrugada .mad-perg { font-family: var(--display); font-size: 24px; text-align: center; color: var(--areia); margin: 34px 0 0; }
+.madrugada .an-meio { display: flex; justify-content: center; padding: 18px 0 6px; }
+.madrugada .gravar .moeda-antiga { --tam: 132px; filter: brightness(.82); }
+.madrugada .gravar-t { color: #8c8699; }
+.madrugada .mad-tx { text-align: center; margin: 0; }
+.madrugada .mad-tx:empty { display: none; }
+.madrugada .mad-txt { min-height: 70px; background: transparent; border: 0; border-bottom: 1px solid #1d2036; border-radius: 0; text-align: center; font-family: var(--display); font-size: 17px; line-height: 1.5; color: #b9b2a3; }
+.madrugada .mad-txt:focus { outline: none; text-align: left; }
+.madrugada .mad-guardar { background: #1a1608; color: #d8b56a; border: 1px solid #4a3a16; box-shadow: none; }
+.madrugada .mad-feitos { text-align: center; font-size: 13px; color: #6d6880; margin: 0; }
+.madrugada .mad-link { align-self: center; color: #6d6880; font-size: 14px; }
+.madrugada.mad-fim { justify-content: center; text-align: center; }
+.breu.madrugada { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 40px; margin: 0; justify-content: flex-start; }
+.rasc-cartao { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--cristal) 10%, var(--ceu)); border: 1px solid color-mix(in srgb, var(--cristal) 35%, transparent); }
+.rasc-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left; background: none; border: 0; color: var(--areia); padding: 6px 0; font: inherit; }
+.rasc-item b { font-family: var(--display); color: var(--cristal); }
+.rasc-item span { font-size: 14px; color: var(--suave, #bfb7d6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rasc-item .ver { color: var(--cristal); font-size: 13px; }
 .anotar .an-meio { display: flex; justify-content: center; padding: 26px 0 0; }
 .anotar .gravar .moeda-antiga { --tam: 106px; }
 .anotar #gravar-tx:empty { display: none; }
@@ -2839,6 +2859,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const falasRecebidas = () => { const m = est.mestre || {}; return Object.keys(m).map(falaPorK).filter(Boolean).sort((a, b) => (m[a.k].em < m[b.k].em ? -1 : m[a.k].em > m[b.k].em ? 1 : 0)); };
   function falaDeHoje() {
     if (!est.estiloVisto || !est.travessia) return null;
+    // de madrugada o mestre espera: a pessoa grava e volta a dormir; as palavras dele chegam de manhã
+    if (madrugadaAgora()) return null;
     const m = est.mestre || {};
     if (Object.values(m).some(x => x.em === hojeIso || x.presenteEm === hojeIso) || (est.presDia || {}).em === hojeIso) return null;
     // O mestre aparece nos ápices, não todo dia: fora dos sonhos (lucidez, alvo...), só depois de 5 dias sem presente.
@@ -3038,7 +3060,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const k = estagioAtual(), E = ESTAGIOS[k], pr = progressoEstagio(k), hr = new Date().getHours(), noite = hr >= 19 || hr < 4;
     const anotou = est.diario.some(d => isoNoite(d) === hojeIso);
     let c;
-    if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
+    const rasc = rascunhos().length;
+    if (hr >= 4 && hr < 12 && rasc) c = { rot: "Ao acordar", tit: "Completar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
+      txt: rasc === 1 ? "Você gravou um sonho de madrugada.\nAgora conte como foi a noite." : `Você gravou ${rasc} sonhos de madrugada.\nAgora conte como foi a noite.`, bt: `<button class="btn largo" data-acao="anotar-agora">Completar</button>` };
+    else if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
       txt: "Não levante.\nNão abra os olhos.\n\nOnde eu estava?\nO que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
     else if (noite) { const { t, dia } = tecnicaAtual();
       c = est.tecnicaEscolhida ? { rot: `Esta noite · noite ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
@@ -3589,6 +3614,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
+      ${cartaoRascunhos()}
       <div class="cal-lista">${gradeMes(true)}</div>
       ${todas.length ? (() => { const cont = [0, 0, 0, 0, 0]; todas.forEach(d => cont[Math.min(4, d.tipo || 0)]++);
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
@@ -3619,6 +3645,55 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${ps.length ? `<div class="alvos">${ps.map(([w, n]) => `<button class="alvo" data-palavra="${esc(w)}">${esc(w)} <span class="suave" style="font-size:12px">${n}</span></button>`).join("")}</div>`
         : '<p class="suave">Quando uma mesma palavra aparecer em mais de um sonho anotado, ela aparece aqui. A que voltar em três sonhos vira o seu sinal de sonho.</p>'}`;
   }
+  // ---------- O gravador de madrugada ----------
+  // Entre deitar e acordar, o diário vira só o medalhão: falar e voltar a dormir. A gravação fica guardada
+  // como rascunho e, de manhã, o diário oferece completar (como foi a noite, emoção, hábitos).
+  const minDe = t => { const [h, m] = String(t || "").split(":").map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
+  function madrugadaAgora() {
+    const p = est.perfil || {}, dorme = minDe(p.dorme) ?? 23 * 60, acorda = minDe(p.acorda) ?? 7 * 60;
+    const ag = new Date(), x = ag.getHours() * 60 + ag.getMinutes(), a = (dorme + 30) % 1440, b = (acorda - 30 + 1440) % 1440;
+    return a <= b ? x >= a && x < b : x >= a || x < b;
+  }
+  let madCompleto = false, madGuardou = null;
+  const rascunhos = () => est.diario.map((d, i) => [d, i]).filter(([d]) => d.rascunho);
+  const rascunhosDaNoite = () => rascunhos().filter(([d]) => Date.now() - (d.em || 0) < 16 * 3600e3);
+  const MOEDA = `<span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span>`;
+  // suf "" no diário, "-n" dentro do modo noite (sem sair da tela escura)
+  function gravadorMadrugada(suf) {
+    const feitos = rascunhosDaNoite();
+    return `<p class="mad-perg">O que você lembra?</p>
+      <div class="an-meio"><button class="gravar" id="gravar${suf}" data-acao="gravar${suf}">${MOEDA}<span class="gravar-t">Toque e conte</span></button></div>
+      <p class="suave mad-tx" id="gravar-tx${suf}"></p>
+      <textarea id="sonho${suf}" class="an-txt mad-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${suf ? "" : esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
+      <button class="btn largo mad-guardar" data-acao="guardar-madrugada" data-suf="${suf}">Guardar e voltar a dormir</button>
+      ${feitos.length ? `<p class="mad-feitos">Gravado nesta noite: ${feitos.map(([d]) => esc(d.madrugada || "")).join(" · ")}</p>` : ""}`;
+  }
+  function guardarMadrugada(b, depois) {
+    if (rec || vozPendente) { if (rec) rec.parar(); b.disabled = true; b.textContent = "Escrevendo o que você falou…"; depoisDaVoz(() => { b.disabled = false; b.textContent = "Guardar e voltar a dormir"; guardarMadrugada(b, depois); }); return; }
+    const a = document.getElementById("sonho" + (b.dataset.suf || "")), texto = ((a && a.value) || "").trim();
+    if (texto) {
+      est.diario.push({ id: novoId(), iso: hojeIso, texto, tipo: 1, cor: nomeCor().toLowerCase(), rascunho: true, madrugada: agoraHM(), em: Date.now() });
+      const ato = ATOS[est.ato].id; est.feitos[ato] = est.feitos[ato] || {}; est.feitos[ato].diario = true;
+      salvar();
+    }
+    if (a) a.value = ""; apagarRascunho();
+    depois(texto ? agoraHM() : null);
+  }
+  function telaMadrugada() {
+    if (madGuardou) return `<div class="tela madrugada mad-fim"><p class="mad-perg">Guardado às ${esc(madGuardou)}.</p>
+      <p class="suave">De manhã você completa. Agora, volte a dormir: deite na mesma posição e deixe o sonho voltar.</p>
+      <button class="btn fantasma largo" data-acao="mad-mais">Gravar outro</button>
+      <button class="link mad-link" data-modo="lista">Ir para os sonhos</button></div>`;
+    return `<div class="tela madrugada"><button class="fechar" data-modo="lista" style="align-self:flex-start">← Meus sonhos</button>
+      ${gravadorMadrugada("")}
+      <button class="link mad-link" data-acao="mad-completo">Anotar com todos os detalhes</button></div>`;
+  }
+  // de manhã: o que foi gravado de madrugada espera ser completado
+  function cartaoRascunhos() {
+    const r = rascunhos(); if (!r.length) return "";
+    return `<div class="rasc-cartao"><span class="rotulo">Gravado de madrugada · para completar</span>
+      ${r.map(([d, i]) => `<button class="rasc-item" data-completar="${i}"><b>${esc(d.madrugada || "")}</b><span>${esc((d.texto || "").slice(0, 70))}${(d.texto || "").length > 70 ? "…" : ""}</span><span class="ver">completar ›</span></button>`).join("")}</div>`;
+  }
   function telaDiario() {
     if (modoDiario === "lista") return `<div class="tela">${topo()}${telaLista()}</div>`;
     const seg = `<button class="fechar" data-modo="lista" style="align-self:flex-start">← Meus sonhos</button>`;
@@ -3626,6 +3701,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (modoDiario === "repetidos") return `<div class="tela">${topo()}${seg}${telaRepetidos()}</div>`;
     if (modoDiario === "calendario") return `<div class="tela">${topo()}${seg}${telaCalendario()}</div>`;
     if (modoDiario === "deja") return telaDeja(seg);
+    if (madGuardou || (!madCompleto && madrugadaAgora())) return telaMadrugada();
     const a = alvoDaNoite(), hora = agoraHM();
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
     // de manhã, ao pegar o celular: as instruções de como lembrar. Abrindo o diário em outra hora, só o anotar.
@@ -3635,7 +3711,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     // os hábitos valem para a noite toda: no segundo sonho da mesma noite, já vêm marcados
     const antesHoje = est.diario.find(d => d.iso === hojeIso && (d.antes || d.habitos));
     if (antesHoje && !antesSel.size && !habitosTxt) { antesSel = new Set(antesHoje.antes || []); habitosTxt = antesHoje.habitos || ""; }
-    return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}
+    return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}${cartaoRascunhos()}
       ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
       <p class="suave" id="gravar-tx" style="text-align:center">${primeiras ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
@@ -5493,6 +5569,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     abrirSobre(sala ? salaDosSons() : `<div class="modo-noite"><div class="tela">
         <div class="topo">${voltar}<span class="rotulo">Modo noite</span></div>
         <div class="relogio" id="relogio">${agoraHM()}</div>
+        <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
@@ -5512,14 +5589,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="breu acorda" id="acorda" hidden><div class="relogio" id="relogio3"></div><h2>É hora. Sem acender a luz.</h2>
         <p>Fique imóvel um instante. Lembre o que estava sonhando.</p>
         ${temMadrugada ? '<button class="btn largo" id="fazer-madrugada">Fazer a prática da madrugada</button>' : '<p>Faça um teste de realidade e volte a dormir com a intenção: “Ao cair no sono estou consciente.”</p>'}
+        <button class="btn fantasma largo" data-mad-abrir>Gravar o que lembro</button>
         <button class="btn fantasma largo" id="volta-dormir">Voltar a dormir</button></div>
+      <div class="breu madrugada" id="mad" hidden><div id="mad-corpo"></div><button class="link mad-link" id="mad-fechar">Voltar</button></div>
     </div>`, d => {
       let som = null, nomeSom = null, minutos = 30, fimSom = 0, alarme = 0, tocando = 0, lock = null;
       const $ = s => d.querySelector(s), caixa = d.querySelector(".modo-noite, .sala-sons"), fechado = s => !$(s) || $(s).hidden;
       if (sala) ceuFundo(d.querySelector(".ceu-fundo"), caixa, true);
       marcarBaixados(d);
       // A tela escura cobre tudo: a página volta ao topo e para de rolar enquanto ela estiver aberta.
-      const cobre = (s, on) => { if (!$(s)) return; $(s).hidden = !on; if (on) caixa.scrollTop = 0; caixa.style.overflow = fechado("#breu") && fechado("#acorda") ? "" : "hidden"; };
+      const cobre = (s, on) => { if (!$(s)) return; $(s).hidden = !on; if (on) caixa.scrollTop = 0; caixa.style.overflow = fechado("#breu") && fechado("#acorda") && fechado("#mad") ? "" : "hidden"; };
       const pede = async () => { try { if ("wakeLock" in navigator) lock = await navigator.wakeLock.request("screen"); } catch (e) {} };
       const vis = () => { if (document.visibilityState === "visible" && d.isConnected) pede(); };
       document.addEventListener("visibilitychange", vis); pede();
@@ -5571,6 +5650,11 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         destravaSom(); somDeFundo(true);
         if (b.dataset.acao === "sala-sons" && d.querySelector(".modo-noite")) { e.stopPropagation(); abrirSalaNaNoite(); return; }
         if (b.hasAttribute("data-sala-voltar") || b.hasAttribute("data-sala-apagar")) { e.stopPropagation(); const s = d.querySelector(".sala-sons"); if (s) s.hidden = true; if (b.hasAttribute("data-sala-apagar") && $("#apagar")) $("#apagar").click(); return; }
+        // o gravador de madrugada, dentro da própria noite: grava, guarda e volta para a tela escura
+        if (b.hasAttribute("data-mad-abrir")) { e.stopPropagation(); pararSino(); $("#mad-corpo").innerHTML = gravadorMadrugada("-n"); cobre("#acorda", false); cobre("#breu", false); cobre("#mad", true); return; }
+        if (b.dataset.acao === "gravar-n") { e.stopPropagation(); gravarVoz(b, $("#sonho-n"), $("#gravar-tx-n"), "Toque e conte"); return; }
+        if (b.dataset.acao === "guardar-madrugada") { e.stopPropagation(); guardarMadrugada(b, h => { cobre("#mad", false); cobre("#breu", true); $("#breu-desp").textContent = h ? `guardado às ${h}` : ""; }); return; }
+        if (b.id === "mad-fechar") { e.stopPropagation(); if (rec) rec.parar(); cobre("#mad", false); cobre("#breu", true); $("#breu-desp").textContent = ""; return; }
         if (b.dataset.check) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
         else if (b.hasAttribute("data-ritual")) {
           const h = est.hist[hojeIso] = est.hist[hojeIso] || {}; h.ritual = 1;
@@ -5619,7 +5703,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         else if (b.id === "fazer-madrugada") { pararSino(); fecharSobre(); render(); abrirPratica("madrugada"); }
       });
       // de manhã, depois de uma noite de sono com a tela apagada, o toque leva direto para anotar o sonho
-      if ($("#breu")) $("#breu").addEventListener("click", () => { if (apagouEm && Date.now() - apagouEm > 3 * 3600e3 && manhaDoSonho()) return irAnotarSonho(); cobre("#breu", false); });
+      if ($("#breu")) $("#breu").addEventListener("click", () => { if (apagouEm && Date.now() - apagouEm > 3 * 3600e3 && manhaDoSonho()) return irAnotarSonho(); cobre("#breu", false); const mb = d.querySelector(".mad-abrir"); if (mb && apagouEm) mb.hidden = false; });
       const ligaBarra = barra => { if (barra) barra.addEventListener("click", e => { if (!tambor || !isFinite(tambor.duration)) return; const r = barra.getBoundingClientRect(); tambor.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * tambor.duration; atualizaTocador(); }); };
       ligaBarra($("#toc-barra"));
       // Da noite, a sala dos sons abre por cima da própria noite: o "voltar" volta para a noite e o som escolhido segue tocando.
@@ -5673,7 +5757,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const d = est.diario[i]; if (!d) return;
     tipoEd = d.tipo || 0; climaEd = d.clima || null; antesEd = new Set(d.antes || []);
     const q = deIso(d.iso || hojeIso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
-    abrirSobre(`<div class="tela diario editar-tela">${voltar}<span class="rotulo">Editar o sonho · ${esc(q)}</span>
+    abrirSobre(`<div class="tela diario editar-tela">${voltar}<span class="rotulo">${d.rascunho ? `Completar o sonho · gravado às ${esc(d.madrugada || "")}` : "Editar o sonho"} · ${esc(q)}</span>
       <input id="titulo-ed" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(d.titulo || "")}" autocomplete="off">
       <textarea id="sonho-ed" data-i="${i}">${esc((lerRascunho("sonho-ed", i) || {}).texto ?? (d.texto || ""))}</textarea>
       <button class="btn fantasma largo" id="gravar-ed" data-acao="gravar-ed"><span class="gravar-t">Falar mais</span></button>
@@ -5994,7 +6078,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (!a.gratis && !pago()) { fecharSobre(); aba = "atos"; render(); const o = document.querySelector(".oferta"); if (o) o.scrollIntoView({ block: "center" }); return; }
       est.ato = a.id; salvar(); aba = "hoje"; render(); return;
     }
-    if (b.dataset.modo) { if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
+    if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
+    if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
     if (b.dataset.acao === "tecnica-sorte") {
       // o livro escolhe: uma técnica desta página que ainda não é a de agora
@@ -6034,6 +6119,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "levar-abaton") { fecharSobre(); aba = "hoje"; render(); abrirPratica("noite"); }
     else if (acao === "sem-nevoeiro") { est.nevoeiro = null; salvar(); fecharSobre(); aba = "hoje"; render(); }
     else if (acao === "gravar") gravarVoz(b, document.getElementById("sonho"), document.getElementById("gravar-tx"), "Toque e conte");
+    else if (acao === "guardar-madrugada") guardarMadrugada(b, h => { madGuardou = h; if (!h) modoDiario = "lista"; render(); });
+    else if (acao === "mad-mais") { madGuardou = null; render(); }
+    else if (acao === "mad-completo") { madCompleto = true; render(); }
     else if (acao === "gravar-ed") gravarVoz(b, document.getElementById("sonho-ed"), document.getElementById("gravar-tx-ed"), "Falar mais");
     else if (acao === "voz-de-novo") {
       const area = document.getElementById("sonho-ed") || document.getElementById("sonho"), tx = document.getElementById("gravar-tx-ed") || document.getElementById("gravar-tx");
@@ -6051,6 +6139,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       const hed = ((document.getElementById("habitos-ed") || {}).value || "").trim(); if (hed) d.habitos = hed; else delete d.habitos;
       { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
+      delete d.rascunho; delete d.em;
       salvar(); fecharSobre(); render();
     }
     else if (acao === "apagar-sonho") {
@@ -6071,8 +6160,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       est.estagio = k + 1; est.estagioDesde = hojeIso; est.ato = ESTAGIOS[k + 1].ato; salvar(); render(); atualizarAvisos();
       celebrar("Novo ato", ESTAGIOS[k + 1].nome, `Objetivo: ${ESTAGIOS[k + 1].objetivo}. ${ATOS[ESTAGIOS[k + 1].ato].frase}`, ATOS[ESTAGIOS[k + 1].ato].ilus);
     }
-    else if (acao === "anotar-atalho") { aba = "diario"; modoDiario = "gravar"; manha = false; render(); }
-    else if (acao === "anotar-agora") { const hr = new Date().getHours(); aba = "diario"; modoDiario = "gravar"; manha = hr >= 4 && hr < 12; render(); }
+    else if (acao === "anotar-atalho") { madCompleto = false; madGuardou = null; aba = "diario"; modoDiario = "gravar"; manha = false; render(); }
+    else if (acao === "anotar-agora") { const hr = new Date().getHours(); madCompleto = false; madGuardou = null; aba = "diario"; modoDiario = "gravar"; manha = hr >= 4 && hr < 12; render(); }
     else if (acao === "dejavu") { djSel = new Set(); djSonho = null; if (document.getElementById("sobre")) fecharSobre(); aba = "diario"; modoDiario = "deja"; render(); }
     else if (acao === "gravar-deja") gravarVoz(b, document.getElementById("deja-tx"), document.getElementById("gravar-tx"), "Toque e conte");
     else if (acao === "apagar-dejavu") { if (confirm("Apagar este déjà vu?")) { est.dejavus.splice(+b.dataset.j, 1); salvar(); render(); } }
