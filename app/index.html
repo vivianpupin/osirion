@@ -1659,20 +1659,26 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ceu-cam { margin: 12px 0; padding-left: 12px; border-left: 2px solid var(--ouro, #d9b46a); font-size: 15px; line-height: 1.55; } .ceu-cam b { display: block; font-weight: 600; font-size: 13px; opacity: .8; margin-bottom: 2px; }
 .ceu-rot { display: block; margin-top: 10px; }
 .selo-elem { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
-.selo-elem path { stroke: rgba(201,163,95,.18); transition: stroke .6s; }
-.selo-elem path.on { stroke: #d9b46a; filter: drop-shadow(0 0 18px rgba(217,180,106,.5)); }
-.selo-elem path.novo { animation: elem-novo 1.8s ease-in-out infinite alternate; }
+.selo-elem path { stroke: #d9b46a; filter: drop-shadow(0 0 18px rgba(217,180,106,.5)); }
+.selo-elem.novo path, .selo-elem.novo-todo path { animation: elem-novo 1.8s ease-in-out infinite alternate; }
 @keyframes elem-novo { from { stroke: #d9b46a; } to { stroke: #fff3d6; } }
-.selo-elem.grande { width: 64px; height: 112px; flex: none; }
-.selo-elem.janela { width: 60px; height: 105px; display: block; margin: 0 auto 10px; }
-.elem-topo { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
+.selo-elem.janela { width: 90px; height: 70px; display: block; margin: 0 auto 10px; }
+.selo-elem.janela.inteiro { width: 60px; height: 105px; }
+.selo-elem.grande { width: 64px; height: 112px; }
+.selo-elem.slot { width: 44px; height: 36px; }
+.elem-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.elem-slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 76px; padding: 10px 4px; border-radius: 14px; border: 1px dashed rgba(238,229,212,.18); background: none; color: var(--areia-2); font: inherit; cursor: pointer; }
+.elem-slot.ganho { border-style: solid; border-color: rgba(217,180,106,.35); color: #e9cf98; }
+.elem-slot small { font-size: 12px; }
+.elem-inteiro { display: block; margin: 6px auto 10px; background: none; border: 0; cursor: pointer; }
+.elem-exp { margin: 0 0 6px; }
 .elem-l { border-top: 1px solid rgba(238,229,212,.1); padding: 12px 0; }
 .elem-l summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; cursor: pointer; }
 .elem-l summary::-webkit-details-marker { display: none; }
 .elem-l.ganho b { color: #e9cf98; }
 .elem-c { padding-top: 8px; display: flex; flex-direction: column; gap: 10px; }
 .elem-c p { margin: 0; line-height: 1.6; }
-@media (prefers-reduced-motion: reduce) { .selo-elem path.novo { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .selo-elem path { animation: none !important; } }
 .modo-noite .ceu-cam { border-color: #7a2a2c; }
 .modo-noite .lua-dia { border-color: #3a1214; } .modo-noite .lua-dia path { fill: #e08a8b; }
 .jej-lista { display: flex; flex-direction: column; }
@@ -4946,31 +4952,35 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <button class="check" data-ceu-check aria-pressed="${feito}"><i></i>Fiz a prática do céu</button>
       <p class="suave miuda">Você pode fazer a prática do céu, a técnica da semana ou as duas. A sequência das sete noites continua.</p>`;
   }
-  // ---------- Os quatro elementos: o selo da Caravana do Céu se acende parte por parte ----------
+  // ---------- Os quatro elementos: cada um com o seu símbolo; o símbolo inteiro só com os quatro ----------
   const ELEMENTOS = window.ELEMENTOS || [];
   const elementoDaEstacao = (d = new Date()) => ELEMENTOS.find(x => x.meses.includes(d.getMonth() + 1)) || ELEMENTOS[0];
   const temElemento = id => !!(est.elementos || {})[id];
-  function seloElementos(cls = "", novo = "") {
-    const todos = ELEMENTOS.length && ELEMENTOS.every(x => temElemento(x.id));
-    return `<svg class="selo-elem ${cls}" viewBox="380 190 520 910" aria-hidden="true"><path class="se-eixo ${todos ? "on" : ""}" d="${window.ELEMENTOS_EIXO || ""}"/>${ELEMENTOS.map(x => `<path class="se-p ${temElemento(x.id) ? "on" : ""} ${novo === x.id ? "novo" : ""}" d="${x.traco}"/>`).join("")}</svg>`;
-  }
+  // O símbolo: cada elemento aparece sozinho, só o seu traço; o símbolo inteiro só quando os quatro estão encontrados.
+  const VB_ELEM = { terra: "490 180 262 385", agua: "592 390 323 185", ar: "370 505 282 133", fogo: "448 720 342 270" };
+  const todosElementos = () => ELEMENTOS.length && ELEMENTOS.every(x => temElemento(x.id));
+  const simboloElemento = (x, cls = "") => `<svg class="selo-elem ${cls}" viewBox="${VB_ELEM[x.id]}" aria-hidden="true"><path class="on" d="${x.traco}"/></svg>`;
+  const simboloInteiro = (cls = "") => `<svg class="selo-elem ${cls}" viewBox="380 190 520 910" aria-hidden="true"><path class="on" d="${window.ELEMENTOS_EIXO || ""}"/>${ELEMENTOS.map(x => `<path class="on" d="${x.traco}"/>`).join("")}</svg>`;
   function cartaoElementos() {
     if (!ELEMENTOS.length) return "";
     const n = ELEMENTOS.filter(x => temElemento(x.id)).length, est0 = elementoDaEstacao();
+    const topo = todosElementos() ? `<button class="elem-inteiro" data-elem-lista>${simboloInteiro("grande")}</button>`
+      : `<div class="elem-slots">${ELEMENTOS.map(x => `<button class="elem-slot ${temElemento(x.id) ? "ganho" : ""}" data-elem-lista aria-label="${esc(x.nome)}">${temElemento(x.id) ? simboloElemento(x, "slot") : ""}<small>${temElemento(x.id) ? esc(x.nome) : "?"}</small></button>`).join("")}</div>`;
     return `<section class="momento elementos"><div class="momento-cab"><h2>Os quatro elementos</h2><span class="hora">${n} de 4</span></div>
-      <div class="elem-topo">${seloElementos("grande")}<p class="suave">O selo da Caravana do Céu é feito dos quatro elementos: o Y é a terra, os dois traços retos são o ar, o raio é a água e a faísca de baixo é o fogo. Cada vez que você encontra um deles no sonho, a sua parte do selo se acende.</p></div>
-      ${ELEMENTOS.map(x => `<details class="elem-l ${temElemento(x.id) ? "ganho" : ""}"${x === est0 && !temElemento(x.id) ? " open" : ""}><summary><b>${esc(x.nome)}</b><span class="suave">${temElemento(x.id) ? "no sonho de " + deIso(est.elementos[x.id]).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }) : x === est0 ? "o elemento desta estação" : esc(x.parte)}</span></summary>
-        <div class="elem-c">${emLinhas(x.pratica)}${temElemento(x.id) ? "" : `<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button>`}</div></details>`).join("")}</section>`;
+      ${topo}<p class="suave elem-exp">${todosElementos() ? "Terra, água, ar e fogo: os quatro encontrados no sonho." : "Cada elemento que você encontra no sonho fica guardado aqui, com o seu símbolo. Com os quatro, o símbolo se completa."}</p>
+      <div class="elem-lista" hidden>${ELEMENTOS.map(x => `<details class="elem-l ${temElemento(x.id) ? "ganho" : ""}"${x === est0 && !temElemento(x.id) ? " open" : ""}><summary><b>${esc(x.nome)}</b><span class="suave">${temElemento(x.id) ? "no sonho de " + deIso(est.elementos[x.id]).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }) : x === est0 ? "o elemento desta estação" : "o elemento d" + (x.estacao === "primavera" ? "a " : "o ") + esc(x.estacao)}</span></summary>
+        <div class="elem-c">${emLinhas(x.pratica)}${temElemento(x.id) ? "" : `<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button>`}</div></details>`).join("")}</div></section>`;
   }
   function ganharElemento(id) {
     const x = ELEMENTOS.find(e => e.id === id); if (!x || temElemento(id)) return;
     est.elementos = est.elementos || {}; est.elementos[id] = hojeIso; salvar();
-    const todos = ELEMENTOS.every(e => temElemento(e.id));
-    janelaMestre(`${seloElementos("janela", id)}
-      <span class="rotulo">Os quatro elementos</span><h1>${esc(x.nome)}</h1>
-      <div class="mj-fala">${todos ? "<p>O selo está inteiro. Terra, água, ar e fogo: você encontrou os quatro no sonho.</p><p>É o selo da Caravana do Céu, e agora ele é seu.</p>" : `<p>Você encontrou ${esc(x.artigo)} no sonho. A sua parte do selo se acendeu: ${esc(x.parte)}.</p>`}</div>
+    const todos = todosElementos(), dele = x.artigo.startsWith("a ") ? "dela" : "dele";
+    janelaMestre(`${todos ? simboloInteiro("janela inteiro novo-todo") : simboloElemento(x, "janela novo")}
+      <span class="rotulo">Os quatro elementos</span><h1>${todos ? "O símbolo inteiro" : esc(x.nome)}</h1>
+      <div class="mj-fala">${todos ? `<p>Você encontrou ${esc(x.artigo)} no sonho, e o símbolo se completou.</p><p>Terra, água, ar e fogo: os quatro encontrados.</p>` : `<p>Você encontrou ${esc(x.artigo)} no sonho. Este é o símbolo ${dele}, e agora ele é seu.</p>`}</div>
       <button class="btn largo" data-fechar>OK</button>`);
   }
+
 
   // Ao tocar na lua numa noite de evento raro, uma janela anuncia o céu antes da tela da noite (uma vez por noite).
   function anunciarCeu() {
@@ -5812,7 +5822,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
-        ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "O elemento da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. Cada elemento acende uma parte do selo, na Jornada.</p>`) : ""; })()}
+        ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "O elemento da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O símbolo do elemento fica guardado na Jornada.</p>`) : ""; })()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -6326,6 +6336,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     if (b.dataset.gal !== undefined) { mostrarNoiteCeu(+b.dataset.gal); return; }
     if (b.dataset.elem) { ganharElemento(b.dataset.elem); render(); return; }
+    if (b.hasAttribute("data-elem-lista")) { const l = b.closest(".elementos").querySelector(".elem-lista"); if (l) l.hidden = !l.hidden; return; }
     if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
     if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
