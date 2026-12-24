@@ -3030,10 +3030,19 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (presenteDiaChega()) { abrirPresenteDia(); return; }
     const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
     mestreMostrado = f.k;
+    janelaFala(f);
+  }
+  // A fala do mestre numa janela; quando é longa, vem em duas partes, com "Continuar" no meio (o texto não muda).
+  function janelaFala(f, parte) {
+    const ps = textoFala(f).split(/\n\n+/), total = ps.join("").length;
+    let corte = ps.length;
+    if (total > 520 && ps.length >= 4) { let n = 0; corte = ps.findIndex(x => (n += x.length) >= total / 2) + 1; corte = Math.min(Math.max(corte, 2), ps.length - 1); }
+    const duas = corte < ps.length, txt = (duas ? (parte === 2 ? ps.slice(corte) : ps.slice(0, corte)) : ps).join("\n\n");
+    const fim = f.k === "inicio" ? '<button class="btn largo" data-acao="mestre-inicio">Conhecer o app</button>' : `<button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`;
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">O mestre</span><h1>${esc(f.titulo)}</h1>
-      <div class="mj-fala">${emLinhas(textoFala(f))}</div>
-      ${f.k === "inicio" ? '<button class="btn largo" data-acao="mestre-inicio">Conhecer o app</button>' : `<button class="btn largo" data-acao="mestre-receber" data-k="${f.k}">Receber o presente</button>`}`);
+      <div class="mj-fala">${emLinhas(txt)}</div>
+      ${duas && parte !== 2 ? `<button class="btn largo" data-acao="mestre-parte2" data-k="${f.k}">Continuar</button>` : fim}`);
   }
   // O presente em duas janelas, uma coisa de cada vez: primeiro o ensinamento, depois (em "Continuar") a missão.
   // O texto de um presente em blocos: cada parágrafo num quadradinho, e o que se diz em voz alta (entre aspas) em destaque.
@@ -6327,6 +6336,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     else if (acao === "mapa-presentes") abrirMapaPresentes();
     else if (acao === "presente-missao") abrirPresente(b.dataset.k, false, 2);
     else if (acao === "presente-dia") abrirPresenteDia();
+    else if (acao === "mestre-parte2") { const f = falaPorK(b.dataset.k); if (f) janelaFala(f, 2); }
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
     else if (acao === "tour") { fecharSobre(); abrirTour(); }
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
