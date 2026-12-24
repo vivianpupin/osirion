@@ -1673,14 +1673,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .elem-faixa-t b { font-family: Marcellus, serif; font-weight: 400; font-size: 20px; color: var(--areia, #eee5d4); }
 .elem-faixa-t small { color: var(--areia-2); font-size: 13px; }
 .elem-faixa-r { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.elem-pedra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 4px; margin: 14px 0 8px; padding: 26px 10px 16px; border-radius: 22px;
-  background: radial-gradient(80% 90% at 30% 20%, rgba(255,230,200,.07), transparent 60%), radial-gradient(60% 70% at 80% 90%, rgba(0,0,0,.35), transparent 70%), linear-gradient(160deg, #2b211c, #1a1412);
-  box-shadow: inset 0 2px 0 rgba(255,235,210,.05), inset 0 -18px 40px rgba(0,0,0,.35); }
-.elem-pedra.inteira { display: flex; justify-content: center; padding: 26px 0; }
-.elem-runa { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; min-height: 86px; padding: 6px 2px; background: none; border: 0; border-radius: 14px; color: #d9a27a; font: inherit; cursor: pointer; }
+.elem-pedra { display: flex; justify-content: center; gap: 18px; margin: 18px 0 6px; }
+.elem-pedra.inteira { padding: 8px 0; }
+.elem-runa { flex: 0 1 25%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; min-height: 86px; padding: 6px 2px; background: none; border: 0; border-radius: 14px; color: #d9a27a; font: inherit; cursor: pointer; }
 .elem-runa small { font-size: 13px; opacity: .8; }
 .elem-runa.vista small { opacity: 1; color: #f0c39c; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(200,117,63,.6); }
 .elem-runa.nada { cursor: default; justify-content: center; }
+.elem-leg { margin: 6px 0 0; line-height: 1.6; }
 .elem-h { font-family: Marcellus, serif; font-weight: 400; font-size: 22px; margin: 22px 0 6px; }
 .elem-filtro { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .elem-filtro button { font: 14px Karla, sans-serif; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(200,117,63,.3); background: none; color: var(--areia-2); }
@@ -2173,7 +2172,13 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (!nuvem.pronta) throw { code: "auth/network-request-failed" };
       const a = firebase.auth();
       return criar ? a.createUserWithEmailAndPassword(email, senha) : a.signInWithEmailAndPassword(email, senha);
-    }).then(c => { nuvem.usuario = c.user; if (criar) { nuvem.sincronizado = true; enviarNuvem(); return false; } return sincronizar(true); });
+    }).then(c => { nuvem.usuario = c.user; if (criar) { mandarConfirmacao(c.user); nuvem.sincronizado = true; enviarNuvem(); return false; } return sincronizar(true); });
+  }
+  // Confirmação do e-mail: o Firebase manda um link para o e-mail da pessoa (qualquer um: Gmail, Hotmail, iCloud...).
+  // O app continua funcionando enquanto ela não confirma; o cartão da conta lembra e deixa reenviar.
+  function mandarConfirmacao(u) {
+    try { firebase.auth().languageCode = "pt"; } catch (e) {}
+    return u.sendEmailVerification().catch(() => {});
   }
   function erroConta(e) {
     const c = (e && e.code) || "";
@@ -2289,7 +2294,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function cartaoConta() {
     if (!CFG) return "";
     const u = nuvem.usuario;
-    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${botaoAvisos()}<button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button><button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button>${botaoRecomecar()}</div>`
+    return u ? `<div class="conta-card"><span class="rotulo">Sua conta</span><p>A sua jornada está guardada na nuvem · ${esc(u.email || "")}</p>${u.emailVerified ? "" : `<p class="nota-c" id="conf-email">Mandamos um link para ${esc(u.email || "o seu e-mail")}. Abra o e-mail e toque no link para confirmar. Se não achar, olhe no spam.</p><button class="link-conta" data-acao="reenviar-confirmacao" style="align-self:flex-start;padding-left:0">Já confirmei · Mandar de novo</button>`}${botaoAvisos()}<button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button><button class="link-conta" data-acao="sair-conta" style="align-self:flex-start;padding-left:0">Sair desta conta</button>${botaoRecomecar()}</div>`
       : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button><button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button>${botaoRecomecar()}</div>`;
   }
   function cartaoConvite() {
@@ -3947,7 +3952,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${cartaoElementos()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${cartaoElementos()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4995,22 +5000,22 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function cartaoElementos() {
     if (!ELEMENTOS.length) return "";
     const n = ELEMENTOS.filter(x => temElemento(x.id)).length;
-    return `<button class="elem-faixa" data-acao="elementos"><span class="elem-faixa-t"><b>Os quatro elementos</b><small>${n ? n + " de 4" : "terra, água, ar e fogo"}</small></span>
-      <span class="elem-faixa-r">${todosElementos() ? simboloInteiro("mini-int") : ELEMENTOS.map(x => temElemento(x.id) ? simboloElemento(x, "mini-runa", true) : '<i class="elem-vazio"></i>').join("")}</span></button>`;
+    return `<button class="elem-faixa" data-acao="elementos"><span class="elem-faixa-t"><b>Os quatro espíritos</b><small>Contatos com as forças da natureza</small></span>
+      <span class="elem-faixa-r">${todosElementos() ? simboloInteiro("mini-int") : ELEMENTOS.filter(x => temElemento(x.id)).map(x => simboloElemento(x, "mini-runa", true)).join("")}</span></button>`;
   }
   let elemVisto = null;
   function telaElementos() {
     const ganhos = ELEMENTOS.filter(x => temElemento(x.id)), est0 = elementoDaEstacao();
     if (!ganhos.find(x => x.id === elemVisto)) elemVisto = ganhos[0] ? ganhos[0].id : null;
     const pedra = todosElementos() ? `<div class="elem-pedra inteira">${simboloInteiro("pedra-int")}</div>`
-      : `<div class="elem-pedra">${ELEMENTOS.map(x => temElemento(x.id) ? `<button class="elem-runa ${x.id === elemVisto ? "vista" : ""}" data-elem-ver="${x.id}">${simboloElemento(x, "na-pedra")}<small>${esc(x.nome)}</small></button>` : '<span class="elem-runa nada"><i class="elem-vazio"></i></span>').join("")}</div>`;
+      : ganhos.length ? `<div class="elem-pedra">${ganhos.map(x => `<button class="elem-runa ${x.id === elemVisto ? "vista" : ""}" data-elem-ver="${x.id}">${simboloElemento(x, "na-pedra")}<small>${esc(x.nome)}</small></button>`).join("")}</div>` : "";
     const x = ELEMENTOS.find(e => e.id === elemVisto), lista = x ? sonhosDoElemento(x.id) : [];
     const conversas = x ? `<h2 class="elem-h">${todosElementos() ? `<span class="elem-filtro">${ELEMENTOS.map(e => `<button data-elem-ver="${e.id}" class="${e.id === elemVisto ? "vista" : ""}">${esc(e.nome)}</button>`).join("")}</span>` : ""}Os seus sonhos com ${esc(x.artigo)}</h2>
       ${lista.length ? lista.map(d => `<details class="elem-sonho"><summary><span class="elem-noite">${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span>${d.titulo ? `<b>${esc(cap(d.titulo))}</b>` : ""}<span class="elem-trecho">${esc((d.texto || "").trim().slice(0, 140).replace(/\s+\S*$/, ""))}…</span></summary><div class="elem-todo">${emLinhas((d.texto || "").trim())}</div></details>`).join("")
         : `<p class="suave">Quando ${esc(x.artigo)} aparecer nos seus sonhos, o que você contar no diário vem para cá.</p>`}` : "";
     const faltam = ELEMENTOS.filter(e => !temElemento(e.id));
-    return `<div class="tela elem-tela">${voltar}<span class="rotulo">Jornada</span><h1>Os quatro elementos</h1>${pedra}${conversas}
-      ${faltam.length ? `<h2 class="elem-h">${ganhos.length ? "Ainda por encontrar" : "Terra, água, ar e fogo"}</h2>${faltam.map(e => `<details class="elem-l"${e === est0 ? " open" : ""}><summary><b>${esc(e.nome)}</b><span class="suave">${e === est0 ? "o elemento desta estação" : "o elemento d" + (e.estacao === "primavera" ? "a " : "o ") + esc(e.estacao)}</span></summary>
+    return `<div class="tela elem-tela">${voltar}<span class="rotulo">Contatos com as forças da natureza</span><h1>Os quatro espíritos</h1><p class="suave elem-leg">A terra, a água, o ar e o fogo estão em nós e em tudo o que vive. No sonho, cada um deles pode ser encontrado. O encontro desperta a lembrança da nossa natureza infinita, protege e abre caminho para a travessia.</p><p class="suave elem-leg">A cada encontro, um traço se revela.</p>${pedra}${conversas}
+      ${faltam.length ? `<h2 class="elem-h">${ganhos.length ? "Ainda por encontrar" : "Terra, água, ar e fogo"}</h2>${faltam.map(e => `<details class="elem-l"${e === est0 ? " open" : ""}><summary><b>${esc(e.nome)}</b><span class="suave">${e === est0 ? "a força desta estação" : "a força d" + (e.estacao === "primavera" ? "a " : "o ") + esc(e.estacao)}</span></summary>
         <div class="elem-c">${emLinhas(e.pratica)}<button class="btn fantasma largo" data-elem="${e.id}">Encontrei ${esc(e.artigo)} no sonho</button></div></details>`).join("")}` : ""}</div>`;
   }
   function abrirElementos() { abrirSobre(telaElementos()); }
@@ -5025,7 +5030,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const todos = todosElementos(), dele = x.artigo.startsWith("a ") ? "dela" : "dele";
     if (document.querySelector(".elem-tela")) { fecharSobre(); abrirElementos(); }
     janelaMestre(`${todos ? simboloInteiro("janela inteiro") : simboloElemento(x, "janela")}
-      <span class="rotulo">Os quatro elementos</span><h1>${todos ? "O símbolo inteiro" : esc(x.nome)}</h1>
+      <span class="rotulo">Os quatro espíritos</span><h1>${todos ? "O símbolo inteiro" : esc(x.nome)}</h1>
       <div class="mj-fala">${todos ? `<p>Você encontrou ${esc(x.artigo)} no sonho, e o símbolo se completou.</p><p>Terra, água, ar e fogo: os quatro encontrados.</p>` : `<p>Você encontrou ${esc(x.artigo)} no sonho. Este é o traço ${dele}, e agora ele é seu.</p>`}</div>
       <button class="btn largo" data-fechar>OK</button>`);
   }
@@ -5040,7 +5045,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">Esta noite no céu</span><h1>${esc(e.nome)}</h1><p class="suave">${esc(e.sub)}</p>
       ${e.texto ? `<div class="mj-fala">${emLinhas(e.texto)}</div>` : ""}
-      ${e.tipo === "solsticio" || e.tipo === "equinocio" ? (x => x ? `<p class="suave">A partir de hoje, o elemento da estação é ${esc(x.artigo)}.</p>` : "")(elementoDaEstacao(new Date(deIso(e.iso).getTime() + 2 * 864e5))) : ""}
+      ${e.tipo === "solsticio" || e.tipo === "equinocio" ? (x => x ? `<p class="suave">A partir de hoje, a força da estação é ${esc(x.artigo)}.</p>` : "")(elementoDaEstacao(new Date(deIso(e.iso).getTime() + 2 * 864e5))) : ""}
       <button class="btn largo" data-acao="ceu-pratica">Ver a prática do céu</button>
       <button class="btn fantasma largo" data-acao="ceu-seguir">Seguir com a técnica da semana</button>`);
     return true;
@@ -5872,7 +5877,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
-        ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "O elemento da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O símbolo do elemento fica guardado na Jornada.</p>`) : ""; })()}
+        ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "A força da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O traço fica guardado na Jornada, em Os quatro espíritos.</p>`) : ""; })()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -6331,6 +6336,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     if (b.dataset.mundo) { abrirMundo(b.dataset.mundo, b.dataset.parte); return; }
     { const m = b.closest("[data-mundo-tela]"); if (m) deMundo = m.dataset.mundoTela; else if (!b.closest("#sobre")) deMundo = null; }
     if (b.dataset.acao === "abrir-conta") { abrirConta(); return; }
+    if (b.dataset.acao === "reenviar-confirmacao") {
+      const u = nuvem.usuario, nota = document.getElementById("conf-email"); if (!u) return;
+      u.reload().then(() => {
+        if (firebase.auth().currentUser && firebase.auth().currentUser.emailVerified) { nuvem.usuario = firebase.auth().currentUser; render(); return; }
+        return mandarConfirmacao(u).then(() => { if (nota) nota.textContent = "Mandamos o link de novo. Pode levar alguns minutos para chegar."; });
+      }).catch(() => { if (nota) nota.textContent = "Sem conexão agora. Tente de novo em instantes."; });
+      return;
+    }
     if (b.dataset.acao === "ativar-avisos" && !est.testeVisto) { abrirEnsinoTeste(); return; }
     if (b.dataset.acao === "ativar-avisos") {
       b.disabled = true;
