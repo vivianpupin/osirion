@@ -169,6 +169,9 @@ body.escrevendo .nav { display: none; }
 .nav .lua-nav { position: relative; justify-content: flex-end; color: #e8a2a3; }
 .nav .lua-nav span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #e08a8b77; background: radial-gradient(circle at 35% 30%, #4a1a1d, #1a0709); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ceu) 88%, black), 0 10px 26px -8px #e0565b99; }
 .nav .lua-nav span svg { width: 26px; height: 26px; stroke: #f0b0b1; fill: none; stroke-width: 1.6; filter: none; }
+.nav .lua-nav span svg.lua-agora { width: 28px; height: 28px; stroke: none; filter: drop-shadow(0 0 5px rgba(240,176,177,.55)); }
+.nav .lua-nav span svg.lua-agora circle { fill: rgba(240,176,177,.12); stroke: rgba(240,176,177,.45); stroke-width: .8; }
+.nav .lua-nav span svg.lua-agora path { fill: #f3c2c2; }
 .nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--areia-2); padding: 4px 0; border-radius: 10px; }
 .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav button[aria-current="page"] { color: var(--areia); }
@@ -4885,7 +4888,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function desenhoLua(id, r = 26) {
     const c = 29.530588853, f = id / c, k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, x = r + 2, t = 2, b = 2 * r + 2;
     const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}`;
-    return `<svg class="lua-fase" viewBox="0 0 ${2 * r + 4} ${2 * r + 4}" aria-hidden="true"><circle cx="${x}" cy="${r + 2}" r="${r}" fill="rgba(238,229,212,.08)" stroke="rgba(238,229,212,.25)"/><path d="${d}" fill="#eee5d4"/></svg>`;
+    return `<svg class="lua-fase" viewBox="0 0 ${2 * r + 4} ${2 * r + 4}" aria-hidden="true"><circle cx="${x}" cy="${r + 2}" r="${r}" fill="rgba(238,229,212,.08)" stroke="rgba(238,229,212,.25)"/><path d="${d}" fill="#eee5d4"${LUA_SUL ? ` transform="matrix(-1 0 0 1 ${2 * r + 4} 0)"` : ""}/></svg>`;
+  }
+  // No hemisfério sul (Brasil e vizinhos, Austrália, sul da África) a lua aparece espelhada: a crescente acende pela esquerda
+  const LUA_SUL = (() => { try { return /^(America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Araguaina|Santarem|Boa_Vista|Noronha|Argentina|Buenos_Aires|Montevideo|Asuncion|Santiago|Lima|La_Paz)|Australia|Pacific\/Auckland|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Luanda))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) { return false; } })();
+  // A lua do botão Dormir: a fase de verdade, a de hoje no céu
+  function luaDoBotao() {
+    const c = 29.530588853, id = idadeLua(new Date()), f = id / c, k = Math.cos(2 * Math.PI * f), r = 11, rx = Math.abs(k) * r, x = 12, t = 1, b = 23;
+    const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}`;
+    return `<svg class="lua-agora" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${d}"${LUA_SUL ? ' transform="matrix(-1 0 0 1 24 0)"' : ""}/></svg>`;
   }
   function cartaoLua() {
     const L = luaDaNoite(), q = x => `${x.nome} em ${x.dias} ${x.dias === 1 ? "dia" : "dias"}`;
@@ -6131,6 +6142,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
     if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
+    { const ln = document.querySelector("#nav .lua-nav span"); if (ln) { const h = luaDoBotao(); if (ln.innerHTML !== h) ln.innerHTML = h; } }
     document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "atos")) ? "page" : "false"));
     pintarCeu();
     checarConquistas();
