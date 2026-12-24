@@ -169,35 +169,6 @@ body.escrevendo .nav { display: none; }
 .nav .lua-nav { position: relative; justify-content: flex-end; color: #e8a2a3; }
 .nav .lua-nav span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #e08a8b77; background: radial-gradient(circle at 35% 30%, #4a1a1d, #1a0709); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ceu) 88%, black), 0 10px 26px -8px #e0565b99; }
 .nav .lua-nav span svg { width: 26px; height: 26px; stroke: #f0b0b1; fill: none; stroke-width: 1.6; filter: none; }
-.nav.so-tres { grid-template-columns: repeat(3, 1fr); }
-.nav.so-tres [data-aba="capsulas"], .nav.so-tres [data-aba="atos"] { display: none; }
-.nav.so-tres [data-aba="hoje"] { order: 1; } .nav.so-tres .lua-nav { order: 2; } .nav.so-tres [data-aba="diario"] { order: 3; }
-.semana-pontos { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; padding: 0 2px; margin: 4px 0 14px; font: 600 12px var(--fonte-corpo, Karla), sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #a9b2f0; }
-.semana-pontos i { display: flex; gap: 6px; }
-.semana-pontos b { width: 9px; height: 9px; border-radius: 50%; border: 1.3px solid rgba(245,199,91,.55); }
-.semana-pontos b.f { background: #f5c75b; border-color: #f5c75b; }
-.semana-pontos b.hoje { box-shadow: 0 0 0 2.5px rgba(169,178,240,.45); }
-.guia-curto { margin-top: 16px; border-radius: 16px; border: 1px solid rgba(169,178,240,.25); background: rgba(169,178,240,.06); }
-.guia-curto summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 14px 16px; font-size: 15px; line-height: 1.4; color: var(--areia); cursor: pointer; }
-.guia-curto summary::-webkit-details-marker { display: none; }
-.guia-curto summary img { width: 30px; flex: none; }
-.guia-curto summary small { display: block; color: #a9b2f0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
-.guia-curto > p { margin: 0 16px 12px; color: var(--areia-2); line-height: 1.55; }
-.guia-curto .guia-bts { padding: 0 16px 16px; }
-.ca-nota { color: var(--areia-2); font-size: 15px; line-height: 1.5; margin: 12px 0 0; }
-.noite-guiada { position: fixed; inset: 0; z-index: 60; background: #070203; color: #d9584a; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 48px) 28px calc(env(safe-area-inset-bottom, 0px) + 28px); overflow-y: auto; }
-.noite-guiada .ng-p { display: flex; gap: 8px; justify-content: center; }
-.noite-guiada .ng-p b { width: 34px; height: 4px; border-radius: 2px; background: rgba(217,88,74,.25); }
-.noite-guiada .ng-p b.f { background: #d9584a; }
-.noite-guiada small { display: block; text-align: center; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin-top: 14px; color: rgba(217,88,74,.75); }
-.noite-guiada .ng-c { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 24px 0; }
-.noite-guiada h2 { font: 400 28px/1.2 Marcellus, serif; margin: 0 0 20px; color: #e46a5a; }
-.noite-guiada q { font: 400 25px/1.35 Marcellus, serif; color: #f07a68; }
-.noite-guiada p { font-size: 17px; line-height: 1.55; color: rgba(217,88,74,.85); margin: 22px 0 0; }
-.noite-guiada ol { text-align: left; margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.5; color: rgba(217,88,74,.9); }
-.noite-guiada li + li { margin-top: 10px; }
-.noite-guiada .ng-bt { border: 1px solid rgba(217,88,74,.6); background: rgba(217,88,74,.12); color: #f07a68; font: 600 17px Karla, sans-serif; border-radius: 999px; padding: 16px; width: 100%; }
-.noite-guiada .ng-sair { background: none; border: 0; color: rgba(217,88,74,.6); font-size: 15px; margin-top: 10px; padding: 8px; }
 .nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--areia-2); padding: 4px 0; border-radius: 10px; }
 .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav button[aria-current="page"] { color: var(--areia); }
@@ -2089,7 +2060,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
   // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
-  const PROGRESSO = ["recomeco", "noiteGuiada", "abasAbertas", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
+  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -2934,18 +2905,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   // A aba Agora: as últimas 7 noites numa linha, UMA coisa para fazer agora (conforme a hora), as ferramentas
   // à mão e, fechado, a lista do que fazer hoje.
   function telaHoje() {
-    // na primeira semana, o Agora mostra uma coisa principal por vez; o resto fica guardado em "Outras práticas do dia"
-    if (primeiraSemana()) { const hr = new Date().getHours(), noite = hr >= 19 || hr < 4;
-      return `<div class="tela">${topo()}
-      ${semanaPontos()}
-      ${noite ? "" : atalhoAnotar()}
-      ${cartaoAgora()}
-      ${cartaoGuia(true)}
-      ${presenteDoDia()}
-      ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
-      ${mundosBotao()}
-      <details class="rito-todo"><summary><span><b>De olhos abertos, rumo ao sonho</b><span>As práticas do dia</span></span></summary>${ritoDoDia()}</details>
-    </div>`; }
     return `<div class="tela">${topo()}
       ${noites7()}
       ${perguntaTecnica()}
@@ -3179,22 +3138,12 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div class="mestre-fala">${emLinhas(textoFala(f))}</div>
         ${m[f.k].adiado ? "" : `<button class="alvo" data-acao="mestre-presente" data-k="${f.k}">${esc(f.presente.nome)} · o presente e a missão</button>`}</details>`).join("")}</section>`;
   }
-  function cartaoGuia(curto) {
+  function cartaoGuia() {
     const x = guiaDeHoje(); if (!x) return "";
     const n = GUIA.indexOf(x) + 1, bt = typeof x.bt === "function" ? x.bt() : x.bt;
-    // na primeira semana, a lição do dia é uma linha só; abre ao tocar
-    if (curto) return `<details class="guia-curto" data-guia="${x.k}"><summary><img src="${IMG.marca}" alt=""><span><small>Hoje você aprende</small>${esc(x.tit)}</span></summary>
-      <p>${esc(x.txt)}</p><div class="guia-bts"><button class="btn" ${bt}>${esc(x.rot)}</button><button class="guia-ok" data-guia-ok>Entendi</button></div></details>`;
     return `<section class="guia" data-guia="${x.k}"><img class="guia-olho" src="${IMG.marca}" alt="">
       <div class="guia-balao"><span class="rotulo">Primeira semana · ${n} de 7</span><b>${esc(x.tit)}</b><p>${esc(x.txt)}</p>
       <div class="guia-bts"><button class="btn" ${bt}>${esc(x.rot)}</button><button class="guia-ok" data-guia-ok>Entendi</button></div></div></section>`;
-  }
-  // a primeira semana em sete pontos: dourado quando a noite foi anotada, um anel no dia de hoje
-  function semanaPontos() {
-    const ini = est.travessia && /^\d{4}-\d\d-\d\d$/.test(est.travessia) ? est.travessia : hojeIso, dia = Math.min(7, diasDeJornada() + 1);
-    const anot = new Set(todasEntradas().map(d => d.iso));
-    const pts = Array.from({ length: 7 }, (_, k) => { const iso = isoMais(ini, k); return `<b class="${anot.has(iso) ? "f" : ""} ${iso === hojeIso ? "hoje" : ""}"></b>`; }).join("");
-    return `<button class="semana-pontos" data-ver-dia="${hojeIso}" aria-label="Ver o calendário"><span>Primeira semana · dia ${dia} de 7</span><i>${pts}</i></button>`;
   }
   function noites7() {
     const porDia = {};
@@ -3230,8 +3179,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-tecp="voltar">Voltar à técnica agora</button>` }; }
     else if (noite) { const { t, dia } = tecnicaAtual();
       c = est.tecnicaEscolhida ? { rot: `Esta noite · noite ${Math.min(dia, 7)} de 7`, tit: t.nome, arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: (t.afirm && t.afirm[0]) ? `“${t.afirm[0]}”` : t.de,
-        bt: !est.noiteGuiada ? `<button class="btn largo" data-acao="noite-guiada">Começar a primeira noite guiada</button><p class="ca-nota">Três passos, uns cinco minutos: a frase, a técnica e apagar a luz.</p>`
-          : `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
+        bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-acao="tecnica">Ver a técnica</button>` }
         : { rot: "Esta noite", tit: "Escolher a técnica da semana", arte: `<img src="${ILUS("espiral-figura")}" alt="">`, txt: "Uma técnica antes de dormir, por sete noites. Você escolhe com qual começar.", bt: `<button class="btn largo" data-acao="escolher-tecnica">Escolher a técnica</button>` }; }
     else { const n = proximoAgora(k), med = praticaDoDia(E);
       if (n) { const cp = CAPS[n - 1]; c = { rot: "", tit: cp.titulo, arte: `<img src="${ILUS(cp.ilus)}" alt="">`, txt: cp.cartas[0].sub || "", bt: `<button class="btn largo" data-capsula="${n}">Abrir o ensinamento</button>` }; }
@@ -3243,7 +3191,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="ca-topo"><span class="ca-arte">${c.arte}</span><span>${c.rot ? `<span class="rotulo">${c.rot}</span>` : ""}<h2>${esc(c.tit)}</h2></span></div>
       ${c.txt ? c.txt.split("\n\n").map(x => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("") : ""}
       ${c.bt}
-      ${primeiraSemana() ? "" : estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">Ver a tradição</span></button>`
+      ${estiloAtual() ? `<button class="ca-estagio" data-estilo="${estiloAtual().id}"><span>${esc(estiloAtual().nome)}</span><span class="ca-barras" style="grid-template-columns:1fr">${barra(estiloAtual().ensinamentos.filter(n => est.vistas[n]).length, estiloAtual().ensinamentos.length)}</span><span class="ver">Ver a tradição</span></button>`
         : `<button class="ca-estagio" data-aba="capsulas"><span>${esc(ATOS[E.ato].nome)} · ${esc(E.nome)}</span><span class="ca-barras">${barra(pr.lidos, pr.total)}${barra(pr.med, pr.medMeta)}${barra(pr.noites, pr.noiteMeta)}</span><span class="ver">ver o caminho</span></button>`}
     </section>`;
   }
@@ -5051,24 +4999,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     marcaIcone();
     setTimeout(mostrarMestre, 900);
   }
-  // ---------- A primeira noite guiada: a frase, a técnica em um minuto e apagar a luz ----------
-  function abrirNoiteGuiada() {
-    const { t } = tecnicaAtual(); if (!t) return abrirModoNoite();
-    const frase = (t.afirm && t.afirm[0]) || "Esta noite eu percebo que estou sonhando.", passos = (t.passos || []).slice(0, 4);
-    const P = [
-      { tit: "A frase", corpo: `<q>${esc(frase)}</q><p>Diga três vezes, devagar, em silêncio. Na terceira, imagine-se num sonho percebendo que é um sonho.</p>`, bt: "Já disse · próximo passo" },
-      { tit: esc(t.nome), corpo: passos.length ? `<ol>${passos.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p>${esc(t.de || "")}</p>`, bt: "Entendi · último passo" },
-      { tit: "Apagar a luz", corpo: `<p>A tela vai ficar vermelha e escura, para não despertar os olhos. Deixe o celular perto, com a tela para baixo. Se acordar de madrugada, toque na tela e conte o que lembrar.</p>`, bt: "Apagar a luz" }];
-    const d = document.createElement("div"); d.className = "noite-guiada"; d.setAttribute("role", "dialog"); document.body.appendChild(d);
-    const mostra = i => { const x = P[i];
-      d.innerHTML = `<div class="ng-p">${P.map((_, j) => `<b class="${j <= i ? "f" : ""}"></b>`).join("")}</div><small>Primeira noite · passo ${i + 1} de 3</small>
-        <div class="ng-c"><h2>${x.tit}</h2>${x.corpo}</div><button class="ng-bt" data-ng="${i}">${x.bt}</button><button class="ng-sair" data-ng-sair>Agora não</button>`; };
-    d.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
-      if (b.dataset.ngSair !== undefined) { d.remove(); return; }
-      const i = +b.dataset.ng; if (i < 2) return mostra(i + 1);
-      est.noiteGuiada = hojeIso; salvar(); d.remove(); abrirModoNoite(); });
-    mostra(0);
-  }
   function avisoSelo(novos, titulo) {
     const s = novos[0], t = document.createElement("div"); t.className = "toast-selo"; t.setAttribute("role", "status");
     t.innerHTML = `<div class="moeda-antiga"><span class="relevo"><i></i></span></div><small>${titulo || "Nova descoberta"}${novos.length > 1 ? ` · e mais ${novos.length - 1}` : ""}</small><b>${esc(s.nome)}</b>`;
@@ -6192,8 +6122,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     telas.scrollTop = 0;
     { const so = document.getElementById("sonho"); if (so && so.value) acompanhar(so, true); }
     if (rec) { const g = document.getElementById("gravar"); if (g) { g.classList.add("ativo"); const gt = g.querySelector(".gravar-t"); if (gt) gt.textContent = "Ouvindo… toque para parar"; } }
-    { const sem = primeiraSemana(); document.getElementById("nav").classList.toggle("so-tres", sem);
-      if (!sem && est.travessia && !est.abasAbertas) { est.abasAbertas = hojeIso; salvar(); if (diasDeJornada() < 30) setTimeout(() => avisoSelo([{ nome: "O Caminho e a Jornada" }], "Na barra de baixo, liberado"), 1200); } }
     document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.aba && (b.dataset.aba === aba || (aba === "ceu" && b.dataset.aba === "atos")) ? "page" : "false"));
     pintarCeu();
     checarConquistas();
@@ -6212,7 +6140,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const aberto = e.target.closest(".item-sonho[open]");
     if (aberto && !e.target.closest("button, summary, a")) { aberto.open = false; return; }
     const b = e.target.closest("button"); if (!b) return;
-    { const g = b.closest(".guia, .guia-curto"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
+    { const g = b.closest(".guia"); if (g) { est.guia = est.guia || {}; est.guia[g.dataset.guia] = hojeIso; salvar(); if (b.hasAttribute("data-guia-ok")) { render(); return; } } }
     if (b.classList.contains("baixar-som")) { clicarBaixar(b); return; }
     if (b.dataset.acao === "jejuns") { if (jejumLiberado()) abrirJejuns(); return; }
     if (b.dataset.acao === "jejum-sim" || b.dataset.acao === "jejum-nao") { est.jejum = b.dataset.acao === "jejum-sim"; salvar(); abrirJejuns(); return; }
@@ -6366,7 +6294,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       est.diario.splice(+b.dataset.i, 1); apagarRascunho(); salvar(); fecharSobre(); render();
     }
     else if (acao === "dormir") abrirModoNoite();
-    else if (acao === "noite-guiada") abrirNoiteGuiada();
     // dormir com o som Mente desperta: conta a noite e abre a sala dos sons já tocando ele
     else if (acao === "dormir-binaural") { abrirModoNoite(); abrirModoNoite(null, "sala"); const s = document.querySelector('.sala-sons [data-som="foco10"]'); if (s) s.click(); }
     else if (acao === "tecnica") abrirTecnica();
