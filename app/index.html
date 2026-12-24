@@ -175,7 +175,7 @@ body.escrevendo .nav { display: none; }
 .nav .lua-nav { position: relative; justify-content: flex-end; color: #e8a2a3; }
 .nav .lua-nav span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #e08a8b77; background: radial-gradient(circle at 35% 30%, #4a1a1d, #1a0709); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ceu) 88%, black), 0 10px 26px -8px #e0565b99; }
 .nav .lua-nav span svg { width: 26px; height: 26px; stroke: #f0b0b1; fill: none; stroke-width: 1.6; filter: none; }
-.nav .lua-nav span svg.lua-cheia { width: 28px; height: 28px; fill: #f3c2c2; stroke: none; filter: drop-shadow(0 0 5px rgba(240,176,177,.55)); }
+.nav .lua-nav span svg.lua-cheia { fill: #f3c2c2; stroke: none; filter: drop-shadow(0 0 3px rgba(240,176,177,.45)); }
 .nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--areia-2); padding: 4px 0; border-radius: 10px; }
 .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav button[aria-current="page"] { color: var(--areia); }
@@ -4900,7 +4900,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function luaDoBotao() {
     // o mesmo traço do desenho de antes (só a linha, o sorrisinho inclinado), com a forma da lua de hoje; cheia, ela acende inteira
     const c = 29.530588853, id = idadeLua(new Date()), f = id / c, k = Math.cos(2 * Math.PI * f), r = 8.5, rx = Math.max(Math.abs(k) * r, .6), x = 12, t = 12 - r, b = 12 + r;
-    if (Math.abs(id - c / 2) < 1.5) return `<svg class="lua-cheia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>`;
+    if (Math.abs(id - c / 2) < 1.5) return `<svg class="lua-cheia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r + .8}"/></svg>`;
     const gira = ` transform="rotate(-40 12 12)${LUA_SUL ? " matrix(-1 0 0 1 24 0)" : ""}"`;
     if (id < 1.2 || id > c - 1.2) return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" opacity=".35"/></svg>`;
     const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}z` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}z`;
