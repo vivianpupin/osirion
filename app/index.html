@@ -1658,6 +1658,21 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .lua-dia p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--areia-2); } .lua-dia small { font-size: 12.5px; color: var(--areia-2); opacity: .8; }
 .ceu-cam { margin: 12px 0; padding-left: 12px; border-left: 2px solid var(--ouro, #d9b46a); font-size: 15px; line-height: 1.55; } .ceu-cam b { display: block; font-weight: 600; font-size: 13px; opacity: .8; margin-bottom: 2px; }
 .ceu-rot { display: block; margin-top: 10px; }
+.selo-elem { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.selo-elem path { stroke: rgba(201,163,95,.18); transition: stroke .6s; }
+.selo-elem path.on { stroke: #d9b46a; filter: drop-shadow(0 0 18px rgba(217,180,106,.5)); }
+.selo-elem path.novo { animation: elem-novo 1.8s ease-in-out infinite alternate; }
+@keyframes elem-novo { from { stroke: #d9b46a; } to { stroke: #fff3d6; } }
+.selo-elem.grande { width: 64px; height: 112px; flex: none; }
+.selo-elem.janela { width: 60px; height: 105px; display: block; margin: 0 auto 10px; }
+.elem-topo { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
+.elem-l { border-top: 1px solid rgba(238,229,212,.1); padding: 12px 0; }
+.elem-l summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; cursor: pointer; }
+.elem-l summary::-webkit-details-marker { display: none; }
+.elem-l.ganho b { color: #e9cf98; }
+.elem-c { padding-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+.elem-c p { margin: 0; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .selo-elem path.novo { animation: none; } }
 .modo-noite .ceu-cam { border-color: #7a2a2c; }
 .modo-noite .lua-dia { border-color: #3a1214; } .modo-noite .lua-dia path { fill: #e08a8b; }
 .jej-lista { display: flex; flex-direction: column; }
@@ -2071,7 +2086,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
   // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
-  const PROGRESSO = ["recomeco", "ceu", "ceuVisto", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
+  const PROGRESSO = ["recomeco", "ceu", "ceuVisto", "elementos", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -3908,7 +3923,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${cartaoElementos()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4931,6 +4946,32 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <button class="check" data-ceu-check aria-pressed="${feito}"><i></i>Fiz a prática do céu</button>
       <p class="suave miuda">Você pode fazer a prática do céu, a técnica da semana ou as duas. A sequência das sete noites continua.</p>`;
   }
+  // ---------- Os quatro elementos: o selo da Caravana do Céu se acende parte por parte ----------
+  const ELEMENTOS = window.ELEMENTOS || [];
+  const elementoDaEstacao = (d = new Date()) => ELEMENTOS.find(x => x.meses.includes(d.getMonth() + 1)) || ELEMENTOS[0];
+  const temElemento = id => !!(est.elementos || {})[id];
+  function seloElementos(cls = "", novo = "") {
+    const todos = ELEMENTOS.length && ELEMENTOS.every(x => temElemento(x.id));
+    return `<svg class="selo-elem ${cls}" viewBox="380 190 520 910" aria-hidden="true"><path class="se-eixo ${todos ? "on" : ""}" d="${window.ELEMENTOS_EIXO || ""}"/>${ELEMENTOS.map(x => `<path class="se-p ${temElemento(x.id) ? "on" : ""} ${novo === x.id ? "novo" : ""}" d="${x.traco}"/>`).join("")}</svg>`;
+  }
+  function cartaoElementos() {
+    if (!ELEMENTOS.length) return "";
+    const n = ELEMENTOS.filter(x => temElemento(x.id)).length, est0 = elementoDaEstacao();
+    return `<section class="momento elementos"><div class="momento-cab"><h2>Os quatro elementos</h2><span class="hora">${n} de 4</span></div>
+      <div class="elem-topo">${seloElementos("grande")}<p class="suave">O selo da Caravana do Céu é feito dos quatro elementos: o Y é a terra, os dois traços retos são o ar, o raio é a água e a faísca de baixo é o fogo. Cada vez que você encontra um deles no sonho, a sua parte do selo se acende.</p></div>
+      ${ELEMENTOS.map(x => `<details class="elem-l ${temElemento(x.id) ? "ganho" : ""}"${x === est0 && !temElemento(x.id) ? " open" : ""}><summary><b>${esc(x.nome)}</b><span class="suave">${temElemento(x.id) ? "no sonho de " + deIso(est.elementos[x.id]).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }) : x === est0 ? "o elemento desta estação" : esc(x.parte)}</span></summary>
+        <div class="elem-c">${emLinhas(x.pratica)}${temElemento(x.id) ? "" : `<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button>`}</div></details>`).join("")}</section>`;
+  }
+  function ganharElemento(id) {
+    const x = ELEMENTOS.find(e => e.id === id); if (!x || temElemento(id)) return;
+    est.elementos = est.elementos || {}; est.elementos[id] = hojeIso; salvar();
+    const todos = ELEMENTOS.every(e => temElemento(e.id));
+    janelaMestre(`${seloElementos("janela", id)}
+      <span class="rotulo">Os quatro elementos</span><h1>${esc(x.nome)}</h1>
+      <div class="mj-fala">${todos ? "<p>O selo está inteiro. Terra, água, ar e fogo: você encontrou os quatro no sonho.</p><p>É o selo da Caravana do Céu, e agora ele é seu.</p>" : `<p>Você encontrou ${esc(x.artigo)} no sonho. A sua parte do selo se acendeu: ${esc(x.parte)}.</p>`}</div>
+      <button class="btn largo" data-fechar>OK</button>`);
+  }
+
   // Ao tocar na lua numa noite de evento raro, uma janela anuncia o céu antes da tela da noite (uma vez por noite).
   function anunciarCeu() {
     const e = ceuDaNoite(); if (!e || e.tipo === "cheia" && !CEU.eventos.includes(e) || e.tipo === "nova") return false;
@@ -4939,6 +4980,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">Esta noite no céu</span><h1>${esc(e.nome)}</h1><p class="suave">${esc(e.sub)}</p>
       ${e.texto ? `<div class="mj-fala">${emLinhas(e.texto)}</div>` : ""}
+      ${e.tipo === "solsticio" || e.tipo === "equinocio" ? (x => x ? `<p class="suave">A partir de hoje, o elemento da estação é ${esc(x.artigo)}.</p>` : "")(elementoDaEstacao(new Date(deIso(e.iso).getTime() + 2 * 864e5))) : ""}
       <button class="btn largo" data-acao="ceu-pratica">Ver a prática do céu</button>
       <button class="btn fantasma largo" data-acao="ceu-seguir">Seguir com a técnica da semana</button>`);
     return true;
@@ -5770,6 +5812,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
+        ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "O elemento da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. Cada elemento acende uma parte do selo, na Jornada.</p>`) : ""; })()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -5861,6 +5904,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           salvar(); $("#ritual-corpo").innerHTML = cartaoRitual(); $("#ritual .d-st").textContent = "feito";
         }
         else if (b.dataset.focoNoite) { const t = $("[data-tec-check]"); if (t && t.getAttribute("aria-pressed") !== "true") t.disabled = true; const f = falaPorK(b.dataset.focoNoite), m = (est.mestre || {})[b.dataset.focoNoite]; if (f && m && !(m.noites || []).includes(hojeIso)) { m.noites = (m.noites || []).concat(hojeIso); if (m.noites.length >= f.noites) m.cumpriu = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = m && m.cumpriu ? "Missão cumprida" : "Feito esta noite"; b.closest("details").querySelector(".d-st").textContent = "feito"; }
+        else if (b.dataset.elem) { e.stopPropagation(); ganharElemento(b.dataset.elem); }
         else if (b.hasAttribute("data-ceu-check")) { const e = ceuDaNoite(); if (e) { est.ceu = est.ceu || {}; const on = !est.ceu[e.iso]; if (on) est.ceu[e.iso] = hojeIso; else delete est.ceu[e.iso]; salvar(); b.setAttribute("aria-pressed", on); const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = on ? "feito" : ""; } }
         else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); b.closest("details").querySelector(".d-st").textContent = "feito"; const f = $("[data-foco-noite]"); if (f && f.getAttribute("aria-pressed") !== "true") f.disabled = true; } }
         else if (b.dataset.tambor) {
@@ -6281,6 +6325,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       est.ato = a.id; salvar(); aba = "hoje"; render(); return;
     }
     if (b.dataset.gal !== undefined) { mostrarNoiteCeu(+b.dataset.gal); return; }
+    if (b.dataset.elem) { ganharElemento(b.dataset.elem); render(); return; }
     if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
     if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }

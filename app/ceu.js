@@ -32,7 +32,7 @@ window.CEU = {
 },
 "solsticio": {
 "nome": "A noite inteira",
-"texto": "Deite mais cedo e programe o despertar de madrugada. Ao acordar, fique um pouco acordada, lembre o sonho e volte a dormir com a técnica da semana."
+"texto": "Deite mais cedo e programe o despertar de madrugada. Ao acordar, fique alguns minutos sem dormir, lembre o sonho e volte a dormir com a técnica da semana."
 },
 "primeiro": {
 "nome": "O primeiro sonho",
@@ -45,9 +45,9 @@ window.CEU = {
 "cheia": "O santuário do Osirion fica sob a terra, no escuro. Na lua cheia, a luz chega até lá embaixo: desça com ela.",
 "nova": "Sem lua, o santuário fica no escuro inteiro. É a noite de entrar nele só com a intenção.",
 "eclipse_sol": "A luz que some em pleno dia e volta é o que o Osirion ensina: atravessar o escuro desperto.",
-"eclipse_lua": "A sombra sobre a lua é a sombra do corpo deitado. Lá em cima, você continua acordada.",
+"eclipse_lua": "A sombra sobre a lua é a sombra do corpo deitado. Lá em cima, você continua desperto.",
 "solsticio": "Nesta virada do ano, releia o seu diário desde o começo e veja quanto a lembrança já cresceu.",
-"equinocio": "Dia e noite do mesmo tamanho: a mesma atenção acordada e dormindo, que é o que se busca para tornar-se um Arhat.",
+"equinocio": "Dia e noite do mesmo tamanho: a mesma atenção de olhos abertos e de olhos fechados, que é o que se busca para tornar-se um Arhat.",
 "estrelas": "Cada estrela que cai é um sinal. Use cada uma como um teste de realidade.",
 "planetas": "Escolha um dos planetas como alvo da noite e vá até ele.",
 "primeiro": "Peça o primeiro sonho do ano e anote-o como a primeira página do diário."
@@ -95,7 +95,7 @@ window.CEU = {
 "eclipse_sol": "Ao sair do corpo, veja a Terra de fora e a sombra da lua correndo sobre ela.",
 "eclipse_lua": "Projete-se até a lua no momento do eclipse e veja a Terra cobrindo o sol.",
 "solsticio": "Noite longa, mais ciclos de sono. Acorde de madrugada e volte a dormir pedindo para sair do corpo.",
-"equinocio": "Na fronteira entre acordado e dormindo, fique atenta às vibrações. Elas são a porta.",
+"equinocio": "Na fronteira entre acordado e dormindo, preste atenção às vibrações. Elas são a porta.",
 "estrelas": "A cada estrela, faça um teste de realidade: tape o nariz e tente respirar.",
 "planetas": "Escolha um planeta como alvo da projeção e vá até ele.",
 "primeiro": "Defina o seu grande alvo do ano e repita-o antes de dormir."
@@ -179,7 +179,7 @@ window.CEU = {
 "tipo": "primeiro",
 "nome": "O primeiro sonho",
 "sub": "O primeiro sonho do ano",
-"texto": "No Japão antigo, o primeiro sonho do ano anunciava o ano inteiro."
+"texto": "No Japão, o primeiro sonho do ano tem nome: hatsuyume. É ele que diz como vai ser o ano."
 },
 {
 "iso": "2027-01-22",
@@ -288,7 +288,7 @@ window.CEU = {
 "tipo": "cheia",
 "nome": "Tsukimi, olhar a lua",
 "sub": "A lua cheia do outono japonês",
-"texto": "A noite em que, no Japão, se olhava a lua cheia mais bonita do ano.",
+"texto": "No Japão, é a noite de olhar a lua cheia do outono, a mais bonita do ano.",
 "pratica": [
 "Olhar a lua",
 "Fique só com a lua, sem fazer mais nada: lá fora ou de olhos fechados. Ao deitar, continue vendo a lua até dormir."
@@ -339,7 +339,7 @@ window.CEU = {
 "texto": "O dia mais longo e a noite mais curta.",
 "pratica": [
 "A luz por trás dos olhos",
-"Ao amanhecer, feche os olhos virada para a luz e sinta o sol por trás das pálpebras. Leve essa luz para a noite, que é a mais curta do ano."
+"Ao amanhecer, feche os olhos com o rosto para a luz e sinta o sol por trás das pálpebras. Leve essa luz para a noite, que é a mais curta do ano."
 ]
 },
 {
@@ -347,7 +347,7 @@ window.CEU = {
 "tipo": "primeiro",
 "nome": "O primeiro sonho",
 "sub": "O primeiro sonho do ano",
-"texto": "No Japão antigo, o primeiro sonho do ano anunciava o ano inteiro."
+"texto": "No Japão, o primeiro sonho do ano tem nome: hatsuyume. É ele que diz como vai ser o ano."
 },
 {
 "iso": "2028-01-12",
@@ -449,7 +449,7 @@ window.CEU = {
 "tipo": "cheia",
 "nome": "Tsukimi, olhar a lua",
 "sub": "A lua cheia do outono japonês",
-"texto": "A noite em que, no Japão, se olhava a lua cheia mais bonita do ano.",
+"texto": "No Japão, é a noite de olhar a lua cheia do outono, a mais bonita do ano.",
 "pratica": [
 "Olhar a lua",
 "Fique só com a lua, sem fazer mais nada: lá fora ou de olhos fechados. Ao deitar, continue vendo a lua até dormir."
@@ -482,7 +482,7 @@ window.CEU = {
 "texto": "O dia mais longo e a noite mais curta.",
 "pratica": [
 "A luz por trás dos olhos",
-"Ao amanhecer, feche os olhos virada para a luz e sinta o sol por trás das pálpebras. Leve essa luz para a noite, que é a mais curta do ano."
+"Ao amanhecer, feche os olhos com o rosto para a luz e sinta o sol por trás das pálpebras. Leve essa luz para a noite, que é a mais curta do ano."
 ]
 },
 {
@@ -494,3 +494,22 @@ window.CEU = {
 }
 ]
 };
+
+// Os quatro elementos. O selo da Caravana do Céu é feito deles: o Y é a terra, os dois traços retos são o ar,
+// o raio é a água e a faísca de baixo é o fogo. Cada encontro com um elemento no sonho acende a sua parte do selo.
+// Cada estação traz o seu elemento (no hemisfério sul): outono, terra; inverno, água; primavera, ar; verão, fogo.
+window.ELEMENTOS = [
+  { id: "terra", nome: "A terra", artigo: "a terra", meses: [3, 4, 5], estacao: "outono", traco: "M520 210 622 320 722 210M622 320V535",
+    parte: "o Y, no alto do selo",
+    pratica: "Antes de deitar, segure uma pedra ou apoie as mãos no chão por um instante. Na cama, sinta o peso do corpo afundando, como se a terra o recebesse.\n\nPeça: “Esta noite, eu encontro a terra.” No sonho, toque o chão, uma montanha, uma caverna, e pergunte o que ela tem para dizer." },
+  { id: "agua", nome: "A água", artigo: "a água", meses: [6, 7, 8], estacao: "inverno", traco: "M622 530 745 420 805 545 885 460",
+    parte: "o raio, à direita",
+    pratica: "Antes de deitar, lave as mãos devagar ou deixe um copo d’água ao lado da cama. De olhos fechados, imagine-se entrando num rio, num lago ou no mar, e sinta a água no corpo.\n\nPeça: “Esta noite, eu encontro a água.” No sonho, procure a água e fale com ela." },
+  { id: "ar", nome: "O ar", artigo: "o ar", meses: [9, 10, 11], estacao: "primavera", traco: "M410 535H622M400 608H545",
+    parte: "os dois traços retos",
+    pratica: "Abra a janela e respire devagar, sentindo o ar entrar e sair. Na cama, imagine o corpo ficando leve, levado pelo vento.\n\nPeça: “Esta noite, eu encontro o ar.” No sonho, voe ou sinta o vento no rosto, e fale com ele." },
+  { id: "fogo", nome: "O fogo", artigo: "o fogo", meses: [12, 1, 2], estacao: "verão", traco: "M478 855H760M515 750 725 960M725 750 515 960",
+    parte: "a faísca, embaixo",
+    pratica: "Acenda uma vela e olhe a chama por alguns minutos. Apague e continue vendo a chama de olhos fechados.\n\nPeça: “Esta noite, eu encontro o fogo.” No sonho, chegue perto do fogo sem medo e pergunte o que ele tem para dizer." }
+];
+window.ELEMENTOS_EIXO = "M622 535V1080";
