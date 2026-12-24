@@ -4976,7 +4976,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <p class="suave miuda">Você pode fazer a prática do céu, a técnica da semana ou as duas. A sequência das sete noites continua.</p>`;
   }
   // ---------- Os quatro elementos: cada um com o seu símbolo; o símbolo inteiro só com os quatro ----------
-  const ELEMENTOS = window.ELEMENTOS || [];
+  // Os quatro espíritos estão guardados para usar depois: para ligar, troque false por true.
+  const ESPIRITOS_LIGADO = false;
+  const ELEMENTOS = ESPIRITOS_LIGADO ? (window.ELEMENTOS || []) : [];
   const elementoDaEstacao = (d = new Date()) => ELEMENTOS.find(x => x.meses.includes(d.getMonth() + 1)) || ELEMENTOS[0];
   const temElemento = id => !!(est.elementos || {})[id];
   // O símbolo: cada elemento aparece sozinho, como um traço pintado na pedra; o símbolo inteiro só quando os quatro estão encontrados.
