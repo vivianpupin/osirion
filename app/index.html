@@ -1658,27 +1658,45 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .lua-dia p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--areia-2); } .lua-dia small { font-size: 12.5px; color: var(--areia-2); opacity: .8; }
 .ceu-cam { margin: 12px 0; padding-left: 12px; border-left: 2px solid var(--ouro, #d9b46a); font-size: 15px; line-height: 1.55; } .ceu-cam b { display: block; font-weight: 600; font-size: 13px; opacity: .8; margin-bottom: 2px; }
 .ceu-rot { display: block; margin-top: 10px; }
-.selo-elem { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
-.selo-elem path { stroke: #d9b46a; filter: drop-shadow(0 0 18px rgba(217,180,106,.5)); }
-.selo-elem.novo path, .selo-elem.novo-todo path { animation: elem-novo 1.8s ease-in-out infinite alternate; }
-@keyframes elem-novo { from { stroke: #d9b46a; } to { stroke: #fff3d6; } }
-.selo-elem.janela { width: 90px; height: 70px; display: block; margin: 0 auto 10px; }
-.selo-elem.janela.inteiro { width: 60px; height: 105px; }
-.selo-elem.grande { width: 64px; height: 112px; }
-.selo-elem.slot { width: 44px; height: 36px; }
-.elem-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 10px; }
-.elem-slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 76px; padding: 10px 4px; border-radius: 14px; border: 1px dashed rgba(238,229,212,.18); background: none; color: var(--areia-2); font: inherit; cursor: pointer; }
-.elem-slot.ganho { border-style: solid; border-color: rgba(217,180,106,.35); color: #e9cf98; }
-.elem-slot small { font-size: 12px; }
-.elem-inteiro { display: block; margin: 6px auto 10px; background: none; border: 0; cursor: pointer; }
-.elem-exp { margin: 0 0 6px; }
+.selo-elem { fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.selo-elem.runa path, .selo-elem.runa g { stroke: #c8753f; stroke-width: 34; opacity: .92; }
+.selo-elem.janela { width: 96px; height: 76px; display: block; margin: 0 auto 12px; }
+.selo-elem.janela.inteiro { width: 64px; height: 112px; }
+.selo-elem.mini-runa { width: 30px; height: 24px; }
+.selo-elem.mini-runa path { stroke-width: 40; }
+.selo-elem.mini-int { width: 22px; height: 38px; }
+.selo-elem.na-pedra { width: 56px; height: 44px; }
+.selo-elem.pedra-int { width: 90px; height: 158px; }
+.elem-vazio { display: block; width: 5px; height: 5px; border-radius: 50%; background: rgba(200,117,63,.35); }
+.elem-faixa { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border-radius: 20px; border: 1px solid rgba(200,117,63,.25); background: radial-gradient(120% 140% at 85% 50%, rgba(200,117,63,.12), transparent 60%), var(--ceu-2, #1b1e38); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.elem-faixa-t { display: flex; flex-direction: column; gap: 2px; }
+.elem-faixa-t b { font-family: Marcellus, serif; font-weight: 400; font-size: 20px; color: var(--areia, #eee5d4); }
+.elem-faixa-t small { color: var(--areia-2); font-size: 13px; }
+.elem-faixa-r { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.elem-pedra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 4px; margin: 14px 0 8px; padding: 26px 10px 16px; border-radius: 22px;
+  background: radial-gradient(80% 90% at 30% 20%, rgba(255,230,200,.07), transparent 60%), radial-gradient(60% 70% at 80% 90%, rgba(0,0,0,.35), transparent 70%), linear-gradient(160deg, #2b211c, #1a1412);
+  box-shadow: inset 0 2px 0 rgba(255,235,210,.05), inset 0 -18px 40px rgba(0,0,0,.35); }
+.elem-pedra.inteira { display: flex; justify-content: center; padding: 26px 0; }
+.elem-runa { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; min-height: 86px; padding: 6px 2px; background: none; border: 0; border-radius: 14px; color: #d9a27a; font: inherit; cursor: pointer; }
+.elem-runa small { font-size: 13px; opacity: .8; }
+.elem-runa.vista small { opacity: 1; color: #f0c39c; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(200,117,63,.6); }
+.elem-runa.nada { cursor: default; justify-content: center; }
+.elem-h { font-family: Marcellus, serif; font-weight: 400; font-size: 22px; margin: 22px 0 6px; }
+.elem-filtro { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.elem-filtro button { font: 14px Karla, sans-serif; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(200,117,63,.3); background: none; color: var(--areia-2); }
+.elem-filtro button.vista { background: rgba(200,117,63,.18); color: #f0c39c; }
+.elem-sonho { border-top: 1px solid rgba(238,229,212,.1); padding: 14px 0; }
+.elem-sonho summary { list-style: none; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.elem-sonho summary::-webkit-details-marker { display: none; }
+.elem-noite { font-size: 13px; color: #d9a27a; }
+.elem-trecho { color: var(--areia-2); line-height: 1.55; }
+.elem-sonho[open] .elem-trecho { display: none; }
+.elem-todo p { margin: 6px 0 0; line-height: 1.6; }
 .elem-l { border-top: 1px solid rgba(238,229,212,.1); padding: 12px 0; }
 .elem-l summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; cursor: pointer; }
 .elem-l summary::-webkit-details-marker { display: none; }
-.elem-l.ganho b { color: #e9cf98; }
 .elem-c { padding-top: 8px; display: flex; flex-direction: column; gap: 10px; }
 .elem-c p { margin: 0; line-height: 1.6; }
-@media (prefers-reduced-motion: reduce) { .selo-elem path { animation: none !important; } }
 .modo-noite .ceu-cam { border-color: #7a2a2c; }
 .modo-noite .lua-dia { border-color: #3a1214; } .modo-noite .lua-dia path { fill: #e08a8b; }
 .jej-lista { display: flex; flex-direction: column; }
@@ -2092,7 +2110,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
   // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
-  const PROGRESSO = ["recomeco", "ceu", "ceuVisto", "elementos", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
+  const PROGRESSO = ["recomeco", "ceu", "ceuVisto", "elementos", "elemSonhos", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -3929,7 +3947,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
     if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
-    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${cartaoElementos()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
+    return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${cartaoElementos()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
     const lista = ATOS.map(a => {
@@ -4956,30 +4974,62 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const ELEMENTOS = window.ELEMENTOS || [];
   const elementoDaEstacao = (d = new Date()) => ELEMENTOS.find(x => x.meses.includes(d.getMonth() + 1)) || ELEMENTOS[0];
   const temElemento = id => !!(est.elementos || {})[id];
-  // O símbolo: cada elemento aparece sozinho, só o seu traço; o símbolo inteiro só quando os quatro estão encontrados.
+  // O símbolo: cada elemento aparece sozinho, como um traço pintado na pedra; o símbolo inteiro só quando os quatro estão encontrados.
   const VB_ELEM = { terra: "490 180 262 385", agua: "592 390 323 185", ar: "370 505 282 133", fogo: "448 720 342 270" };
   const todosElementos = () => ELEMENTOS.length && ELEMENTOS.every(x => temElemento(x.id));
-  const simboloElemento = (x, cls = "") => `<svg class="selo-elem ${cls}" viewBox="${VB_ELEM[x.id]}" aria-hidden="true"><path class="on" d="${x.traco}"/></svg>`;
-  const simboloInteiro = (cls = "") => `<svg class="selo-elem ${cls}" viewBox="380 190 520 910" aria-hidden="true"><path class="on" d="${window.ELEMENTOS_EIXO || ""}"/>${ELEMENTOS.map(x => `<path class="on" d="${x.traco}"/>`).join("")}</svg>`;
+  const PEDRA = '<defs><filter id="pedra-f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter></defs>';
+  const simboloElemento = (x, cls = "", liso) => `<svg class="selo-elem runa ${cls}" viewBox="${VB_ELEM[x.id]}" aria-hidden="true">${liso ? "" : PEDRA}<path${liso ? "" : ' filter="url(#pedra-f)"'} d="${x.traco}"/></svg>`;
+  const simboloInteiro = (cls = "") => `<svg class="selo-elem runa ${cls}" viewBox="380 190 520 910" aria-hidden="true">${PEDRA}<g filter="url(#pedra-f)"><path d="${window.ELEMENTOS_EIXO || ""}"/>${ELEMENTOS.map(x => `<path d="${x.traco}"/>`).join("")}</g></svg>`;
+  // Os sonhos de cada elemento: os que a pessoa ligou ao marcar o encontro e os que falam dele.
+  const PALAVRAS_ELEM = {
+    terra: ["terra", "chao", "pedra", "pedras", "montanha", "montanhas", "caverna", "gruta", "areia", "rocha", "rochas", "barro", "raiz", "raizes", "deserto"],
+    agua: ["agua", "aguas", "rio", "rios", "mar", "chuva", "lago", "onda", "ondas", "cachoeira", "oceano", "nadar", "nadando", "nadei", "praia", "piscina"],
+    ar: ["vento", "ventania", "voar", "voando", "voei", "voava", "nuvem", "nuvens", "ar", "brisa", "passaro", "passaros", "asas"],
+    fogo: ["fogo", "chama", "chamas", "vela", "velas", "fogueira", "brasa", "brasas", "lava", "vulcao", "incendio", "queimando"]
+  };
+  function sonhosDoElemento(id) {
+    const ligados = (est.elemSonhos || {})[id] || [], pal = PALAVRAS_ELEM[id] || [];
+    return est.diario.filter(d => d.id && (d.texto || "").trim() && (ligados.includes(d.id) || chave((d.texto || "") + " " + (d.titulo || "")).toLowerCase().split(/[^a-z]+/).some(w => pal.includes(w))))
+      .sort((a, b) => (isoNoite(b) > isoNoite(a) ? 1 : -1));
+  }
   function cartaoElementos() {
     if (!ELEMENTOS.length) return "";
-    const n = ELEMENTOS.filter(x => temElemento(x.id)).length, est0 = elementoDaEstacao();
-    const topo = todosElementos() ? `<button class="elem-inteiro" data-elem-lista>${simboloInteiro("grande")}</button>`
-      : `<div class="elem-slots">${ELEMENTOS.map(x => `<button class="elem-slot ${temElemento(x.id) ? "ganho" : ""}" data-elem-lista aria-label="${esc(x.nome)}">${temElemento(x.id) ? simboloElemento(x, "slot") : ""}<small>${temElemento(x.id) ? esc(x.nome) : "?"}</small></button>`).join("")}</div>`;
-    return `<section class="momento elementos"><div class="momento-cab"><h2>Os quatro elementos</h2><span class="hora">${n} de 4</span></div>
-      ${topo}<p class="suave elem-exp">${todosElementos() ? "Terra, água, ar e fogo: os quatro encontrados no sonho." : "Cada elemento que você encontra no sonho fica guardado aqui, com o seu símbolo. Com os quatro, o símbolo se completa."}</p>
-      <div class="elem-lista" hidden>${ELEMENTOS.map(x => `<details class="elem-l ${temElemento(x.id) ? "ganho" : ""}"${x === est0 && !temElemento(x.id) ? " open" : ""}><summary><b>${esc(x.nome)}</b><span class="suave">${temElemento(x.id) ? "no sonho de " + deIso(est.elementos[x.id]).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }) : x === est0 ? "o elemento desta estação" : "o elemento d" + (x.estacao === "primavera" ? "a " : "o ") + esc(x.estacao)}</span></summary>
-        <div class="elem-c">${emLinhas(x.pratica)}${temElemento(x.id) ? "" : `<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button>`}</div></details>`).join("")}</div></section>`;
+    const n = ELEMENTOS.filter(x => temElemento(x.id)).length;
+    return `<button class="elem-faixa" data-acao="elementos"><span class="elem-faixa-t"><b>Os quatro elementos</b><small>${n ? n + " de 4" : "terra, água, ar e fogo"}</small></span>
+      <span class="elem-faixa-r">${todosElementos() ? simboloInteiro("mini-int") : ELEMENTOS.map(x => temElemento(x.id) ? simboloElemento(x, "mini-runa", true) : '<i class="elem-vazio"></i>').join("")}</span></button>`;
   }
+  let elemVisto = null;
+  function telaElementos() {
+    const ganhos = ELEMENTOS.filter(x => temElemento(x.id)), est0 = elementoDaEstacao();
+    if (!ganhos.find(x => x.id === elemVisto)) elemVisto = ganhos[0] ? ganhos[0].id : null;
+    const pedra = todosElementos() ? `<div class="elem-pedra inteira">${simboloInteiro("pedra-int")}</div>`
+      : `<div class="elem-pedra">${ELEMENTOS.map(x => temElemento(x.id) ? `<button class="elem-runa ${x.id === elemVisto ? "vista" : ""}" data-elem-ver="${x.id}">${simboloElemento(x, "na-pedra")}<small>${esc(x.nome)}</small></button>` : '<span class="elem-runa nada"><i class="elem-vazio"></i></span>').join("")}</div>`;
+    const x = ELEMENTOS.find(e => e.id === elemVisto), lista = x ? sonhosDoElemento(x.id) : [];
+    const conversas = x ? `<h2 class="elem-h">${todosElementos() ? `<span class="elem-filtro">${ELEMENTOS.map(e => `<button data-elem-ver="${e.id}" class="${e.id === elemVisto ? "vista" : ""}">${esc(e.nome)}</button>`).join("")}</span>` : ""}Os seus sonhos com ${esc(x.artigo)}</h2>
+      ${lista.length ? lista.map(d => `<details class="elem-sonho"><summary><span class="elem-noite">${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span>${d.titulo ? `<b>${esc(cap(d.titulo))}</b>` : ""}<span class="elem-trecho">${esc((d.texto || "").trim().slice(0, 140).replace(/\s+\S*$/, ""))}…</span></summary><div class="elem-todo">${emLinhas((d.texto || "").trim())}</div></details>`).join("")
+        : `<p class="suave">Quando ${esc(x.artigo)} aparecer nos seus sonhos, o que você contar no diário vem para cá.</p>`}` : "";
+    const faltam = ELEMENTOS.filter(e => !temElemento(e.id));
+    return `<div class="tela elem-tela">${voltar}<span class="rotulo">Jornada</span><h1>Os quatro elementos</h1>${pedra}${conversas}
+      ${faltam.length ? `<h2 class="elem-h">${ganhos.length ? "Ainda por encontrar" : "Terra, água, ar e fogo"}</h2>${faltam.map(e => `<details class="elem-l"${e === est0 ? " open" : ""}><summary><b>${esc(e.nome)}</b><span class="suave">${e === est0 ? "o elemento desta estação" : "o elemento d" + (e.estacao === "primavera" ? "a " : "o ") + esc(e.estacao)}</span></summary>
+        <div class="elem-c">${emLinhas(e.pratica)}<button class="btn fantasma largo" data-elem="${e.id}">Encontrei ${esc(e.artigo)} no sonho</button></div></details>`).join("")}` : ""}</div>`;
+  }
+  function abrirElementos() { abrirSobre(telaElementos()); }
   function ganharElemento(id) {
     const x = ELEMENTOS.find(e => e.id === id); if (!x || temElemento(id)) return;
-    est.elementos = est.elementos || {}; est.elementos[id] = hojeIso; salvar();
+    est.elementos = est.elementos || {}; est.elementos[id] = hojeIso;
+    // liga o sonho mais recente (desta noite ou da anterior) ao elemento
+    const ontem = (() => { const d = deIso(hojeIso); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; })();
+    const ult = est.diario.filter(d => d.id && (d.texto || "").trim() && [hojeIso, ontem].includes(isoNoite(d))).pop();
+    if (ult) { est.elemSonhos = est.elemSonhos || {}; est.elemSonhos[id] = [...new Set([...(est.elemSonhos[id] || []), ult.id])]; }
+    elemVisto = id; salvar();
     const todos = todosElementos(), dele = x.artigo.startsWith("a ") ? "dela" : "dele";
-    janelaMestre(`${todos ? simboloInteiro("janela inteiro novo-todo") : simboloElemento(x, "janela novo")}
+    if (document.querySelector(".elem-tela")) { fecharSobre(); abrirElementos(); }
+    janelaMestre(`${todos ? simboloInteiro("janela inteiro") : simboloElemento(x, "janela")}
       <span class="rotulo">Os quatro elementos</span><h1>${todos ? "O símbolo inteiro" : esc(x.nome)}</h1>
-      <div class="mj-fala">${todos ? `<p>Você encontrou ${esc(x.artigo)} no sonho, e o símbolo se completou.</p><p>Terra, água, ar e fogo: os quatro encontrados.</p>` : `<p>Você encontrou ${esc(x.artigo)} no sonho. Este é o símbolo ${dele}, e agora ele é seu.</p>`}</div>
+      <div class="mj-fala">${todos ? `<p>Você encontrou ${esc(x.artigo)} no sonho, e o símbolo se completou.</p><p>Terra, água, ar e fogo: os quatro encontrados.</p>` : `<p>Você encontrou ${esc(x.artigo)} no sonho. Este é o traço ${dele}, e agora ele é seu.</p>`}</div>
       <button class="btn largo" data-fechar>OK</button>`);
   }
+
 
 
   // Ao tocar na lua numa noite de evento raro, uma janela anuncia o céu antes da tela da noite (uma vez por noite).
@@ -6336,7 +6386,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     if (b.dataset.gal !== undefined) { mostrarNoiteCeu(+b.dataset.gal); return; }
     if (b.dataset.elem) { ganharElemento(b.dataset.elem); render(); return; }
-    if (b.hasAttribute("data-elem-lista")) { const l = b.closest(".elementos").querySelector(".elem-lista"); if (l) l.hidden = !l.hidden; return; }
+    if (b.dataset.elemVer) { elemVisto = b.dataset.elemVer; const t = document.querySelector(".elem-tela"); if (t) { t.outerHTML = telaElementos(); } return; }
     if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
     if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
@@ -6448,6 +6498,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     }
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
+    else if (acao === "elementos") abrirElementos();
     else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = novoPresDia(); est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mapa-presentes") abrirMapaPresentes();
