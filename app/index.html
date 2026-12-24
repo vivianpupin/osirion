@@ -1656,6 +1656,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .lua-dia .lua-fase { flex: none; width: 56px; height: 56px; filter: drop-shadow(0 0 10px rgba(238,229,212,.25)); }
 .lua-dia > div { display: flex; flex-direction: column; gap: 4px; } .lua-dia b { font-family: var(--display); font-weight: 400; font-size: 18px; }
 .lua-dia p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--areia-2); } .lua-dia small { font-size: 12.5px; color: var(--areia-2); opacity: .8; }
+.ceu-cam { margin: 12px 0; padding-left: 12px; border-left: 2px solid var(--ouro, #d9b46a); font-size: 15px; line-height: 1.55; } .ceu-cam b { display: block; font-weight: 600; font-size: 13px; opacity: .8; margin-bottom: 2px; }
+.ceu-rot { display: block; margin-top: 10px; }
+.modo-noite .ceu-cam { border-color: #7a2a2c; }
 .modo-noite .lua-dia { border-color: #3a1214; } .modo-noite .lua-dia path { fill: #e08a8b; }
 .jej-lista { display: flex; flex-direction: column; }
 .jej-mes { margin: 14px 0 4px; }
@@ -1920,6 +1923,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 <script src="capsulas.js"></script>
 <script src="programa.js"></script>
 <script src="mestre.js"></script>
+<script src="ceu.js"></script>
 <script src="alvos.js"></script>
 <script>
 (function () {
@@ -2067,7 +2071,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Recomeçar o caminho: o app volta à primeira tela, como no primeiro dia (as perguntas de entrada, a escolha da tradição,
   // o passeio pelo app, o mestre), e guarda os sonhos, os déjà-vus, os lugares pessoais, o perfil e a conta.
-  const PROGRESSO = ["recomeco", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
+  const PROGRESSO = ["recomeco", "ceu", "ceuVisto", "alvo", "alvoNoite", "vistas", "hist", "marcos", "travessia", "nevoeiro", "ato", "tecnica", "mestre", "tecnicaEscolhida", "feitos", "estagio", "estagioDesde", "album", "selos", "tecNova", "tecPergunta", "tecDescanso", "tecFeitas", "passos", "guia", "semanas", "perguntou", "inicio", "adianta", "nivelVisto", "manha", "liberados", "dormiuAs", "ultimaNoite", "testeVisto", "estilo", "estiloVisto", "tourVisto", "cerimoniaDia", "convToques"];
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
@@ -4908,6 +4912,37 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
 
 
+  // ---------- Os grandes eventos do céu (ceu.js) ----------
+  // Na noite de um evento (ou de lua cheia e lua nova, que o app calcula), a noite traz a prática do céu.
+  // Ela não substitui a técnica da semana: a pessoa escolhe, e a sequência das sete noites não se perde.
+  const CEU = window.CEU || { eventos: [], praticas: {}, caminhos: {} };
+  function ceuDaNoite(iso = hojeIso) {
+    const e = CEU.eventos.find(x => x.iso === iso); if (e) return e;
+    const c = 29.530588853, d = deIso(iso), id = idadeLua(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0));
+    if (Math.abs(id - c / 2) < .5) return { iso, tipo: "cheia", nome: "Lua cheia", sub: "A lua inteira no céu" };
+    if (id < .5 || id > c - .5) return { iso, tipo: "nova", nome: "Lua nova", sub: "A noite sem lua" };
+    return null;
+  }
+  const caminhoDoCeu = () => CEU.caminhos[(estiloAtual() || {}).id] || CEU.caminhos.arhat || {};
+  function cartaoEventoCeu(e) {
+    const p = e.pratica ? { nome: e.pratica[0], texto: e.pratica[1] } : CEU.praticas[e.tipo] || { nome: "", texto: "" }, cm = caminhoDoCeu(), feito = !!(est.ceu || {})[e.iso];
+    return `${e.texto ? `<p>${esc(e.texto)}</p>` : ""}<span class="rotulo ceu-rot">A prática · ${esc(p.nome)}</span>${emLinhas(p.texto)}
+      ${cm[e.tipo] ? `<p class="ceu-cam"><b>${esc(cm.nome)}</b>${esc(cm[e.tipo])}</p>` : ""}
+      <button class="check" data-ceu-check aria-pressed="${feito}"><i></i>Fiz a prática do céu</button>
+      <p class="suave miuda">Você pode fazer a prática do céu, a técnica da semana ou as duas. A sequência das sete noites continua.</p>`;
+  }
+  // Ao tocar na lua numa noite de evento raro, uma janela anuncia o céu antes da tela da noite (uma vez por noite).
+  function anunciarCeu() {
+    const e = ceuDaNoite(); if (!e || e.tipo === "cheia" && !CEU.eventos.includes(e) || e.tipo === "nova") return false;
+    est.ceuVisto = est.ceuVisto || {}; if (est.ceuVisto[e.iso]) return false;
+    est.ceuVisto[e.iso] = 1; salvar();
+    janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
+      <span class="rotulo">Esta noite no céu</span><h1>${esc(e.nome)}</h1><p class="suave">${esc(e.sub)}</p>
+      ${e.texto ? `<div class="mj-fala">${emLinhas(e.texto)}</div>` : ""}
+      <button class="btn largo" data-acao="ceu-pratica">Ver a prática do céu</button>
+      <button class="btn fantasma largo" data-acao="ceu-seguir">Seguir com a técnica da semana</button>`);
+    return true;
+  }
   function cartaoLua() {
     const L = luaDaNoite(), q = x => `${x.nome} em ${x.dias} ${x.dias === 1 ? "dia" : "dias"}`;
     return `<div class="lua-dia">${desenhoLua(L.id)}<div><span class="rotulo">A lua desta noite</span><b>${esc(L.fase)} · ${L.luz}% iluminada</b>
@@ -5734,6 +5769,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div class="relogio" id="relogio">${agoraHM()}</div>
         <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
+        ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -5825,6 +5861,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           salvar(); $("#ritual-corpo").innerHTML = cartaoRitual(); $("#ritual .d-st").textContent = "feito";
         }
         else if (b.dataset.focoNoite) { const t = $("[data-tec-check]"); if (t && t.getAttribute("aria-pressed") !== "true") t.disabled = true; const f = falaPorK(b.dataset.focoNoite), m = (est.mestre || {})[b.dataset.focoNoite]; if (f && m && !(m.noites || []).includes(hojeIso)) { m.noites = (m.noites || []).concat(hojeIso); if (m.noites.length >= f.noites) m.cumpriu = hojeIso; salvar(); } b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = m && m.cumpriu ? "Missão cumprida" : "Feito esta noite"; b.closest("details").querySelector(".d-st").textContent = "feito"; }
+        else if (b.hasAttribute("data-ceu-check")) { const e = ceuDaNoite(); if (e) { est.ceu = est.ceu || {}; const on = !est.ceu[e.iso]; if (on) est.ceu[e.iso] = hojeIso; else delete est.ceu[e.iso]; salvar(); b.setAttribute("aria-pressed", on); const st = b.closest("details").querySelector(".d-st"); if (st) st.textContent = on ? "feito" : ""; } }
         else if (b.hasAttribute("data-tec-check")) { if (!tecFeitaHoje()) { marcarTecnicaHoje(); b.setAttribute("aria-pressed", "true"); b.closest("details").querySelector(".d-st").textContent = "feito"; const f = $("[data-foco-noite]"); if (f && f.getAttribute("aria-pressed") !== "true") f.disabled = true; } }
         else if (b.dataset.tambor) {
           // tocar de novo no mesmo tambor pausa e continua
@@ -6324,7 +6361,9 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (!b.dataset.certeza) { b.dataset.certeza = "1"; b.textContent = "Toque de novo para apagar de vez"; return; }
       est.diario.splice(+b.dataset.i, 1); apagarRascunho(); salvar(); fecharSobre(); render();
     }
-    else if (acao === "dormir") abrirModoNoite();
+    else if (acao === "dormir") { if (!anunciarCeu()) abrirModoNoite(); }
+    else if (acao === "ceu-pratica") { fecharSobre(); abrirModoNoite(); const d = document.getElementById("ceu-noite"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }
+    else if (acao === "ceu-seguir") { fecharSobre(); abrirModoNoite(); }
     // dormir com o som Mente desperta: conta a noite e abre a sala dos sons já tocando ele
     else if (acao === "dormir-binaural") { abrirModoNoite(); abrirModoNoite(null, "sala"); const s = document.querySelector('.sala-sons [data-som="foco10"]'); if (s) s.click(); }
     else if (acao === "tecnica") abrirTecnica();
