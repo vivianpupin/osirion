@@ -4393,7 +4393,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       }
       if (t.tipo === "escolha") {
         // o botão e o ensinamento já ocupam o lugar deles (invisíveis): a tela não pula quando aparecem
-        prox.classList.add("reserva"); prox.classList.toggle("oculto", !pf[t.campo]); prox.textContent = "Atravessar";
+        prox.classList.add("reserva"); prox.classList.toggle("oculto", !pf[t.campo]); prox.textContent = "Continuar";
         d.querySelectorAll(".op-trav").forEach(b => b.onclick = () => {
           pf[t.campo] = b.dataset.op; salvar();
           d.querySelectorAll(".op-trav").forEach(o => o.setAttribute("aria-pressed", o === b));
