@@ -4284,7 +4284,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       if (alvo) { const a = app.getBoundingClientRect(), r = alvo.getBoundingClientRect(), pad = 6;
         spot = `<div class="tour-spot" style="left:${r.left - a.left - pad}px;top:${r.top - a.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>`; }
       d.innerHTML = `${alvo ? "" : '<div class="tour-fundo"></div>'}${spot}
-        <div class="tour-caixa ${alvo ? "embaixo" : ""}"><img class="guia-olho" src="${IMG.marca}" alt="">
+        <div class="tour-caixa embaixo"><img class="guia-olho" src="${IMG.marca}" alt="">
           <div class="guia-balao"><span class="rotulo">${esc(t.rot)}${ultimo ? "" : ` · ${i + 1} de ${TOUR.length - 1}`}</span><p>${esc(mostra ? t.mostra : t.ensina)}</p>
           <div class="tour-bts">${ultimo ? '<button class="btn" data-t="fim">Começar</button>' : `<button class="btn" data-t="seguir">${mostra ? "Seguir" : "Onde fica?"}</button><button class="link" data-t="fim">Pular</button>`}</div></div></div>`;
     };
