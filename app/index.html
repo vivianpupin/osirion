@@ -9,7 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Osirion · Sonho lúcido e viagem astral">
 <meta property="og:description" content="Um caminho para lembrar dos sonhos, despertar dentro deles e viajar além do corpo. De Vivian Pupin.">
+<meta property="og:site_name" content="Osirion">
+<meta property="og:url" content="https://ooosirion.netlify.app/">
 <meta property="og:image" content="https://ooosirion.netlify.app/og.jpg">
+<meta property="og:image:secure_url" content="https://ooosirion.netlify.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="O olho do Osirion e o nome, com uma ilustração de figuras atravessando a noite">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -169,9 +175,7 @@ body.escrevendo .nav { display: none; }
 .nav .lua-nav { position: relative; justify-content: flex-end; color: #e8a2a3; }
 .nav .lua-nav span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #e08a8b77; background: radial-gradient(circle at 35% 30%, #4a1a1d, #1a0709); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ceu) 88%, black), 0 10px 26px -8px #e0565b99; }
 .nav .lua-nav span svg { width: 26px; height: 26px; stroke: #f0b0b1; fill: none; stroke-width: 1.6; filter: none; }
-.nav .lua-nav span svg.lua-agora { width: 28px; height: 28px; stroke: none; filter: drop-shadow(0 0 5px rgba(240,176,177,.55)); }
-.nav .lua-nav span svg.lua-agora circle { fill: rgba(240,176,177,.12); stroke: rgba(240,176,177,.45); stroke-width: .8; }
-.nav .lua-nav span svg.lua-agora path { fill: #f3c2c2; }
+.nav .lua-nav span svg.lua-cheia { width: 28px; height: 28px; fill: #f3c2c2; stroke: none; filter: drop-shadow(0 0 5px rgba(240,176,177,.55)); }
 .nav button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--areia-2); padding: 4px 0; border-radius: 10px; }
 .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav button[aria-current="page"] { color: var(--areia); }
@@ -4894,10 +4898,16 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const LUA_SUL = (() => { try { return /^(America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Araguaina|Santarem|Boa_Vista|Noronha|Argentina|Buenos_Aires|Montevideo|Asuncion|Santiago|Lima|La_Paz)|Australia|Pacific\/Auckland|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Luanda))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) { return false; } })();
   // A lua do botão Dormir: a fase de verdade, a de hoje no céu
   function luaDoBotao() {
-    const c = 29.530588853, id = idadeLua(new Date()), f = id / c, k = Math.cos(2 * Math.PI * f), r = 11, rx = Math.abs(k) * r, x = 12, t = 1, b = 23;
-    const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}`;
-    return `<svg class="lua-agora" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="${d}"${LUA_SUL ? ' transform="matrix(-1 0 0 1 24 0)"' : ""}/></svg>`;
+    // o mesmo traço do desenho de antes (só a linha, o sorrisinho inclinado), com a forma da lua de hoje; cheia, ela acende inteira
+    const c = 29.530588853, id = idadeLua(new Date()), f = id / c, k = Math.cos(2 * Math.PI * f), r = 8.5, rx = Math.max(Math.abs(k) * r, .6), x = 12, t = 12 - r, b = 12 + r;
+    if (Math.abs(id - c / 2) < 1.5) return `<svg class="lua-cheia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>`;
+    const gira = ` transform="rotate(-40 12 12)${LUA_SUL ? " matrix(-1 0 0 1 24 0)" : ""}"`;
+    if (id < 1.2 || id > c - 1.2) return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" opacity=".35"/></svg>`;
+    const d = f < .5 ? `M${x} ${t}A${r} ${r} 0 0 1 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${x} ${t}z` : `M${x} ${t}A${r} ${r} 0 0 0 ${x} ${b}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${x} ${t}z`;
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke-linejoin="round"${gira}/></svg>`;
   }
+
+
   function cartaoLua() {
     const L = luaDaNoite(), q = x => `${x.nome} em ${x.dias} ${x.dias === 1 ? "dia" : "dias"}`;
     return `<div class="lua-dia">${desenhoLua(L.id)}<div><span class="rotulo">A lua desta noite</span><b>${esc(L.fase)} · ${L.luz}% iluminada</b>
