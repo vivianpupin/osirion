@@ -4295,7 +4295,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <div class="corpo">
         <span class="rotulo">O Início · a primeira manhã</span>
         <h1>O nevoeiro</h1>
-        ${olho("Lembra do minuto em que o sono chegou ontem? É dele que este trecho fala.")}
+        ${olho("Lembra do minuto em que o sono chegou ontem?")}
         ${ensinoNevoeiro().map(t => `<p>${esc(t)}</p>${t.startsWith("À medida") ? "" : olhoNevoeiro(t)}`).join("")}
         <h2 class="nev-pergunta">Qual é a cor do seu nevoeiro?</h2>
         <p class="suave">Ontem à noite, antes de adormecer, notou algum nevoeiro, alguma cor? Coloque aqui qual seria a cor do seu nevoeiro.</p>
