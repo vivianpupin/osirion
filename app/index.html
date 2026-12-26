@@ -516,6 +516,38 @@ textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--c
 .pizza-n { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 12px; line-height: 1.2; color: var(--areia); }
 .pizza-n .ic-noite { width: 17px; height: 17px; color: #f0c987; }
 .pizza-n small { font-size: 10.5px; color: var(--areia-2); }
+.dg-rend { display: flex; align-items: center; gap: 22px; }
+.dg-pizza { width: 132px; height: 132px; flex: none; transform: rotate(-90deg); }
+.dg-pizza circle { fill: none; stroke-width: 16; }
+.dg-pizza text { transform: rotate(90deg); transform-origin: 50px 50px; text-anchor: middle; fill: var(--areia); }
+.dg-pz-n { font: 600 17px Karla, sans-serif; } .dg-pz-s { font: 8px Karla, sans-serif; fill: var(--areia-2) !important; }
+.dg-leg { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--areia); }
+.dg-leg span { display: flex; align-items: center; gap: 8px; } .dg-leg i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dg-div { display: flex; flex-direction: column; gap: 10px; }
+.dg-div-cab { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; color: var(--areia-2); margin-left: 42%; }
+.dg-div-cab span:last-child { text-align: right; }
+.dg-div-l { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 10px; }
+.dg-div-n { font-size: 14px; color: var(--areia); }
+.dg-div-b { position: relative; height: 12px; border-left: 0; background: linear-gradient(var(--ceu-3), var(--ceu-3)) center / 1px 100% no-repeat; }
+.dg-div-b i { position: absolute; top: 1px; bottom: 1px; border-radius: 6px; }
+.dg-div-b i.mal { right: 50%; background: #e58f7d; } .dg-div-b i.bem { left: 50%; background: #f5c75b; }
+.anel-it { min-width: 0; } .anel-it .pvg-n em { white-space: normal; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+.anel .anel-n { font: 600 13px Karla, sans-serif; fill: var(--areia); text-anchor: middle; }
+.dg-tab { display: flex; flex-direction: column; font-size: 14px; }
+.dg-cab, .dg-lin { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.dg-cab { font-size: 12px; letter-spacing: .04em; color: var(--areia-2); padding-bottom: 8px; border-bottom: 1px solid var(--ceu-3); }
+.dg-cab span:not(:first-child), .dg-lin > b { text-align: right; font-variant-numeric: tabular-nums; }
+.dg-lin { padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--ceu-3) 60%, transparent); }
+.dg-lin > span { display: flex; flex-direction: column; color: var(--areia); }
+.dg-lin small { font-size: 12px; color: var(--areia-2); }
+.dg-lin > b { font-weight: 600; color: var(--areia); }
+.dg-v.dg-mal { color: #e58f7d; } .dg-v.dg-bem { color: #f5c75b; }
+.dg-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dg-kpis div { display: flex; flex-direction: column; gap: 2px; }
+.dg-kpis b { font-size: 22px; font-variant-numeric: tabular-nums; color: var(--areia); }
+.dg-kpis span { font-size: 12px; color: var(--areia-2); }
+.dg-kpis small { font-size: 12px; color: var(--areia-2); }
+.dg-kpis small b { font-size: 13px; }
 .pv-sec { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--ceu-3); }
 .pv-sec .rotulo { margin: 0; }
 .pv-sec .hab-tag { margin: -2px 0 0; }
@@ -3441,7 +3473,6 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       <button class="fechar" data-aba="atos" style="align-self:flex-start">← Jornada</button>
       <div><span class="rotulo">Duat · o mundo da noite</span><h1>O céu das suas noites</h1></div>
       <img class="ceu-nut ceu-nut-topo" src="${ILUS("nut-estrelas")}" alt="">
-      <p class="suave">Duat era, para os egípcios, o céu por onde o sol viaja à noite até renascer. Ali reinava Osíris, que eles viam no céu na constelação de Órion. Aqui ficam os seus resultados: as noites que você anotou e o que vem antes das suas noites lúcidas.</p>
       ${galaxia()}
       <div class="numeros"><div><b>${todas.length}</b><span>noites</span></div><div><b>${cont[2] + cont[3] + cont[4]}</b><span>com lucidez</span></div><div><b>${cont[4]}</b><span>${cont[4] === 1 ? "viagem astral" : "viagens astrais"}</span></div></div>
       ${DEMO ? '<p class="exemplo">Os números incluem as noites de exemplo.</p>' : ""}
@@ -5269,7 +5300,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     return `<button class="ceu-card" data-aba="ceu">
       <img class="ceu-nut" src="${ILUS("nut-estrelas")}" alt="">
       <span class="ceu-txt"><span class="rotulo">Seus resultados</span><b>O céu das suas noites</b>
-        <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez. ` : ""}As noites viram estrelas, e o painel mostra a lucidez por semana e o que vem antes das suas noites lúcidas.</span>
+        <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez` : "Recordação, lucidez e o que atrapalha as noites"}</span>
         <span class="ceu-ir">Ver meus resultados →</span></span>
     </button>`;
   }
@@ -5436,8 +5467,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
         <div><b>${chama().seq}</b><span>${chama().seq === 1 ? "dia seguido" : "dias seguidos"} · recorde ${Math.max(seguidas(), chama().seq)}</span></div>
       </div>
       <div class="lucidez-sem"><span class="rotulo">Lucidez por semana</span><div class="cols">${semanas.map((v, i) => `<div class="${i === semHoje ? "agora" : ""}"><i style="height:${v / maxS * 100}%"></i><b>${v}</b><span>${i + 1}ª</span></div>`).join("")}</div></div>
-      <div class="tecnica"><span class="rotulo">A técnica que mais funciona para você</span>
-        ${melhor ? `<b>${esc(TEC[melhor[0]])}</b><span class="suave">Esteve no dia anterior de ${melhor[1]} das ${lucidas} noites com lucidez</span>` : `<span class="suave">Anote mais noites: aqui vai aparecer qual prática vem antes das suas noites lúcidas.</span>`}</div>
+      ${painelDiagnostico()}
       ${painelViveu(ano, mes)}
       ${painelAntes()}
       ${DEMO ? '<p class="exemplo">O painel inclui as noites de exemplo do protótipo.</p>' : ""}</section>`;
@@ -5509,6 +5539,55 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
           "Horas dormidas nas noites em que você anotou o horário de dormir e de acordar.");
       } }
     return html;
+  }
+  // ---------- Diagnóstico: o que pesa nas noites e o que funciona no caminho ----------
+  // Cada noite conta uma vez. Para cada fator: a taxa nas noites com ele menos a taxa nas noites sem ele, em pontos percentuais.
+  function noitesDiag() {
+    const m = {};
+    todasEntradas().forEach(d => {
+      const n = m[d.iso] || (m[d.iso] = { iso: d.iso, tipo: 0, pes: false, antes: new Set(), h: 0, dormi: "", testes: 0, tec: new Set() });
+      n.tipo = Math.max(n.tipo, Math.min(4, d.tipo || 0));
+      if (d.clima === "perturbador" || d.clima === "inquieto") n.pes = true;
+      (d.antes || []).forEach(k => n.antes.add(k));
+      if (d.h) n.h = d.h; if (d.sono && d.sono.dormi) n.dormi = d.sono.dormi;
+      n.testes += d.testes || 0; (d.tec || []).forEach(t => n.tec.add(t));
+    });
+    return Object.values(m).map(n => { const h = est.hist[isoMais(n.iso, -1)] || {}; n.testes += h.testes || 0; (h.tec || []).forEach(t => n.tec.add(t)); return n; });
+  }
+  function painelDiagnostico() {
+    const N = noitesDiag(); if (N.length < 7) return "";
+    const pc = (l, f) => l.length ? Math.round(l.filter(f).length / l.length * 100) : 0;
+    const lem = n => n.tipo >= 1, luc = n => n.tipo >= 2, pes = n => n.pes;
+    const tarde = n => { if (!n.dormi) return null; const [hh, mm] = n.dormi.split(":").map(Number); const t = hh * 60 + mm; return t >= 30 && t < 600; };
+    const FAT = [["alcool", "Álcool", n => n.antes.has("alcool")], ["cafe", "Cafeína", n => n.antes.has("cafe")], ["pesado", "Refeição pesada", n => n.antes.has("pesado")],
+      ["tarde", "Comeu tarde", n => n.antes.has("tarde")], ["doce", "Açúcar", n => n.antes.has("doce")],
+      ["pouco", "Sono < 6 h", n => n.h ? n.h < 6 : null], ["deitou", "Deitou após 0h30", tarde],
+      ["semteste", "Sem teste de realidade", n => n.testes === 0], ["sempratica", "Sem prática no dia", n => n.tec.size === 0]];
+    // 1) rendimento: as últimas 30 noites em pizza
+    const ord = N.slice().sort((a, b) => (a.iso < b.iso ? 1 : -1)), ult = ord.slice(0, 30), ant = ord.slice(30, 60);
+    const FAT_R = [["Sem lembrança", n => n.tipo === 0, "#4a4560"], ["Sonhos", n => n.tipo === 1, "#8fa8e8"], ["Lucidez parcial", n => n.tipo === 2, "#c99a5b"], ["Sonho lúcido", n => n.tipo >= 3, "#f5c75b"]];
+    const fat = FAT_R.map(([nome, f, cor]) => ({ nome, cor, v: ult.filter(f).length }));
+    const pLuc = pc(ult, luc), dLuc = ant.length >= 7 ? pLuc - pc(ant, luc) : null;
+    const R = 40, C = 2 * Math.PI * R; let acc = 0;
+    const pizza = `<svg class="dg-pizza" viewBox="0 0 100 100" aria-hidden="true">${fat.filter(x => x.v).map(x => { const l = x.v / ult.length * C, el = `<circle cx="50" cy="50" r="${R}" stroke="${x.cor}" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-acc}"/>`; acc += l; return el; }).join("")}
+      <text x="50" y="50" class="dg-pz-n">${pLuc}%</text><text x="50" y="63" class="dg-pz-s">lucidez</text></svg>`;
+    const rend = pvSecao("Rendimento · últimas 30 noites", dLuc == null ? "" : dLuc > 0 ? "A lucidez subiu em relação às 30 noites anteriores." : dLuc < 0 ? "A lucidez caiu em relação às 30 noites anteriores." : "A lucidez está estável.",
+      `<div class="dg-rend">${pizza}<div class="dg-leg">${fat.map(x => `<span><i style="background:${x.cor}"></i>${x.nome}</span>`).join("")}</div></div>`);
+    // 2) por quê: o que ajuda e o que atrapalha a lucidez (barras dos dois lados, sem números)
+    const INV = { semteste: "Teste de realidade", sempratica: "Prática no dia" };
+    const ef = FAT.map(([k, nome, f]) => { const v = N.map(n => [n, f(n)]).filter(x => x[1] !== null), com = v.filter(x => x[1]).map(x => x[0]), sem = v.filter(x => !x[1]).map(x => x[0]);
+      if (com.length < 3 || sem.length < 3) return null; let d = pc(com, luc) - pc(sem, luc); if (INV[k]) { d = -d; nome = INV[k]; } return { nome, d }; })
+      .filter(x => x && Math.abs(x.d) >= 5).sort((a, b) => a.d - b.d);
+    const mx = Math.max(10, ...ef.map(x => Math.abs(x.d))), pior = ef[0] && ef[0].d < 0 ? ef[0] : null, melhor = ef.length && ef[ef.length - 1].d > 0 ? ef[ef.length - 1] : null;
+    const porque = ef.length ? pvSecao("Por quê", [pior ? `O que mais atrapalha: <b>${esc(pior.nome)}</b>.` : "", melhor ? `O que mais ajuda: <b>${esc(melhor.nome)}</b>.` : ""].join(" "),
+      `<div class="dg-div"><div class="dg-div-cab"><span>atrapalha</span><span>ajuda</span></div>${ef.map(x => `<div class="dg-div-l"><span class="dg-div-n">${esc(x.nome)}</span><span class="dg-div-b"><i class="${x.d < 0 ? "mal" : "bem"}" style="width:${Math.abs(x.d) / mx * 50}%"></i></span></div>`).join("")}</div>`) : "";
+    // 3) as práticas: a lucidez nas noites depois de cada uma, em anéis
+    const base = pc(N, luc);
+    const prat = Object.keys(TEC).map(k => { const l = N.filter(n => n.tec.has(k)); return l.length >= 3 ? { nome: TEC[k], p: pc(l, luc) } : null; }).filter(Boolean).sort((a, b) => b.p - a.p).slice(0, 6);
+    const anelP = x => { const r = 24, c = 2 * Math.PI * r; return `<svg class="anel ${x.p > base ? "acima" : ""}" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${r}" class="anel-fundo"/><circle cx="30" cy="30" r="${r}" class="anel-arco" stroke-dasharray="${(x.p / 100 * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 30 30)"/><text x="30" y="34" class="anel-n">${x.p}%</text></svg>`; };
+    const caminho = prat.length ? pvSecao("As práticas", prat[0].p > base ? `Melhor resultado: <b>${esc(prat[0].nome)}</b>.` : "",
+      `<div class="aneis">${prat.map(x => `<div class="anel-it">${anelP(x)}<span class="pvg-n"><em>${esc(x.nome)}</em></span></div>`).join("")}</div>`, `Em dourado, acima da sua média de ${base}%.`) : "";
+    return rend + porque + caminho;
   }
   function painelAntes() {
     // conta por noite: vários sonhos da mesma noite viram uma noite só (com o melhor tipo e todos os hábitos marcados)
