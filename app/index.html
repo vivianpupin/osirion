@@ -5581,13 +5581,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const mx = Math.max(10, ...ef.map(x => Math.abs(x.d))), pior = ef[0] && ef[0].d < 0 ? ef[0] : null, melhor = ef.length && ef[ef.length - 1].d > 0 ? ef[ef.length - 1] : null;
     const porque = ef.length ? pvSecao("Por quê", [pior ? `O que mais atrapalha: <b>${esc(pior.nome)}</b>.` : "", melhor ? `O que mais ajuda: <b>${esc(melhor.nome)}</b>.` : ""].join(" "),
       `<div class="dg-div"><div class="dg-div-cab"><span>atrapalha</span><span>ajuda</span></div>${ef.map(x => `<div class="dg-div-l"><span class="dg-div-n">${esc(x.nome)}</span><span class="dg-div-b"><i class="${x.d < 0 ? "mal" : "bem"}" style="width:${Math.abs(x.d) / mx * 50}%"></i></span></div>`).join("")}</div>`) : "";
-    // 3) as práticas: a lucidez nas noites depois de cada uma, em anéis
-    const base = pc(N, luc);
-    const prat = Object.keys(TEC).map(k => { const l = N.filter(n => n.tec.has(k)); return l.length >= 3 ? { nome: TEC[k], p: pc(l, luc) } : null; }).filter(Boolean).sort((a, b) => b.p - a.p).slice(0, 6);
-    const anelP = x => { const r = 24, c = 2 * Math.PI * r; return `<svg class="anel ${x.p > base ? "acima" : ""}" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${r}" class="anel-fundo"/><circle cx="30" cy="30" r="${r}" class="anel-arco" stroke-dasharray="${(x.p / 100 * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 30 30)"/><text x="30" y="34" class="anel-n">${x.p}%</text></svg>`; };
-    const caminho = prat.length ? pvSecao("As práticas", prat[0].p > base ? `Melhor resultado: <b>${esc(prat[0].nome)}</b>.` : "",
-      `<div class="aneis">${prat.map(x => `<div class="anel-it">${anelP(x)}<span class="pvg-n"><em>${esc(x.nome)}</em></span></div>`).join("")}</div>`, `Em dourado, acima da sua média de ${base}%.`) : "";
-    return rend + porque + caminho;
+    return rend + porque;
   }
   function painelAntes() {
     // conta por noite: vários sonhos da mesma noite viram uma noite só (com o melhor tipo e todos os hábitos marcados)
