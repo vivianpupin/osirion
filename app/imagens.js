@@ -2,6 +2,7 @@
 // assim nenhuma ilustração aparece atrasada. Ao colocar uma imagem nova em img/, acrescente aqui.
 self.IMAGENS = [
   "img/hist-travessia.jpg",
+  "img/tec-passaro.jpg",
   "img/traco/corpo-de-luz.svg",
   "img/traco/corpo-eletrico.svg",
   "img/traco/espiral-coroa.svg",

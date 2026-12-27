@@ -1593,6 +1593,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .historia-tela { position: fixed; inset: 0; z-index: 9999; background: #000; display: grid; place-items: center; opacity: 0; transition: opacity .8s; }
 .historia-tela.aberta { opacity: 1; } .historia-tela.some { opacity: 0; }
 .historia-tela video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.historia-leg { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 9vh); margin: 0; padding: 0 28px; text-align: center; text-wrap: balance; font-family: var(--display); font-size: 20px; line-height: 1.45; color: #f3e6c8; text-shadow: 0 1px 14px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.8); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.historia-leg.ve { opacity: 1; }
+.filme-tec { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 9 / 13; margin: 14px 0 6px; }
+.filme-tec img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+.filme-tec span { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(10,8,20,.6); border: 1px solid rgba(233,207,152,.45); color: #f0d9a4; font-size: 15px; white-space: nowrap; }
+.filme-tec span::before { content: ""; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+details.ler-tec > summary { cursor: pointer; list-style: none; text-align: center; color: var(--suave, #a89cc0); font-size: 14px; padding: 10px 0; }
+details.ler-tec > summary::-webkit-details-marker { display: none; }
 .historia-x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.35); color: rgba(255,255,255,.7); font-size: 18px; }
 .modo-noite .tit-noite { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: #eba0a2; margin: 0; }
 .modo-noite .escolha-noite { margin: 26px 0 -4px !important; text-wrap: balance; text-align: center; font-size: 13.5px; color: #a65558; }
@@ -2567,15 +2575,15 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
     const iProx = lista[(lista.indexOf(i) + 1) % lista.length] ?? (i + 1) % NOITE.length, prox = NOITE[iProx];
     abrirSobre(`<div class="tela leitura">${voltar}<span class="rotulo">A técnica da semana · ${completa ? "semana completa" : `noite ${dia} de 7`}</span><h1>${esc(t.nome)}</h1>
       <span class="suave">${esc(cap(t.de))}</span>
-      <img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
-      ${passoAPasso(t.passos)}
+      ${FILMES[t.nome] ? `<button class="filme-tec" type="button" data-filme="${esc(t.nome)}"><img src="${FILMES[t.nome].capa}" alt=""><span>Ver a técnica</span></button>${t.lua ? cartaoLua() : ""}<details class="ler-tec"><summary>Ler a técnica</summary>` : `<img class="ilus" src="${ILUS(t.ilus)}" alt="">${t.lua ? cartaoLua() : ""}`}<section class="tec-sobre">${String(t.texto).split(/\n\s*\n/).map((x, j) => `<p>${esc(x)}</p>${t.olhos && t.olhos[j] ? olho(esc(t.olhos[j])) : ""}`).join("")}</section>
+      ${passoAPasso(t.passos)}${FILMES[t.nome] ? "</details>" : ""}
       ${dificuldades(t)}
       ${est.tecPergunta ? perguntaTecnica(true) : completa && !trad ? `<div class="cartao"><b>Você completou a semana com esta técnica.</b><span class="suave">Se ela já está funcionando, pode continuar. Ou siga para a próxima: ${esc(prox.nome)}.</span>
         <button class="btn" data-tecnica="${iProx}">Começar ${esc(prox.nome)}</button></div>` : ""}
       ${t.nome === "O nome do sonho" ? `<button class="btn fantasma largo" data-acao="nome-sonho">${est.nomeSonho ? "O meu nome: " + esc(est.nomeSonho) : "Quando o nome chegar, guarde aqui"}</button>` : ""}${cartaoSomSug(t)}
       ${t.som === "binaural" ? '<button class="btn largo" data-acao="dormir-binaural">Praticar com o som Mente desperta</button><p class="suave miuda" style="text-align:center">Com fone de ouvido.</p>' : ""}
       <button class="btn ${t.som ? "fantasma " : ""}largo" data-acao="dormir">Vou dormir</button>
-      ${lista.length > 1 ? `<button class="btn fantasma largo" data-acao="escolher-tecnica">${trad ? "As técnicas que você já recebeu" : "As outras técnicas deste ato"}</button>` : ""}</div>`, d => marcarBaixados(d));
+      ${lista.length > 1 ? `<button class="btn fantasma largo" data-acao="escolher-tecnica">${trad ? "As técnicas que você já recebeu" : "As outras técnicas deste ato"}</button>` : ""}</div>`, d => { marcarBaixados(d); d.querySelectorAll("[data-filme]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); verHistoria(FILMES[b.dataset.filme]); })); });
   }
   // O passo a passo: cada passo numa linha com o número num círculo, ligados por um fio; quando o passo começa
   // por um momento ("Antes de deitar", "No sonho", "Ao acordar"…), o momento aparece em destaque
@@ -5943,13 +5951,27 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   }
   let apagouEm = 0;
   // ---------- As histórias da noite: filmes curtos que abrem a travessia (a pessoa abre quando já está deitada) ----------
-  const HISTORIAS = [{ k: "travessia", nome: "A travessia", arq: "historias/travessia.mp4", capa: "img/hist-travessia.jpg" }];
+  const HISTORIAS = [{ k: "travessia", nome: "A travessia", arq: "historias/travessia.mp4", capa: "img/hist-travessia.jpg",
+    leg: [[0, 3.5, "Toda noite, o sol desce."], [3.5, 8.5, "Uma barca de luz atravessa o rio."], [8.5, 15, "Feche os olhos. A travessia começa."]] }];
+  // Os filmes das técnicas: sem narração, só a música, com a técnica em legenda
+  const FILMES = {
+    "O pássaro que sai e volta": { arq: "tecnicas/passaro.mp4", capa: "img/tec-passaro.jpg", leg: [
+      [0, 5, "Deitado, imagine um pequeno pássaro de luz pousado no seu peito: o seu ba."],
+      [5, 11, "Sinta o peso leve dele subindo e descendo com a respiração."],
+      [11, 17, "Quando o sono chegar, deixe-o levantar voo devagar, sem medo."],
+      [17, 25, "Diga por dentro: “Estou leve e posso voar.”"],
+      [25, 30.5, "De manhã, veja-o pousar de novo no peito e lembre o sonho."]] }
+  };
   function verHistoria(h) {
     if (!h) return;
     const c = document.createElement("div"); c.className = "historia-tela";
-    c.innerHTML = `<video src="${h.arq}" poster="${h.capa}" playsinline preload="auto"></video><button class="historia-x" type="button" aria-label="Fechar">✕</button>`;
+    c.innerHTML = `<video src="${h.arq}" poster="${h.capa}" playsinline preload="auto"></video><p class="historia-leg"></p><button class="historia-x" type="button" aria-label="Fechar">✕</button>`;
     document.body.appendChild(c);
-    const v = c.querySelector("video");
+    const v = c.querySelector("video"), leg = c.querySelector(".historia-leg");
+    let legAtual = -1;
+    if (h.leg) v.ontimeupdate = () => { const i = h.leg.findIndex(([a, b]) => v.currentTime >= a && v.currentTime < b);
+      if (i === legAtual) return; legAtual = i; leg.classList.remove("ve");
+      setTimeout(() => { leg.textContent = i < 0 ? "" : h.leg[i][2]; if (i >= 0) leg.classList.add("ve"); }, 350); };
     const fecha = () => { c.classList.add("some"); setTimeout(() => { v.pause(); v.removeAttribute("src"); v.load(); c.remove(); }, 900); };
     c.querySelector(".historia-x").onclick = fecha;
     v.onended = fecha;
