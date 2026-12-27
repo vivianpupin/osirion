@@ -1,8 +1,8 @@
 // Service worker do Osirion: guarda o app para abrir sem internet (à noite, em modo avião) e mostra os lembretes.
 importScripts("imagens.js");
-const CACHE = "osirion-v11", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
+const CACHE = "osirion-v12", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
 // Na instalação já guarda o app e todas as imagens (uma por uma: se alguma falhar, as outras ficam guardadas).
-const BASE = ["./", "index.html", "conteudo.js", "capsulas.js", "programa.js", "mestre.js", "ceu.js", "alvos.js", "imagens.js", "firebase-config.js", "manifest.webmanifest", "icone-192.png", "sons/portais.mp3"];
+const BASE = ["./", "index.html", "conteudo.js", "capsulas.js", "programa.js", "mestre.js", "ceu.js", "alvos.js", "imagens.js", "firebase-config.js", "manifest.webmanifest", "icone-192.png", "sons/portais.mp3", "historias/travessia.mp4"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(BASE.concat(self.IMAGENS || []).map(a => c.add(new Request(a, { cache: "reload" }))))));
   self.skipWaiting();
@@ -27,6 +27,8 @@ self.addEventListener("fetch", e => {
   if (u.origin !== location.origin || u.pathname.startsWith("/.netlify/")) return;
   // os sons: os que a pessoa baixou na sala dos sons tocam do celular (até sem internet); os outros, direto da rede.
   // O player pede pedaços do áudio (Range): da cópia guardada sai só o pedaço pedido.
+  // as histórias da noite: guardadas na instalação, tocam do celular (em pedaços, como os sons)
+  if (u.pathname.includes("/historias/")) return e.respondWith(caches.match(u.origin + u.pathname).then(g => g ? pedaco(req, g) : fetch(req)));
   if (u.pathname.includes("/sons/")) return e.respondWith(caches.open(SONS).then(c => c.match(u.origin + u.pathname)).then(g => g ? pedaco(req, g) : fetch(req)));
   // as imagens não mudam: abrem direto do celular
   if (u.pathname.includes("/img/")) return e.respondWith(caches.match(req).then(g => g || fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(ca => ca.put(req, c)); } return r; })));
