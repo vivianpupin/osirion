@@ -3956,7 +3956,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
       ${abaMais("O que aconteceu", "nevoeiro, vibrações, voo…", botoesExp(expSel))}
       ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
         <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>`) : ""}
-      ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
+      ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "como cuidei do meu dia", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
       ${abaMais("O sono", "a hora que dormiu e acordou", `<div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>`)}
       </div>
       <button class="btn largo" data-acao="salvar-sonho">Guardar a noite</button>
