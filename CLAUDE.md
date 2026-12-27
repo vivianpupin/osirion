@@ -19,3 +19,11 @@
 ## Microfone do diário — não mexer
 - O "Toque e conte" (gravarVoz / gravarAparelho em `app/index.html`) está aprovado pela Vivian (versão publicada em feea05d): reconhecimento do próprio celular, contínuo, toques repetidos ignorados, e microfone do teclado quando o do app falha (como o tradutor da Caravana). Sem OpenAI.
 - NÃO alterar esse código sem a Vivian pedir explicitamente.
+
+## Filmes (Canva) — gastar pouco
+- Cada filme gasta a cota de IA do Canva da Vivian (paga). Dois filmes de 30 s em alta qualidade esgotaram uma recarga de R$100.
+- Sempre 480p e 15 s. 30 s só se a Vivian pedir para aquela técnica.
+- Um filme de teste antes de qualquer lote. Antes de cada filme, dizer duração, qualidade e modelo.
+- Nunca refazer um filme sem a Vivian pedir.
+- Estilo: as duas referências (o Nilo do primeiro pássaro e a barca d'A travessia): pintura, contornos finos, silhuetas, luz dourada suave, silêncio. A cor muda conforme a tradição.
+- Voz: só frases da Vivian (livro, práticas do app, afirmações das técnicas) e coerentes com a ação da técnica (o pássaro voa, não flutua).
