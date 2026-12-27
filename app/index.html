@@ -3578,7 +3578,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
   const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
   let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set(), habitosTxt = "";
   // Antes de dormir: o que a pessoa comeu e bebeu na noite anterior. Com o tempo, o painel mostra o que vem antes das noites lúcidas.
-  const ANTES = [["leve", "Jantar leve"], ["pesado", "Refeição pesada"], ["tarde", "Comi tarde"], ["jejum", "Jejum"], ["alcool", "Álcool"], ["cafe", "Cafeína"], ["doce", "Açúcar"], ["agua", "Hidratação"], ["meditacao", "Meditação"], ["exleve", "Exercício leve"], ["exforte", "Exercício forte"]];
+  const ANTES = [["meditacao", "Meditação"], ["exleve", "Exercício leve"], ["exforte", "Exercício forte"], ["agua", "Hidratação"], ["leve", "Jantar leve"], ["jejum", "Jejum"], ["pesado", "Refeição pesada"], ["tarde", "Comi tarde"], ["alcool", "Álcool"], ["cafe", "Cafeína"], ["doce", "Açúcar"]];
   const IC_ANTES = {
     leve: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/>',
     pesado: '<path d="M6 9h12l-1.5 10h-9z"/><path d="M9 9a3 3 0 0 1 6 0"/>',
