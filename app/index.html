@@ -3282,7 +3282,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (hr >= 4 && hr < 12 && rasc) c = { rot: "Ao acordar", tit: "Completar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
       txt: rasc === 1 ? "Você gravou um sonho de madrugada.\nAgora conte como foi a noite." : `Você gravou ${rasc} sonhos de madrugada.\nAgora conte como foi a noite.`, bt: `<button class="btn largo" data-acao="anotar-agora">Completar</button>` };
     else if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
-      txt: "Não levante.\nNão abra os olhos.\n\nOnde eu estava?\nO que eu estava sentindo?", bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
+      txt: (instrucoesAcordar() || ["O que ficou da noite?", "Mesmo um pedaço já serve."]).join("\n"), bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
     else if (noite && descansando()) { const { t } = tecnicaAtual();
       c = { rot: "Esta noite", tit: "Noite de descanso", arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: `Sem técnica até ${dataCurta(est.tecDescanso)}. Só durma bem. Depois, “${t.nome}”.`,
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-tecp="voltar">Voltar à técnica agora</button>` }; }
@@ -3949,14 +3949,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = alvoDaNoite(), hora = agoraHM();
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
     // de manhã, ao pegar o celular: as instruções de como lembrar. Abrindo o diário em outra hora, só o anotar.
-    const ensina = manha;
+    const ensina = manha && instrucoesAcordar();
     // nas três primeiras vezes que a pessoa anota, o app ensina como contar; depois sai
     const primeiras = est.diario.length < 3;
     // os hábitos valem para a noite toda: no segundo sonho da mesma noite, já vêm marcados
     const antesHoje = est.diario.find(d => d.iso === hojeIso && (d.antes || d.habitos));
     if (antesHoje && !antesSel.size && !habitosTxt) { antesSel = new Set(antesHoje.antes || []); habitosTxt = antesHoje.habitos || ""; }
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}${cartaoRascunhos()}
-      ${ensina ? `<div class="perguntas"><span>Não levante.</span><span>Não abra os olhos.</span><span class="perg-espaco" style="color:var(--areia)">Onde eu estava?</span><span style="color:var(--areia)">O que eu estava sentindo?</span></div>` : ""}
+      ${ensina ? `<div class="perguntas">${(() => { let depois = false, primeira = false; return ensina.map(l => { if (!l) { depois = primeira = true; return ""; } const cls = primeira ? ' class="perg-espaco"' : ""; primeira = false; return `<span${cls}${depois ? ' style="color:var(--areia)"' : ""}>${l}</span>`; }).join(""); })()}</div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
       <p class="suave" id="gravar-tx" style="text-align:center">${primeiras ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
       ${primeiras ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
@@ -4560,6 +4560,16 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const diaLocal = () => { const h = new Date(); return `${h.getFullYear()}-${h.getMonth() + 1}-${h.getDate()}`; };
   // De manhã (das 4h às 11h), a primeira vez que a pessoa pega o celular é para anotar o sonho, antes de qualquer outra coisa.
   const manhaDoSonho = () => { const hr = new Date().getHours(); atualizarDia(); return est.travessia && est.estiloVisto && hr >= 4 && hr < 11 && est.manha !== hojeIso && !est.diario.some(d => isoNoite(d) === hojeIso); };
+  // As instruções de como lembrar (não levante, não abra os olhos) só valem ao acordar: da meia hora antes
+  // da hora de acordar da pessoa até duas horas depois. Mudam com a prática: quem já anotou muitos sonhos recebe menos instrução.
+  function instrucoesAcordar() {
+    const acorda = minDe((est.perfil || {}).acorda) ?? 7 * 60, ag = new Date(), m = ag.getHours() * 60 + ag.getMinutes();
+    if (m < Math.max(4 * 60, acorda - 30) || m >= acorda + 120) return null;
+    const n = est.diario.length;
+    if (n < 15) return ["Não levante.", "Não abra os olhos.", "", "Onde eu estava?", "O que eu estava sentindo?"];
+    if (n < 50) return ["Fique parado.", "", "Onde eu estava?"];
+    return ["O que ficou da noite?"];
+  }
   function irAnotarSonho() {
     est.manha = hojeIso; salvar(); manha = true; aba = "diario"; modoDiario = "gravar";
     if (document.getElementById("sobre")) fecharSobre();
