@@ -4561,13 +4561,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // De manhã (das 4h às 11h), a primeira vez que a pessoa pega o celular é para anotar o sonho, antes de qualquer outra coisa.
   const manhaDoSonho = () => { const hr = new Date().getHours(); atualizarDia(); return est.travessia && est.estiloVisto && hr >= 4 && hr < 11 && est.manha !== hojeIso && !est.diario.some(d => isoNoite(d) === hojeIso); };
   // As instruções de como lembrar (não levante, não abra os olhos) só valem ao acordar: da meia hora antes
-  // da hora de acordar da pessoa até duas horas depois. Mudam com a prática: quem já anotou muitos sonhos recebe menos instrução.
+  // da hora de acordar da pessoa até duas horas depois. Na primeira semana a instrução inteira; depois, só a pergunta.
   function instrucoesAcordar() {
     const acorda = minDe((est.perfil || {}).acorda) ?? 7 * 60, ag = new Date(), m = ag.getHours() * 60 + ag.getMinutes();
     if (m < Math.max(4 * 60, acorda - 30) || m >= acorda + 120) return null;
-    const n = est.diario.length;
-    if (n < 15) return ["Não levante.", "Não abra os olhos.", "", "Onde eu estava?", "O que eu estava sentindo?"];
-    if (n < 50) return ["Fique parado.", "", "Onde eu estava?"];
+    // na primeira semana no app, a instrução inteira; depois, só a pergunta
+    if (diaDaJornada() <= 7) return ["Não levante.", "Não abra os olhos.", "", "Onde eu estava?", "O que eu estava sentindo?"];
     return ["O que ficou da noite?"];
   }
   function irAnotarSonho() {
