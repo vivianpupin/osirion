@@ -1,6 +1,6 @@
 // Service worker do Osirion: guarda o app para abrir sem internet (à noite, em modo avião) e mostra os lembretes.
 importScripts("imagens.js");
-const CACHE = "osirion-v13", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
+const CACHE = "osirion-v14", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
 // Na instalação já guarda o app e todas as imagens (uma por uma: se alguma falhar, as outras ficam guardadas).
 const BASE = ["./", "index.html", "conteudo.js", "capsulas.js", "programa.js", "mestre.js", "ceu.js", "alvos.js", "imagens.js", "firebase-config.js", "manifest.webmanifest", "icone-192.png", "sons/portais.mp3", "historias/travessia.mp4", "tecnicas/passaro.mp4"];
 self.addEventListener("install", e => {

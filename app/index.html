@@ -38,7 +38,7 @@
   --areia-2: #b9b2c9;    /* texto secundário */
   --ocre: #d9662f;       /* o laranja das montanhas */
   --cristal: #f5c75b;    /* o dourado */
-  --nevoeiro: #a9b2f0;   /* muda com a escolha da pessoa */
+  --nevoeiro: #b48ef0;   /* muda com a escolha da pessoa */
   --display: "Marcellus", "Cormorant Garamond", Georgia, serif;
   --corpo: "Karla", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
@@ -377,7 +377,7 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 .gal-ic .ic-noite { width: 18px; height: 18px; }
 .gal-ic.t2 .ic-noite, .gal-ic.t3 .ic-noite { width: 24px; height: 24px; }
 .gal-ic.t4 .ic-noite { width: 26px; height: 26px; filter: drop-shadow(0 0 4px rgba(245,199,91,.7)); }
-.gal-ic.novo::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.4px solid #a9b2f0; }
+.gal-ic.novo::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.4px solid #b48ef0; }
 .gal-ic.sel { background: rgba(245,199,91,.14); box-shadow: 0 0 0 1.4px rgba(245,199,91,.8); }
 .gal-placar { margin-top: 2px; }
 .dific { display: flex; flex-direction: column; gap: 6px; }
@@ -456,7 +456,7 @@ ol.roteiro li::marker { color: var(--nevoeiro); font-family: var(--display); }
 
 .grau-lua { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 2px; }
 .grau-lua.oculto { display: none; }
-.grau-lua input[type=range] { -webkit-appearance: none; appearance: none; width: 78%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #a9b2f0, #f5c75b); outline: none; }
+.grau-lua input[type=range] { -webkit-appearance: none; appearance: none; width: 78%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #b48ef0, #f5c75b); outline: none; }
 .grau-lua input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; box-shadow: 0 0 12px rgba(245,199,91,.8); border: 0; }
 .grau-lua input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; border: 0; }
 .quando .lua-grau { vertical-align: -3px; margin-left: 6px; }
@@ -747,9 +747,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .desenho .aurora { fill: none; stroke-width: 22; filter: blur(7px); animation: aurora 4s ease-in-out infinite; }
 .desenho .campo { fill: none; stroke: #f5d78b; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10; filter: drop-shadow(0 0 3px #f5c75b); animation: flui 3s linear infinite; }
 @keyframes aurora { 50% { opacity: .55; } }
-.desenho .liga { stroke: #a9b2f0; stroke-width: .8; opacity: .6; }
+.desenho .liga { stroke: #b48ef0; stroke-width: .8; opacity: .6; }
 .desenho .astro { fill: #fff8e6; filter: drop-shadow(0 0 4px #fff); }
-.desenho .halo-cab { fill: none; stroke: #a9b2f0; stroke-width: .6; opacity: .5; }
+.desenho .halo-cab { fill: none; stroke: #b48ef0; stroke-width: .6; opacity: .5; }
 .desenho .fio { fill: none; stroke: #e9c97a; stroke-width: 1; opacity: .25; }
 .desenho .flui { fill: none; stroke: #f5d78b; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 4 12; animation: flui 2.4s linear infinite; filter: drop-shadow(0 0 3px #f5c75b); }
 .desenho .flui.volta { animation-duration: 2.4s; }
@@ -758,7 +758,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .desenho .nucleo { fill: #f5d78b; filter: drop-shadow(0 0 6px #f5c75b); }
 .desenho .leg { font-family: var(--corpo); font-size: 9px; letter-spacing: .06em; fill: var(--areia-2); }
 .desenho .aura { opacity: .18; transform-box: fill-box; transform-origin: center; animation: aura 2.6s ease-in-out infinite; }
-.desenho .onda { fill: none; stroke: #a9b2f0; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: onda 3s ease-out infinite; }
+.desenho .onda { fill: none; stroke: #b48ef0; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: onda 3s ease-out infinite; }
 .desenho .o2 { animation-delay: 1s; } .desenho .o3 { animation-delay: 2s; }
 .desenho .treme { animation: treme .18s linear infinite; }
 /* os desenhos no traço dos livros (dourado, linha fina, energia pontilhada) */
@@ -1781,6 +1781,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 .mj-cartao .pres-tit-dia { font-size: 26px; }
 .pres-missao .pres-bloco { background: rgba(245,199,91,.06); border-color: rgba(201,163,95,.35); font-size: 15.5px; }
 .pres-nota { margin: 2px 8px 0; text-wrap: balance; font-size: 13px; line-height: 1.5; color: var(--areia); opacity: .6; }
+.perg-missao { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--cristal) 35%, var(--ceu-3)); border-radius: 20px; background: rgba(245,199,91,.05); }
+.perg-missao p { margin: 0; color: var(--areia); line-height: 1.5; }
+.perg-missao b { font-weight: 400; font-family: var(--display); font-size: 19px; color: var(--areia); }
+.pm-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pres-bts { align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 @keyframes mj-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 .ensino-teste section h2 { font-size: 20px; margin: 6px 0 4px; }
@@ -2036,7 +2040,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const TEMAS = { livro: "Ensinamentos", ciencia: "Ciência do sono", tradicoes: "Tradições do sonho", viajantes: "Técnicas de mergulho", mantras: "Mantras do sonho", psique: "A alma do sonho" };
 
   const CORES = [
-    { nome: "Lilás", v: "#a9b2f0" }, { nome: "Azul", v: "#6fa8ff" }, { nome: "Dourado", v: "#f5c75b" },
+    { nome: "Lilás", v: "#b48ef0" }, { nome: "Azul", v: "#6fa8ff" }, { nome: "Dourado", v: "#f5c75b" },
     { nome: "Verde-água", v: "#7fd6c2" }, { nome: "Rosa", v: "#f0a3c4" }, { nome: "Branco", v: "#f2efe8" }
   ];
   const TIPOS = [
@@ -2268,7 +2272,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const instalado = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const pushPossivel = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   const avisosLigados = () => !!est.avisos && pushPossivel() && Notification.permission === "granted";
-  const prefsAvisos = () => { const pf = est.perfil || {}; return { tz: Intl.DateTimeFormat().resolvedOptions().timeZone, acorda: pf.acorda || "07:00", dorme: pf.dorme || "23:00", despertar: livre("despertar") ? despertar() : null, testes: metaTestes() }; };
+  const prefsAvisos = () => { const pf = est.perfil || {}; return { tz: Intl.DateTimeFormat().resolvedOptions().timeZone, acorda: pf.acorda || "07:00", dorme: pf.dorme || "23:00", despertar: livre("despertar") ? despertar() : null, testes: metaTestes(), noiteEm: hhmm(inicioNoite()), temNoite: algoDaNoite() }; };
   function b64u8(s) { const b = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); }
   // Devolve "" quando ativou, "conta" quando falta entrar na conta, ou a frase que explica o que fazer.
   async function ativarAvisos() {
@@ -2372,7 +2376,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     japao: ["#1c1020", "#28172d", "#3e2444", "#401a46", 115]       // o ameixa das cerejeiras à noite
   };
   function aplicarCor() {
-    app.style.setProperty("--nevoeiro", est.nevoeiro || "#a9b2f0");
+    if (est.nevoeiro === "#a9b2f0") est.nevoeiro = "#b48ef0";
+    app.style.setProperty("--nevoeiro", est.nevoeiro || "#b48ef0");
     const c = CEUS[(estiloAtual() || {}).id] || CEUS.arhat, r = document.documentElement.style;
     if (r.getPropertyValue("--ceu") === c[0]) return;
     ["--ceu", "--ceu-2", "--ceu-3", "--ceu-luz"].forEach((k, i) => r.setProperty(k, c[i]));
@@ -2390,7 +2395,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       porque: "É o jejum de Vishnu, guardado por muitos hindus duas vezes por mês. O Ekādaśī do mês de Āṣāḍha marca o dia em que Vishnu se deita para dormir sobre a serpente Śeṣa. O de Kārttika, quatro meses depois, o dia em que ele desperta." },
     shivaratri: { para: "Para as noites de vigília consciente e de saída do corpo.", nome: "Śivarātri", como: "Na véspera da lua nova: um dia leve e uma parte da noite acordado, com o mantra.",
       porque: "Śivarātri quer dizer a noite de Shiva. Todo mês, na noite que antecede a lua nova, devotos de Shiva jejuam e velam. A maior delas, a Mahāśivarātri, uma vez por ano, é passada inteira acordada, em jejum, cantando." },
-    vespera: { para: "Para a noite do alvo, do pedido do nome do sonho ou de uma técnica nova.", nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite.",
+    vespera: { get para() { return livre("sorteio") ? "Para a noite do alvo, do pedido do nome do sonho ou de uma técnica nova." : "Para a noite do pedido do nome do sonho ou de uma técnica nova."; }, nome: "A véspera da noite especial", como: "Comida leve o dia todo, nada de álcool e o jantar cedo. Escolha você a noite.",
       porque: "A véspera é o dia de preparar o corpo e firmar a intenção. O que você deixa de comer abre espaço para o que você quer encontrar à noite." },
     leve: { para: "Para todas as noites de prática.", nome: "O jantar leve", como: "Jantar pouco, pelo menos três horas antes de deitar.",
       porque: "Comer muito e tarde costuma piorar o sono. Um jantar leve deixa o sono mais tranquilo, e as horas da madrugada, as dos sonhos mais longos, chegam com o corpo descansado." }
@@ -2416,7 +2421,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="tela leitura jejuns">${voltar}<span class="rotulo">Do sânscrito, morar perto</span><h1>Upavāsa</h1>
       <p>Em sânscrito, upavāsa quer dizer morar perto. Upa é perto, vāsa é morada. Na tradição do yoga, quem se abstém do alimento não está se privando de nada: está se aproximando. O corpo se aquieta, e o que andava espalhado volta para o centro.</p>
       <p>Na Índia, o upavāsa acompanha a lua. Os devotos de Vishnu jejuam nos Ekādaśīs. Os de Shiva, na noite de Śivarātri. Quem busca o despertar chega à noite com o corpo leve e a intenção acesa. A fome que surge durante o dia vira um chamado de volta ao propósito, um teste de realidade que nasce do próprio corpo.</p>
-      <p>O upavāsa prepara as noites mais altas do caminho: a noite em que você busca um alvo, a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
+      <p>O upavāsa prepara as noites mais altas do caminho: ${livre("sorteio") ? "a noite em que você busca um alvo, " : ""}a noite em que pede o seu nome do sonho, a noite em que se prepara para sair do corpo.</p>
       <p>Ele não faz parte da prática de todos. É uma proposta para quem sente o chamado. Conheça abaixo as formas que as tradições guardaram, a origem de cada uma e a noite a que ela serve, e escolha se quer seguir.</p>
       <p class="nota-c">O upavāsa pede cuidado. Se você tem diabetes ou outra doença, toma remédios, está grávida, amamentando ou já teve distúrbio alimentar, converse antes com um médico. Beba água e, nas noites de prática, termine o dia com uma refeição leve: a fome forte acorda o corpo e afasta o sono.</p>
       ${est.jejum ? `<span class="rotulo">Os próximos dias da lua</span><div class="jej-lista">${linhas}</div>
@@ -3009,6 +3014,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${perguntaTecnica()}
       ${atalhoAnotar()}
       ${cartaoAgora()}
+      ${perguntaMissao()}
       ${cartaoGuia()}
       ${presenteDoDia()}
       ${est.estiloVisto ? "" : '<button class="btn largo" data-acao="escolher-tradicao">Escolher a minha tradição</button>'}
@@ -3028,7 +3034,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { k: "ceu", tit: "O céu das noites", txt: "Cada sonho que você anota vira uma estrela no céu das suas noites. Ele fica na Jornada, em “Seus resultados”.", bt: 'data-aba="ceu"', rot: "Ver o céu" },
     { k: "teste", tit: "O teste de realidade", txt: "Uma semana de sonhos anotados. Chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => testeLiberado() },
     { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
-    { k: "mundos", tit: "O dia e a noite", txt: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica, os sons e o oráculo dos alvos.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
+    { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o oráculo dos alvos") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
   ];
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
@@ -3063,19 +3069,31 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   };
   // O alvo alcançado: a primeira vez é a fala "alvo"; cada alvo seguinte ganha a sua ("alvo:" + o id do sonho).
   const alvoAlcancado = d => !!(d.alvo && d.alvo.chegou === "sim");
-  const falaPorK = k => k.startsWith("alvo:") && MESTRE.OUTRO_ALVO ? Object.assign({ k }, MESTRE.OUTRO_ALVO) : MESTRE.FALAS.find(x => x.k === k);
+  // Uma fala pode ter outra versão (fechado) para quando o oráculo ainda não abriu: a do mês não fala de alvos antes da hora.
+  // A versão fica guardada no dia em que a pessoa recebe o presente.
+  const falaPorK = k => {
+    if (k.startsWith("alvo:") && MESTRE.OUTRO_ALVO) return Object.assign({ k }, MESTRE.OUTRO_ALVO);
+    const f = MESTRE.FALAS.find(x => x.k === k); if (!f || !f.fechado) return f;
+    const r = (est.mestre || {})[k], fechado = r ? !!r.fechado : !livre("sorteio");
+    return fechado ? Object.assign({}, f, f.fechado) : f;
+  };
+  // O que é da noite chega depois do pôr do sol; o que é do dia, de dia.
+  const daNoite = f => f.quando === "noite";
+  const naHoraCerta = f => daNoite(f) === ehNoite();
   const falasRecebidas = () => { const m = est.mestre || {}; return Object.keys(m).map(falaPorK).filter(Boolean).sort((a, b) => (m[a.k].em < m[b.k].em ? -1 : m[a.k].em > m[b.k].em ? 1 : 0)); };
   function falaDeHoje() {
     if (!est.estiloVisto || !est.travessia) return null;
     // de madrugada o mestre espera: a pessoa grava e volta a dormir; as palavras dele chegam de manhã
     if (madrugadaAgora()) return null;
     const m = est.mestre || {};
-    if (Object.values(m).some(x => x.em === hojeIso || x.presenteEm === hojeIso) || (est.presDia || {}).em === hojeIso) return null;
+    if (Object.values(m).some(x => x.em === hojeIso || x.presenteEm === hojeIso) || (est.presDia || {}).em === hojeIso || est.oraculoVisto === hojeIso) return null;
     // O mestre aparece nos ápices, não todo dia: fora dos sonhos (lucidez, alvo...), só depois de 5 dias sem presente.
     const ultima = Object.values(m).map(x => x.em || "").sort().pop() || "", calmo = !ultima || ultima <= isoMais(hojeIso, -5);
-    const pode = f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]() && (f.k === "inicio" || DE_SONHO.has(f.k) || calmo);
-    const f = MESTRE.FALAS.find(f => DE_SONHO.has(f.k) && pode(f)) || MESTRE.FALAS.find(pode);
+    const pode = f => !m[f.k] && MOMENTOS[f.k] && MOMENTOS[f.k]() && (f.k === "inicio" || DE_SONHO.has(f.k) || calmo) && naHoraCerta(f);
+    const falas = MESTRE.FALAS.map(f => falaPorK(f.k));
+    const f = falas.find(f => DE_SONHO.has(f.k) && pode(f)) || falas.find(pode);
     if (f) return f;
+    if (ehNoite()) return null;
     const primeiro = m.alvo && m.alvo.sonho, novo = est.diario.find(d => recente(d) && alvoAlcancado(d) && d.id && d.id !== primeiro && !m["alvo:" + d.id]);
     return novo ? falaPorK("alvo:" + novo.id) : null;
   }
@@ -3115,6 +3133,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="mestre-janela"><div class="mj-cartao">${miolo}</div></div>`);
     const d = document.getElementById("sobre"); if (d) d.classList.add("sobre-janela");
   }
+  const ORACULO_CAP = 166;
   let mestreMostrado = null;
   function mostrarMestre() {
     if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna") || document.getElementById("tour")) return;
@@ -3126,6 +3145,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; if (MESTRE.DIA && !ini.dia) { est.presDia = novoPresDia(); ini.dia = est.presDia.n; } salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
+    // O oráculo dos alvos se apresenta uma vez, na primeira noite em que ele abre, num ensinamento em conversa com o olho.
+    // (quem já sorteou antes desta versão não recebe de novo)
+    if (livre("sorteio") && !est.oraculoVisto) {
+      if (est.alvo || Object.values(est.hist).some(h => h.sorteio)) { est.oraculoVisto = "antes"; salvar(); }
+      else if (ehNoite() && !madrugadaAgora() && !Object.values(est.mestre || {}).some(x => x.em === hojeIso)) { est.oraculoVisto = hojeIso; salvar(); abrirCapsula(ORACULO_CAP); return; }
+    }
     if (presenteDiaChega()) { abrirPresenteDia(); return; }
     const f = falaDeHoje(); if (!f || mestreMostrado === f.k) return;
     mestreMostrado = f.k;
@@ -3146,6 +3171,60 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // O presente em duas janelas, uma coisa de cada vez: primeiro o ensinamento, depois (em "Continuar") a missão.
   // O texto de um presente em blocos: cada parágrafo num quadradinho, e o que se diz em voz alta (entre aspas) em destaque.
   const emBlocos = t => `<div class="pres-blocos">${String(t).split(/\n\n+/).map(x => `<p class="pres-bloco">${esc(x).replace(/“([^”]+)”/g, '<span class="dito">“$1”</span>')}</p>`).join("")}</div>`;
+  // Onde cada missão se faz: um botão que leva até lá.
+  const IR_MISSAO = { sortear: "Ir ao oráculo", repetidos: "Ver os sonhos repetidos", ceu: "Abrir o Céu", ensinamento: "Ler o ensinamento", sonho: "Abrir o sonho" };
+  function sonhoDaMissao(k) {
+    const ds = est.diario.map((d, i) => [d, i]), ultimo = l => l.sort((a, b) => (isoNoite(b[0]) > isoNoite(a[0]) ? 1 : -1))[0];
+    if (k.startsWith("alvo")) { const d = sonhoDaFala(k); return d ? est.diario.indexOf(d) : -1; }
+    const x = k === "primeiro-sonho" ? ds.sort((a, b) => (isoNoite(a[0]) > isoNoite(b[0]) ? 1 : -1))[0]
+      : k === "pesadelo" ? ultimo(ds.filter(([d]) => d.clima === "perturbador")) : k === "viagem" ? ultimo(ds.filter(([d]) => d.tipo >= 4)) : null;
+    return x ? x[1] : -1;
+  }
+  function podeIr(f) {
+    if (f.ir === "sortear") return livre("sorteio");
+    if (f.ir === "sonho") return sonhoDaMissao(f.k) >= 0;
+    if (f.ir === "ceu") return livre("painel");
+    return !!IR_MISSAO[f.ir];
+  }
+  function irMissao(f) {
+    fecharSobre();
+    if (f.ir === "sortear") abrirSorteio();
+    else if (f.ir === "repetidos") { aba = "diario"; modoDiario = "repetidos"; render(); }
+    else if (f.ir === "ceu") { aba = "ceu"; render(); }
+    else if (f.ir === "ensinamento") { const n = proximoAgora(estagioAtual()); if (n) abrirCapsula(n); else { aba = "capsulas"; render(); } }
+    else if (f.ir === "sonho") { const i = sonhoDaMissao(f.k); if (i >= 0) abrirEdicao(i); }
+  }
+  // Na chegada, a missão só é aceita: ninguém cumpre uma missão no minuto em que ela chega.
+  // Depois, o app marca sozinho o que consegue ver; o resto ele pergunta no dia seguinte, no Agora.
+  function botoesMissao(f, r) {
+    const ir = f.ir && !r.cumpriu && podeIr(f) ? `<button class="btn fantasma largo" data-acao="mestre-ir" data-k="${f.k}">${IR_MISSAO[f.ir]}</button>` : "";
+    if (!r.aceita && !r.cumpriu) return `<div class="pres-bts">${ir}<button class="btn largo" data-acao="mestre-aceito" data-k="${f.k}">Aceito a missão</button></div>`;
+    const cumpri = !r.cumpriu && !f.noites && !missaoAuto(f) && (r.presenteEm || r.em) !== hojeIso ? `<button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${f.k}">Cumpri a missão</button>` : "";
+    return `<div class="pres-bts">${ir}${cumpri}<button class="btn largo" data-fechar>OK</button></div>`;
+  }
+  // As missões que o app consegue conferir sozinho, a partir do dia em que chegaram.
+  const desdeMissao = r => r.presenteEm || r.em || hojeIso;
+  const MISSAO_AUTO = {
+    inicio: r => new Set(est.diario.filter(d => isoNoite(d) >= desdeMissao(r)).map(isoNoite)).size >= 3,
+    semana: r => Object.entries(est.hist).filter(([d, h]) => d >= desdeMissao(r) && h.tecnoite).length >= 7,
+    estagio: r => Object.entries(est.hist).some(([d, h]) => d >= desdeMissao(r) && h.capsula),
+    trinta: r => Object.entries(est.hist).some(([d, h]) => d >= desdeMissao(r) && h.sorteio)
+  };
+  const missaoAuto = f => !!MISSAO_AUTO[f.k] && !(f.k === "trinta" && f.ir !== "sortear");
+  function conferirMissoes() {
+    if (avisosLigados()) { const n = algoDaNoite(); if (est.avisoNoite !== n) { est.avisoNoite = n; salvar(); atualizarAvisos(); } }
+    const m = est.mestre || {}; let mudou = false;
+    falasRecebidas().forEach(f => { const r = m[f.k]; if (r && !r.cumpriu && !r.adiado && missaoAuto(f) && MISSAO_AUTO[f.k](r)) { r.cumpriu = hojeIso; mudou = true; } });
+    if (mudou) salvar();
+  }
+  // No dia seguinte, a pergunta: a pessoa fez a missão que o app não consegue ver? (até três dias seguidos)
+  function perguntaMissao() {
+    const m = est.mestre || {};
+    const f = falasRecebidas().filter(f => { const r = m[f.k]; return r && !r.cumpriu && !r.adiado && !f.noites && !missaoAuto(f) && desdeMissao(r) < hojeIso && r.perguntou !== hojeIso && (r.vezes || 0) < 3; }).pop();
+    if (!f) return "";
+    return `<section class="perg-missao"><span class="rotulo">A missão do mestre</span><p>${esc(f.missao)}</p>
+      <b>Você fez?</b><div class="pm-bts"><button class="btn" data-acao="missao-fiz" data-k="${f.k}">Fiz</button><button class="btn fantasma" data-acao="missao-ainda" data-k="${f.k}">Ainda não</button></div></section>`;
+  }
   function abrirPresente(k, manha, parte) {
     const f = falaPorK(k); if (!f) return;
     const r = (est.mestre || {})[k] || {};
@@ -3154,8 +3233,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <span class="rotulo">${esc(f.presente.nome)}</span><h1 class="pres-tit">A sua missão</h1>
       <div class="pres-missao">${emBlocos(f.missao)}</div>
       ${r.cumpriu ? '<p class="pres-nota">Missão cumprida.</p>' : f.noites ? `<p class="pres-nota">Ele aparece na tela da noite, ao lado da técnica da semana. A cada noite, você escolhe qual fazer.</p>`
-        : `<div class="pres-bts"><button class="btn fantasma largo" data-acao="mestre-cumpri" data-k="${k}">Cumpri a missão</button></div>`}
-      <div class="pres-bts"><button class="btn largo" data-fechar>OK</button></div>`);
+        : missaoAuto(f) ? '<p class="pres-nota">Quando você fizer, o app marca sozinho.</p>' : ""}
+      ${botoesMissao(f, r)}`);
       return;
     }
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
@@ -3175,7 +3254,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return n > 0 && lista.length ? lista[(n - 1) % lista.length] : null;
   }
   const presenteDiaAtual = () => { const p = est.presDia || {}; return p.pendente ? dadoDoDia((p.n || 1) - 1) : dadoDoDia(p.n || 0); };
-  const presenteDiaChega = () => { const p = est.presDia, hr = new Date().getHours(); return !!(p && p.pendente && p.desde !== hojeIso && hr >= 5 && hr < 21); };
+  const presenteDiaChega = () => { const p = est.presDia, hr = new Date().getHours(); return !!(p && p.pendente && p.desde !== hojeIso && hr >= 5 && !ehNoite()); };
   // O presente do dia, no Agora: o mesmo cartão dourado do presente do mestre na noite (o olho, o nome, abre e fecha).
   // Dentro, o texto em três partes: o porquê, a prática de hoje e o que ela abre. No fim, a pessoa marca que fez.
   function abrirPresenteDia() {
@@ -3893,6 +3972,42 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // Entre deitar e acordar, o diário vira só o medalhão: falar e voltar a dormir. A gravação fica guardada
   // como rascunho e, de manhã, o diário oferece completar (como foi a noite, emoção, hábitos).
   const minDe = t => { const [h, m] = String(t || "").split(":").map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
+  // O dia e a noite do app seguem o sol do lugar da pessoa (estimado pelo fuso do celular, sem pedir a localização).
+  // A noite começa no pôr do sol, nunca antes das 17h nem depois das 21h; o dia começa no nascer do sol.
+  const TZ_LUGAR = { "America/Sao_Paulo": [-23.5, -46.6], "America/Bahia": [-13, -38.5], "America/Recife": [-8, -34.9], "America/Fortaleza": [-3.7, -38.5],
+    "America/Belem": [-1.4, -48.5], "America/Manaus": [-3.1, -60], "America/Cuiaba": [-15.6, -56.1], "America/Campo_Grande": [-20.4, -54.6],
+    "America/Porto_Velho": [-8.8, -63.9], "America/Rio_Branco": [-10, -67.8], "America/Maceio": [-9.7, -35.7], "America/Araguaina": [-7.2, -48.2],
+    "America/Noronha": [-3.9, -32.4], "America/Boa_Vista": [2.8, -60.7], "America/Argentina/Buenos_Aires": [-34.6, -58.4], "America/Montevideo": [-34.9, -56.2],
+    "America/Santiago": [-33.4, -70.6], "America/Lima": [-12, -77], "America/Bogota": [4.7, -74.1], "America/Mexico_City": [19.4, -99.1],
+    "America/New_York": [40.7, -74], "America/Chicago": [41.9, -87.6], "America/Denver": [39.7, -105], "America/Los_Angeles": [34, -118.2],
+    "Europe/Lisbon": [38.7, -9.1], "Europe/London": [51.5, -0.1], "Europe/Madrid": [40.4, -3.7], "Europe/Paris": [48.9, 2.4], "Europe/Berlin": [52.5, 13.4],
+    "Europe/Rome": [41.9, 12.5], "Europe/Zurich": [47.4, 8.5], "Asia/Tokyo": [35.7, 139.7], "Asia/Kolkata": [28.6, 77.2], "Africa/Cairo": [30, 31.2],
+    "Australia/Sydney": [-33.9, 151.2] };
+  function lugarDoFuso() {
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return TZ_LUGAR[tz] || [-15, -new Date().getTimezoneOffset() / 4];
+  }
+  // o nascer e o pôr do sol de hoje, em minutos do dia (fórmula da NOAA)
+  function solDoDia() {
+    const d = new Date(), [lat, lon] = lugarDoFuso(), rad = Math.PI / 180;
+    const n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1);
+    const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const cosH = (Math.cos(90.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec));
+    const H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad, meio = 720 - 4 * lon - eq - d.getTimezoneOffset();
+    return { nasce: Math.round(meio - 4 * H), poe: Math.round(meio + 4 * H) };
+  }
+  const inicioNoite = () => Math.min(21 * 60, Math.max(17 * 60, solDoDia().poe));
+  let noiteForcada = null;
+  // há algo da noite esperando a pessoa (o ensinamento do oráculo ou uma fala do mestre da noite)? É o que o aviso do pôr do sol anuncia.
+  function algoDaNoite() {
+    try {
+      if (livre("sorteio") && !est.oraculoVisto && !est.alvo && !Object.values(est.hist).some(h => h.sorteio)) return true;
+      noiteForcada = true; const f = falaDeHoje(); return !!(f && daNoite(f));
+    } catch (e) { return false; } finally { noiteForcada = null; }
+  }
+  function ehNoite() { if (noiteForcada !== null) return noiteForcada; const ag = new Date(), m = ag.getHours() * 60 + ag.getMinutes(); return m >= inicioNoite() || m < Math.max(4 * 60, solDoDia().nasce); }
+  const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   function madrugadaAgora() {
     const p = est.perfil || {}, dorme = minDe(p.dorme) ?? 23 * 60, acorda = minDe(p.acorda) ?? 7 * 60;
     const ag = new Date(), x = ag.getHours() * 60 + ag.getMinutes(), a = (dorme + 30) % 1440, b = (acorda - 30 + 1440) % 1440;
@@ -4694,7 +4809,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <path class="raio" d="M70 276c-12 8-26 10-40 6M230 276c12 8 26 10 40 6"/>
       <text x="196" y="120" class="leg">sobe pelas costas</text><text x="30" y="300" class="leg">entra pela terra</text></svg>`,
     // C2: de pé, braços abertos, a aurora subindo e os centros na coluna
-    centros: `<svg viewBox="0 0 300 330" class="desenho"><defs><linearGradient id="aurora" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8807a" stop-opacity="0"/><stop offset=".3" stop-color="#9fe0b0" stop-opacity=".35"/><stop offset=".7" stop-color="#a9b2f0" stop-opacity=".45"/><stop offset="1" stop-color="#d9c6ff" stop-opacity="0"/></linearGradient></defs>${ESTRELAS}
+    centros: `<svg viewBox="0 0 300 330" class="desenho"><defs><linearGradient id="aurora" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8807a" stop-opacity="0"/><stop offset=".3" stop-color="#9fe0b0" stop-opacity=".35"/><stop offset=".7" stop-color="#b48ef0" stop-opacity=".45"/><stop offset="1" stop-color="#d9c6ff" stop-opacity="0"/></linearGradient></defs>${ESTRELAS}
       <path class="aurora" d="M150 300C122 232 180 170 150 112S150 42 150 12" stroke="url(#aurora)"/>
       ${constelacao(PONTOS_PE, LIGA_PE, 70)}
       <circle class="aura" cx="150" cy="38" r="16" fill="#f5e6c0" opacity=".35"/><text x="150" y="16" class="leg" text-anchor="middle">Sahasrāra · o destino</text>
@@ -4970,7 +5085,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     null,
     { txt: "sonhos lembrados em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 1) },
     { txt: "lucidez ou quase lucidez em 3 noites", meta: 3, conta: () => noitesCom(d => d.tipo >= 2) },
-    { txt: "3 sonhos lúcidos e uma viagem astral ou um alvo acertado", meta: 4, conta: () => Math.min(3, noitesCom(d => d.tipo >= 3)) + (noitesCom(d => d.tipo >= 4 || (d.alvo && d.alvo.chegou === "sim")) ? 1 : 0) },
+    { get txt() { return livre("sorteio") ? "3 sonhos lúcidos e uma viagem astral ou um alvo acertado" : "3 sonhos lúcidos e uma viagem astral"; }, meta: 4, conta: () => Math.min(3, noitesCom(d => d.tipo >= 3)) + (noitesCom(d => d.tipo >= 4 || (d.alvo && d.alvo.chegou === "sim")) ? 1 : 0) },
     { txt: "10 sonhos lúcidos e 3 viagens astrais", meta: 13, conta: () => Math.min(10, noitesCom(d => d.tipo >= 3)) + Math.min(3, noitesCom(d => d.tipo >= 4)) }
   ];
   const requisitoOk = k => !REQUISITOS[k] || REQUISITOS[k].conta() >= REQUISITOS[k].meta;
@@ -5157,10 +5272,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { txt: "Anotar 4 noites no diário", ir: () => 'data-acao="anotar-atalho"', meta: 4, conta: (dias, isos) => est.diario.filter(d => isos.includes(isoNoite(d))).length },
     { txt: "Fazer a prática da noite em 3 noites", ir: () => 'data-pratica="noite"', meta: 3, conta: dias => dias.filter(h => (h.tec || []).includes("noite")).length },
     { txt: "Sortear um alvo e dormir com ele", ir: () => 'data-acao="sortear"', pode: () => livre("sorteio"), meta: 1, conta: dias => dias.filter(h => h.sorteio).length },
-    { txt: "Ler 3 cápsulas até o fim", ir: () => { const n = proximoAgora(estagioAtual()); return n ? `data-capsula="${n}"` : 'data-aba="capsulas"'; }, meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
-    { txt: "Usar o modo noite em 2 noites", ir: () => 'data-acao="dormir"', meta: 2, conta: dias => dias.filter(h => h.dormir).length },
+    { txt: "Ler 3 ensinamentos até o fim", ir: () => { const n = proximoAgora(estagioAtual()); return n ? `data-capsula="${n}"` : 'data-aba="capsulas"'; }, meta: 3, conta: dias => dias.reduce((s, h) => s + (h.capsula || 0), 0) },
+    { txt: "Tocar em Vou dormir em 2 noites", ir: () => 'data-acao="dormir"', meta: 2, conta: dias => dias.filter(h => h.dormir).length },
     { txt: "Despertar de madrugada uma vez", ir: () => ondePratica(["madrugada"]), pode: () => livre("despertar") && !!ondePratica(["madrugada"]), meta: 1, conta: dias => dias.filter(h => (h.tec || []).includes("madrugada")).length },
-    { txt: "Respirar com o método em 4 dias", ir: () => ondePratica(["resp", "dragao", "maos", "pilar"]) || 'data-mundo="dia"', meta: 4, conta: dias => dias.filter(h => (h.tec || []).some(t => ["resp", "dragao", "maos", "pilar"].includes(t))).length }
+    { txt: "Fazer a respiração do dia em 4 dias", ir: () => ondePratica(["resp", "dragao", "maos", "pilar"]) || 'data-mundo="dia"', meta: 4, conta: dias => dias.filter(h => (h.tec || []).some(t => ["resp", "dragao", "maos", "pilar"].includes(t))).length }
   ];
   function semanaAtual() {
     const ini = inicioSemana(hojeIso), isos = Array.from({ length: 7 }, (_, i) => isoMais(ini, i)), dias = isos.map(i => est.hist[i] || {});
@@ -5200,6 +5315,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- Conquistas: selos novos e cerimônia de nível ----------
   function checarConquistas() {
+    conferirMissoes();
     if (!est.travessia || document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna")) return;
     const sem = semanaAtual();
     if (sem.completa && !est.semanas[sem.chave]) est.semanas[sem.chave] = hojeIso;
@@ -5213,19 +5329,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (nv.i > est.nivelVisto) { est.nivelVisto = nv.i; salvar(); abrirCerimonia(nv.i); }
     else if (novos.length) sino();
     if (novos.length) { salvar(); avisoSelo(novos); }
-    if (abertos.length) {
-      salvar(); const lib = () => { sino(); avisoSelo(abertos.map(k => ({ nome: LIBERA[k].nome, ilus: LIBERA[k].ilus })), "Liberado"); };
-      if (novos.length) setTimeout(lib, 4700); else lib();
-    }
-    // os sons que se abrem com a frequência: um aviso quando um grupo novo se abre
-    { const n = sonsAbertos();
-      if (est.sonsVistos === undefined) { est.sonsVistos = n; salvar(); }
-      if (n > est.sonsVistos) {
-        const nomeSom = k => (somDe(k) || DESTAQUES.concat(TAMBORES).find(x => x[0] === k) || [k, k])[1];
-        const leva = SONS_LEVAS.filter((l, i) => i * DIAS_LEVA <= diasDePratica()).pop() || [];
-        est.sonsVistos = n; salvar();
-        if (leva.length) setTimeout(() => { sino(); avisoSelo(leva.map(k => ({ nome: nomeSom(k) })), "Sons liberados"); }, novos.length || abertos.length ? 5200 : 300);
-      } }
+    // o que se abre aparece no lugar dele, sem aviso (o oráculo se apresenta à noite, num ensinamento)
+    if (abertos.length) salvar();
+    // os sons que se abrem com a frequência aparecem na sala dos sons, sem aviso
+    { const n = sonsAbertos(); if (est.sonsVistos !== n) { est.sonsVistos = n; salvar(); } }
     marcaIcone();
     setTimeout(mostrarMestre, 900);
   }
@@ -5302,7 +5409,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       return linha(x, f.presente.nome, `Presente com missão · ${r.cumpriu ? `missão cumprida em ${diaCurto(r.cumpriu)}` : f.noites ? "missão de noites" : "missão aberta"}`,
         `<div class="pd-parte"><span class="rotulo">${esc(f.titulo)}</span><div class="pn-txt">${emLinhas(texto)}</div></div>
          ${f.missao ? `<div class="pd-parte"><span class="rotulo">A missão</span><div class="pn-txt">${emLinhas(f.missao)}</div></div>` : ""}
-         ${r.cumpriu ? "" : f.noites ? '<p class="lv-nota">Ele aparece na tela da noite, ao lado da técnica da semana.</p>' : `<button class="check" data-lv-cumpri="${esc(f.k)}" data-lv-id="${x.id}" aria-pressed="false"><i></i>Cumpri a missão</button>`}`);
+         ${r.cumpriu ? "" : f.noites ? '<p class="lv-nota">Ele aparece na tela da noite, ao lado da técnica da semana.</p>' : missaoAuto(f) ? '<p class="lv-nota">Quando você fizer, o app marca sozinho.</p>' : desdeMissao(r) === hojeIso ? "" : `<button class="check" data-lv-cumpri="${esc(f.k)}" data-lv-id="${x.id}" aria-pressed="false"><i></i>Cumpri a missão</button>`}`);
     };
     let grupos = "", mes = null, buf = [];
     const fecha = () => { if (buf.length) grupos += `<section class="sala-grupo"><div class="sala-cab"><h2>${mes}</h2></div><div class="lv-lista">${buf.join("")}</div></section>`; buf = []; };
@@ -5460,9 +5567,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <button class="btn fantasma largo" data-acao="add-pessoal">Guardar o lugar</button></section>`;
   }
   function livroSelos() {
-    const ganhos = SELOS.filter(s => est.selos[s.id]).length;
-    return `<section class="selos"><div class="momento-cab"><h2>Livro de selos</h2><span class="hora">${ganhos} de ${SELOS.length}</span></div>
-      <div class="selos-grade">${SELOS.map(s => { const d = est.selos[s.id];
+    const SL = SELOS.filter(s => s.id !== "alvo" || livre("sorteio") || est.selos[s.id]), ganhos = SL.filter(s => est.selos[s.id]).length;
+    return `<section class="selos"><div class="momento-cab"><h2>Livro de selos</h2><span class="hora">${ganhos} de ${SL.length}</span></div>
+      <div class="selos-grade">${SL.map(s => { const d = est.selos[s.id];
         return `<div class="selo ${d ? "ganho" : ""}"><span class="medalha"><img src="${ILUS(s.ilus)}" alt=""></span><b>${esc(s.nome)}</b><span>${typeof d === "string" ? deIso(d).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }) : esc(s.como)}</span></div>`; }).join("")}</div></section>`;
   }
 
@@ -6173,6 +6280,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   document.addEventListener("visibilitychange", telaAcesa);
   setInterval(telaAcesa, 2000);
+  { let eraNoite = ehNoite();
+    setInterval(() => { const n = ehNoite(); if (n === eraNoite) return; eraNoite = n; if (!document.getElementById("sobre")) render(true); mostrarMestre(); atualizarAvisos(); }, 60000); }
   // o rascunho: o texto da caixa do diário (ou da edição) fica salvo no aparelho até ser guardado
   function guardarRascunho(area) {
     const d = area.dataset.i ? est.diario[+area.dataset.i] : null;
@@ -6644,7 +6753,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "recomecar") abrirRecomecar();
     else if (acao === "recomecar-sim") recomecar();
     else if (acao === "elementos") abrirElementos();
-    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if (MESTRE.DIA) { est.presDia = novoPresDia(); est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
+    else if (acao === "mestre-receber") { const k = b.dataset.k; est.mestre = est.mestre || {}; est.mestre[k] = { em: hojeIso }; if ((MESTRE.FALAS.find(x => x.k === k) || {}).fechado && !livre("sorteio")) est.mestre[k].fechado = true; if (MESTRE.DIA) { est.presDia = novoPresDia(); est.mestre[k].dia = est.presDia.n; } if (k === "alvo") { const d = est.diario.find(alvoAlcancado); if (d && d.id) est.mestre[k].sonho = d.id; } salvar(); render(); abrirPresente(k); }
     else if (acao === "mestre-presente") abrirPresente(b.dataset.k);
     else if (acao === "mapa-presentes") abrirMapaPresentes();
     else if (acao === "presente-missao") abrirPresente(b.dataset.k, false, 2);
@@ -6652,6 +6761,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "mestre-parte2") { const f = falaPorK(b.dataset.k); if (f) janelaFala(f, 2); }
     else if (acao === "mestre-inicio") { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); fecharSobre(); aba = "hoje"; render(); abrirTour(); }
     else if (acao === "tour") { fecharSobre(); abrirTour(); }
+    else if (acao === "mestre-aceito" || acao === "mestre-ir") { const k = b.dataset.k, r = (est.mestre || {})[k]; if (r && !r.aceita) { r.aceita = hojeIso; salvar(); }
+      if (acao === "mestre-ir") { const f = falaPorK(k); if (f) irMissao(f); } else { fecharSobre(); render(); } }
+    else if (acao === "missao-fiz" || acao === "missao-ainda") { const r = (est.mestre || {})[b.dataset.k]; if (r) { if (acao === "missao-fiz") r.cumpriu = hojeIso; else { r.perguntou = hojeIso; r.vezes = (r.vezes || 0) + 1; } salvar(); } render(); }
     else if (acao === "mestre-cumpri") { const k = b.dataset.k; if (est.mestre && est.mestre[k]) { est.mestre[k].cumpriu = hojeIso; salvar(); } fecharSobre(); render(); }
     else if (acao === "salvar-sonho") {
       // se ainda está ouvindo ou escrevendo a voz, espera o texto chegar e guarda em seguida

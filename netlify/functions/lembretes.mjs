@@ -2,6 +2,7 @@
 // - ao acordar: anotar o sonho;
 // - durante o dia: o teste de realidade, em horários sorteados (mudam todo dia);
 // - meia hora antes de dormir: preparar a noite;
+// - no pôr do sol: quando o mestre deixou algo para a noite (o app avisa o horário e se há algo);
 // - de madrugada: a hora do despertar (o despertar das 04:00, calculado pelo app);
 // - "Neste dia", num momento sorteado do dia (como o Day One): quantos sonhos foram anotados nesta mesma data em outros anos.
 import { db, chaves, enviarDoc } from "../lib/push.mjs";
@@ -61,6 +62,8 @@ export default async () => {
       if (naHora(m) && !ja.includes("teste" + i)) vai.push(["teste" + i, { title: "Osirion", body: frase, tag: "teste", url: "./?aba=hoje" }]);
     });
     if (naHora(dorme - 30) && !ja.includes("noite")) vai.push(["noite", { title: "Hora de preparar a noite", body: "A sua técnica e a afirmação desta noite estão esperando. Ao deitar, toque em “Vou dormir”.", tag: "noite", url: "./?aba=hoje" }]);
+    // no pôr do sol (nunca antes das 17h): quando o mestre deixou algo para a noite
+    if (a.temNoite && naHora(minutos(a.noiteEm || "19:00")) && !ja.includes("presnoite")) vai.push(["presnoite", { title: "Para esta noite", body: "O mestre deixou algo para você. Abra antes de deitar.", tag: "presnoite", url: "./?aba=hoje" }]);
     if (a.despertar && naHora(minutos(a.despertar)) && !ja.includes("despertar")) vai.push(["despertar", { title: "A hora do despertar", body: "Relembre o último sonho, diga a sua frase e volte a dormir com a mente acesa.", tag: "despertar", url: "./?aba=hoje", requireInteraction: true }]);
     // Neste dia: só lê o diário da pessoa na hora sorteada do dia dela, e só avisa se houver sonho de outro ano nesta data
     const hNeste = horariosTestes(s.id + "neste", t.dia, acorda + 90, fimDia, 1)[0];

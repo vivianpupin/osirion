@@ -76,7 +76,7 @@ window.ARHAT = (function () {
 
   const ATOS = [
     {
-      id: 0, cor: "#a9b2f0", ilus: "morro-figuras", nome: "O Início", sub: "Atravessar o véu do sono", gratis: true, capa: "noite",
+      id: 0, cor: "#b48ef0", ilus: "morro-figuras", nome: "O Início", sub: "Atravessar o véu do sono", gratis: true, capa: "noite",
       frase: "A Terra Prometida é o mundo dos sonhos.",
       momentos: [
         { quando: "Ao acordar", hora: "no dia seguinte", praticas: [
