@@ -3237,6 +3237,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${botoesMissao(f, r)}`);
       return;
     }
+    // o presente que é um ensinamento abre em conversa com o olho; no fim, a missão
+    if (f.presente.capsula && CAPS[f.presente.capsula - 1]) { abrirCapsula(f.presente.capsula, () => abrirPresente(k, false, 2)); return; }
     const texto = f.presente.texto.replace("{leitura}", () => leituraDoAlvo(sonhoDaFala(k)));
     janelaMestre(`<img class="presente-olho" src="${IMG.marca}" alt="">
       <span class="rotulo">${manha && new Date().getHours() < 12 ? "Bom dia · um presente do mestre" : "Um presente do mestre"}</span><h1 class="pres-tit">${esc(f.presente.nome)}</h1>
@@ -3963,8 +3965,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function telaRepetidos() {
     const ps = palavrasQueSeRepetem(), si = ps.find(([, n]) => n >= 3);
     return `<h1 style="margin:0">Sonhos repetidos</h1>
-      <p class="suave" style="margin:0">As palavras que voltam nos seus sonhos e déjà vus. Toque numa delas para ver onde ela aparece.</p>
-      ${si ? `<p class="sinal-diario"><b>Sinal de sonho: “${esc(si[0])}”.</b> Toda vez que encontrar ${esc(si[0])} acordado, pare e pergunte: será que estou sonhando? Quando aparecer de novo no sonho, você vai perceber.</p>` : ""}
+      <p class="suave" style="margin:0">As palavras que voltam nos seus sonhos e déjà vus. O que se repete pode virar o seu sinal de sonho: quem aprende a estranhar isso acordado passa a estranhar também dormindo. Toque numa palavra para ver em que sonhos ela aparece.</p>
+      ${si ? `<p class="sinal-diario"><b>Sinal de sonho: “${esc(si[0])}”.</b> Toda vez que encontrar ${esc(si[0])} acordado, pare, pergunte “Será que eu estou sonhando?” e olhe as mãos. Quando aparecer de novo no sonho, você vai perceber.</p>` : ""}
+      <button class="alvo" data-capsula="167" style="align-self:flex-start">Como funciona o sinal de sonho</button>
       ${ps.length ? `<div class="alvos">${ps.map(([w, n]) => `<button class="alvo" data-palavra="${esc(w)}">${esc(w)} <span class="suave" style="font-size:12px">${n}</span></button>`).join("")}</div>`
         : '<p class="suave">Quando uma mesma palavra aparecer em mais de um sonho anotado, ela aparece aqui. A que voltar em três sonhos vira o seu sinal de sonho.</p>'}`;
   }
@@ -4825,7 +4828,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   };
   // ---------- O ensinamento como uma conversa: o olho do Osirion fala, o texto vai se escrevendo,
   // e um toque em qualquer lugar continua (o primeiro toque termina de escrever a frase) ----------
-  function abrirCapsula(dia) {
+  // aoTerminar: o que vem depois do último balão (o presente do mestre que é um ensinamento segue para a missão)
+  function abrirCapsula(dia, aoTerminar) {
     const c = CAPS[dia - 1]; if (!c) return;
     const nome = chamado();
     abrirSobre(`<div class="conv t-${c.tema}">
@@ -4911,7 +4915,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         if (i < c.cartas.length - 1) { if (!forcar) { est.convToques = (est.convToques || 0) + 1; salvar(); } i++; desenha(); return; }
         if (!forcar) return;
         if (!est.vistas[c.dia]) registrar("capsula");
-        est.vistas[c.dia] = true; salvar(); fecharSobre(); render();
+        est.vistas[c.dia] = true; salvar(); fecharSobre(); render(); if (aoTerminar) aoTerminar();
       };
       // um toque em qualquer lugar continua (menos nos botões e no que tem toque próprio)
       caixa.addEventListener("click", e => { if (e.target.closest("button, a, input, .cartao-sorteio, details")) return; avancar(false); });
