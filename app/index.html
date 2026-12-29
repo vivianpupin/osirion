@@ -3966,7 +3966,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const ps = palavrasQueSeRepetem(), si = ps.find(([, n]) => n >= 3);
     return `<h1 style="margin:0">Sonhos repetidos</h1>
       <p class="suave" style="margin:0">As palavras que voltam nos seus sonhos e déjà vus. O que se repete pode virar o seu sinal de sonho: quem aprende a estranhar isso acordado passa a estranhar também dormindo. Toque numa palavra para ver em que sonhos ela aparece.</p>
-      ${si ? `<p class="sinal-diario"><b>Sinal de sonho: “${esc(si[0])}”.</b> Toda vez que encontrar ${esc(si[0])} acordado, pare, pergunte “Será que eu estou sonhando?” e olhe as mãos. Quando aparecer de novo no sonho, você vai perceber.</p>` : ""}
+      ${si ? `<p class="sinal-diario"><b>Sinal de sonho: “${esc(si[0])}”.</b> Toda vez que encontrar ${esc(si[0])} acordado, pare, pergunte “Será que eu estou sonhando?” e olhe as mãos. Quando ele aparecer de novo e você estiver sonhando, essa pausa de clareza vai te fazer perceber que está em estado de sonho. E você ganha lucidez.</p>` : ""}
       <button class="alvo" data-capsula="167" style="align-self:flex-start">Como funciona o sinal de sonho</button>
       ${ps.length ? `<div class="alvos">${ps.map(([w, n]) => `<button class="alvo" data-palavra="${esc(w)}">${esc(w)} <span class="suave" style="font-size:12px">${n}</span></button>`).join("")}</div>`
         : '<p class="suave">Quando uma mesma palavra aparecer em mais de um sonho anotado, ela aparece aqui. A que voltar em três sonhos vira o seu sinal de sonho.</p>'}`;
@@ -4514,6 +4514,37 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     });
     desenha();
   }
+  // O caminho até o oráculo, no estilo do primeiro tutorial: a luz mostra o mundo da noite e, dentro dele, o oráculo.
+  function tourOraculo() {
+    document.getElementById("tour")?.remove();
+    if (aba !== "hoje") { aba = "hoje"; render(); }
+    const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
+    const PASSOS = [
+      { alvo: ".mundo-bt.noite", rot: "Onde fica o oráculo · 1 de 2", texto: "O oráculo mora no mundo da noite, aqui no Agora. É por esta porta que você entra quando quiser um alvo." },
+      { alvo: '.mundo-tela [data-acao="sortear"]', rot: "Onde fica o oráculo · 2 de 2", texto: "Aqui, em Instrumentos da noite, está o oráculo. Toque nele e ele sorteia o seu alvo. Quer sortear o primeiro agora?",
+        antes: () => { abrirMundo("noite"); } }
+    ];
+    let i = 0;
+    const fim = () => { d.remove(); };
+    const desenha = () => {
+      const t = PASSOS[i], alvo = document.querySelector(t.alvo), ultimo = i === PASSOS.length - 1;
+      if (!alvo) return fim();
+      alvo.scrollIntoView({ block: "center" });
+      const a = app.getBoundingClientRect(), r = alvo.getBoundingClientRect(), pad = 6, baixo = r.top - a.top > a.height / 2;
+      d.innerHTML = `<div class="tour-spot" style="left:${r.left - a.left - pad}px;top:${r.top - a.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>
+        <div class="tour-caixa" style="${baixo ? "top:12%" : `top:${Math.round(r.bottom - a.top + 24)}px`}"><img class="guia-olho" src="${IMG.marca}" alt="">
+          <div class="guia-balao"><span class="rotulo">${esc(t.rot)}</span><p>${esc(t.texto)}</p>
+          <div class="tour-bts">${ultimo ? '<button class="btn" data-t="sortear">Sortear agora</button><button class="link" data-t="fim">Depois</button>' : '<button class="btn" data-t="seguir">Seguir</button><button class="link" data-t="fim">Pular</button>'}</div></div></div>`;
+    };
+    d.addEventListener("click", e => {
+      e.stopPropagation();
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      if (b.dataset.t === "fim") return fim();
+      if (b.dataset.t === "sortear") { const o = document.querySelector(PASSOS[i].alvo); fim(); o?.click(); return; }
+      i++; PASSOS[i].antes?.(); setTimeout(desenha, 350);
+    });
+    setTimeout(desenha, 300);
+  }
   // ---------- A travessia: a entrada no app ----------
   // A travessia da instalação: só o essencial (nome, o objetivo, quem é a pessoa, horário, conta).
   // Os lembretes vêm depois, quando a pessoa já anota e aprendeu o teste de realidade.
@@ -4830,6 +4861,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // e um toque em qualquer lugar continua (o primeiro toque termina de escrever a frase) ----------
   // aoTerminar: o que vem depois do último balão (o presente do mestre que é um ensinamento segue para a missão)
   function abrirCapsula(dia, aoTerminar) {
+    if (dia === ORACULO_CAP && !aoTerminar) aoTerminar = tourOraculo;
     const c = CAPS[dia - 1]; if (!c) return;
     const nome = chamado();
     abrirSobre(`<div class="conv t-${c.tema}">
