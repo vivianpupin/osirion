@@ -6607,7 +6607,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.aba && b.closest("#nav") && b.dataset.aba === aba && !document.getElementById("sobre")) { telas.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (b.dataset.aba) { deMundo = null; fecharSobre(); aba = b.dataset.aba;
       // o diário (e o calendário dele) sempre abre no mês e no dia de hoje
-      if (aba === "diario" && b.closest("#nav")) { diaSel = hojeIso; mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); }
+      if (aba === "diario" && b.closest("#nav")) { if (modoDiario === "deja") modoDiario = "lista"; diaSel = hojeIso; mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); }
       render(); return; }
     if (b.hasAttribute("data-fechar")) { const m = b.closest("[data-mundo-tela]") ? null : deMundo; deMundo = null; fecharSobre(); render(); if (m) abrirMundo(...m.split(":")); return; }
     if (b.dataset.mundo) { abrirMundo(b.dataset.mundo, b.dataset.parte); return; }
@@ -6873,6 +6873,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     // o celular bloqueou ou o app foi para o fundo: o iPhone corta o microfone, então a gravação para aqui (o que foi falado fica)
     if (document.visibilityState !== "visible") { if (rec) try { rec.parar(); } catch (e) { rec = null; } return; }
     const virou = atualizarDia();
+    // voltou ao app parado na tela do déjà vu (sem nada sendo escrito): volta para o diário normal
+    const djTx = document.getElementById("deja-tx");
+    if (aba === "diario" && modoDiario === "deja" && !(djTx && djTx.value.trim()) && !document.getElementById("sobre")) { modoDiario = "lista"; render(); }
     if (nuvem.usuario) { nuvem.sincronizado = false; sincronizar(false); atualizarAvisos(); }
     // o app ficou aberto a noite toda: ao pegar o celular de manhã, ele já está no diário, pronto para o sonho
     const naNoite = document.querySelector(".modo-noite");
