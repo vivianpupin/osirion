@@ -1271,7 +1271,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
 .tour-alvo, .tour-alvo .mundo-bt, .tour-alvo .cartao-agora { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: 0 !important; }
 .tour-alvo::before, .tour-alvo::after { opacity: 0 !important; }
-.tour-luz { position: absolute; inset: 0; animation: tv-entra .5s ease both; }
+.tour-luz { position: absolute; box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px rgba(245,205,125,.35); background: rgba(255,226,160,.06); pointer-events: none; transition: all .35s ease; }
 .tour-voz { position: absolute; left: 28px; right: 28px; text-align: center; animation: tv-entra .6s ease both, tv-flutua 5s ease-in-out .6s infinite; }
 .tour-voz::before { content: ""; position: absolute; inset: -34px -20px; z-index: -1; background: radial-gradient(closest-side, rgba(14,12,30,.96) 55%, rgba(14,12,30,0)); }
 .tv-olho { width: 58px; display: block; margin: 0 auto 6px; filter: drop-shadow(0 0 14px rgba(245,205,125,.7)); }
@@ -4550,19 +4550,18 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const desenha = () => {
       const t = passos[i]; if (!t) return fim();
       const alvo = document.querySelector(t.alvo); if (!alvo) { i++; return desenha(); }
-      solta(); alvo.classList.add("tour-alvo");
       if (!alvo.closest("#nav")) alvo.scrollIntoView({ block: "center" });
       // a área acesa junta o elemento e o que sai dele (a lua da barra fica acima do botão)
       const a = app.getBoundingClientRect(), r0 = [alvo, ...alvo.querySelectorAll("*")].map(x => x.getBoundingClientRect()).filter(x => x.width && x.height),
         r = { left: Math.min(...r0.map(x => x.left)), top: Math.min(...r0.map(x => x.top)), right: Math.max(...r0.map(x => x.right)), bottom: Math.max(...r0.map(x => x.bottom)) },
-        pad = t.redondo ? 10 : 6, ultimo = i === passos.length - 1;
+        pad = 4, ultimo = i === passos.length - 1;
       r.width = r.right - r.left; r.height = r.bottom - r.top;
-      if (t.circulo) { const m = Math.max(r.width, r.height), cx0 = (r.left + r.right) / 2, cy0 = (r.top + r.bottom) / 2; Object.assign(r, { left: cx0 - m / 2, top: cy0 - m / 2, right: cx0 + m / 2, bottom: cy0 + m / 2, width: m, height: m }); }
+      if (false) { const m = Math.max(r.width, r.height), cx0 = (r.left + r.right) / 2, cy0 = (r.top + r.bottom) / 2; Object.assign(r, { left: cx0 - m / 2, top: cy0 - m / 2, right: cx0 + m / 2, bottom: cy0 + m / 2, width: m, height: m }); }
       const embaixo = r.top - a.top < a.height / 2, cx = Math.min(Math.max(r.left - a.left + r.width / 2, 40), a.width - 40);
       const pos = embaixo ? `top:${Math.round(r.bottom - a.top + 18)}px` : `bottom:${Math.round(a.bottom - r.top + 18)}px`;
-      // a luz: o resto da tela escurece e o lugar fica aceso, sem contorno, com a borda esfumada
-      const lx = r.left - a.left + r.width / 2, ly = r.top - a.top + r.height / 2, rx = r.width / 2 + pad * 3, ry = r.height / 2 + pad * 3;
-      d.innerHTML = `<div class="tour-luz" style="background:radial-gradient(${Math.round(rx)}px ${Math.round(ry)}px at ${Math.round(lx)}px ${Math.round(ly)}px, rgba(255,226,160,.16) 0%, rgba(5,6,14,0) 58%, rgba(5,6,14,.92) 88%)"></div>
+      // a luz: o resto da tela escurece e a caixa do lugar acende inteira, no formato exato dela
+      const raio = parseFloat(getComputedStyle(alvo).borderTopLeftRadius) || 0;
+      d.innerHTML = `<div class="tour-luz" style="left:${Math.round(r.left - a.left - pad)}px;top:${Math.round(r.top - a.top - pad)}px;width:${Math.round(r.width + pad * 2)}px;height:${Math.round(r.height + pad * 2)}px;border-radius:${Math.round(Math.min(raio + pad, 28))}px"></div>
         <div class="tour-voz ${embaixo ? "baixo" : "cima"}" style="${pos}">
           <img class="tv-olho" src="${IMG.marca}" alt="">
           <b>${esc(t.nome)}</b><span>${esc(t.txt)}</span>
