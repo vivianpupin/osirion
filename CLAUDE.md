@@ -27,3 +27,9 @@
 - Nunca refazer um filme sem a Vivian pedir.
 - Estilo: as duas referências (o Nilo do primeiro pássaro e a barca d'A travessia): pintura, contornos finos, silhuetas, luz dourada suave, silêncio. A cor muda conforme a tradição.
 - Voz: só frases da Vivian (livro, práticas do app, afirmações das técnicas) e coerentes com a ação da técnica (o pássaro voa, não flutua).
+
+## Textos do app — regra fixa
+- Todo texto diz o que tem ali e para que serve, de forma concreta. Nada de frase vaga ("o que fazer hoje") nem detalhe sem utilidade ("a tela fica vermelha").
+- Tom da Vivian (livro Travessia): claro, quente, explica o porquê. Sem cara de IA.
+- Antes de mostrar qualquer tela para a Vivian, conferir formatos e textos por imagem. Ela não quer ficar corrigindo coisa pequena.
+- Palavras de tradição (guerreiro, espreita, turīya, siddhis...) sempre explicadas na primeira vez que aparecem.
