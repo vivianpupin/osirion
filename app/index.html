@@ -1224,6 +1224,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mundo-bt.agora { box-shadow: inset 0 0 0 1px rgba(240,205,130,.55); }
 .mundo-ic { display: block; width: 34px; height: 34px; border-radius: 50%; }
 .mundo-ic.sol { background: radial-gradient(circle, #ffe7ad 0 40%, #f2b85f 70%); box-shadow: 0 0 22px rgba(245,199,91,.7); }
+/* o mundo da noite acompanha a lua do céu: a fase de hoje */
+.mundo-ic.lua-hoje { border-radius: 0; width: 38px; height: 38px; }
+.mundo-ic.lua-hoje svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 8px rgba(220,214,255,.55)); }
+.mundo-ic.lua-hoje svg path { fill: #e6e0ff; }
 .mundo-ic.lua { box-shadow: inset -9px -2px 0 0 #dcd6ff; transform: rotate(-20deg); filter: drop-shadow(0 0 8px rgba(169,178,240,.6)); }
 /* a área de trabalho de cada mundo */
 .mundo-tela { position: absolute; inset: 0; overflow-y: auto; }
@@ -1265,6 +1269,28 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .tour { position: absolute; inset: 0; z-index: 70; }
 .tour-fundo { position: absolute; inset: 0; background: rgba(5,6,14,.86); }
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
+.tour-luz { position: absolute; inset: 0; animation: tv-entra .5s ease both; }
+.tour-voz { position: absolute; left: 28px; right: 28px; text-align: center; animation: tv-entra .6s ease both, tv-flutua 5s ease-in-out .6s infinite; }
+.tour-voz::before { content: ""; position: absolute; inset: -34px -20px; z-index: -1; background: radial-gradient(closest-side, rgba(14,12,30,.96) 55%, rgba(14,12,30,0)); }
+.tv-olho { width: 58px; display: block; margin: 0 auto 6px; filter: drop-shadow(0 0 14px rgba(245,205,125,.7)); }
+.tour-voz b { display: block; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5dfab; text-shadow: 0 0 18px rgba(245,190,90,.55); }
+.tour-voz span { display: block; font-size: 16.5px; line-height: 1.5; margin-top: 4px; color: #efe6d4; text-shadow: 0 1px 10px rgba(5,6,14,.9); }
+.tour-voz .tt-pe { justify-content: center; }
+.tour-voz .tt-pe small { flex: none; }
+@keyframes tv-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tv-flutua { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .tour-voz { animation: none; } }
+.tour-spot.luz { border: 0; border-radius: 22px; box-shadow: 0 0 0 9999px rgba(5,6,14,.82), 0 0 0 1px rgba(245,205,125,.55), 0 0 26px 8px rgba(245,190,90,.35); }
+.tour-spot.luz.redondo { border-radius: 50%; }
+.tour-tag { position: absolute; left: 20px; right: 20px; background: #161833; color: var(--areia); border: 1px solid rgba(201,163,95,.45); border-radius: 18px; padding: 14px 18px 10px; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+.tour-tag::after { content: ""; position: absolute; left: calc(var(--seta) - 20px - 8px); width: 14px; height: 14px; background: #161833; border: 1px solid rgba(201,163,95,.45); transform: rotate(45deg); }
+.tour-tag.baixo::after { top: -8px; border-right: 0; border-bottom: 0; } .tour-tag.cima::after { bottom: -8px; border-left: 0; border-top: 0; }
+.tour-tag b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: #f0d9a4; }
+.tour-tag span { display: block; font-size: 15.5px; line-height: 1.45; margin-top: 3px; color: var(--areia); }
+.tt-pe { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.tt-pe small { flex: 1; font-size: 12px; color: var(--areia-2); }
+.tt-pe .link { background: none; border: 0; color: var(--areia-2); font: inherit; font-size: 14px; }
+.tt-ir { background: none; color: #f0d9a4; border: 1px solid rgba(201,163,95,.6); border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 14px; }
 .tour-caixa { position: absolute; left: 16px; right: 16px; top: 28%; display: flex; gap: 12px; align-items: flex-start; }
 .tour-caixa.embaixo { top: auto; bottom: 118px; }
 .tour-caixa .guia-balao { background: #161833; }
@@ -2750,7 +2776,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // ---------- A escolha da tradição: uma página só para isso, com um cartão para cada tradição ----------
   // Aparece logo depois da travessia (e quando a pessoa quer trocar). Ao tocar, a jornada daquela tradição já abre no Agora.
   // o som da abertura e da escolha dos universos (O Pássaro e a Serpente, de 0:06 a 0:42, em laço): entra devagar e continua na apresentação
-  let somPortais = null, segueSom = false, querSomPortais = false;
+  let somPortais = null, segueSom = false, querSomPortais = false, tourDepois = false;
   // bem baixinho, só um mistério ao fundo. Um único som para o app inteiro: abrir de novo não cria outro por cima,
   // só faz o mesmo voltar a subir. O volume passa pelo Web Audio, porque o iPhone não deixa mudar o volume do <audio>.
   const VOL_PORTAIS = .32;
@@ -2821,7 +2847,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const box = d.querySelector(".apresenta"); ceuFundo(d.querySelector(".ceu-fundo"), box, true);
       aoFechar = () => pararPortais();
       d.querySelector("[data-portas]").onclick = () => abrirEscolhaTradicao();
-      d.querySelector(".apr-entrar").onclick = () => { box.classList.add("atravessa"); pararPortais(); setTimeout(() => { fecharSobre(); aba = "hoje"; render(); }, 1100); };
+      d.querySelector(".apr-entrar").onclick = () => { box.classList.add("atravessa"); pararPortais(); setTimeout(() => { fecharSobre(); aba = "hoje"; render(); if (tourDepois) { tourDepois = false; abrirTour(); } }, 1100); };
     });
   }
   // gira as portas: arrastar com o dedo, tocar numa porta do lado, nas setas ou nos pontinhos. Só o botão Seguir escolhe (um toque sem querer ao deslizar não escolhe nada).
@@ -3137,7 +3163,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="mestre-janela"><div class="mj-cartao">${miolo}</div></div>`);
     const d = document.getElementById("sobre"); if (d) d.classList.add("sobre-janela");
   }
-  const ORACULO_CAP = 166;
+  const ORACULO_CAP = 166, INICIO_CAP = 168;
   let mestreMostrado = null;
   function mostrarMestre() {
     if (document.getElementById("sobre") || document.getElementById("abertura-app") || document.getElementById("caverna") || document.getElementById("tour")) return;
@@ -3509,7 +3535,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="mundos">
       <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
       <i aria-hidden="true"></i>
-      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua" aria-hidden="true"></span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "A técnica da semana"}</small></button>
+      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>`;
   }
   function abrirMundo(q, parte) {
@@ -3517,7 +3543,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     deMundo = null;
     abrirSobre(`<div class="mundo-tela ${q}" data-mundo-tela="${q}${ja ? ":ja" : ""}"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>
-      <div class="mundo-cab"><span class="mundo-ic ${dia ? "sol" : "lua"}" aria-hidden="true"></span><span class="rotulo">${dia ? "O mundo do dia" : "O mundo da noite"}</span>
+      <div class="mundo-cab">${dia ? '<span class="mundo-ic sol" aria-hidden="true"></span>' : `<span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span>`}<span class="rotulo">${dia ? "O mundo do dia" : "O mundo da noite"}</span>
         <h1>${dia ? "O que se faz acordado" : "O que se faz antes e durante o sono"}</h1>
         <p class="suave">${dia ? "O que você treina durante o dia é o que desperta à noite." : (livre("sorteio") ? "A preparação, os sons, o alvo e a técnica: o caminho até o outro lado." : "A preparação, os sons e a técnica: o caminho até o outro lado.")}</p></div>
       <div class="mundo-partes" role="tablist"><button data-mundo="${q}" aria-pressed="${!ja}">Agora</button><button data-mundo="${q}" data-parte="ja" aria-pressed="${ja}">Já aprendido</button></div>
@@ -4095,8 +4121,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}${cartaoRascunhos()}
       ${ensina ? `<div class="perguntas">${(() => { let depois = false, primeira = false; return ensina.map(l => { if (!l) { depois = primeira = true; return ""; } const cls = primeira ? ' class="perg-espaco"' : ""; primeira = false; return `<span${cls}${depois ? ' style="color:var(--areia)"' : ""}>${l}</span>`; }).join(""); })()}</div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
-      <p class="suave" id="gravar-tx" style="text-align:center">${primeiras ? "Fale de olhos fechados.<br>A sua voz vira texto aqui embaixo." : ""}</p>
-      ${primeiras ? '<p class="dica-pessoa">Conte em primeira pessoa e no presente,<br>como se estivesse acontecendo agora:<br><em>“Estou numa casa antiga, a luz é laranja…”</em></p><p class="dica-pessoa">Até lembranças pequenas contam.</p>' : ""}
+      <p class="suave" id="gravar-tx" style="text-align:center"></p>
       <textarea id="sonho" class="an-txt" aria-label="O sonho" placeholder="ou escreva aqui…">${esc((lerRascunho("sonho") || {}).texto || "")}</textarea>
       <input id="titulo-sonho" class="an-tit" type="text" maxlength="80" placeholder="Título do sonho" aria-label="Título do sonho" value="${esc(lerTitulo())}" autocomplete="off">
       <div class="an-noite" role="group" aria-label="Como foi a noite">${TIPOS.map(t => `<button class="tipo" data-tipo="${t.k}" aria-pressed="${t.k === tipoEscolhido}" aria-label="${esc(t.nome)}">${iconeNoite(t.k)}<small>${["Nada", "Sonhos", "Lucidez parcial", "Lúcido", "Viagem"][t.k]}</small></button>`).join("")}</div>
@@ -4490,48 +4515,54 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- O olho apresenta o app ----------
   // Primeiro ele ensina (a lembrança, a noite, o treino, a ordem, o acompanhamento), depois mostra onde aquilo fica.
+  // O primeiro tutorial: rápido, só mostra onde fica cada coisa. Uma etiqueta amarela aponta, sem ensinamento.
+  // No fim, o olho se apresenta (o ensinamento O início).
   const TOUR = [
-    { alvo: '#nav [data-aba="diario"]', rot: "A lembrança",
-      ensina: "Antes de tudo, a lembrança. Todo mundo sonha, todas as noites. O que falta é lembrar, e o sonho se apaga nos primeiros minutos depois de acordar.",
-      mostra: "Por isso existe o diário. Amanhã cedo, antes de levantar, toque aqui e conte o que lembrar, escrevendo ou com a voz. Mesmo um pedaço já serve." },
-    { alvo: "#nav .lua-nav", rot: "A noite",
-      ensina: "A noite também se prepara. O que você leva para a cama na hora de adormecer costuma voltar no sonho. Uma intenção clara já é meio caminho.",
-      mostra: "Quando for deitar, toque na lua. A tela fica vermelha, para não despertar os seus olhos, e ali estão a frase da noite, a técnica e o som. Essa lua acompanha a lua do céu: a cada noite ela mostra a fase de hoje." },
-    { alvo: '#nav [data-aba="hoje"]', rot: "O treino",
-      ensina: "O despertar não acontece numa noite só. Ele se treina aos poucos, com pequenos gestos, de dia e de noite.",
-      mostra: "No Agora fica o que é para hoje: anotar o sonho, a prática do dia e a técnica da noite. Venha aqui quando não souber o que fazer." },
-    { alvo: '#nav [data-aba="capsulas"]', rot: "O caminho",
-      ensina: "Existe uma ordem: primeiro lembrar, depois perceber, despertar dentro do sonho e, um dia, viajar. Cada passo abre o seguinte.",
-      mostra: "No Caminho estão os ensinamentos, um por dia, e os estágios que você vai atravessando." },
-    { alvo: '#nav [data-aba="atos"]', rot: "A jornada",
-      ensina: "E eu acompanho cada passo seu. Quando algo mudar em você, eu apareço.",
-      mostra: "Na Jornada ficam as suas conquistas, o mapa das noites e as palavras que eu te disser." },
-    { rot: "Por hoje", ensina: "Por hoje, é só isso. Esta noite, quando for deitar, toque na lua. Amanhã cedo, antes de levantar, abra o diário. Eu estarei aqui." }
+    { alvo: '#nav [data-aba="hoje"]', redondo: true, nome: "Agora", txt: "A sua página de cada dia: o sonho para anotar, o ensinamento e o presente de hoje, e as portas do mundo do dia e do mundo da noite." },
+    { alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
+    { alvo: ".noites7", nome: "A semana no céu", txt: "Os seus últimos sete dias de relance. Cada noite anotada vira estrelas neste céu." },
+    { alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
+    { alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
+    { alvo: '#nav [data-aba="diario"]', redondo: true, nome: "Diário", txt: "Todos os seus sonhos guardados, com calendário, busca, déjà vus, sonhos repetidos e o Céu das suas noites." },
+    { alvo: "#nav .lua-nav", redondo: true, nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
+    { alvo: '#nav [data-aba="capsulas"]', redondo: true, nome: "Caminho", txt: "Os estágios do seu caminho e os ensinamentos, um por dia. Aqui você vê o que já fez e o que vem a seguir." },
+    { alvo: '#nav [data-aba="atos"]', redondo: true, nome: "Jornada", txt: "O resultado da sua prática: o seu nível, as missões da semana, o mapa das noites, os selos e as palavras do mestre." },
+    { alvo: ".chama-topo", redondo: true, circulo: true, nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." }
   ];
   function abrirTour() {
     document.getElementById("tour")?.remove();
+    if (aba !== "hoje") { aba = "hoje"; render(); }
     const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
-    let i = 0, fase = "ensina";
-    const fim = () => { est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); };
+    const passos = TOUR.filter(t => document.querySelector(t.alvo));
+    let i = 0;
+    const fim = () => { est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); };
     const desenha = () => {
-      const t = TOUR[i], mostra = fase === "mostra", alvo = mostra && t.alvo && document.querySelector(t.alvo);
-      const ultimo = i === TOUR.length - 1;
-      let spot = "";
-      if (alvo) { const a = app.getBoundingClientRect(), r = alvo.getBoundingClientRect(), pad = 6;
-        spot = `<div class="tour-spot" style="left:${r.left - a.left - pad}px;top:${r.top - a.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>`; }
-      d.innerHTML = `${alvo ? "" : '<div class="tour-fundo"></div>'}${spot}
-        <div class="tour-caixa embaixo"><img class="guia-olho" src="${IMG.marca}" alt="">
-          <div class="guia-balao"><span class="rotulo">${esc(t.rot)}${ultimo ? "" : ` · ${i + 1} de ${TOUR.length - 1}`}</span><p>${esc(mostra ? t.mostra : t.ensina)}</p>
-          <div class="tour-bts">${ultimo ? '<button class="btn" data-t="fim">Começar</button>' : `<button class="btn" data-t="seguir">${mostra ? "Seguir" : "Onde fica?"}</button><button class="link" data-t="fim">Pular</button>`}</div></div></div>`;
+      const t = passos[i]; if (!t) return fim();
+      const alvo = document.querySelector(t.alvo); if (!alvo) { i++; return desenha(); }
+      if (!alvo.closest("#nav")) alvo.scrollIntoView({ block: "center" });
+      // a área acesa junta o elemento e o que sai dele (a lua da barra fica acima do botão)
+      const a = app.getBoundingClientRect(), r0 = [alvo, ...alvo.querySelectorAll("*")].map(x => x.getBoundingClientRect()).filter(x => x.width && x.height),
+        r = { left: Math.min(...r0.map(x => x.left)), top: Math.min(...r0.map(x => x.top)), right: Math.max(...r0.map(x => x.right)), bottom: Math.max(...r0.map(x => x.bottom)) },
+        pad = t.redondo ? 10 : 6, ultimo = i === passos.length - 1;
+      r.width = r.right - r.left; r.height = r.bottom - r.top;
+      if (t.circulo) { const m = Math.max(r.width, r.height), cx0 = (r.left + r.right) / 2, cy0 = (r.top + r.bottom) / 2; Object.assign(r, { left: cx0 - m / 2, top: cy0 - m / 2, right: cx0 + m / 2, bottom: cy0 + m / 2, width: m, height: m }); }
+      const embaixo = r.top - a.top < a.height / 2, cx = Math.min(Math.max(r.left - a.left + r.width / 2, 40), a.width - 40);
+      const pos = embaixo ? `top:${Math.round(r.bottom - a.top + 18)}px` : `bottom:${Math.round(a.bottom - r.top + 18)}px`;
+      // a luz: o resto da tela escurece e o lugar fica aceso, sem contorno, com a borda esfumada
+      const lx = r.left - a.left + r.width / 2, ly = r.top - a.top + r.height / 2, rx = r.width / 2 + pad * 3, ry = r.height / 2 + pad * 3;
+      d.innerHTML = `<div class="tour-luz" style="background:radial-gradient(${Math.round(rx)}px ${Math.round(ry)}px at ${Math.round(lx)}px ${Math.round(ly)}px, rgba(255,226,160,.16) 0%, rgba(5,6,14,0) 58%, rgba(5,6,14,.92) 88%)"></div>
+        <div class="tour-voz ${embaixo ? "baixo" : "cima"}" style="${pos}">
+          <img class="tv-olho" src="${IMG.marca}" alt="">
+          <b>${esc(t.nome)}</b><span>${esc(t.txt)}</span>
+          <div class="tt-pe"><small>${i + 1} de ${passos.length}</small><button class="link" data-t="fim">Pular</button><button class="tt-ir" data-t="seguir">${ultimo ? "Pronto" : "Seguir"}</button></div></div>`;
     };
     d.addEventListener("click", e => {
       e.stopPropagation();
-      const b = e.target.closest("[data-t]"); if (!b) return;
-      if (b.dataset.t === "fim") return fim();
-      if (fase === "ensina" && TOUR[i].alvo) fase = "mostra"; else { i++; fase = "ensina"; }
-      desenha();
+      const b = e.target.closest("[data-t]");
+      if (b && b.dataset.t === "fim") return fim();
+      if (b || e.target === d || e.target.closest(".tour-luz")) { i++; if (i >= passos.length) return fim(); desenha(); }
     });
-    desenha();
+    setTimeout(desenha, 250);
   }
   // O caminho até o oráculo, no estilo do primeiro tutorial: a luz mostra o mundo da noite e, dentro dele, o oráculo.
   function tourOraculo() {
@@ -4735,9 +4766,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function instrucoesAcordar() {
     const acorda = minDe((est.perfil || {}).acorda) ?? 7 * 60, ag = new Date(), m = ag.getHours() * 60 + ag.getMinutes();
     if (m < Math.max(4 * 60, acorda - 30) || m >= acorda + 120) return null;
-    // na primeira semana no app, a instrução inteira; depois, só a pergunta
-    if (diaDaJornada() <= 7) return ["Não levante.", "Não abra os olhos.", "", "Onde eu estava?", "O que eu estava sentindo?"];
-    return ["O que ficou da noite?"];
+    // só a pergunta: como anotar é ensinado no ensinamento do diário
+    return ["Onde eu estava?"];
   }
   function irAnotarSonho() {
     est.manha = hojeIso; salvar(); manha = true; aba = "diario"; modoDiario = "gravar";
@@ -4911,7 +4941,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const balao = (texto, cls, fim) => { const b = document.createElement("div"); b.className = "conv-balao " + (cls || ""); corpo.appendChild(b); escrever(b, maiusc(texto), fim); return b; };
       const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
       const desenha = () => {
-        const k = c.cartas[i], ultima = i === c.cartas.length - 1;
+        const k0 = c.cartas[i], ultima = i === c.cartas.length - 1;
+        const k = k0.texto && k0.texto.includes("{tradicao}") ? Object.assign({}, k0, { texto: textoFala({ fala: k0.texto }) }) : k0;
         d.querySelector("#conv-prog").style.width = ((i + 1) / c.cartas.length * 100) + "%";
         d.querySelector("#ant").style.visibility = i === 0 ? "hidden" : "visible";
         caixa.classList.toggle("espera", false);
@@ -6674,8 +6705,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.ouvirSom) { const k = b.dataset.ouvirSom; abrirModoNoite(null, "sala"); const x = document.querySelector(`.sala-sons [data-som="${k}"]`); if (x) x.click(); return; }
     if (b.dataset.escolherTrad) {
       const id = b.dataset.escolherTrad, x = ESTILOS.find(e => e.id === id);
-      segueSom = true; escolherEstilo(id); aba = "hoje"; render();
-      if (x) abrirApresentacao(x); else fecharSobre();
+      segueSom = true; escolherEstilo(id); aba = "hoje";
+      if (!(est.mestre || {}).inicio) { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); tourDepois = true; }
+      render();
+      if (x) abrirApresentacao(x); else { fecharSobre(); if (tourDepois) { tourDepois = false; abrirTour(); } }
       return;
     }
     if (b.dataset.seguirEstilo) { escolherEstilo(b.dataset.seguirEstilo); fecharSobre(); render(); return; }

@@ -4,17 +4,17 @@
 // às faculdades adormecidas. Os textos de tradição passam pela revisão da Vivian.
 window.MESTRE = {
   TRADICAO: {
-    arhat: "Neste caminho, o objetivo é tornar-se um Arhat: desperto no dia e na noite.",
-    guerreiro: "Os antigos feiticeiros do México falavam da atenção de sonho e do corpo de sonho.",
-    yoga: "No Tibete, falam da luz clara e do corpo ilusório. Na Índia, do Yoga Nidra, o sono desperto.",
-    himalaia: "As Upanishads chamam de turīya, o quarto estado. Os Yoga Sūtras falam dos siddhis.",
-    cosmico: "LaBerge chamou de sonho lúcido. Monroe, de segundo corpo.",
-    egito: "No Egito, falavam do Ba, a alma que voa como um pássaro, e do Akh, o ser luminoso.",
-    grecia: "Nos templos de Asclépio, o deus vinha encontrar quem dormia.",
-    indigenas: "Os xamãs Yanomami veem em sonho os xapiri, os espíritos da floresta.",
-    aborigenes: "Os povos da Austrália falam do Dreaming, o tempo que foi e ainda é.",
-    sufis: "Ibn Arabi falava do barzakh, o mundo entre dois mundos.",
-    japao: "O monge Myōe guardou os seus sonhos por quase quarenta anos, como uma prática."
+    arhat: "Neste caminho, o objetivo é tornar-se um Arhat. Na tradição budista, Arhat é quem despertou e não volta a adormecer: desperto no dia e na noite.",
+    guerreiro: "Os feiticeiros do deserto do México chamavam de atenção de sonho a capacidade de estar presente dentro do sonho, e de corpo de sonho o corpo com que se viaja lá dentro.",
+    yoga: "No Tibete, falam da luz clara, a mente acordada no meio do sono, e do corpo ilusório, que reconhece o sonho como sonho. Na Índia, falam do Yoga Nidra, o sono do iogue: o corpo dorme e a consciência fica acesa.",
+    himalaia: "Os textos antigos da Índia, as Upanishads, falam de um quarto estado, além da vigília, do sonho e do sono profundo: turīya, a consciência que assiste aos três. E os Yoga Sūtras falam dos siddhis, os poderes que despertam em quem pratica.",
+    cosmico: "Stephen LaBerge, o cientista que provou em laboratório que é possível saber que se sonha, chamou isso de sonho lúcido. Robert Monroe, que estudou as viagens fora do corpo, chamou de segundo corpo.",
+    egito: "No Egito, falavam do Ba, a parte da alma que voa como um pássaro e volta para casa, e do Akh, o ser luminoso em que a pessoa se transforma.",
+    grecia: "Na Grécia, nos templos de Asclépio, o deus da cura, as pessoas dormiam esperando um sonho. Acreditavam que o deus vinha encontrar quem dormia.",
+    indigenas: "Na floresta amazônica, os xamãs Yanomami veem em sonho os xapiri, os espíritos da floresta, que dançam e cantam para eles.",
+    aborigenes: "Os povos da Austrália falam do Tempo do Sonho: o tempo em que os ancestrais criaram o mundo, e que não passou. Ele continua presente, por baixo das coisas.",
+    sufis: "Ibn Arabi, um mestre sufi, falava do barzakh: o mundo entre dois mundos, onde o espírito ganha forma e a forma vira espírito. É lá que acontecem os sonhos verdadeiros.",
+    japao: "No Japão, o monge Myōe anotou os seus sonhos por quase quarenta anos. Para ele, sonhar com atenção era uma prática, como meditar."
   },
   // noites: N = a missão é uma prática de N noites; nessas noites ela é o foco da tela da noite, no lugar da técnica.
   // quando: "noite" (o presente volta na tela da noite, em Vou dormir) ou "manha" (também volta lá, como o que fazer ao acordar).
