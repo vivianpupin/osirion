@@ -1614,6 +1614,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 .pd-dia .rotulo { color: #e6b45c; }
 .pd-dia .d-txt b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: #f5cd7d; }
 .pd-dia .d-st { color: #e6b45c; }
+.pd-moeda { display: block; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c2, #f2c45e 45%, #a8772a 100%); box-shadow: 0 0 0 2px rgba(245,199,91,.35), 0 0 16px 3px rgba(245,190,90,.55); animation: pd-brilho 2.4s ease-in-out infinite; }
+.pd-novo { box-shadow: 0 0 28px 2px rgba(245,190,90,.28); }
+@keyframes pd-brilho { 50% { box-shadow: 0 0 0 2px rgba(245,199,91,.5), 0 0 26px 7px rgba(245,190,90,.75); } }
+@media (prefers-reduced-motion: reduce) { .pd-moeda { animation: none; } }
 .pd-dia .d-seta { border-color: #b08a3e; }
 .pd-dia .d-corpo { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 18px; text-align: center; }
 .pd-parte { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(230,180,92,.3); background: rgba(245,190,90,.06); }
@@ -3253,7 +3257,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return (D[e] || D.arhat || []).concat(D.todos || [], M[e] || (D[e] ? [] : M.arhat || []), M.todos || []); }
   function dadoDoDia(n) {
     const lista = listaPresentes();
-    return n > 0 && lista.length ? lista[(n - 1) % lista.length] : null;
+    return n > 0 && lista.length ? lista[ordemPresentes()[(n - 1) % lista.length]] : null;
   }
   const presenteDiaAtual = () => { const p = est.presDia || {}; return p.pendente ? dadoDoDia((p.n || 1) - 1) : dadoDoDia(p.n || 0); };
   const presenteDiaChega = () => { const p = est.presDia, hr = new Date().getHours(); return !!(p && p.pendente && p.desde !== hojeIso && hr >= 5 && !ehNoite()); };
@@ -3262,7 +3266,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function abrirPresenteDia() {
     if (presenteDiaChega()) { est.presDia.pendente = false; est.presDia.em = hojeIso; salvar(); }
     aba = "hoje"; render();
-    const d = document.getElementById("pd-dia"); if (d) { d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    const d = document.getElementById("pd-dia"); if (!d) return;
+    // chega fechado, com a moeda; na primeira vez, a luz mostra onde ele mora
+    if (!est.pdTourVisto) { est.pdTourVisto = hojeIso; salvar();
+      tourLuz([{ alvo: "#pd-dia", rot: "O presente do dia", texto: "Você ganhou o presente do dia. Ele fica aqui, no Agora, até o fim do dia. Quer abrir agora?",
+        sim: "Abrir agora", nao: "Depois", aoSim: o => { if (o) { o.open = true; o.scrollIntoView({ block: "start", behavior: "smooth" }); } } }]); }
+    else d.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   // o texto do presente em três partes (os textos têm 6 parágrafos: 2 de porquê, 2 de prática, 2 do que ela abre)
   function partesPresente(x, pratica) {
@@ -3274,15 +3283,25 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // um novo presente do dia a caminho: guarda o que já foi feito (feitos) antes de trocar o número
   function novoPresDia() { const p = est.presDia || {}, feitos = Object.assign({}, p.feitos || {}), u = ultimoPresente();
     if (u && p.feito && !feitos[u]) feitos[u] = p.feito;
-    return { n: (p.n || 0) + 1, pendente: true, desde: hojeIso, feitos }; }
+    // o presente que depende de um ensinamento (campo depois) espera a pessoa ler: pula para o seguinte
+    // o presente que depende de um ensinamento (campo depois) espera a pessoa ler: vai para depois na ordem dela
+    const n = (p.n || 0) + 1, L = listaPresentes().length;
+    if (L) { const o = ordemPresentes(), i = (n - 1) % L;
+      for (let k = i; k < L - 1; k++) { const x = listaPresentes()[o[i]]; if (!x.depois || (est.vistas || {})[x.depois]) break; o.push(o.splice(i, 1)[0]); }
+      est.presOrdem = o; }
+    return { n, pendente: true, desde: hojeIso, feitos }; }
+  // a ordem dos presentes desta pessoa (índices da lista); começa na ordem do livro
+  function ordemPresentes() { const L = listaPresentes().length, o = (est.presOrdem || []).filter(i => i < L);
+    for (let i = 0; i < L; i++) if (!o.includes(i)) o.push(i); return o; }
   const ultimoPresente = () => { const p = est.presDia || {}; return p.pendente ? (p.n || 1) - 1 : (p.n || 0); };
   const presenteFeito = n => { const p = est.presDia || {}; return !!((p.feitos || {})[n] || (n === ultimoPresente() && p.feito)); };
   function presenteDoDia() {
     const hr = new Date().getHours();
     if (hr < 5 || hr >= 21) return "";
     const x = presenteDiaAtual(); if (!x) return "";
-    const feito = (est.presDia || {}).feito === hojeIso;
-    return dobraNoite({ cls: "presente-noite pd-dia", id: "pd-dia", olho: true, rot: "O presente do dia", tit: x.nome, st: feito ? "feito" : "" },
+    const p = est.presDia || {}, feito = p.feito === hojeIso, novo = !feito && p.em === hojeIso && p.aberto !== hojeIso;
+    return dobraNoite({ cls: "presente-noite pd-dia" + (novo ? " pd-novo" : ""), id: "pd-dia", olho: true, rot: "O presente do dia", tit: x.nome,
+      st: feito ? "feito" : novo ? '<span class="pd-moeda" aria-label="novo"></span>' : "" },
       `${partesPresente(x)}
       <button class="check" data-pd-feito aria-pressed="${feito}"><i></i>${feito ? "Feito hoje" : "Fiz o presente hoje"}</button>`);
   }
@@ -4516,16 +4535,18 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   // O caminho até o oráculo, no estilo do primeiro tutorial: a luz mostra o mundo da noite e, dentro dele, o oráculo.
   function tourOraculo() {
-    document.getElementById("tour")?.remove();
     if (aba !== "hoje") { aba = "hoje"; render(); }
-    const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
-    const PASSOS = [
+    tourLuz([
       { alvo: ".mundo-bt.noite", rot: "Onde fica o oráculo · 1 de 2", texto: "O oráculo mora no mundo da noite, aqui no Agora. É por esta porta que você entra quando quiser um alvo." },
       { alvo: '.mundo-tela [data-acao="sortear"]', rot: "Onde fica o oráculo · 2 de 2", texto: "Aqui, em Instrumentos da noite, está o oráculo. Toque nele e ele sorteia o seu alvo. Quer sortear o primeiro agora?",
-        antes: () => { abrirMundo("noite"); } }
-    ];
+        antes: () => abrirMundo("noite"), sim: "Sortear agora", nao: "Depois" }]);
+  }
+  // A luz do tutorial: escurece a tela, ilumina um lugar e o olho explica. O último passo pode oferecer a ação (sim) ou deixar para depois.
+  function tourLuz(PASSOS) {
+    document.getElementById("tour")?.remove();
+    const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
     let i = 0;
-    const fim = () => { d.remove(); };
+    const fim = () => d.remove();
     const desenha = () => {
       const t = PASSOS[i], alvo = document.querySelector(t.alvo), ultimo = i === PASSOS.length - 1;
       if (!alvo) return fim();
@@ -4534,13 +4555,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       d.innerHTML = `<div class="tour-spot" style="left:${r.left - a.left - pad}px;top:${r.top - a.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>
         <div class="tour-caixa" style="${baixo ? "top:12%" : `top:${Math.round(r.bottom - a.top + 24)}px`}"><img class="guia-olho" src="${IMG.marca}" alt="">
           <div class="guia-balao"><span class="rotulo">${esc(t.rot)}</span><p>${esc(t.texto)}</p>
-          <div class="tour-bts">${ultimo ? '<button class="btn" data-t="sortear">Sortear agora</button><button class="link" data-t="fim">Depois</button>' : '<button class="btn" data-t="seguir">Seguir</button><button class="link" data-t="fim">Pular</button>'}</div></div></div>`;
+          <div class="tour-bts">${ultimo ? `<button class="btn" data-t="sim">${esc(t.sim || "Entendi")}</button>${t.nao ? `<button class="link" data-t="fim">${esc(t.nao)}</button>` : ""}` : '<button class="btn" data-t="seguir">Seguir</button><button class="link" data-t="fim">Pular</button>'}</div></div></div>`;
     };
     d.addEventListener("click", e => {
       e.stopPropagation();
       const b = e.target.closest("[data-t]"); if (!b) return;
       if (b.dataset.t === "fim") return fim();
-      if (b.dataset.t === "sortear") { const o = document.querySelector(PASSOS[i].alvo); fim(); o?.click(); return; }
+      if (b.dataset.t === "sim") { const t = PASSOS[i], o = document.querySelector(t.alvo); fim(); if (t.aoSim) t.aoSim(o); else if (t.sim) o?.click(); return; }
       i++; PASSOS[i].antes?.(); setTimeout(desenha, 350);
     });
     setTimeout(desenha, 300);
@@ -6869,6 +6890,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   if (ESTAGIOS.length) est.ato = ESTAGIOS[estagioAtual()].ato;
   iniciarNuvem();
   // Ao voltar para o app (o celular guarda ele aberto): confere o dia e a nuvem, que pode ter coisa nova de outro aparelho.
+  // abrir o presente do dia tira a moeda de novo
+  document.addEventListener("toggle", e => { const t = e.target; if (t.id === "pd-dia" && t.open && est.presDia && est.presDia.aberto !== hojeIso) {
+    est.presDia.aberto = hojeIso; salvar(); t.classList.remove("pd-novo"); t.querySelector(".pd-moeda")?.remove(); } }, true);
   document.addEventListener("visibilitychange", () => {
     // o celular bloqueou ou o app foi para o fundo: o iPhone corta o microfone, então a gravação para aqui (o que foi falado fica)
     if (document.visibilityState !== "visible") { if (rec) try { rec.parar(); } catch (e) { rec = null; } return; }
