@@ -1269,6 +1269,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .tour { position: absolute; inset: 0; z-index: 70; }
 .tour-fundo { position: absolute; inset: 0; background: rgba(5,6,14,.86); }
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
+.tour-alvo, .tour-alvo .mundo-bt, .tour-alvo .cartao-agora { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: 0 !important; }
+.tour-alvo::before, .tour-alvo::after { opacity: 0 !important; }
 .tour-luz { position: absolute; inset: 0; animation: tv-entra .5s ease both; }
 .tour-voz { position: absolute; left: 28px; right: 28px; text-align: center; animation: tv-entra .6s ease both, tv-flutua 5s ease-in-out .6s infinite; }
 .tour-voz::before { content: ""; position: absolute; inset: -34px -20px; z-index: -1; background: radial-gradient(closest-side, rgba(14,12,30,.96) 55%, rgba(14,12,30,0)); }
@@ -2780,10 +2782,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // bem baixinho, só um mistério ao fundo. Um único som para o app inteiro: abrir de novo não cria outro por cima,
   // só faz o mesmo voltar a subir. O volume passa pelo Web Audio, porque o iPhone não deixa mudar o volume do <audio>.
   const VOL_PORTAIS = .32;
+  // Uma curva nova pode chegar no meio de outra (sair e voltar à escolha em menos de 4 s). O Safari do iPhone recusa
+  // curvas sobrepostas, e o volume ficava preso no zero: a música "tocava" muda. Primeiro congela a curva anterior;
+  // se ainda assim o navegador recusar, usa uma rampa simples, e no fim garante o volume certo.
   function rampaPortais(g, t, alvo, dur) {
-    const de = g.gain.value, n = 64, c = new Float32Array(n);
+    const p = g.gain;
+    try { if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else p.cancelScheduledValues(t); } catch (e) {}
+    const de = p.value, n = 64, c = new Float32Array(n);
     for (let i = 0; i < n; i++) { const k = i / (n - 1); c[i] = de + (alvo - de) * k * k * (3 - 2 * k); }
-    g.gain.cancelScheduledValues(t); g.gain.setValueCurveAtTime(c, t, dur);
+    try { p.setValueAtTime(de, t); p.setValueCurveAtTime(c, t + .02, dur); }
+    catch (e) { try { p.cancelScheduledValues(0); p.setValueAtTime(de, t); p.linearRampToValueAtTime(alvo, t + dur); } catch (e2) { p.value = alvo; } }
+    clearTimeout(g.garante); g.garante = setTimeout(() => { if (Math.abs(p.value - alvo) > .02) { try { p.cancelScheduledValues(0); } catch (e) {} p.value = alvo; } }, dur * 1000 + 400);
   }
   function tocarPortais() {
     querSomPortais = true;
@@ -4535,10 +4544,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
     const passos = TOUR.filter(t => document.querySelector(t.alvo));
     let i = 0;
-    const fim = () => { est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); };
+    // no tutorial, o lugar aceso aparece sem a moldura (fundo, borda, sombra): só o texto e o desenho
+    const solta = () => document.querySelectorAll(".tour-alvo").forEach(x => x.classList.remove("tour-alvo"));
+    const fim = () => { solta(); est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); };
     const desenha = () => {
       const t = passos[i]; if (!t) return fim();
       const alvo = document.querySelector(t.alvo); if (!alvo) { i++; return desenha(); }
+      solta(); alvo.classList.add("tour-alvo");
       if (!alvo.closest("#nav")) alvo.scrollIntoView({ block: "center" });
       // a área acesa junta o elemento e o que sai dele (a lua da barra fica acima do botão)
       const a = app.getBoundingClientRect(), r0 = [alvo, ...alvo.querySelectorAll("*")].map(x => x.getBoundingClientRect()).filter(x => x.width && x.height),

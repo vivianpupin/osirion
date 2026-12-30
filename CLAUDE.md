@@ -33,3 +33,8 @@
 - Tom da Vivian (livro Travessia): claro, quente, explica o porquê. Sem cara de IA.
 - Antes de mostrar qualquer tela para a Vivian, conferir formatos e textos por imagem. Ela não quer ficar corrigindo coisa pequena.
 - Palavras de tradição (guerreiro, espreita, turīya, siddhis...) sempre explicadas na primeira vez que aparecem.
+
+## Exclusividade — regra fixa
+- O Osirion e tudo o que a Vivian fala aqui (jeitos, técnicas, modos, textos, método) é autoral, exclusivo e só dela.
+- Nunca levar nada disso para fora: nenhum texto, técnica ou trecho em pedidos a serviços externos, buscas, páginas públicas ou outros projetos, e nada compartilhado com outras pessoas.
+- Artefatos de revisão ficam privados (só ela vê). Nunca mudar isso.
