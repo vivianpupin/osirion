@@ -3782,9 +3782,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const k = amigasPonte().indexOf(a);
       return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
         `<div class="par-noite">${fioEtereo()}<span class="pn-a">${universoSvg(78, COR_NIVEL[nivel().i], 1, chama().forca)}</span><span class="pn-b">${universoSvg(78, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span></div>
-        <p>Ao deitar, imagine ${esc(a.marcado.lugar)} com todos os detalhes: a luz, o chão, os sons. Depois veja ${esc(a.nome)} chegando: o rosto, a roupa, o jeito de andar.</p>
-        <p>Repita devagar, até adormecer: esta noite eu encontro ${esc(a.nome)} no sonho.</p>
-        <p class="suave miuda">${esc(a.nome)} está fazendo o mesmo agora. De manhã, anote o seu sonho antes de abrir o dela.</p>`);
+        <p>Ao deitar, traga ${esc(a.nome)} à mente e adormeça nesse foco.</p>`);
     }).join("");
   }
   function ganhosDe(a) {
@@ -6251,9 +6249,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // na noite marcada, a prática do encontro no Dormir
   function encontroNaNoite() {
     const e = (est.encontros || []).find(x => !x.fim && x.noite === noiteDeHoje()); if (!e) return "";
-    const lugar = e.lugar ? esc(e.lugar) : "um lugar que vocês dois conhecem";
     return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "O encontro marcado · tentativa " + tentativaN(e), tit: "Com " + e.quem },
-      `<p>Ao deitar, imagine ${lugar} com todos os detalhes: a luz, o chão, os sons. Depois veja ${esc(e.quem)} chegando: o rosto, a roupa, o jeito de andar.</p><p>Repita devagar, até adormecer: esta noite eu encontro ${esc(e.quem)} no sonho.</p><p class="suave miuda">Se acordar de madrugada, lembre do lugar e de ${esc(e.quem)} antes de voltar a dormir.</p>`);
+      `<p>Ao deitar, traga ${esc(e.quem)} à mente e adormeça nesse foco.</p>`);
   }
   const encontroPendente = () => (est.encontros || []).find(x => (!x.fim && x.noite < noiteDeHoje() && manhaDe(x.noite) <= hojeIso && (deIso(hojeIso) - deIso(manhaDe(x.noite))) / 864e5 <= 3) || (x.fim === "nao" && x.denovo === undefined && manhaDe(x.noite) === hojeIso));
   // de manhã, no Mundo da noite: como foi o encontro (até três dias depois). Primeiro o próprio sonho, depois a pergunta.
