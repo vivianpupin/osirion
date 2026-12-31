@@ -9,5 +9,29 @@ service cloud.firestore {
     match /avisos/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // o perfil da ponte: nome, nível, o universo e as conquistas (nunca os sonhos).
+    // Quem tem conta pode abrir um perfil pelo endereço (não dá para listar todos); só a dona escreve.
+    match /perfis/{uid} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      // a lista de quem está ligado (ligados) só a função da ponte escreve: ninguém se liga sozinho a outra pessoa
+      allow create: if request.auth != null && request.auth.uid == uid && !('ligados' in request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ligados']);
+      allow delete: if false;
+    }
+    // os convites da ponte, guardados pelo e-mail de quem foi chamado: só essa pessoa lê
+    match /convites/{email} {
+      allow get: if request.auth != null && request.auth.token.email != null && request.auth.token.email.lower() == email;
+      allow list, write: if false;
+    }
+    // os encontros entre duas pessoas: só as duas leem; quem escreve é a função da ponte
+    match /encontros/{id} {
+      allow read: if request.auth != null && request.auth.uid in resource.data.membros;
+      allow write: if false;
+      // os sonhos da manhã ficam lacrados: só a função abre, e só para quem já anotou o seu
+      match /sonhos/{quem} {
+        allow read, write: if false;
+      }
+    }
   }
 }

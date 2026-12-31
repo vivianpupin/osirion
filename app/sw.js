@@ -1,6 +1,6 @@
 // Service worker do Osirion: guarda o app para abrir sem internet (à noite, em modo avião) e mostra os lembretes.
 importScripts("imagens.js");
-const CACHE = "osirion-v14", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
+const CACHE = "osirion-v15", FB = "osirion-firebase", FONTES = "osirion-fontes", SONS = "osirion-sons";
 // Na instalação já guarda o app e todas as imagens (uma por uma: se alguma falhar, as outras ficam guardadas).
 const BASE = ["./", "index.html", "conteudo.js", "capsulas.js", "programa.js", "mestre.js", "ceu.js", "alvos.js", "imagens.js", "firebase-config.js", "manifest.webmanifest", "icone-192.png", "sons/portais.mp3", "historias/travessia.mp4", "tecnicas/passaro.mp4"];
 self.addEventListener("install", e => {
@@ -29,7 +29,7 @@ self.addEventListener("fetch", e => {
   // O player pede pedaços do áudio (Range): da cópia guardada sai só o pedaço pedido.
   // as histórias da noite: guardadas na instalação, tocam do celular (em pedaços, como os sons)
   if (u.pathname.includes("/historias/") || u.pathname.includes("/tecnicas/")) return e.respondWith(caches.match(u.origin + u.pathname).then(g => g ? pedaco(req, g) : fetch(req)));
-  if (u.pathname.includes("/sons/")) return e.respondWith(caches.open(SONS).then(c => c.match(u.origin + u.pathname)).then(g => g ? pedaco(req, g) : fetch(req)));
+  if (u.pathname.includes("/sons/")) return e.respondWith(caches.match(u.origin + u.pathname).then(g => g ? pedaco(req, g) : fetch(req)));
   // as imagens não mudam: abrem direto do celular
   if (u.pathname.includes("/img/")) return e.respondWith(caches.match(req).then(g => g || fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(ca => ca.put(req, c)); } return r; })));
   // o app: primeiro a rede (sempre a versão nova); sem sinal, a cópia guardada
@@ -46,7 +46,8 @@ self.addEventListener("notificationclick", e => {
   const url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
     const aba = (url.match(/aba=([a-z]+)/) || [])[1] || "hoje";
-    for (const w of ws) { w.postMessage({ aba }); if ("focus" in w) return w.focus(); }
+    const abrir = (url.match(/abrir=([a-z]+)/) || [])[1] || "";
+    for (const w of ws) { w.postMessage({ aba, abrir }); if ("focus" in w) return w.focus(); }
     return self.clients.openWindow(url);
   }));
 });

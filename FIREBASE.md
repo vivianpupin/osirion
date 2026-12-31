@@ -27,3 +27,9 @@
 
 ## 7. No iPhone
 - Safari → Compartilhar → Adicionar à Tela de Início → abrir pelo ícone → entrar na conta → Jornada → Ativar os lembretes.
+
+## 8. A ponte entre os mundos (perfis, convites e encontros)
+- https://console.firebase.google.com/project/_/firestore → aba Regras → apagar tudo → colar o conteúdo novo de `firestore.rules` → Publicar.
+- Sem essas regras, a ponte não consegue ler os perfis nem os convites (o resto do app segue normal).
+- A função `netlify/functions/ponte.mjs` usa a mesma `FIREBASE_SA` das notificações: não precisa de nada novo na Netlify.
+- O índice do Firestore para "encontros" (membros array-contains) é criado sozinho; se o console pedir um índice, é só clicar no link que ele mostra.

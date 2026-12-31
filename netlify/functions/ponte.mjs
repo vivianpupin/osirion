@@ -1,0 +1,98 @@
+// A ponte entre os mundos: liga duas contas e cuida dos encontros no sonho.
+// Tudo o que mexe em duas pessoas passa por aqui (o app de uma pessoa não escreve no documento da outra).
+// POST com o login da pessoa (Authorization: Bearer <idToken>) e { acao, ... }.
+//   convidar { email }      guarda o convite para esse e-mail (e avisa, se a pessoa já tem conta)
+//   ligar { com }           aceita o convite de "com": os dois perfis ficam ligados
+//   recusar { com }         apaga o convite
+//   pedir { para, noite, lugar, recado }   pede um encontro
+//   responder { id, sim }   aceita ou recusa o encontro
+//   sonho { id, txt }       guarda o sonho da manhã do encontro (lacrado); devolve o da outra pessoa se ela já anotou
+//   guardar { id, bateu }   guarda no fio entre os dois o que bateu
+import admin from "firebase-admin";
+import { db, auth, chaves, enviarDoc } from "../lib/push.mjs";
+
+const FV = admin.firestore.FieldValue;
+const limpa = (t, n) => String(t || "").replace(/\s+/g, " ").trim().slice(0, n);
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const isoOk = s => /^\d{4}-\d{1,2}-\d{1,2}$/.test(s);
+
+async function avisar(d, uid, body) {
+  try {
+    const k = await chaves(d), s = await d.doc("avisos/" + uid).get();
+    await enviarDoc(k, s, [{ title: "Osirion", body, tag: "ponte", url: "./?aba=atos&abrir=ponte" }], 86400);
+  } catch (e) {}
+}
+
+export default async req => {
+  if (!process.env.FIREBASE_SA) return Response.json({ ok: false, erro: "sem FIREBASE_SA" }, { status: 503 });
+  if (req.method !== "POST") return Response.json({ ok: false }, { status: 405 });
+  const d = db();
+  let eu;
+  try { eu = await auth().verifyIdToken((req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "")); }
+  catch (e) { return Response.json({ ok: false }, { status: 401 }); }
+  let c; try { c = await req.json(); } catch (e) { return Response.json({ ok: false }, { status: 400 }); }
+  const uid = eu.uid, meuEmail = (eu.email || "").toLowerCase();
+  const perfil = async u => { const s = await d.doc("perfis/" + u).get(); return s.exists ? s.data() : null; };
+  const meu = (await perfil(uid)) || {}, meuNome = limpa(meu.nome, 40) || "Alguém";
+  const ligado = u => (meu.ligados || []).includes(u);
+  const encontro = async id => {
+    const ref = d.doc("encontros/" + limpa(id, 60)), s = await ref.get();
+    if (!s.exists || !(s.data().membros || []).includes(uid)) return null;
+    return { ref, e: s.data(), outro: s.data().membros.find(m => m !== uid) };
+  };
+
+  if (c.acao === "convidar") {
+    const email = limpa(c.email, 120).toLowerCase();
+    if (!emailOk(email) || email === meuEmail) return Response.json({ ok: false, erro: "email" }, { status: 400 });
+    await d.doc("convites/" + email).set({ de: { [uid]: { nome: meuNome, em: Date.now() } } }, { merge: true });
+    try { const u = await auth().getUserByEmail(email); if (!ligado(u.uid)) await avisar(d, u.uid, `${meuNome} quer se ligar a você na ponte entre os mundos.`); } catch (e) {}
+    return Response.json({ ok: true });
+  }
+  if (c.acao === "ligar" || c.acao === "recusar") {
+    const com = limpa(c.com, 128), ref = d.doc("convites/" + meuEmail), s = await ref.get();
+    if (!meuEmail || !s.exists || !((s.data().de || {})[com])) return Response.json({ ok: false, erro: "sem convite" }, { status: 404 });
+    await ref.update({ ["de." + com]: FV.delete() });
+    if (c.acao === "recusar") return Response.json({ ok: true });
+    await d.doc("perfis/" + uid).set({ ligados: FV.arrayUnion(com) }, { merge: true });
+    await d.doc("perfis/" + com).set({ ligados: FV.arrayUnion(uid) }, { merge: true });
+    await avisar(d, com, `${meuNome} aceitou se ligar a você na ponte entre os mundos.`);
+    return Response.json({ ok: true });
+  }
+  if (c.acao === "pedir") {
+    const para = limpa(c.para, 128);
+    if (!ligado(para) || !isoOk(c.noite)) return Response.json({ ok: false }, { status: 400 });
+    const ref = await d.collection("encontros").add({ membros: [uid, para], de: uid, para, noite: c.noite, lugar: limpa(c.lugar, 80), recado: limpa(c.recado, 160), estado: "pedido", anotou: {}, guardado: {}, criado: Date.now() });
+    await avisar(d, para, `${meuNome} te convidou para um encontro no sonho.`);
+    return Response.json({ ok: true, id: ref.id });
+  }
+  if (c.acao === "responder") {
+    const x = await encontro(c.id);
+    if (!x || x.e.para !== uid || x.e.estado !== "pedido") return Response.json({ ok: false }, { status: 404 });
+    await x.ref.update({ estado: c.sim ? "marcado" : "recusado", respondido: Date.now() });
+    if (c.sim) await avisar(d, x.outro, `${meuNome} aceitou o encontro no sonho.`);
+    return Response.json({ ok: true });
+  }
+  if (c.acao === "sonho") {
+    const x = await encontro(c.id);
+    if (!x || x.e.estado !== "marcado") return Response.json({ ok: false }, { status: 404 });
+    const txt = limpa(c.txt, 4000);
+    // os sonhos ficam numa parte que o app não lê direto: só esta função abre o da outra pessoa, e só para quem já anotou o seu
+    if (txt && !(x.e.anotou || {})[uid]) {
+      await x.ref.collection("sonhos").doc(uid).set({ txt, em: Date.now() });
+      await x.ref.update({ ["anotou." + uid]: true });
+      if ((x.e.anotou || {})[x.outro]) await avisar(d, x.outro, `${meuNome} anotou o sonho do encontro. Os dois sonhos estão abertos.`);
+    }
+    const meuS = await x.ref.collection("sonhos").doc(uid).get();
+    if (!meuS.exists) return Response.json({ ok: true, dela: null });
+    const dela = await x.ref.collection("sonhos").doc(x.outro).get();
+    return Response.json({ ok: true, dela: dela.exists ? dela.data().txt : null });
+  }
+  if (c.acao === "guardar") {
+    const x = await encontro(c.id);
+    if (!x) return Response.json({ ok: false }, { status: 404 });
+    const bateu = (Array.isArray(c.bateu) ? c.bateu : []).slice(0, 8).map(b => limpa(b, 30));
+    await x.ref.update({ ["guardado." + uid]: { bateu, em: Date.now() } });
+    return Response.json({ ok: true });
+  }
+  return Response.json({ ok: false }, { status: 400 });
+};

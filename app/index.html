@@ -2266,7 +2266,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const guardado = (() => { try { return JSON.parse(localStorage.getItem("arhat") || "{}"); } catch (e) { return {}; } })();
   const estPadrao = () => ({ entrou: null, travessia: null, nevoeiro: null, ato: 0, feitos: {}, estagio: 0, estagioDesde: null, marcos: {}, testes: 2, diario: [], alvo: null, inicio: null, vistas: {}, adianta: 0, hist: {}, selos: {}, album: {}, pessoais: [], semanas: {}, dejavus: [], nivelVisto: 0, liberados: {} });
   const est = Object.assign(estPadrao(), guardado);
-  if (!est.inicio) { const d = new Date(); est.inicio = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+  // As datas de começo ficam sempre no formato 2026-01-05 (com zeros): várias contas comparam datas como texto,
+  // e "2026-12-5" contra "2026-12-31" dava errado (os dias de prática ficavam em zero e os sons não se abriam).
+  const isoPad = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function arrumarDatas() { ["inicio", "travessia"].forEach(k => { const v = est[k]; if (typeof v === "string" && /^\d{4}-\d{1,2}-\d{1,2}$/.test(v) && !/^\d{4}-\d\d-\d\d$/.test(v)) { const [a, m, d] = v.split("-").map(Number); est[k] = isoPad(new Date(a, m - 1, d)); } }); }
+  if (!est.inicio) est.inicio = isoPad(new Date());
+  arrumarDatas();
   // Dia da jornada: conta desde o primeiro dia no app (no protótipo dá para adiantar).
   function diaDaJornada() {
     const [a, m, d] = est.inicio.split("-").map(Number);
@@ -2295,7 +2300,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         let primeira = true;
         firebase.auth().onAuthStateChanged(u => {
           nuvem.usuario = u;
-          if (primeira) { primeira = false; if (u) { sincronizar(false); atualizarAvisos(); } }
+          if (primeira) { primeira = false; if (u) { sincronizar(false).then(() => puxarERefazer()); atualizarAvisos(); } }
           if (aba === "atos" && !document.getElementById("sobre")) render();
         });
       })
@@ -2308,7 +2313,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     // antes de conferir a nuvem, não sobe nada: uma cópia antiga deste aparelho não pode apagar o que outro guardou
     if (!nuvem.sincronizado) { nuvem.pendente = true; return; }
     clearTimeout(envio);
-    envio = setTimeout(() => { const u = nuvem.usuario; if (u) docDe(u).set({ estado: JSON.stringify(est), atualizado: est.atualizado || Date.now(), email: u.email || "" }).catch(() => {}); }, 1500);
+    envio = setTimeout(() => { const u = nuvem.usuario; if (u) { docDe(u).set({ estado: JSON.stringify(est), atualizado: est.atualizado || Date.now(), email: u.email || "" }).catch(() => {}); enviarPerfil(u); } }, 1500);
   }
   // Junta duas jornadas (a deste aparelho e a da nuvem) sem perder nada: a mais nova vale para as escolhas,
   // e os sonhos, os dias praticados, os ensinamentos lidos e as conquistas das duas ficam somados.
@@ -2329,7 +2334,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function recomecar() {
     const novo = estPadrao(), d = new Date();
     PROGRESSO.forEach(k => { if (k in novo) est[k] = novo[k]; else delete est[k]; });
-    est.inicio = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; est.travessia = null; est.recomeco = Date.now();
+    est.inicio = isoPad(d); est.travessia = null; est.recomeco = Date.now();
     // o que os sonhos já guardados abririam de uma vez fica marcado em silêncio, para não chover avisos
     Object.keys(LIBERA).forEach(k => { if (livre(k)) est.liberados[k] = hojeIso; });
     SELOS.forEach(s => { if (s.ok()) est.selos[s.id] = hojeIso; });
@@ -2371,7 +2376,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const junto = daNuvem ? mesclar(la, aqui) : mesclar(aqui, la);
       const mudouAqui = JSON.stringify(junto) !== JSON.stringify(aqui);
       if (mudouAqui) {
-        Object.keys(est).forEach(k => delete est[k]); Object.assign(est, junto);
+        Object.keys(est).forEach(k => delete est[k]); Object.assign(est, junto); arrumarDatas();
         if (!est.estagioDesde) est.estagioDesde = hojeIso;
         if (ESTAGIOS.length) est.ato = ESTAGIOS[estagioAtual()].ato;
         try { localStorage.setItem("arhat", JSON.stringify(est)); } catch (e) {}
@@ -2388,7 +2393,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (!nuvem.pronta) throw { code: "auth/network-request-failed" };
       const a = firebase.auth();
       return criar ? a.createUserWithEmailAndPassword(email, senha) : a.signInWithEmailAndPassword(email, senha);
-    }).then(c => { nuvem.usuario = c.user; if (criar) { mandarConfirmacao(c.user); nuvem.sincronizado = true; enviarNuvem(); return false; } return sincronizar(true); });
+    }).then(c => { nuvem.usuario = c.user; if (criar) { mandarConfirmacao(c.user); nuvem.sincronizado = true; enviarNuvem(); setTimeout(puxarERefazer, 2500); return false; } return sincronizar(true).then(r => { setTimeout(puxarERefazer, 1000); return r; }); });
   }
   // Confirmação do e-mail: o Firebase manda um link para o e-mail da pessoa (qualquer um: Gmail, Hotmail, iCloud...).
   // O app continua funcionando enquanto ela não confirma; o cartão da conta lembra e deixa reenviar.
@@ -3712,31 +3717,131 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const g = "ug" + semente + "-" + tam;
     return `<svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true" style="--uc:${cor}"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff8e6" stop-opacity="${.55 + forca * .45}"/><stop offset=".18" stop-color="${cor}" stop-opacity=".6"/><stop offset=".55" stop-color="${cor}" stop-opacity=".16"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${c}" cy="${c}" rx="${c}" ry="${c * incl * 1.15}" fill="url(#${g})" transform="rotate(${(gira * 57.3 % 40 - 20).toFixed(0)} ${c} ${c})"/>${pts.join("")}<circle cx="${c}" cy="${c}" r="${tam * .05}" fill="#fff8e6"/></svg>`;
   }
-  const amigasPonte = () => ((est.ponte || {}).amigas || []);
-  const pontePendente = () => ((est.ponte || {}).chamados || []).length > 0 || amigasPonte().some(a => a.convite || (a.marcado && (a.marcado.aceitou && !a.marcado.visto || a.marcado.dela)));
+  // O universo de cada pessoa cresce com o uso do app: a prática (a luz) e o cuidado com o diário (sonhos com título,
+  // texto inteiro, clima, o que viveu, a hora do sono). s vai de 0 a 1 e decide o tamanho, os braços, as cores e o halo.
+  function preenchimento() {
+    const l = est.diario.filter(d => !d.rascunho).slice(-20); if (!l.length) return 0;
+    const um = d => (d.titulo ? .15 : 0) + Math.min(1, (d.texto || "").length / 220) * .35 + (d.clima ? .1 : 0) + ((d.exp || []).length ? .15 : 0) + ((d.antes || []).length || d.habitos ? .1 : 0) + (d.sono ? .15 : 0);
+    return l.reduce((x, d) => x + um(d), 0) / l.length * Math.min(1, l.length / 6);
+  }
+  const meuCosmo = () => { const v = nivel(); return { nivel: v.i, s: Math.round(Math.min(1, .62 * Math.sqrt(Math.min(1, v.x / 1600)) + .38 * preenchimento()) * 100) / 100 }; };
+  const cosmoDe = a => a.cosmo || { nivel: a.nivel || 0, s: a.forca != null ? a.forca * .8 : .3 };
+  const tamCosmo = (c, min, max) => Math.round(min + (max - min) * (c.s || 0));
+  const CORES_COSMO = ["#f0d79b", "#ff9fc4", "#8fe3ff", "#c7a6ff", "#9ff0c8"];
+  function cosmoSvg(tam, c, semente) {
+    const sc = Math.max(0, Math.min(1, c.s || 0)), base = COR_NIVEL[c.nivel || 0];
+    const cores = [base].concat(CORES_COSMO.slice(0, Math.floor(sc * 5.2)));
+    let x = semente * 9301 + 49297; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const ctr = tam / 2, pts = [], incl = .48 + rnd() * .25, gira = rnd() * 6.28;
+    const bracos = 2 + Math.round(sc * 4), porB = Math.round(26 + sc * 74), volta = 3.2 + sc * 3.2;
+    for (let b = 0; b < bracos; b++) for (let k = 0; k < porB; k++) {
+      const t = k / porB, ang = gira + b * 6.283 / bracos + t * volta, raio = ctr * (.05 + t * (.55 + sc * .38)) * (1 + (rnd() - .5) * (.2 + sc * .2));
+      const px = ctr + Math.cos(ang) * raio + (rnd() - .5) * tam * .045, py = ctr + Math.sin(ang) * raio * incl + (rnd() - .5) * tam * .035;
+      const r = Math.max(.3, tam / 160 * (1.5 - t) * (.5 + rnd()));
+      const cor = rnd() < .22 ? "#fff8e6" : cores[Math.floor(rnd() * Math.min(cores.length, 1 + t * cores.length * 1.2))] || base;
+      pts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(2)}" fill="${cor}" opacity="${(((1 - t) * .7 + .25) * (.5 + sc * .5)).toFixed(2)}"/>`);
+    }
+    // poeira em volta (a partir da metade do caminho) e um halo fino nos mais avançados
+    const po = Math.round(Math.max(0, sc - .35) * 90);
+    for (let k = 0; k < po; k++) { const a = rnd() * 6.283, rr = ctr * (.55 + rnd() * .42);
+      pts.push(`<circle cx="${(ctr + Math.cos(a) * rr).toFixed(1)}" cy="${(ctr + Math.sin(a) * rr * incl).toFixed(1)}" r="${(.3 + rnd() * .7).toFixed(2)}" fill="${cores[k % cores.length]}" opacity="${(.25 + rnd() * .45).toFixed(2)}"/>`); }
+    const g = "cg" + semente + "-" + tam + "-" + Math.round(sc * 100);
+    const halo = (c.nivel || 0) >= 3 || sc > .8 ? `<ellipse cx="${ctr}" cy="${ctr}" rx="${(ctr * .93).toFixed(1)}" ry="${(ctr * .93 * incl).toFixed(1)}" fill="none" stroke="${cores[cores.length - 1]}" stroke-opacity=".28" stroke-width=".7" transform="rotate(${(gira * 9).toFixed(0)} ${ctr} ${ctr})"/>` : "";
+    return `<svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff8e6" stop-opacity="${(.55 + sc * .45).toFixed(2)}"/><stop offset="${(.14 + sc * .08).toFixed(2)}" stop-color="${cores[Math.min(1, cores.length - 1)]}" stop-opacity=".6"/><stop offset=".55" stop-color="${base}" stop-opacity="${(.08 + sc * .14).toFixed(2)}"/><stop offset="1" stop-color="${base}" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="${ctr}" cy="${ctr}" r="${(ctr * (.6 + sc * .4)).toFixed(1)}" fill="url(#${g})"/>${halo}${pts.join("")}<circle cx="${ctr}" cy="${ctr}" r="${(tam / 40 + sc * tam / 50).toFixed(1)}" fill="#fff8e6"/></svg>`;
+  }
+  // ---------- A ponte na nuvem: o perfil de cada pessoa (perfis/{uid}), os convites e os encontros ----------
+  // O perfil guarda só o que a pessoa ligada vê: nome, nível, o universo e as conquistas. Os sonhos nunca vão para ele.
+  const PONTE_FN = "/.netlify/functions/ponte";
+  const ponteN = { amigas: null, chamados: [], carregando: null, em: 0, sonhos: {}, perfilEnviado: "" };
+  function perfilPublico() {
+    const ag = new Date(), mes = hojeIso.slice(0, 7), doMes = est.diario.filter(d => !d.rascunho && (d.iso || "").startsWith(mes));
+    const noites = f => new Set(doMes.filter(f).map(d => d.iso)).size;
+    const ult = Object.entries(est.marcos || {}).filter(([id]) => MARCOS[id]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))).pop();
+    const t = NOITE.length ? tecnicaDaNoite() : null;
+    return { nome: ((est.perfil || {}).nome || "").trim().slice(0, 40), nivel: nivel().i, cosmo: meuCosmo(),
+      ganhos: { lucidos: noites(d => d.tipo >= 3), lembrados: noites(d => d.tipo >= 1), sequencia: chama().seq,
+        marco: ult ? `${MARCOS[ult[0]].nome}, em ${deIso(ult[1]).toLocaleDateString("pt-BR", { month: "long" })}` : "", tecnica: t ? t.nome : "" },
+      atualizado: ag.getTime() };
+  }
+  function enviarPerfil(u) {
+    try { const p = perfilPublico(); if (!p.nome) return; const j = JSON.stringify(Object.assign({}, p, { atualizado: 0 }));
+      if (j === ponteN.perfilEnviado) return; ponteN.perfilEnviado = j;
+      firebase.firestore().collection("perfis").doc(u.uid).set(p, { merge: true }).catch(() => { ponteN.perfilEnviado = ""; }); } catch (e) {}
+  }
+  async function fnPonte(acao, dados) {
+    const u = nuvem.usuario; if (!u) throw { erro: "conta" };
+    const tok = await u.getIdToken();
+    const r = await fetch(PONTE_FN, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify(Object.assign({ acao }, dados)) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw j; return j;
+  }
+  const naNuvem = () => !!(nuvem.usuario && nuvem.pronta);
+  function puxarPonte() {
+    const u = nuvem.usuario; if (!u || !nuvem.pronta) return Promise.resolve();
+    if (ponteN.carregando) return ponteN.carregando;
+    const fs = firebase.firestore();
+    ponteN.carregando = (async () => {
+      enviarPerfil(u);
+      const eu = await fs.collection("perfis").doc(u.uid).get();
+      const lig = (eu.exists && eu.data().ligados) || [];
+      const perfis = await Promise.all(lig.map(id => fs.collection("perfis").doc(id).get().catch(() => null)));
+      const encs = (await fs.collection("encontros").where("membros", "array-contains", u.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (x.criado || 0) - (y.criado || 0));
+      let conv = {}; if (u.email) { const cs = await fs.collection("convites").doc(u.email.toLowerCase()).get().catch(() => null); conv = cs && cs.exists ? cs.data().de || {} : {}; }
+      const vistos = (est.ponte || {}).vistos || {};
+      ponteN.amigas = perfis.filter(p => p && p.exists).map(p => {
+        const d = p.data(), id = p.id, a = { id, nome: d.nome || "Alguém", nivel: d.nivel || 0, cosmo: d.cosmo, ganhos: d.ganhos || {}, fios: [] };
+        encs.filter(e => (e.membros || []).includes(id)).forEach(e => {
+          const g = (e.guardado || {})[u.uid], an = e.anotou || {};
+          if (g) { a.fios.push({ iso: isoDe(new Date(g.em)), txt: "Encontro " + emLugar(e.lugar || "um lugar") + ((g.bateu || []).length ? ": bateu " + g.bateu.join(", ") : "") }); return; }
+          const x = { enc: e.id, noite: e.noite, lugar: e.lugar, recado: e.recado };
+          if (e.estado === "pedido") { if (e.para === u.uid) a.convite = x; else a.pedido = x; }
+          else if (e.estado === "marcado") a.marcado = Object.assign(x, { aceitou: e.de === u.uid, visto: !!vistos[e.id], delaAnotou: !!an[id], euAnotei: !!an[u.uid], dela: ponteN.sonhos[e.id] || null, lido: !!vistos["l" + e.id] });
+        });
+        return a;
+      });
+      const chs = Object.entries(conv).filter(([id]) => !lig.includes(id));
+      const pc = await Promise.all(chs.map(([id]) => fs.collection("perfis").doc(id).get().catch(() => null)));
+      ponteN.chamados = chs.map(([id, c], k) => { const d = pc[k] && pc[k].exists ? pc[k].data() : {}; return { id, nome: d.nome || c.nome || "Alguém", nivel: d.nivel || 0, cosmo: d.cosmo, nuvem: true }; });
+      // a manhã do encontro: o sonho anotado sobe lacrado; o da outra pessoa só volta para quem já mandou o seu
+      for (const a of ponteN.amigas) { const m = a.marcado; if (!m || m.noite >= noiteDeHoje() || m.dela) continue;
+        const meu = est.diario.find(d => !d.rascunho && (d.iso === manhaDe(m.noite) || d.iso === m.noite));
+        if (!meu || (m.euAnotei && !m.delaAnotou)) continue;
+        try { const r = await fnPonte("sonho", { id: m.enc, txt: m.euAnotei ? "" : [meu.titulo, meu.texto].filter(Boolean).join(". ") }); m.euAnotei = true; if (r.dela) { m.dela = ponteN.sonhos[m.enc] = r.dela; m.delaAnotou = true; } } catch (e) {} }
+      ponteN.em = Date.now();
+    })().catch(() => {}).finally(() => { ponteN.carregando = null; });
+    return ponteN.carregando;
+  }
+  // depois de puxar, se nada estiver aberto por cima, o Agora e a Jornada se refazem (o universo aceso, o cartão da ponte)
+  const puxarERefazer = () => puxarPonte().then(() => { if ((aba === "hoje" || aba === "atos") && !document.getElementById("sobre") && !document.getElementById("caverna")) render(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && naNuvem() && Date.now() - ponteN.em > 120000) puxarERefazer(); });
+  const amigasPonte = () => ponteN.amigas || ((est.ponte || {}).amigas || []);
+  const chamadosPonte = () => ponteN.chamados.concat((est.ponte || {}).chamados || []);
+  const pontePendente = () => chamadosPonte().length > 0 || amigasPonte().some(a => a.convite || (a.marcado && (a.marcado.aceitou && !a.marcado.visto || (a.marcado.dela && !a.marcado.lido))));
   const POS_UNI = [[26, 20], [76, 30], [40, 52], [80, 62], [18, 74], [56, 10], [62, 80]];
-  function abrirPonte() {
+  function abrirPonte(puxada) {
     const am = amigasPonte(), eu = { x: 50, y: 90 };
     const fios = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], n = (a.fios || []).length;
       return `<path d="M${eu.x} ${eu.y} Q${(eu.x + x) / 2 + (x < 50 ? -10 : 10)} ${(eu.y + y) / 2} ${x} ${y}" stroke="#f5c75b" stroke-width="${n ? 1.2 : .8}" stroke-opacity="${Math.min(.8, .3 + n * .2)}" ${n ? "" : 'stroke-dasharray="3 5"'} fill="none" vector-effect="non-scaling-stroke"/>`; }).join("");
-    const unis = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], tam = Math.round(84 + (a.forca || .5) * 46);
-      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b>${a.convite ? '<small class="chama-conv">te convidou para um encontro</small>' : ""}</button>`; }).join("");
+    const unis = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], tam = tamCosmo(cosmoDe(a), 66, 140);
+      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${cosmoSvg(tam, cosmoDe(a), k + 3)}<b>${esc(a.nome)}</b>${a.convite ? '<small class="chama-conv">te convidou para um encontro</small>' : ""}</button>`; }).join("");
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
         <p class="suave">Cada pessoa ligada a você é um universo. Os fios dourados são os sonhos que vocês já dividiram.</p></div>
-      ${((est.ponte || {}).chamados || []).map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${universoSvg(110, COR_NIVEL[c.nivel || 0], 9, c.forca || .5)}</div><b class="chamado-t">${esc(c.nome)} quer se ligar a você na ponte</b>
+      ${chamadosPonte().map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${cosmoSvg(110, cosmoDe(c), 9)}</div><b class="chamado-t">${esc(c.nome)} quer se ligar a você na ponte</b>
         <p class="suave">${esc(NIVEIS[c.nivel || 0].nome)}. Ligados, vocês podem marcar noites para se encontrar no sonho.</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu-ponte"><svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">${fios}</svg>${unis}
-        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b></div></div>
+        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${cosmoSvg(tamCosmo(meuCosmo(), 66, 130), meuCosmo(), 1)}<b>Você</b></div></div>
       <button class="ponte-chamar" data-acao="ponte-chamar">Chamar alguém para a ponte</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
+    if (naNuvem() && !puxada) { const antes = JSON.stringify([ponteN.amigas, ponteN.chamados]);
+      puxarPonte().then(() => { const s = document.querySelector("#sobre .ceu-ponte"); if (s && JSON.stringify([ponteN.amigas, ponteN.chamados]) !== antes) abrirPonte(true); }); }
   }
   function cartaoPonte() {
     const am = amigasPonte(), cham = am.filter(a => a.convite).length;
     return `<button class="ponte-card" data-acao="ponte">
-      <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${universoSvg(46, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
+      <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${cosmoSvg(46, cosmoDe(a), k + 3)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
       <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
         <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
         <span class="ceu-ir">Abrir a ponte →</span></span>
@@ -3750,9 +3855,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-universo="${esc(a.id)}">← ${esc(a.nome)}</button></div>
       <div class="pedido-fio">
-        <div class="uni" style="left:50%;top:13%">${universoSvg(110, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b></div>
+        <div class="uni" style="left:50%;top:13%">${cosmoSvg(110, cosmoDe(a), k + 3)}<b>${esc(a.nome)}</b></div>
         <svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fio-vai" d="M50 84 C30 64 70 38 50 18" stroke="#f5c75b" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>
-        <div class="uni eu" style="left:50%;top:88%">${universoSvg(80, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b></div>
+        <div class="uni eu" style="left:50%;top:88%">${cosmoSvg(80, meuCosmo(), 1)}<b>Você</b></div>
       </div>
       <div class="pedido-campos">
         <span class="rotulo">Encontro entre mundos</span>
@@ -3783,7 +3888,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">${m.aceitou ? esc(a.nome) + " aceitou o encontro" : "Encontro marcado"}</span><p>${esc(cap(dataNoite(m.noite)))}, ${esc(emLugar(m.lugar))}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
     const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
     if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
-      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela ? "anotou" : "ainda não anotou"}</small></span></div>
+      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela || m.delaAnotou ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela || m.delaAnotou ? "anotou" : "ainda não anotou"}</small></span></div>
       <p class="suave">Os dois sonhos se abrem quando os dois estiverem anotados. Assim ninguém lê o sonho do outro antes de escrever o seu, e o que bater é de verdade.</p>
       ${meu ? "" : `<button class="bt-luz" data-acao="anotar-atalho">Anotar o meu sonho</button>`}</div>`;
     const meuT = [meu.titulo, meu.texto].filter(Boolean).join(". "), com = palavrasComuns(meuT, dela);
@@ -3824,7 +3929,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
       const k = amigasPonte().indexOf(a);
       return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
-        `<div class="par-noite">${fioEtereo()}<span class="pn-a">${universoSvg(78, COR_NIVEL[nivel().i], 1, chama().forca)}</span><span class="pn-b">${universoSvg(78, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span></div>
+        `<div class="par-noite">${fioEtereo()}<span class="pn-a">${cosmoSvg(78, meuCosmo(), 1)}</span><span class="pn-b">${cosmoSvg(78, cosmoDe(a), k + 3)}</span></div>
         ${comandoEncontro(a.nome, a.marcado.lugar)}`);
     }).join("");
   }
@@ -3835,28 +3940,37 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (g.sequencia) l.push([g.sequencia, "dias seguidos", "a maior sequência"]);
     return l;
   }
-  const codigoPonte = () => { est.ponte = est.ponte || {}; if (!est.ponte.codigo) { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; est.ponte.codigo = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(""); salvar(); } return est.ponte.codigo; };
-  function abrirChamar() {
-    const link = location.origin + location.pathname.replace(/index\.html$/, "") + "?ponte=" + codigoPonte();
-    const msg = `Quero você na minha ponte entre os mundos, no Osirion. É por ela que a gente marca noites para se encontrar no sonho. Entre por este link: ${link}`;
-    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
-      <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
-      <div class="uni-cab">${universoSvg(150, COR_NIVEL[nivel().i], 1, chama().forca)}<span class="rotulo">Chamar alguém para a ponte</span><h1>O seu universo</h1>
-        <p class="suave">Mande o convite para quem você quiser. A pessoa abre o Osirion pelo link e só precisa aceitar: os dois universos ficam ligados na ponte.</p></div>
+  function abrirChamar(enviado) {
+    const topo = `<div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
+      <div class="uni-cab">${cosmoSvg(150, meuCosmo(), 1)}<span class="rotulo">Chamar alguém para a ponte</span><h1>O seu universo</h1>`;
+    let meio;
+    if (!naNuvem()) meio = `<p class="suave">A ponte liga uma conta a outra. Crie a sua conta (um e-mail e uma senha) e depois chame quem você quiser.</p></div>
+      <button class="bt-luz largo" data-acao="abrir-conta">Criar a minha conta</button>`;
+    else if (enviado) {
+      const msg = `Te chamei para a minha ponte entre os mundos, no Osirion: é por ela que a gente marca noites para se encontrar no sonho. Instale o app por este link e entre com o e-mail ${enviado}: ${location.origin}/convite`;
+      meio = `<p class="suave">O convite está guardado para ${esc(enviado)}. Quando a pessoa entrar no Osirion com esse e-mail, ele aparece na ponte dela e ela só precisa aceitar.</p></div>
       <div class="chamar-bts">
-        <a class="bt-luz largo" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
+        <a class="bt-luz largo" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar pelo WhatsApp</a>
         <button class="bt-luz f largo" data-acao="ponte-copiar" data-link="${esc(msg)}">Copiar a mensagem</button>
-      </div>
+        <button class="bt-luz f largo" data-acao="ponte-chamar">Chamar mais alguém</button>
+      </div>`;
+    } else meio = `<p class="suave">Escreva o e-mail que a pessoa usa (ou vai usar) no Osirion. O convite fica guardado para ela, e ela só precisa aceitar.</p></div>
+      <div class="pedido-campos"><input class="campo-enc" id="ch-email" type="email" placeholder="O e-mail da pessoa" autocomplete="off" autocapitalize="off" inputmode="email">
+        <p class="nota-c conta-erro" id="ch-erro" hidden></p>
+        <button class="bt-luz largo" data-acao="ponte-convidar">Mandar o convite</button></div>`;
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">${topo}${meio}
       <p class="suave miuda">Quem está ligado a você vê o seu nome, o seu nível e o que você já conquistou. Os seus sonhos continuam só seus: a outra pessoa só lê o sonho de um encontro, e só depois de anotar o próprio.</p>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   function abrirUniverso(id) {
     const a = amigasPonte().find(x => x.id === id); if (!a) return;
     const c = a.convite;
-    if (a.marcado && a.marcado.aceitou && !a.marcado.visto) { a.marcado.visto = true; salvar(); }
+    { const m = a.marcado, vis = ((est.ponte = est.ponte || {}).vistos = est.ponte.vistos || {});
+      if (m && m.aceitou && !m.visto) { m.visto = true; if (m.enc) vis[m.enc] = 1; salvar(); }
+      if (m && m.dela && !m.lido) { m.lido = true; if (m.enc) vis["l" + m.enc] = 1; salvar(); } }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
-      <div class="uni-cab">${universoSvg(190, COR_NIVEL[a.nivel || 0], 3 + amigasPonte().indexOf(a), a.forca || .5)}<span class="rotulo">O universo de</span><h1>${esc(a.nome)}</h1>
+      <div class="uni-cab">${cosmoSvg(190, cosmoDe(a), 3 + amigasPonte().indexOf(a))}<span class="rotulo">O universo de</span><h1>${esc(a.nome)}</h1>
         <p class="suave">${esc(NIVEIS[a.nivel || 0].nome)}</p></div>
       ${(() => { const g = ganhosDe(a), gg = a.ganhos || {}; if (!g.length && !gg.marco) return "";
         return `<div class="ganhos-uni"><span class="rotulo">Como está sendo</span>
@@ -3864,7 +3978,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
           ${gg.marco ? `<p class="ganho-frase">✦ ${esc(gg.marco)}</p>` : ""}${gg.tecnica ? `<p class="suave">Praticando agora: ${esc(gg.tecnica)}</p>` : ""}</div>`; })()}
       ${estadoEncontro(a)}
       ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te convidou para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
-        <p class="suave">${esc(c.noite)}${c.lugar ? `, ${esc(c.lugar)}` : ""}</p>
+        <p class="suave">${esc(cap(/^\d{4}-/.test(c.noite || "") ? dataNoite(c.noite) : c.noite || ""))}${c.lugar ? `, ${esc(/^\d{4}-/.test(c.noite || "") ? emLugar(c.lugar) : c.lugar)}` : ""}</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button></div></div>` : ""}
       <div class="uni-acoes">
         <button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
@@ -4735,7 +4849,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     raiz.querySelectorAll("p").forEach(p => {
       if (p.children.length || p.closest(".cartao, .item-sonho, .d1-item, .neste-tela, .conv, textarea, .socorro, .ciencia-som")) return;
       const t = p.textContent.trim(); if (t.length < 200) return;
-      const frases = t.split(/(?<=[.!?…”])\s+(?=[“"A-ZÁÉÍÓÚÂÊÔÃÕÀÇ])/); if (frases.length < 3) return;
+      const frases = t.replace(/([.!?…”])\s+(?=[“"A-ZÁÉÍÓÚÂÊÔÃÕÀÇ])/g, "$1\u0001").split("\u0001"); if (frases.length < 3) return;
       const blocos = []; let atual = "";
       frases.forEach(f => { if (atual && (atual.length + f.length > 170 || atual.split(/[.!?…]\s/).length >= 2)) { blocos.push(atual); atual = f; } else atual = atual ? atual + " " + f : f; });
       if (atual) blocos.push(atual);
@@ -5048,7 +5162,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const prox = d.querySelector("#trav-prox");
       const avanca = () => {
         if (i < PASSOS.length - 1) { i++; passo(); return; }
-        const h = new Date(); est.travessia = `${h.getFullYear()}-${h.getMonth() + 1}-${h.getDate()}`;
+        est.travessia = isoPad(new Date());
         salvar(); d.remove(); aba = "hoje"; render(); if (!est.estiloVisto) abrirEscolhaTradicao();
       };
       const volta = d.querySelector("#trav-volta"); if (volta) volta.onclick = () => { i--; passo(); };
@@ -5664,7 +5778,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const x = ELEMENTOS.find(e => e.id === id); if (!x || temElemento(id)) return;
     est.elementos = est.elementos || {}; est.elementos[id] = hojeIso;
     // liga o sonho mais recente (desta noite ou da anterior) ao elemento
-    const ontem = (() => { const d = deIso(hojeIso); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; })();
+    const ontem = (() => { const d = deIso(hojeIso); d.setDate(d.getDate() - 1); return isoDe(d); })();
     const ult = est.diario.filter(d => d.id && (d.texto || "").trim() && [hojeIso, ontem].includes(isoNoite(d))).pop();
     if (ult) { est.elemSonhos = est.elemSonhos || {}; est.elemSonhos[id] = [...new Set([...(est.elemSonhos[id] || []), ult.id])]; }
     elemVisto = id; salvar();
@@ -7409,18 +7523,39 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "ponte") abrirPonte();
     else if (acao === "ponte-pedir") abrirPedido(b.dataset.id);
     else if (acao === "ponte-chamar") abrirChamar();
-    else if (acao === "ponte-copiar") { try { navigator.clipboard.writeText(b.dataset.link); b.textContent = "Mensagem copiada"; } catch (e) {} }
-    else if (acao === "ponte-ligar") { const v = (document.getElementById("cod-outro") || {}).value || ""; if (v.trim()) { b.textContent = "Pedido enviado"; b.disabled = true; } }
-    else if (acao === "ponte-ligar-sim" || acao === "ponte-ligar-nao") { const l = est.ponte.chamados || [], c = l.find(x => x.id === b.dataset.id); est.ponte.chamados = l.filter(x => x !== c);
-      if (c && acao === "ponte-ligar-sim") { est.ponte.amigas = est.ponte.amigas || []; est.ponte.amigas.push(Object.assign({ fios: [] }, c)); } salvar(); abrirPonte(); }
+    else if (acao === "ponte-copiar") { try { navigator.clipboard.writeText(b.dataset.link).then(() => { b.textContent = "Mensagem copiada"; }, () => {}); } catch (e) {} }
+    else if (acao === "ponte-convidar") {
+      const em = document.getElementById("ch-email"), er = document.getElementById("ch-erro"), email = (em.value || "").trim().toLowerCase();
+      const diz = t => { er.textContent = t; er.hidden = !t; };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return diz("Esse e-mail não parece certo.");
+      if (nuvem.usuario && email === (nuvem.usuario.email || "").toLowerCase()) return diz("Esse é o seu e-mail. Escreva o da outra pessoa.");
+      b.disabled = true; b.textContent = "Um instante…"; diz("");
+      fnPonte("convidar", { email }).then(() => abrirChamar(email), () => { b.disabled = false; b.textContent = "Mandar o convite"; diz("Não deu certo agora. Confira a internet e tente de novo."); });
+    }
+    else if (acao === "ponte-ligar-sim" || acao === "ponte-ligar-nao") {
+      const sim = acao === "ponte-ligar-sim", c = chamadosPonte().find(x => x.id === b.dataset.id); if (!c) return;
+      if (c.nuvem) { b.disabled = true; b.textContent = "Um instante…";
+        fnPonte(sim ? "ligar" : "recusar", { com: c.id }).then(() => puxarPonte()).then(() => abrirPonte(true), () => { b.disabled = false; b.textContent = sim ? "Aceitar" : "Agora não"; }); return; }
+      est.ponte.chamados = (est.ponte.chamados || []).filter(x => x !== c);
+      if (sim) { est.ponte.amigas = est.ponte.amigas || []; est.ponte.amigas.push(Object.assign({ fios: [] }, c)); } salvar(); abrirPonte(); }
     else if (acao && acao.startsWith("ponte-")) {
       const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
+      let pedido = null, resposta = null, bat = null;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
-        a.pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim(), em: hojeIso }; }
-      else if (acao === "ponte-aceitar") { a.marcado = { noite: noiteDeHoje(), lugar: ({ "na ": "a ", "no ": "o ", "numa ": "uma ", "num ": "um " }[((a.convite.lugar || "").match(/^(na|no|numa|num) /) || [""])[0]] || "") + (a.convite.lugar || "").replace(/^(na|no|numa|num|em) /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
-      else if (acao === "ponte-recusar") delete a.convite;
-      else if (acao === "ponte-guardar") { const bat = [...document.querySelectorAll("#sobre .lacre .bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase());
-        (a.fios = a.fios || []).push({ iso: hojeIso, txt: "Encontro em " + a.marcado.lugar + (bat.length ? ": bateu " + bat.join(", ") : "") }); delete a.marcado; }
+        pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; }
+      else if (acao === "ponte-aceitar" || acao === "ponte-recusar") resposta = acao === "ponte-aceitar";
+      else if (acao === "ponte-guardar") bat = [...document.querySelectorAll("#sobre .lacre .bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase());
+      // na nuvem: a função avisa a outra pessoa e guarda dos dois lados
+      if (ponteN.amigas && naNuvem()) {
+        const ida = pedido ? fnPonte("pedir", Object.assign({ para: a.id }, pedido)) : resposta !== null ? fnPonte("responder", { id: a.convite.enc, sim: resposta }) : bat ? fnPonte("guardar", { id: a.marcado.enc, bateu: bat }) : null;
+        if (!ida) return; b.disabled = true; const t0 = b.textContent; b.textContent = "Um instante…";
+        ida.then(() => puxarPonte()).then(() => abrirUniverso(a.id), () => { b.disabled = false; b.textContent = t0; const n = document.createElement("p"); n.className = "nota-c conta-erro"; n.textContent = "Não deu certo agora. Confira a internet e tente de novo."; b.after(n); });
+        return;
+      }
+      if (pedido) a.pedido = Object.assign(pedido, { em: hojeIso });
+      else if (resposta === true) { a.marcado = { noite: noiteDeHoje(), lugar: ({ "na ": "a ", "no ": "o ", "numa ": "uma ", "num ": "um " }[((a.convite.lugar || "").match(/^(na|no|numa|num) /) || [""])[0]] || "") + (a.convite.lugar || "").replace(/^(na|no|numa|num|em) /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
+      else if (resposta === false) delete a.convite;
+      else if (bat) { (a.fios = a.fios || []).push({ iso: hojeIso, txt: "Encontro " + emLugar(a.marcado.lugar) + (bat.length ? ": bateu " + bat.join(", ") : "") }); delete a.marcado; }
       salvar(); abrirUniverso(a.id);
     }
     else if (acao === "salvar-comp") {
@@ -7553,9 +7688,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // O service worker guarda o app para abrir sem internet e mostra os lembretes. Tocar num lembrete abre a aba certa.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !DEMO) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
-    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.aba && !document.getElementById("caverna")) { fecharSobre(); const neste = e.data.aba === "neste"; aba = neste ? "diario" : e.data.aba; render(); if (neste) abrirNesteDia(); } });
+    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.aba && !document.getElementById("caverna")) { fecharSobre(); const neste = e.data.aba === "neste"; aba = neste ? "diario" : e.data.aba; render(); if (neste) abrirNesteDia(); if (e.data.abrir === "ponte") puxarPonte().then(() => abrirPonte(true)); } });
   }
   let querNeste = false;
+  { if (new URLSearchParams(location.search).get("abrir") === "ponte") setTimeout(() => { if (!document.getElementById("caverna") && !document.querySelector(".abertura-app")) abrirPonte(); }, 900); }
   { const a = new URLSearchParams(location.search).get("aba"); if (a === "neste") { aba = "diario"; querNeste = true; } else if (a && ["hoje", "diario", "ceu", "capsulas", "atos"].includes(a)) aba = a; }
   render();
   abrirAbertura(() => { checarConquistas(); seguir(); checarMarcos(); if (querNeste && est.travessia && !document.getElementById("sobre") && !document.getElementById("caverna")) abrirNesteDia(); });
