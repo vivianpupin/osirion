@@ -4532,32 +4532,26 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- O olho apresenta o app ----------
   // Primeiro ele ensina (a lembrança, a noite, o treino, a ordem, o acompanhamento), depois mostra onde aquilo fica.
-  // O primeiro tutorial: rápido, só mostra onde fica cada coisa. Uma etiqueta amarela aponta, sem ensinamento.
   // No fim, o olho se apresenta (o ensinamento O início).
-  // O tutorial passa por todas as telas: o Agora, o Diário (com o déjà vu, a busca, os repetidos e o calendário),
-  // o Dormir, o Caminho e a Jornada. Cada passo diz em que tela está (aba) e o lugar que acende (alvo).
+  // O tutorial: primeiro os cinco botões da barra de baixo, depois o que tem no Agora, depois o Diário por dentro
+  // e, na Jornada, onde ficam os resultados. Dentro de cada tela, na ordem em que as coisas aparecem, de cima para baixo. Cada passo diz em que tela está (aba) e o lugar que acende (alvo).
   const TOUR = [
     { aba: "hoje", alvo: '#nav [data-aba="hoje"]', nome: "Agora", txt: "A sua página de cada dia: o sonho para anotar, o ensinamento e o presente de hoje, e as portas do mundo do dia e do mundo da noite." },
-    { aba: "hoje", alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
+    { aba: "hoje", alvo: '#nav [data-aba="diario"]', nome: "Diário", txt: "Todos os seus sonhos guardados, com os déjà vus, a busca, os sonhos que se repetem e o calendário." },
+    { aba: "hoje", alvo: "#nav .lua-nav", nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
+    { aba: "hoje", alvo: '#nav [data-aba="capsulas"]', nome: "Caminho", txt: "A tradição que você escolheu, as técnicas da noite e os ensinamentos, um por dia." },
+    { aba: "hoje", alvo: '#nav [data-aba="atos"]', nome: "Jornada", txt: "O resultado da sua prática: o seu nível, as missões, os presentes do mestre e os resultados das suas noites." },
+    { aba: "hoje", alvo: ".chama-topo", nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." },
     { aba: "hoje", alvo: ".noites7", nome: "A semana no céu", txt: "Os seus últimos sete dias. Cada noite que você anota fica marcada aqui." },
+    { aba: "hoje", alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
     { aba: "hoje", alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
     { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
-    { aba: "hoje", alvo: ".chama-topo", nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." },
-    { aba: "diario", alvo: '#nav [data-aba="diario"]', nome: "Diário", txt: "Aqui ficam todos os seus sonhos. Vamos ver o que tem dentro dele." },
     { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
     { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
     { aba: "diario", alvo: ".cal-lista", nome: "O calendário", txt: "Cada noite marcada no seu dia. Toque num dia para ler o sonho dele." },
-    { aba: "diario", alvo: "#nav .lua-nav", nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
-    { aba: "capsulas", alvo: '#nav [data-aba="capsulas"]', nome: "Caminho", txt: "O seu caminho: a tradição que você escolheu e os ensinamentos." },
-    { aba: "capsulas", alvo: ".telas section.luas", nome: "A sua tradição", txt: "De onde ela vem e as técnicas da noite que ela ensina." },
-    { aba: "capsulas", alvo: () => document.querySelectorAll(".telas section.luas")[1], nome: "Os ensinamentos", txt: "Um ensinamento por dia, em conversa comigo. Os que você já leu ficam aqui para ler de novo." },
-    { aba: "capsulas", alvo: '[data-acao="escolher-tradicao"]', nome: "Trocar de tradição", txt: "Quer conhecer outro caminho? Troque de tradição aqui, quando quiser." },
-    { aba: "atos", alvo: '#nav [data-aba="atos"]', nome: "Jornada", txt: "O resultado da sua prática. Vamos ver o que tem nela." },
-    { aba: "atos", alvo: ".nivel-card", nome: "O seu nível", txt: "Do Adormecido em diante. O nível sobe com a prática de cada dia e de cada noite." },
-    { aba: "atos", alvo: () => { const h = document.querySelector(".telas section.ja-passou h2"); return h && (h.closest(".momento-cab") || h); }, nome: "As palavras do mestre", txt: "Logo abaixo deste título ficam as missões e os presentes que o mestre deixa para você ao longo do caminho." },
-    { aba: "atos", alvo: ".ceu-card", nome: "Seus resultados", txt: "Quantas noites você anotou, quantas tiveram lucidez e o painel de cada mês: o que ajuda e o que atrapalha as suas noites." },
-    { aba: "atos", alvo: '[data-acao="abrir-conta"]', nome: "Sua conta", txt: "Guarde a sua jornada numa conta para não perder nada se trocar de celular." } ];
+    { aba: "atos", alvo: ".ceu-card", nome: "Seus resultados", txt: "Quantas noites você anotou, quantas tiveram lucidez e o painel de cada mês: o que ajuda e o que atrapalha as suas noites." } ];
+
   function abrirTour() {
     document.getElementById("tour")?.remove();
     const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
@@ -5584,6 +5578,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function cartaoCeu() {
     const n = est.diario.length, luc = est.diario.filter(d => d.tipo >= 2).length;
     return `<button class="ceu-card" data-aba="ceu">
+      <img class="ceu-nut" src="${ILUS("nut-estrelas")}" alt="">
       <span class="ceu-txt"><span class="rotulo">Seus resultados</span><b>As suas noites</b>
         <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez` : "Recordação, lucidez e o que atrapalha as noites"}</span>
         <span class="ceu-ir">Ver meus resultados →</span></span>
