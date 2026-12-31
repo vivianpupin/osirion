@@ -1229,6 +1229,25 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mundo-bt b { font-family: var(--display); font-weight: 400; font-size: 18px; color: #f0d79b; }
 .mundo-bt small { font-size: 11.5px; color: var(--areia-2); line-height: 1.35; }
 .mundo-bt.agora { box-shadow: inset 0 0 0 1px rgba(240,205,130,.55); }
+.sala-nova { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 18px 20px; border-radius: 24px; overflow: hidden; background: radial-gradient(90% 80% at 50% 0%, rgba(169,143,224,.28), transparent 70%), linear-gradient(180deg, #16143a, #0b0a1e); border: 1px solid rgba(240,205,130,.45); box-shadow: 0 0 34px -14px rgba(245,199,91,.7); }
+.sala-nova .rotulo { color: #f5c75b; }
+.sala-nova b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; color: #f0d79b; text-wrap: balance; }
+.sala-nova p { margin: 0; font-size: 14px; color: var(--areia-2); max-width: 300px; }
+.sala-nova-bts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.sala-nova-ondas { display: flex; gap: 6px; align-items: center; height: 34px; margin-bottom: 4px; }
+.sala-nova-ondas i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(245,199,91,.6); animation: sn-onda 3s ease-out infinite; }
+.sala-nova-ondas i:nth-child(2) { animation-delay: .5s; width: 22px; height: 22px; } .sala-nova-ondas i:nth-child(3) { animation-delay: 1s; width: 12px; height: 12px; }
+@keyframes sn-onda { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.4); opacity: .1; } }
+@media (prefers-reduced-motion: reduce) { .sala-nova-ondas i { animation: none; } }
+.ciencia-som .cs-ondas { width: 100%; height: auto; margin: 4px 0; }
+.cs-sec h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: 22px; color: #f0d79b; }
+.cs-sec p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; color: var(--areia); }
+.cs-tab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+.cs-tab div { display: flex; flex-direction: column; padding: 10px 12px; border-left: 1px solid rgba(245,199,91,.5); }
+.cs-tab b { font-family: var(--display); font-weight: 400; font-size: 18px; color: #f0d79b; }
+.cs-tab span { font-size: 13px; color: var(--areia); }
+.cs-tab small { font-size: 12px; color: var(--areia-2); line-height: 1.35; }
+.sala-ciencia { display: block; margin: 6px auto 0; }
 /* A ponte entre os mundos: um universo no meio dos dois mundos; lá dentro, cada pessoa é um universo no céu */
 .mundos { position: relative; }
 .ponte-bt { position: absolute; left: 50%; top: 14px; width: 48px; height: 48px; margin: 0 0 0 -24px; border-radius: 50%; border: 0; padding: 0; background: radial-gradient(circle, #1a1838 0 55%, transparent 72%); cursor: pointer; z-index: 2; }
@@ -3662,7 +3681,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function mundosBotao() {
     const n = deNoite(), t = NOITE.length ? tecnicaDaNoite() : null;
-    return `<div class="mundos">
+    return `${cartaoSalaNova()}<div class="mundos">
       <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
       <i aria-hidden="true"></i>
       ${pontePendente() ? `<button class="ponte-bt" data-acao="ponte" aria-label="Alguém te chamou na ponte entre os mundos">${universoSvg(48, "#e9d39a", 7)}<span class="acesa"></span></button>` : ""}
@@ -6550,6 +6569,45 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     diasCache = { chave, n }; return n;
   }
   const salaLiberada = () => true;
+  // a cada 7 dias de prática um grupo novo de sons se abre. No Agora aparece o aviso, uma vez por grupo.
+  const levaAtual = () => Math.min(SONS_LEVAS.length - 1, Math.floor(diasDePratica() / DIAS_LEVA));
+  const NOMES_LEVA = ["", "o mar, a mata, as taças tibetanas e os primeiros binaurais para adormecer", "a Mente desperta, O céu interior e as primeiras jornadas gravadas", "O limiar, a Via Láctea e a Nebulosa", "As vibrações e O zumbido do outro lado", "O desprendimento e o Elevar-se", "Além do tempo, O buraco negro e Atravessar o tempo"];
+  function cartaoSalaNova() {
+    const l = levaAtual(); if (!l || (est.salaLeva || 0) >= l) return "";
+    return `<div class="sala-nova"><span class="sala-nova-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="rotulo">${l === 1 ? "A sala dos sons se abriu" : "Novos sons na sala"}</span>
+      <b>${l === 1 ? "Sete dias de prática abriram os primeiros sons binaurais" : esc(cap(NOMES_LEVA[l]))}</b>
+      <p>${l === 1 ? "Sons feitos para o Osirion, que levam o cérebro devagar até o ritmo do sono. Use com fone." : "Cada grupo novo leva um pouco mais fundo: do adormecer para a saída do corpo."}</p>
+      <div class="sala-nova-bts"><button class="bt-luz" data-acao="sala-ciencia">O som e o cérebro</button><button class="bt-luz f" data-acao="sala-nova-entrar">Entrar na sala</button></div></div>`;
+  }
+  function abrirCienciaSom() {
+    est.salaLeva = Math.max(est.salaLeva || 0, levaAtual()); salvar();
+    const ondas = [["Beta", "14 a 30 Hz", "acordado, pensando, resolvendo"], ["Alfa", "8 a 13 Hz", "olhos fechados, relaxado, ainda acordado"], ["Theta", "4 a 7 Hz", "o limiar do sono, onde surgem as imagens e as vibrações"], ["Delta", "0,5 a 3 Hz", "o sono profundo"]];
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela ciencia-som">
+      <div style="align-self:stretch">${voltar}</div>
+      <div class="mundo-cab"><span class="rotulo">A sala dos sons</span><h1>O som e o cérebro</h1>
+        <p class="suave">Por que o Osirion usa som, e o que cada um faz.</p></div>
+      <svg class="cs-ondas" viewBox="0 0 320 120" aria-hidden="true">${[[30, 3.2, "#f0d79b"], [52, 2.2, "#d9c4ff"], [76, 1.2, "#a98fe0"], [100, .55, "#7d6cc0"]].map(([y, f, c]) => `<path d="${Array.from({ length: 81 }, (_, i) => `${i ? "L" : "M"}${i * 4} ${(y + Math.sin(i * f * .25) * 8).toFixed(1)}`).join("")}" stroke="${c}" stroke-width="1.2" fill="none" opacity=".85"/>`).join("")}</svg>
+      <section class="cs-sec"><h2>O cérebro tem ritmos</h2>
+        <p>Os neurônios disparam juntos, em ondas elétricas que se medem em hertz (Hz): quantas vezes por segundo a onda sobe e desce. Cada estado da mente tem o seu ritmo.</p>
+        <div class="cs-tab">${ondas.map(([n, hz, t]) => `<div><b>${n}</b><span>${hz}</span><small>${t}</small></div>`).join("")}</div>
+        <p>Para sonhar acordado e sair do corpo, o ponto que interessa é o theta: o corpo já adormece, e a mente ainda pode ficar presente.</p></section>
+      <section class="cs-sec"><h2>O som binaural</h2>
+        <p>Com fone, cada ouvido recebe um tom puro, com frequências um pouco diferentes: por exemplo 100 Hz num ouvido e 104 Hz no outro. Nenhum dos dois sons tem batida. A batida de 4 Hz nasce dentro do cérebro, que junta os dois e passa a ouvir a diferença.</p>
+        <p>O fenômeno foi descrito em 1839 pelo físico alemão Heinrich Dove. Em 1973, o biofísico Gerald Oster mostrou como usá-lo para estudar o cérebro. É por isso que os sons binaurais só funcionam com fone: no alto-falante, os dois tons se misturam no ar antes de chegar aos ouvidos.</p></section>
+      <section class="cs-sec"><h2>Robert Monroe</h2>
+        <p>Robert Monroe era um empresário americano de rádio. Nos anos 1950 começou a ter vibrações e saídas do corpo sem procurar, e passou o resto da vida estudando o que acontecia. Escreveu Viagens fora do corpo (1971) e fundou o Instituto Monroe, na Virgínia.</p>
+        <p>Ali criou sons com batidas binaurais para levar a pessoa a estados precisos. O mais conhecido é o Foco 10: o corpo dorme e a mente fica acordada. O Foco 12 é a consciência que se expande além do corpo. Os sons Mente desperta e O céu interior, da sala, trabalham nessas mesmas faixas.</p></section>
+      <section class="cs-sec"><h2>William Buhlman</h2>
+        <p>William Buhlman pesquisa as experiências fora do corpo há mais de quarenta anos, escreveu Aventuras fora do corpo e dá cursos no Instituto Monroe. Ele ensina a usar o som como apoio para chegar ao estado das vibrações e manter a consciência no momento de sair: o som segura a atenção enquanto o corpo adormece.</p></section>
+      <section class="cs-sec"><h2>Os sons do Osirion</h2>
+        <p>Os sons binaurais desta sala foram compostos para o Osirion. Cada um desce devagar de uma frequência para outra, porque o cérebro acompanha melhor uma mudança suave do que um salto. Os de adormecer descem do alfa para o theta. Os de sair do corpo ficam no theta e na fronteira com o delta. Os galácticos vão até o delta, para o repouso mais fundo.</p>
+        <p>Os estudos mostram efeito mais claro no relaxamento e na diminuição da ansiedade. O quanto as batidas conduzem as ondas do cérebro ainda é discutido pela ciência, e o efeito muda de pessoa para pessoa. O som é um apoio para a técnica, não um atalho: quem sai do corpo é você.</p></section>
+      <section class="cs-sec"><h2>Como usar</h2>
+        <p>Use fone, com o volume baixo, quase no limite do que se ouve. Deite, feche os olhos e deixe o som tocar sem prestar atenção nele. Os sons se abrem aos poucos: a cada 7 dias de prática, um grupo novo, do adormecer até a saída do corpo.</p></section>
+      <button class="bt-luz largo" data-acao="sala-nova-entrar">Entrar na sala dos sons</button>
+    </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
+  }
   // com quantos dias de prática o som se abre
   const diaDoSom = k => { const i = SONS_LEVAS.findIndex(l => l.includes(k)); return (i < 0 ? 0 : i) * DIAS_LEVA; };
   const somAberto = k => k === "foco10" || diasDePratica() >= diaDoSom(k) || (NOITE.length && est.tecnica && tecnicaDaNoite().somSug === k);
@@ -6568,6 +6626,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="sala-topo">${voltar}</div>
       <h1 class="sala-tit">A sala dos sons</h1>
       <p class="sala-sub">Deite, feche os olhos e escolha um som. A cada 7 dias de prática, novos sons se abrem.</p>
+      <button class="link-conta sala-ciencia" data-acao="sala-ciencia">O som e o cérebro: por que esses sons funcionam</button>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       <p class="sala-baixar">Toque em <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg> para guardar um som no celular: ele toca mesmo sem internet. <button class="link-conta" data-acao="baixar-todos">Baixar todos os sons da noite</button></p>
       ${grupo("Jornadas gravadas", "Gravações longas, para atravessar a noite.", DESTAQUES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min${DESC_GRAV[k] ? " · " + DESC_GRAV[k] : ""}`, [arqTambor(k)])))}
@@ -7236,6 +7295,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "entrar") { est.nevoeiro = est.nevoeiro || CORES[0].v; salvar(); fecharSobre(); aba = "hoje"; render(); }
     else if (acao === "sortear") abrirSorteio();
     else if (acao === "sala-sons") abrirModoNoite(null, "sala");
+    else if (acao === "sala-ciencia") abrirCienciaSom();
+    else if (acao === "sala-nova-entrar") { est.salaLeva = Math.max(est.salaLeva || 0, levaAtual()); salvar(); fecharSobre(); render(); abrirModoNoite(null, "sala"); }
     else if (acao === "estilo-depois") { est.estiloVisto = true; salvar(); render(); }
     else if (acao === "levar-abaton") { fecharSobre(); aba = "hoje"; render(); abrirPratica("noite"); }
     else if (acao === "sem-nevoeiro") { est.nevoeiro = null; salvar(); fecharSobre(); aba = "hoje"; render(); }
