@@ -4739,7 +4739,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function respirar(raiz) {
     if (!raiz) return;
     raiz.querySelectorAll("p").forEach(p => {
-      if (p.children.length || p.closest(".cartao, .item-sonho, .d1-item, .neste-tela, .conv, textarea, .socorro")) return;
+      if (p.children.length || p.closest(".cartao, .item-sonho, .d1-item, .neste-tela, .conv, textarea, .socorro, .ciencia-som")) return;
       const t = p.textContent.trim(); if (t.length < 200) return;
       const frases = t.split(/(?<=[.!?…”])\s+(?=[“"A-ZÁÉÍÓÚÂÊÔÃÕÀÇ])/); if (frases.length < 3) return;
       const blocos = []; let atual = "";
