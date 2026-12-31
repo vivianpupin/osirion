@@ -1251,6 +1251,32 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .uni-cab h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; color: #f0d79b; }
 .uni-cab .suave { margin: 0; }
 .convite-uni { text-align: center; padding: 6px 4px; }
+.pedido-fio { position: relative; height: 300px; margin: 0 -8px; }
+.pedido-fio > svg.fios { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fio-vai { stroke-dasharray: 4 6; animation: fio-anda 2.4s linear infinite; filter: drop-shadow(0 0 4px rgba(245,199,91,.7)); }
+@keyframes fio-anda { to { stroke-dashoffset: -20; } }
+.pedido-campos { display: flex; flex-direction: column; gap: 10px; }
+.tit-pedido { font-family: var(--display); font-size: 19px; color: #f0d79b; margin-top: 8px; }
+.bt-luz.largo { width: 100%; margin-top: 12px; min-height: 50px; font-family: var(--display); font-size: 17px; }
+.enc-estado { text-align: center; }
+.enc-estado .rotulo { color: #f5c75b; }
+.enc-estado p { margin: 6px 0 0; font-family: var(--display); font-size: 18px; color: var(--areia); }
+.lacre { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.lacre .rotulo { color: #f5c75b; }
+.lacre .suave { margin: 0; font-size: 13.5px; max-width: 300px; }
+.lacre-par { display: flex; justify-content: center; gap: 54px; }
+.estrela-lacre { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.estrela-lacre i { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201,163,95,.4); background: radial-gradient(circle, rgba(185,178,201,.25) 0 18%, transparent 60%); }
+.estrela-lacre.acesa i { border-color: rgba(245,199,91,.7); background: radial-gradient(circle, #fff8e6 0 14%, rgba(245,199,91,.5) 30%, transparent 70%); box-shadow: 0 0 22px rgba(245,199,91,.45); }
+.estrela-lacre b { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--areia); }
+.estrela-lacre small { font-size: 12px; color: var(--areia-2); }
+.lacre-dois { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; align-self: stretch; }
+.lacre-dois b { font-family: var(--display); font-weight: 400; font-size: 17px; color: #f0d79b; }
+.lacre-dois p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--areia); }
+.lacre-dois mark { background: none; color: #f5c75b; text-shadow: 0 0 10px rgba(245,199,91,.6); }
+.lacre .bateu-grupo { justify-content: center; }
+.par-noite { display: flex; align-items: center; justify-content: center; gap: 0; margin: 4px 0 8px; }
+.fio-par { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #f5c75b, transparent); box-shadow: 0 0 8px #f5c75b; }
 .ganhos-uni { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .ganhos-num { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
 .ganhos-num span { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: var(--areia); line-height: 1.3; }
@@ -3672,10 +3698,72 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const am = amigasPonte(), cham = am.filter(a => a.convite).length;
     return `<button class="ponte-card" data-acao="ponte">
       <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${universoSvg(46, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
-      <span class="ceu-txt"><span class="rotulo">A ponte entre os mundos</span><b>O céu das companheiras</b>
+      <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
         <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
         <span class="ceu-ir">Abrir o céu →</span></span>
     </button>`;
+  }
+  // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
+  const LUGARES_ENC = ["a cachoeira", "a casa de praia", "uma floresta", "o alto de uma montanha", "a sua casa"];
+  function abrirPedido(id) {
+    const a = amigasPonte().find(x => x.id === id); if (!a) return;
+    const k = amigasPonte().indexOf(a), amanha = isoMais(noiteDeHoje(), 1);
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch"><button class="fechar" data-universo="${esc(a.id)}">← ${esc(a.nome)}</button></div>
+      <div class="pedido-fio">
+        <div class="uni" style="left:50%;top:13%">${universoSvg(110, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b></div>
+        <svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fio-vai" d="M50 84 C30 64 70 38 50 18" stroke="#f5c75b" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>
+        <div class="uni eu" style="left:50%;top:88%">${universoSvg(80, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b></div>
+      </div>
+      <div class="pedido-campos">
+        <span class="rotulo">Encontro entre mundos</span>
+        <div class="tit-pedido">Em que noite?</div>
+        <div class="bateu-grupo" data-grupo="noite"><button class="bateu" aria-pressed="true" data-v="${noiteDeHoje()}">Esta noite</button><button class="bateu" aria-pressed="false" data-v="${amanha}">Amanhã</button><button class="bateu" aria-pressed="false" data-v="${isoMais(noiteDeHoje(), 2)}">${esc(cap(deIso(isoMais(noiteDeHoje(), 2)).toLocaleDateString("pt-BR", { weekday: "long" })))}</button></div>
+        <div class="tit-pedido">Onde vocês se encontram?</div>
+        <div class="bateu-grupo" data-grupo="lugar">${LUGARES_ENC.map((l, j) => `<button class="bateu" aria-pressed="${!j}" data-v="${esc(l)}">${esc(cap(l))}</button>`).join("")}</div>
+        <input class="campo-enc" id="ped-lugar" placeholder="Ou escreva outro lugar">
+        <div class="tit-pedido">Um recado para ${esc(a.nome)}</div>
+        <input class="campo-enc" id="ped-recado" placeholder="Vou te esperar na pedra grande">
+        <button class="bt-luz largo" data-acao="ponte-mandar" data-id="${esc(a.id)}">Mandar o pedido</button>
+        <p class="suave miuda">${esc(a.nome)} recebe um aviso no celular. Quando aceitar, a prática do encontro aparece no Dormir de vocês na noite marcada.</p>
+      </div>
+    </div></div>`, d => {
+      ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true);
+      d.querySelectorAll(".bateu-grupo").forEach(g => g.addEventListener("click", e => { const t = e.target.closest(".bateu"); if (!t) return; g.querySelectorAll(".bateu").forEach(x => x.setAttribute("aria-pressed", x === t)); if (g.dataset.grupo === "lugar") d.querySelector("#ped-lugar").value = ""; }));
+    });
+  }
+  const dataNoite = iso => iso === noiteDeHoje() ? "esta noite" : iso === isoMais(noiteDeHoje(), 1) ? "amanhã à noite" : deIso(iso).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  // 5 · a manhã lacrada: os dois sonhos fechados até as duas anotarem
+  const PARADAS_P = new Set("numa num uma voce voces alguem eles elas dela dele nossa nosso minha meu sua seu para pela pelo como mais mas que com uma umas uns por quando onde tinha estava estavam era eram depois antes muito tudo isso esse essa este esta aqui sonho sonhei acordei também então ainda sobre entre".split(" "));
+  const tiraAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function palavrasComuns(a, b) { const pal = t => new Set(tiraAcento(t).match(/[a-z]{4,}/g) || []), pa = pal(a), pb = pal(b); return new Set([...pa].filter(w => pb.has(w) && !PARADAS_P.has(w))); }
+  const marcarComuns = (t, com) => esc(t).replace(/[A-Za-zÀ-ÿ]{4,}/g, w => com.has(tiraAcento(w)) ? `<mark>${w}</mark>` : w);
+  function estadoEncontro(a) {
+    if (a.pedido) return `<div class="enc-estado"><span class="rotulo">Pedido enviado</span><p>Encontro ${esc(dataNoite(a.pedido.noite))}, em ${esc(a.pedido.lugar)}. Esperando ${esc(a.nome)} aceitar.</p></div>`;
+    const m = a.marcado; if (!m) return "";
+    if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">Encontro marcado</span><p>${esc(cap(dataNoite(m.noite)))}, em ${esc(m.lugar)}. A prática aparece no Dormir.</p></div>`;
+    const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
+    if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
+      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela ? "anotou" : "ainda não anotou"}</small></span></div>
+      <p class="suave">Os dois sonhos se abrem quando os dois estiverem anotados. Assim ninguém lê o sonho do outro antes de escrever o seu, e o que bater é de verdade.</p>
+      ${meu ? "" : `<button class="bt-luz" data-acao="anotar-atalho">Anotar o meu sonho</button>`}</div>`;
+    const meuT = [meu.titulo, meu.texto].filter(Boolean).join(". "), com = palavrasComuns(meuT, dela);
+    return `<div class="lacre aberto"><span class="rotulo">A manhã do encontro · aberto</span>
+      <div class="lacre-dois"><div><b>Você</b><p>${marcarComuns(meuT, com)}</p></div><div><b>${esc(a.nome)}</b><p>${marcarComuns(dela, com)}</p></div></div>
+      <div class="tit-pedido">O que bateu?</div>
+      <div class="bateu-grupo">${BATEU.map(([k, n]) => `<button class="bateu" aria-pressed="false" data-v="${k}" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">${esc(n)}</button>`).join("")}</div>
+      <button class="bt-luz" data-acao="ponte-guardar" data-id="${esc(a.id)}">Guardar no fio entre vocês</button></div>`;
+  }
+  // 4 · a noite do encontro, no Dormir
+  function ponteNaNoite() {
+    return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
+      const k = amigasPonte().indexOf(a);
+      return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
+        `<div class="par-noite">${universoSvg(70, COR_NIVEL[nivel().i], 1, chama().forca)}<span class="fio-par"></span>${universoSvg(70, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</div>
+        <p>Ao deitar, imagine ${esc(a.marcado.lugar)} com todos os detalhes: a luz, o chão, os sons. Depois veja ${esc(a.nome)} chegando: o rosto, a roupa, o jeito de andar.</p>
+        <p>Repita devagar, até adormecer: esta noite eu encontro ${esc(a.nome)} no sonho.</p>
+        <p class="suave miuda">${esc(a.nome)} está fazendo o mesmo agora. De manhã, anote o seu sonho antes de abrir o dela.</p>`);
+    }).join("");
   }
   function ganhosDe(a) {
     const g = a.ganhos || {}, l = [];
@@ -3695,13 +3783,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         return `<div class="ganhos-uni"><span class="rotulo">Como está sendo</span>
           <div class="ganhos-num">${g.map(([n, t, q]) => `<span><b>${n}</b>${esc(t)}<small>${esc(q)}</small></span>`).join("")}</div>
           ${gg.marco ? `<p class="ganho-frase">✦ ${esc(gg.marco)}</p>` : ""}${gg.tecnica ? `<p class="suave">Praticando agora: ${esc(gg.tecnica)}</p>` : ""}</div>`; })()}
+      ${estadoEncontro(a)}
       ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te chama para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
         <p class="suave">${esc(c.noite)}${c.lugar ? `, ${esc(c.lugar)}` : ""}</p>
-        <div class="bts"><button class="bt-luz">Aceitar</button><button class="bt-luz f">Agora não</button></div></div>` : ""}
+        <div class="bts"><button class="bt-luz" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button></div></div>` : ""}
       <div class="uni-acoes">
-        <button class="uni-acao"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
+        <button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
         <button class="uni-acao ${desafio ? "" : "fechada"}"><i></i><span><b>Desafio de visão remota</b><span>${desafio ? "Esconder um alvo para " + esc(a.nome) + " ver à noite" : "Abre quando você chegar a Desperto, ou depois de três sonhos compartilhados"}</span></span></button>
-        <button class="uni-acao"><i></i><span><b>Conversar</b><span>${a.ultima ? esc(a.ultima) : "Só entre vocês duas"}</span></span></button>
+        <button class="uni-acao"><i></i><span><b>Conversar</b><span>${a.ultima ? esc(a.ultima) : "Só entre vocês"}</span></span></button>
       </div>
       ${(a.fios || []).length ? `<span class="rotulo">O fio entre vocês</span><div class="fio-uni">${a.fios.map(f => `<div><small>${esc(deIso(f.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</small>${esc(f.txt)}</div>`).join("")}</div>` : ""}
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
@@ -6531,7 +6620,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
         ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "A força da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O traço fica guardado na Jornada, em Os quatro espíritos.</p>`) : ""; })()}
-        ${encontroNaNoite()}
+        ${encontroNaNoite()}${ponteNaNoite()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -7170,6 +7259,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (document.getElementById("sobre")) fecharSobre(); modoDiario = "deja"; render(); }
     else if (acao === "compartilhado") abrirCompartilhado(+b.dataset.i);
     else if (acao === "ponte") abrirPonte();
+    else if (acao === "ponte-pedir") abrirPedido(b.dataset.id);
+    else if (acao && acao.startsWith("ponte-")) {
+      const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
+      if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
+        a.pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim(), em: hojeIso }; }
+      else if (acao === "ponte-aceitar") { a.marcado = { noite: noiteDeHoje(), lugar: (a.convite.lugar || "").replace(/^na |^no |^em /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
+      else if (acao === "ponte-recusar") delete a.convite;
+      else if (acao === "ponte-guardar") { const bat = [...document.querySelectorAll("#sobre .lacre .bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase());
+        (a.fios = a.fios || []).push({ iso: hojeIso, txt: "Encontro em " + a.marcado.lugar + (bat.length ? ": bateu " + bat.join(", ") : "") }); delete a.marcado; }
+      salvar(); abrirUniverso(a.id);
+    }
     else if (acao === "salvar-comp") {
       const d = est.diario[+b.dataset.i], q = document.getElementById("comp-quem"), quem = q.value.trim();
       if (!quem) { q.focus(); return; }
