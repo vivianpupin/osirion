@@ -1270,6 +1270,14 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .uni-cab h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; color: #f0d79b; }
 .uni-cab .suave { margin: 0; }
 .convite-uni { text-align: center; padding: 6px 4px; }
+.convite-uni.chamado { margin-top: 6px; }
+.chamado-t { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.35; color: var(--areia); margin: 8px 0 4px; }
+.chamado-uni { display: flex; justify-content: center; margin: 4px 0 -6px; }
+.cod-ponte { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cod-ponte b { font-family: var(--display); font-weight: 400; font-size: 34px; letter-spacing: .22em; color: #f0d79b; text-shadow: 0 0 16px rgba(245,199,91,.45); }
+.cod-ponte small { font-size: 12px; color: var(--areia-2); }
+.chamar-bts { display: flex; flex-direction: column; gap: 8px; }
+a.bt-luz { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .pedido-fio { position: relative; height: 300px; margin: 0 -8px; }
 .pedido-fio > svg.fios { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fio-vai { stroke-dasharray: 4 6; animation: fio-anda 2.4s linear infinite; filter: drop-shadow(0 0 4px rgba(245,199,91,.7)); }
@@ -3705,7 +3713,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true" style="--uc:${cor}"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff8e6" stop-opacity="${.55 + forca * .45}"/><stop offset=".18" stop-color="${cor}" stop-opacity=".6"/><stop offset=".55" stop-color="${cor}" stop-opacity=".16"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${c}" cy="${c}" rx="${c}" ry="${c * incl * 1.15}" fill="url(#${g})" transform="rotate(${(gira * 57.3 % 40 - 20).toFixed(0)} ${c} ${c})"/>${pts.join("")}<circle cx="${c}" cy="${c}" r="${tam * .05}" fill="#fff8e6"/></svg>`;
   }
   const amigasPonte = () => ((est.ponte || {}).amigas || []);
-  const pontePendente = () => amigasPonte().some(a => a.convite || (a.marcado && (a.marcado.aceitou && !a.marcado.visto || a.marcado.dela)));
+  const pontePendente = () => ((est.ponte || {}).chamados || []).length > 0 || amigasPonte().some(a => a.convite || (a.marcado && (a.marcado.aceitou && !a.marcado.visto || a.marcado.dela)));
   const POS_UNI = [[26, 20], [76, 30], [40, 52], [80, 62], [18, 74], [56, 10], [62, 80]];
   function abrirPonte() {
     const am = amigasPonte(), eu = { x: 50, y: 90 };
@@ -3717,6 +3725,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
         <p class="suave">Cada pessoa ligada a você é um universo. Os fios dourados são os sonhos que vocês já dividiram.</p></div>
+      ${((est.ponte || {}).chamados || []).map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${universoSvg(110, COR_NIVEL[c.nivel || 0], 9, c.forca || .5)}</div><b class="chamado-t">${esc(c.nome)} quer se ligar a você na ponte</b>
+        <p class="suave">${esc(NIVEIS[c.nivel || 0].nome)}. Ligados, vocês podem marcar noites para se encontrar no sonho.</p>
+        <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu-ponte"><svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">${fios}</svg>${unis}
         <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b><small>${esc(NIVEIS[nivel().i].nome)} · ${esc(chama().nome.toLowerCase())}</small></div></div>
       <button class="ponte-chamar" data-acao="ponte-chamar">Chamar alguém para a ponte</button>
@@ -3823,6 +3834,25 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (g.lembrados) l.push([g.lembrados, g.lembrados === 1 ? "sonho lembrado" : "sonhos lembrados", "neste mês"]);
     if (g.sequencia) l.push([g.sequencia, "dias seguidos", "a maior sequência"]);
     return l;
+  }
+  const codigoPonte = () => { est.ponte = est.ponte || {}; if (!est.ponte.codigo) { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; est.ponte.codigo = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(""); salvar(); } return est.ponte.codigo; };
+  function abrirChamar() {
+    const cod = codigoPonte(), link = location.origin + location.pathname.replace(/index\.html$/, "") + "?ponte=" + cod;
+    const msg = `Quero você na minha ponte entre os mundos, no Osirion. É por ela que a gente marca noites para se encontrar no sonho. Entre por este link: ${link}`;
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
+      <div class="uni-cab">${universoSvg(150, COR_NIVEL[nivel().i], 1, chama().forca)}<span class="rotulo">Chamar alguém para a ponte</span><h1>O seu universo</h1>
+        <p class="suave">Mande o link para quem você quiser. Quando a pessoa entrar no Osirion por ele, os dois universos ficam ligados na ponte.</p></div>
+      <div class="cod-ponte"><b>${cod}</b><small>o seu código</small></div>
+      <div class="chamar-bts">
+        <a class="bt-luz largo" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
+        <button class="bt-luz f largo" data-acao="ponte-copiar" data-link="${esc(msg)}">Copiar a mensagem</button>
+      </div>
+      <div class="pedido-campos"><div class="tit-pedido">Recebeu o código de alguém?</div>
+        <input class="campo-enc" id="cod-outro" placeholder="Digite o código" autocapitalize="characters">
+        <button class="bt-luz" data-acao="ponte-ligar">Ligar a ponte</button></div>
+      <p class="suave miuda">Quem está ligado a você vê o seu nome, o seu nível, a sua chama e o que você já conquistou. Os seus sonhos continuam só seus: a outra pessoa só lê o sonho de um encontro, e só depois de anotar o próprio.</p>
+    </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   function abrirUniverso(id) {
     const a = amigasPonte().find(x => x.id === id); if (!a) return;
@@ -6589,32 +6619,44 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <p class="suave">Como o som conduz a mente até o sonho: Hathor, o tambor xamânico, os estados de consciência e os sons binaurais.</p></div>
       <svg class="cs-ondas" viewBox="0 0 320 120" aria-hidden="true">${[[30, 3.2, "#f0d79b"], [52, 2.2, "#d9c4ff"], [76, 1.2, "#a98fe0"], [100, .55, "#7d6cc0"]].map(([y, f, c]) => `<path d="${Array.from({ length: 81 }, (_, i) => `${i ? "L" : "M"}${i * 4} ${(y + Math.sin(i * f * .25) * 8).toFixed(1)}`).join("")}" stroke="${c}" stroke-width="1.2" fill="none" opacity=".85"/>`).join("")}</svg>
       <section class="cs-sec"><h2>O som conduz</h2>
-        <p>Todas as tradições que buscaram o outro lado usaram o som como ponte. Um som que se repete num ritmo regular arrasta a atividade do cérebro para esse mesmo ritmo. A neurociência chama isso de arrastamento, e ele aparece no eletroencefalograma, o exame que registra as ondas elétricas do cérebro.</p>
-        <p>Para quem quer sonhar consciente, isso é precioso. A passagem da vigília para o sono costuma ser um apagão. O som certo deixa essa passagem mais lenta e mais estável, e a consciência atravessa junto.</p></section>
+        <p>Muito antes de existir qualquer aparelho capaz de medir o cérebro, os povos que buscavam o outro lado já usavam o som para chegar lá. Os sacerdotes do Egito tinham os seus instrumentos, os xamãs da Sibéria tinham o tambor, os iogues tinham o Om. Em lugares e épocas que nunca se tocaram, a mesma descoberta se repetiu.</p>
+        <p>A neurociência levou séculos para dar nome ao que eles sabiam. Quando um som se repete num ritmo regular, a atividade elétrica do cérebro tende a acompanhar esse ritmo. É o que se chama de arrastamento, e ele pode ser visto no eletroencefalograma, o exame que registra as ondas do cérebro.</p>
+        <p>Para quem quer sonhar consciente, é exatamente disso que se precisa. Na maioria das noites, a passagem da vigília para o sono é um apagão: num instante você está pensando, no seguinte já é de manhã. Um som no ritmo certo torna essa passagem mais lenta e mais estável, e a consciência ganha tempo para atravessar junto.</p>
+      </section>
       <section class="cs-sec"><h2>Os estados de consciência</h2>
-        <p>As ondas do cérebro se medem em hertz (Hz), o número de vezes que a onda sobe e desce em um segundo. Cada estado de consciência tem a sua faixa.</p>
+        <p>O cérebro nunca está em silêncio. Os seus neurônios disparam juntos, em ondas, e essas ondas mudam de velocidade conforme o estado em que estamos. Elas se medem em hertz, o número de vezes que a onda sobe e desce em um segundo.</p>
         <div class="cs-tab">${ondas.map(([n, hz, t]) => `<div><b>${n}</b><span>${hz}</span><small>${t}</small></div>`).join("")}</div>
-        <p>A porta do sonho consciente fica no theta. É ali que surgem as imagens do limiar, as vibrações e a sensação de flutuar, com o corpo já adormecido e a mente ainda presente.</p></section>
+        <p>A porta que interessa ao sonhador fica no theta. É nessa faixa que aparecem as imagens do limiar, as vibrações e a sensação de flutuar, quando o corpo já adormeceu e a mente ainda não se apagou.</p>
+      </section>
       <section class="cs-sec"><h2>Hathor</h2>
-        <p>No Egito, Hathor era a senhora da música, da alegria e da embriaguez sagrada, o estado em que a pessoa sai de si e encontra os deuses. Os seus ritos eram conduzidos pelo som: o sistro, um chocalho de metal cujo tilintar agudo e contínuo enchia o templo, o menat, um colar de contas sacudido como instrumento, o tambor e o canto.</p>
-        <p>Ao lado do grande templo de Hathor, em Dendera, havia um sanatório: os doentes se banhavam na água sagrada e dormiam ali, à espera de um sonho que trouxesse a cura. Som, sono e sonho faziam parte do mesmo rito.</p></section>
+        <p>No Egito, Hathor era a senhora da música, da alegria e da embriaguez sagrada, aquele estado em que a pessoa sai de si e se aproxima dos deuses. Os seus ritos eram feitos de som. O sistro, um chocalho de metal, enchia o templo com um tilintar agudo e contínuo. O menat, um colar pesado de contas, era sacudido como instrumento. Havia o tambor e havia o canto.</p>
+        <p>Em Dendera, ao lado do grande templo de Hathor, os arqueólogos encontraram um sanatório. Os doentes se banhavam na água sagrada e depois dormiam ali, nas pequenas câmaras ao redor, à espera de um sonho que trouxesse a cura.</p>
+      </section>
       <section class="cs-sec"><h2>O tambor xamânico</h2>
-        <p>Nas jornadas xamânicas, da Sibéria às Américas, o tambor bate de quatro a sete vezes por segundo: exatamente a faixa do theta. Em 1962, o psicólogo Andrew Neher mostrou no eletroencefalograma que a batida do tambor arrasta as ondas do cérebro. Nos anos 1990, Melinda Maxfield mediu o aumento do theta em quem ouvia o tambor das jornadas. O que os xamãs faziam por tradição, o laboratório confirmou como fisiologia.</p>
-        <p>O antropólogo Michael Harner, que estudou os xamãs e levou a jornada do tambor para o Ocidente, mostrou que essa batida leva ao estado da jornada em poucos minutos, sem nenhuma substância. O tambor toca bem no alto-falante. Quando ele para, é o sinal para voltar devagar.</p></section>
+        <p>Da Sibéria às Américas, os xamãs fazem as suas jornadas ao som do tambor. A batida é firme e constante, de quatro a sete golpes por segundo, a mesma faixa do theta.</p>
+        <p>Em 1962, o psicólogo Andrew Neher registrou no eletroencefalograma o que acontecia com quem ouvia essa batida: as ondas do cérebro passavam a acompanhá-la. Nos anos 1990, a pesquisadora Melinda Maxfield mediu o aumento do theta em pessoas que ouviam o tambor das jornadas. O antropólogo Michael Harner, que passou décadas entre os xamãs e levou a jornada do tambor para o Ocidente, observou que bastam poucos minutos dessa batida para que a pessoa entre no estado da jornada, sem nenhuma substância.</p>
+        <p>Quando o tambor para, a jornada termina. É o sinal para voltar devagar.</p>
+      </section>
       <section class="cs-sec"><h2>Os sons binaurais</h2>
-        <p>Com fone, cada ouvido recebe um tom contínuo, com frequências ligeiramente diferentes: 100 Hz de um lado e 104 Hz do outro. Ao integrar os dois sinais, o tronco cerebral produz a percepção de uma pulsação de 4 Hz, a diferença entre eles. Essa pulsação não existe no ar. É construída pelo próprio sistema nervoso. Descrito pelo físico Heinrich Dove em 1839 e estudado pelo biofísico Gerald Oster em 1973, o binaural leva um ritmo ao cérebro com precisão, sem nenhum som brusco. Por isso exige fone: no alto-falante, os dois tons se misturam no ar.</p></section>
+        <p>Em 1839, o físico alemão Heinrich Dove descobriu um fenômeno curioso. Se um ouvido recebe um tom de 100 hertz e o outro um tom de 104, a pessoa não ouve dois sons separados. Ouve uma pulsação lenta, de 4 batidas por segundo, que não existe no ar. É o próprio cérebro que a produz, ao juntar os dois sinais e perceber a diferença entre eles.</p>
+        <p>Mais de um século depois, em 1973, o biofísico Gerald Oster mostrou que esse fenômeno podia ser usado para estudar o cérebro. Era uma forma de levar até ele um ritmo preciso, sem nenhum som brusco. Por isso os sons binaurais precisam de fone: no alto-falante, os dois tons se misturam no ar antes de chegar aos ouvidos, e a pulsação não acontece.</p>
+      </section>
       <section class="cs-sec"><h2>Robert Monroe</h2>
         <p>Robert Monroe era um empresário americano de rádio. Nos anos 1950 começou a ter vibrações e saídas do corpo sem procurar, e passou o resto da vida estudando o que acontecia. Escreveu Viagens fora do corpo (1971) e fundou o Instituto Monroe, na Virgínia.</p>
         <p>Ali criou sons com batidas binaurais para levar a pessoa a estados precisos. O mais conhecido é o Foco 10: o corpo dorme e a mente fica acordada. O Foco 12 é a consciência que se expande além do corpo. Os sons Mente desperta e O céu interior, da sala, trabalham nessas mesmas faixas.</p></section>
       <section class="cs-sec"><h2>William Buhlman</h2>
         <p>William Buhlman pesquisa as experiências fora do corpo há mais de quarenta anos, escreveu Aventuras fora do corpo e dá cursos no Instituto Monroe. Ele ensina a usar o som como apoio para chegar ao estado das vibrações e manter a consciência no momento de sair: o som segura a atenção enquanto o corpo adormece.</p></section>
-      <section class="cs-sec"><h2>O som e o sonho</h2>
-        <p>O som também chega dentro do sono. Nos laboratórios de sonho lúcido, a pessoa aprende uma prática junto com um som, e esse som é tocado baixo durante o sono REM, a fase dos sonhos vívidos. O sonhador não acorda, mas o som entra no sonho e lembra a prática. Em 2020, um estudo da Universidade Northwestern usou esse método e aumentou a chance de as pessoas perceberem que estavam sonhando. O sono escuta.</p></section>
+      <section class="cs-sec"><h2>O som dentro do sonho</h2>
+        <p>O som não para de agir quando a pessoa adormece. Nos laboratórios de sonho lúcido, os pesquisadores ensinam uma prática acompanhada de um som e depois tocam esse mesmo som, bem baixo, durante o sono REM, a fase dos sonhos mais vívidos. A pessoa não acorda, mas o som entra no sonho e traz a prática de volta. Em 2020, um estudo da Universidade Northwestern, nos Estados Unidos, usou esse método e aumentou o número de pessoas que perceberam que estavam sonhando.</p>
+      </section>
       <section class="cs-sec"><h2>Os sons do Osirion</h2>
-        <p>Os sons binaurais da sala foram compostos para o Osirion, e cada um desce devagar de uma frequência para outra, porque o cérebro acompanha uma mudança gradual e resiste a um salto. Os de adormecer vão do alfa ao theta. Os de sair do corpo ficam no theta e na fronteira com o delta. Os galácticos chegam ao delta, o repouso mais fundo. Ao lado deles estão o tambor e as jornadas gravadas.</p>
-        <p>As pesquisas mostram efeito sólido no relaxamento e na qualidade do sono. A intensidade do arrastamento ainda é estudada e varia de pessoa para pessoa. O som abre a porta. Quem atravessa é você.</p></section>
-      <section class="cs-sec"><h2>Como usar</h2>
-        <p>Os binaurais pedem fone. O tambor toca bem no alto-falante. Volume baixo, quase no limite do que se ouve. Deite, feche os olhos e deixe o som conduzir, sem prestar atenção nele. A cada 7 dias de prática, um grupo novo de sons se abre, do adormecer até a saída do corpo.</p></section>
+        <p>Os sons binaurais da sala foram compostos para o Osirion. Nenhum deles fica parado numa só frequência. Cada um desce devagar de um ritmo para outro, porque o cérebro acompanha uma mudança gradual e resiste a um salto. Os sons de adormecer descem do alfa até o theta. Os de sair do corpo ficam no theta e na fronteira com o delta. Os galácticos chegam ao delta, onde está o repouso mais fundo. Ao lado deles estão o tambor e as jornadas gravadas.</p>
+        <p>As pesquisas com esses sons mostram um efeito consistente no relaxamento e na qualidade do sono. O quanto eles conduzem as ondas do cérebro ainda está sendo estudado, e a resposta muda de pessoa para pessoa.</p>
+      </section>
+      <section class="cs-sec"><h2>Na hora de deitar</h2>
+        <p>O som funciona melhor quando quase não se ouve. Baixinho, ele fica no fundo, e a mente vai atrás dele sem perceber que está sendo levada. Alto, ele vira mais uma coisa em que prestar atenção, e prende você do lado de cá. Com os binaurais, o fone é indispensável, porque cada ouvido precisa receber o seu tom. O tambor pode tocar no quarto, como tocava em volta da fogueira.</p>
+        <p>Os sons não chegam todos de uma vez. A cada sete dias de prática se abre um grupo novo, e a ordem acompanha o caminho: primeiro os que ajudam a adormecer com calma, depois os que seguram a consciência no limiar, por último os que levam para fora do corpo.</p>
+      </section>
       <button class="bt-luz largo" data-acao="sala-nova-entrar">Entrar na sala dos sons</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
@@ -6643,7 +6685,6 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${grupo("O tambor", "A batida firme e constante das jornadas xamânicas. Quando o tambor parar, volte devagar.", TAMBORES.map(([k, n, m]) => faixa(`data-tambor="${k}"`, n, `${m} min${DESC_GRAV[k] ? " · " + DESC_GRAV[k].replace(/, por \d+ minutos/, "") : ""}`, [arqTambor(k)])))}
       <div class="sala-tempo"><span>Os sons abaixo tocam por</span><div class="sons tempo">${[15, 30, 60, 90].map(m => `<button data-tempo="${m}" aria-pressed="${m === 30}">${m} min</button>`).join("")}</div><small>e somem devagar no fim, mesmo com a tela desligada.</small></div>
       ${fundo}
-      <details class="como-sons"><summary>Como funcionam os sons com fone</summary><p>Com fone, cada ouvido recebe um tom puro, e os dois têm frequências um pouco diferentes, por exemplo 100 Hz de um lado e 104 Hz do outro. Cada ouvido escuta um som estável. A batida de 4 Hz surge no cérebro, que compara os dois tons. Por isso estes sons pedem fone. A proposta é que a mente acompanhe essa batida lenta. As pesquisas ainda têm resultados mistos, então use o som como apoio para relaxar e manter o foco, junto com a prática. O número em cada faixa é a batida: theta, de 4 a 8 Hz, é o ritmo do sono leve e das imagens; delta, abaixo de 4 Hz, é o do sono profundo.</p></details>
       <button class="btn largo apagar" id="apagar">Apagar a luz</button>
     </div><div class="tocador" id="tocador" hidden><button class="toc-pp" id="toc-pp" type="button" aria-label="Tocar ou pausar"><span class="pp" aria-hidden="true"></span></button>
       <div class="toc-meio"><b id="toc-nome"></b><span class="toc-st" id="aviso-fone"></span><div class="toc-barra" id="toc-barra"><i id="toc-fill"></i></div><span class="toc-tempo"><span id="toc-ag">0:00</span><span id="toc-tot"></span></span></div>
@@ -7365,6 +7406,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "compartilhado") abrirCompartilhado(+b.dataset.i);
     else if (acao === "ponte") abrirPonte();
     else if (acao === "ponte-pedir") abrirPedido(b.dataset.id);
+    else if (acao === "ponte-chamar") abrirChamar();
+    else if (acao === "ponte-copiar") { try { navigator.clipboard.writeText(b.dataset.link); b.textContent = "Mensagem copiada"; } catch (e) {} }
+    else if (acao === "ponte-ligar") { const v = (document.getElementById("cod-outro") || {}).value || ""; if (v.trim()) { b.textContent = "Pedido enviado"; b.disabled = true; } }
+    else if (acao === "ponte-ligar-sim" || acao === "ponte-ligar-nao") { const l = est.ponte.chamados || [], c = l.find(x => x.id === b.dataset.id); est.ponte.chamados = l.filter(x => x !== c);
+      if (c && acao === "ponte-ligar-sim") { est.ponte.amigas = est.ponte.amigas || []; est.ponte.amigas.push(Object.assign({ fios: [] }, c)); } salvar(); abrirPonte(); }
     else if (acao && acao.startsWith("ponte-")) {
       const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
