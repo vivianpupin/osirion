@@ -3709,7 +3709,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${universoSvg(46, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
       <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
         <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
-        <span class="ceu-ir">Abrir o céu →</span></span>
+        <span class="ceu-ir">Abrir a ponte →</span></span>
     </button>`;
   }
   // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
@@ -4816,7 +4816,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "hoje", alvo: '#nav [data-aba="diario"]', nome: "Diário", txt: "Todos os seus sonhos guardados, com os déjà vus, a busca, os sonhos que se repetem e o calendário." },
     { aba: "hoje", alvo: "#nav .lua-nav", nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
     { aba: "hoje", alvo: '#nav [data-aba="capsulas"]', nome: "Caminho", txt: "A tradição que você escolheu, as técnicas da noite e os ensinamentos, um por dia." },
-    { aba: "hoje", alvo: '#nav [data-aba="atos"]', nome: "Jornada", txt: "O resultado da sua prática: o seu nível, as missões, os presentes do mestre e os resultados das suas noites." },
+    { aba: "hoje", alvo: '#nav [data-aba="atos"]', nome: "Jornada", txt: "O resultado da sua prática: o seu nível, as missões, os presentes do mestre, os resultados das suas noites e a ponte com as pessoas que sonham junto com você." },
     { aba: "hoje", alvo: ".chama-topo", nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." },
     { aba: "hoje", alvo: ".noites7", nome: "A semana no céu", txt: "Os seus últimos sete dias. Cada noite que você anota fica marcada aqui." },
     { aba: "hoje", alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
@@ -4826,7 +4826,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
     { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
     { aba: "diario", alvo: ".cal-lista", nome: "O calendário", txt: "Cada noite marcada no seu dia. Toque num dia para ler o sonho dele." },
-    { aba: "atos", alvo: ".ceu-card", nome: "Seus resultados", txt: "Quantas noites você anotou, quantas tiveram lucidez e o painel de cada mês: o que ajuda e o que atrapalha as suas noites." } ];
+    { aba: "atos", alvo: ".ceu-card", nome: "Seus resultados", txt: "Quantas noites você anotou, quantas tiveram lucidez e o painel de cada mês: o que ajuda e o que atrapalha as suas noites." },
+    { aba: "atos", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "As pessoas que você chamou para o Osirion, cada uma como um universo. Daqui você marca uma noite para se encontrarem no sonho e, de manhã, compara os dois sonhos." } ];
 
   function abrirTour() {
     document.getElementById("tour")?.remove();
