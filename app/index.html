@@ -1275,8 +1275,17 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .lacre-dois p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--areia); }
 .lacre-dois mark { background: none; color: #f5c75b; text-shadow: 0 0 10px rgba(245,199,91,.6); }
 .lacre .bateu-grupo { justify-content: center; }
-.par-noite { display: flex; align-items: center; justify-content: center; gap: 0; margin: 4px 0 8px; }
-.fio-par { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #f5c75b, transparent); box-shadow: 0 0 8px #f5c75b; }
+.par-noite { position: relative; height: 112px; margin: 0 auto 6px; width: min(100%, 320px); }
+.par-noite .fio-etereo { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.par-noite .pn-a, .par-noite .pn-b { position: absolute; bottom: 0; }
+.par-noite .pn-a { left: -14px; } .par-noite .pn-b { right: -14px; }
+.fe-1 { stroke-dasharray: 2 5; animation: fio-anda 6s linear infinite; }
+.fe-2 { animation: fe-resp 5s ease-in-out infinite; }
+.fe-pó circle { animation: fe-brilho 4s ease-in-out infinite; }
+@keyframes fe-resp { 50% { opacity: .15; } }
+@keyframes fe-brilho { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fe-1, .fe-2, .fe-pó circle { animation: none; } }
+
 .ganhos-uni { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .ganhos-num { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
 .ganhos-num span { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: var(--areia); line-height: 1.3; }
@@ -3725,7 +3734,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="tit-pedido">Um recado para ${esc(a.nome)}</div>
         <input class="campo-enc" id="ped-recado" placeholder="Vou te esperar na pedra grande">
         <button class="bt-luz largo" data-acao="ponte-mandar" data-id="${esc(a.id)}">Mandar o pedido</button>
-        <p class="suave miuda">${esc(a.nome)} recebe um aviso no celular. Quando aceitar, a prática do encontro aparece no Dormir de vocês na noite marcada.</p>
+        <p class="suave miuda">${esc(a.nome)} recebe um aviso no celular. Quando aceitar, na noite marcada vocês recebem a prática do encontro para fazer ao deitar.</p>
       </div>
     </div></div>`, d => {
       ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true);
@@ -3741,7 +3750,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function estadoEncontro(a) {
     if (a.pedido) return `<div class="enc-estado"><span class="rotulo">Pedido enviado</span><p>Encontro ${esc(dataNoite(a.pedido.noite))}, em ${esc(a.pedido.lugar)}. Esperando ${esc(a.nome)} aceitar.</p></div>`;
     const m = a.marcado; if (!m) return "";
-    if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">Encontro marcado</span><p>${esc(cap(dataNoite(m.noite)))}, em ${esc(m.lugar)}. A prática aparece no Dormir.</p></div>`;
+    if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">Encontro marcado</span><p>${esc(cap(dataNoite(m.noite)))}, em ${esc(m.lugar)}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
     const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
     if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
       <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela ? "anotou" : "ainda não anotou"}</small></span></div>
@@ -3754,12 +3763,25 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="bateu-grupo">${BATEU.map(([k, n]) => `<button class="bateu" aria-pressed="false" data-v="${k}" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">${esc(n)}</button>`).join("")}</div>
       <button class="bt-luz" data-acao="ponte-guardar" data-id="${esc(a.id)}">Guardar no fio entre vocês</button></div>`;
   }
-  // 4 · a noite do encontro, no Dormir
+  // o fio entre os dois universos: um arco de luz que respira, com poeira de estrelas
+  function fioEtereo() {
+    let x = 11; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647, pts = [];
+    for (let i = 0; i < 34; i++) { const t = .08 + rnd() * .84, px = 30 + t * 240, py = 62 - Math.sin(t * Math.PI) * 44 + (rnd() - .5) * 14;
+      pts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(.5 + rnd() * 1.1).toFixed(2)}" fill="#fff3d0" style="animation-delay:${(rnd() * 4).toFixed(2)}s"/>`); }
+    return `<svg class="fio-etereo" viewBox="0 0 300 90" aria-hidden="true"><defs>
+      <linearGradient id="fe-g" x1="0" x2="1"><stop offset="0" stop-color="#b9a6ff" stop-opacity=".1"/><stop offset=".5" stop-color="#f5d99a" stop-opacity=".9"/><stop offset="1" stop-color="#f0d79b" stop-opacity=".1"/></linearGradient>
+      <filter id="fe-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <path d="M30 62 Q150 -22 270 62" stroke="url(#fe-g)" stroke-width="10" fill="none" filter="url(#fe-b)" opacity=".55"/>
+      <path class="fe-1" d="M30 62 Q150 -22 270 62" stroke="url(#fe-g)" stroke-width="1.1" fill="none"/>
+      <path class="fe-2" d="M30 62 Q90 10 150 22 T270 62" stroke="url(#fe-g)" stroke-width=".6" fill="none" opacity=".6"/>
+      <g class="fe-pó">${pts.join("")}</g></svg>`;
+  }
+  // 4 · a noite do encontro, na hora de dormir
   function ponteNaNoite() {
     return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
       const k = amigasPonte().indexOf(a);
       return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
-        `<div class="par-noite">${universoSvg(70, COR_NIVEL[nivel().i], 1, chama().forca)}<span class="fio-par"></span>${universoSvg(70, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</div>
+        `<div class="par-noite">${fioEtereo()}<span class="pn-a">${universoSvg(78, COR_NIVEL[nivel().i], 1, chama().forca)}</span><span class="pn-b">${universoSvg(78, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span></div>
         <p>Ao deitar, imagine ${esc(a.marcado.lugar)} com todos os detalhes: a luz, o chão, os sons. Depois veja ${esc(a.nome)} chegando: o rosto, a roupa, o jeito de andar.</p>
         <p>Repita devagar, até adormecer: esta noite eu encontro ${esc(a.nome)} no sonho.</p>
         <p class="suave miuda">${esc(a.nome)} está fazendo o mesmo agora. De manhã, anote o seu sonho antes de abrir o dela.</p>`);
@@ -6205,7 +6227,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function abrirEncontro() {
     abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Pontes entre os mundos</span><h1>Sonhar com uma pessoa</h1>
-      <p class="suave">Escolha a pessoa e a noite. Na noite marcada, a prática do encontro aparece no Dormir. De manhã, eu pergunto se ela apareceu no seu sonho. Se não der certo, você tenta de novo: cada noite é uma tentativa.</p>
+      <p class="suave">Escolha a pessoa e a noite. Na noite marcada, ao deitar, você recebe a prática do encontro. De manhã, eu pergunto se ela apareceu no seu sonho. Se não der certo, você tenta de novo: cada noite é uma tentativa.</p>
       <label class="rotulo" for="enc-quem">Com quem</label>
       <input class="campo-enc" id="enc-quem" type="text" autocomplete="off" placeholder="O nome da pessoa">
       <label class="rotulo" for="enc-noite">A noite</label>
