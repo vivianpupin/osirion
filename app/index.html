@@ -3686,7 +3686,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true" style="--uc:${cor}"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff8e6" stop-opacity="${.55 + forca * .45}"/><stop offset=".18" stop-color="${cor}" stop-opacity=".6"/><stop offset=".55" stop-color="${cor}" stop-opacity=".16"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${c}" cy="${c}" rx="${c}" ry="${c * incl * 1.15}" fill="url(#${g})" transform="rotate(${(gira * 57.3 % 40 - 20).toFixed(0)} ${c} ${c})"/>${pts.join("")}<circle cx="${c}" cy="${c}" r="${tam * .05}" fill="#fff8e6"/></svg>`;
   }
   const amigasPonte = () => ((est.ponte || {}).amigas || []);
-  const pontePendente = () => amigasPonte().some(a => a.convite);
+  const pontePendente = () => amigasPonte().some(a => a.convite || (a.marcado && (a.marcado.aceitou && !a.marcado.visto || a.marcado.dela)));
   const POS_UNI = [[26, 20], [76, 30], [40, 52], [80, 62], [18, 74], [56, 10], [62, 80]];
   function abrirPonte() {
     const am = amigasPonte(), eu = { x: 50, y: 90 };
@@ -3748,9 +3748,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function palavrasComuns(a, b) { const pal = t => new Set(tiraAcento(t).match(/[a-z]{4,}/g) || []), pa = pal(a), pb = pal(b); return new Set([...pa].filter(w => pb.has(w) && !PARADAS_P.has(w))); }
   const marcarComuns = (t, com) => esc(t).replace(/[A-Za-zÀ-ÿ]{4,}/g, w => com.has(tiraAcento(w)) ? `<mark>${w}</mark>` : w);
   function estadoEncontro(a) {
-    if (a.pedido) return `<div class="enc-estado"><span class="rotulo">Pedido enviado</span><p>Encontro ${esc(dataNoite(a.pedido.noite))}, em ${esc(a.pedido.lugar)}. Esperando ${esc(a.nome)} aceitar.</p></div>`;
+    if (a.pedido) return `<div class="enc-estado"><span class="rotulo">Pedido enviado</span><p>Encontro ${esc(dataNoite(a.pedido.noite))}, ${esc(emLugar(a.pedido.lugar))}. Esperando ${esc(a.nome)} aceitar.</p></div>`;
     const m = a.marcado; if (!m) return "";
-    if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">Encontro marcado</span><p>${esc(cap(dataNoite(m.noite)))}, em ${esc(m.lugar)}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
+    if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">${m.aceitou ? esc(a.nome) + " aceitou o encontro" : "Encontro marcado"}</span><p>${esc(cap(dataNoite(m.noite)))}, ${esc(emLugar(m.lugar))}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
     const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
     if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
       <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela ? "anotou" : "ainda não anotou"}</small></span></div>
@@ -3808,6 +3808,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function abrirUniverso(id) {
     const a = amigasPonte().find(x => x.id === id); if (!a) return;
     const desafio = nivel().i >= 2 || (a.fios || []).length >= 3, c = a.convite;
+    if (a.marcado && a.marcado.aceitou && !a.marcado.visto) { a.marcado.visto = true; salvar(); }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
       <div class="uni-cab">${universoSvg(190, COR_NIVEL[a.nivel || 0], 3 + amigasPonte().indexOf(a), a.forca || .5)}<span class="rotulo">O universo de</span><h1>${esc(a.nome)}</h1>
@@ -7296,7 +7297,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
         a.pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim(), em: hojeIso }; }
-      else if (acao === "ponte-aceitar") { a.marcado = { noite: noiteDeHoje(), lugar: (a.convite.lugar || "").replace(/^na |^no |^em /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
+      else if (acao === "ponte-aceitar") { a.marcado = { noite: noiteDeHoje(), lugar: ({ "na ": "a ", "no ": "o ", "numa ": "uma ", "num ": "um " }[((a.convite.lugar || "").match(/^(na|no|numa|num) /) || [""])[0]] || "") + (a.convite.lugar || "").replace(/^(na|no|numa|num|em) /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
       else if (acao === "ponte-recusar") delete a.convite;
       else if (acao === "ponte-guardar") { const bat = [...document.querySelectorAll("#sobre .lacre .bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase());
         (a.fios = a.fios || []).push({ iso: hojeIso, txt: "Encontro em " + a.marcado.lugar + (bat.length ? ": bateu " + bat.join(", ") : "") }); delete a.marcado; }
