@@ -32,6 +32,7 @@
 - Todo texto diz o que tem ali e para que serve, de forma concreta. Nada de frase vaga ("o que fazer hoje") nem detalhe sem utilidade ("a tela fica vermelha").
 - Tom da Vivian (livro Travessia): claro, quente, explica o porquê. Sem cara de IA.
 - Antes de mostrar qualquer tela para a Vivian, conferir formatos e textos por imagem. Ela não quer ficar corrigindo coisa pequena.
+- Frases proibidas (cara de IA): "Vale entender por quê", "Repare", "Perceba que", "A noite seguinte também conta", "faz parte do caminho" e parecidas. Ir direto ao conteúdo, explicando o porquê de forma concreta.
 - Palavras de tradição (guerreiro, espreita, turīya, siddhis...) sempre explicadas na primeira vez que aparecem.
 
 ## Exclusividade — regra fixa
