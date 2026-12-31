@@ -839,7 +839,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv-balao.olho { margin-top: 30px; padding: 6px 8px; background: none; box-shadow: none; color: #e4e7ff; font-family: var(--display); font-size: 22px; line-height: 1.6; text-align: center; text-shadow: 0 0 18px rgba(169,178,240,.45); }
 .conv-olho + .conv-balao.olho::before { display: none; }
 .conv-balao.olho.longo { font-size: 19px; line-height: 1.55; }
-.conv-balao.olho p { white-space: pre-line; }
+.conv-balao.olho p { white-space: normal; text-wrap: balance; margin: 0 0 12px; }
+.conv-balao.olho p:last-child { margin: 0; }
 .conv-balao .w { opacity: 0; transition: opacity .7s ease; } .conv-balao .w.on { opacity: 1; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
 @keyframes conv-pisca { 50% { opacity: 0; } }
@@ -1280,6 +1281,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .tour-voz::before { content: ""; position: absolute; inset: -34px -20px; z-index: -1; background: radial-gradient(closest-side, rgba(14,12,30,.96) 55%, rgba(14,12,30,0)); }
 .tv-olho { width: 58px; display: block; margin: 0 auto 6px; filter: drop-shadow(0 0 14px rgba(245,205,125,.7)); }
 .tour-voz b { display: block; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5dfab; text-shadow: 0 0 18px rgba(245,190,90,.55); }
+.tour-voz span, .guia-balao p, .mestre-fala p, .tour-caixa p, .conv-balao.leva p { text-wrap: pretty; }
+.tour-voz b, .tour-voz span, .conv-balao.leva p { text-wrap: balance; }
 .tour-voz span { display: block; font-size: 16.5px; line-height: 1.5; margin-top: 4px; color: #efe6d4; text-shadow: 0 1px 10px rgba(5,6,14,.9); }
 .tour-voz .tt-pe { justify-content: center; }
 .tour-voz .tt-pe small { flex: none; }
@@ -4530,38 +4533,58 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // Primeiro ele ensina (a lembrança, a noite, o treino, a ordem, o acompanhamento), depois mostra onde aquilo fica.
   // O primeiro tutorial: rápido, só mostra onde fica cada coisa. Uma etiqueta amarela aponta, sem ensinamento.
   // No fim, o olho se apresenta (o ensinamento O início).
+  // O tutorial passa por todas as telas: o Agora, o Diário (com o déjà vu, a busca, os repetidos e o calendário),
+  // o Dormir, o Caminho e a Jornada. Cada passo diz em que tela está (aba) e o lugar que acende (alvo).
   const TOUR = [
-    { alvo: '#nav [data-aba="hoje"]', redondo: true, nome: "Agora", txt: "A sua página de cada dia: o sonho para anotar, o ensinamento e o presente de hoje, e as portas do mundo do dia e do mundo da noite." },
-    { alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
-    { alvo: ".noites7", nome: "A semana no céu", txt: "Os seus últimos sete dias de relance. Cada noite anotada vira estrelas neste céu." },
-    { alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
-    { alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
-    { alvo: '#nav [data-aba="diario"]', redondo: true, nome: "Diário", txt: "Todos os seus sonhos guardados, com calendário, busca, déjà vus, sonhos repetidos e o Céu das suas noites." },
-    { alvo: "#nav .lua-nav", redondo: true, nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
-    { alvo: '#nav [data-aba="capsulas"]', redondo: true, nome: "Caminho", txt: "Os estágios do seu caminho e os ensinamentos, um por dia. Aqui você vê o que já fez e o que vem a seguir." },
-    { alvo: '#nav [data-aba="atos"]', redondo: true, nome: "Jornada", txt: "O resultado da sua prática: o seu nível, as missões da semana, o mapa das noites, os selos e as palavras do mestre." },
-    { alvo: ".chama-topo", redondo: true, circulo: true, nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." }
-  ];
+    { aba: "hoje", alvo: '#nav [data-aba="hoje"]', nome: "Agora", txt: "A sua página de cada dia: o sonho para anotar, o ensinamento e o presente de hoje, e as portas do mundo do dia e do mundo da noite." },
+    { aba: "hoje", alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
+    { aba: "hoje", alvo: ".noites7", nome: "A semana no céu", txt: "Os seus últimos sete dias de relance. Cada noite anotada vira estrelas neste céu." },
+    { aba: "hoje", alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
+    { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
+    { aba: "hoje", alvo: ".chama-topo", nome: "A chama", txt: "Mostra a sua constância. Cresce a cada dia seguido de prática e enfraquece quando você para, mas nunca se apaga." },
+    { aba: "diario", alvo: '#nav [data-aba="diario"]', nome: "Diário", txt: "Aqui ficam todos os seus sonhos. Vamos ver o que tem dentro dele." },
+    { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
+    { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
+    { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
+    { aba: "diario", alvo: ".cal-lista", nome: "O calendário", txt: "Cada noite marcada no seu dia. Toque num dia para ler o sonho dele." },
+    { aba: "diario", alvo: "#nav .lua-nav", nome: "Dormir", txt: "Toque ao deitar. Abre a prática da noite: a frase para adormecer, a técnica, os sons e o despertador da madrugada." },
+    { aba: "capsulas", alvo: '#nav [data-aba="capsulas"]', nome: "Caminho", txt: "O seu caminho: a tradição que você escolheu e os ensinamentos." },
+    { aba: "capsulas", alvo: ".telas section.luas", nome: "A sua tradição", txt: "De onde ela vem e as técnicas da noite que ela ensina." },
+    { aba: "capsulas", alvo: () => document.querySelectorAll(".telas section.luas")[1], nome: "Os ensinamentos", txt: "Um ensinamento por dia, em conversa comigo. Os que você já leu ficam aqui para ler de novo." },
+    { aba: "capsulas", alvo: '[data-acao="escolher-tradicao"]', nome: "Trocar de tradição", txt: "Quer conhecer outro caminho? Troque de tradição aqui, quando quiser." },
+    { aba: "atos", alvo: '#nav [data-aba="atos"]', nome: "Jornada", txt: "O resultado da sua prática. Vamos ver o que tem nela." },
+    { aba: "atos", alvo: ".nivel-card", nome: "O seu nível", txt: "Do Adormecido em diante. O nível sobe com a prática de cada dia e de cada noite." },
+    { aba: "atos", alvo: () => { const h = document.querySelector(".telas section.ja-passou h2"); return h && (h.closest(".momento-cab") || h); }, nome: "As palavras do mestre", txt: "Logo abaixo deste título ficam as missões e os presentes que o mestre deixa para você ao longo do caminho." },
+    { aba: "atos", alvo: ".ceu-card", nome: "O céu das suas noites", txt: "Cada sonho anotado vira uma estrela. É o retrato de todas as suas noites." },
+    { aba: "atos", alvo: '[data-acao="abrir-conta"]', nome: "Sua conta", txt: "Guarde a sua jornada numa conta para não perder nada se trocar de celular." } ];
   function abrirTour() {
     document.getElementById("tour")?.remove();
-    if (aba !== "hoje") { aba = "hoje"; render(); }
     const d = document.createElement("div"); d.className = "tour"; d.id = "tour"; app.appendChild(d);
-    const passos = TOUR.filter(t => document.querySelector(t.alvo));
+    const passos = TOUR;
+    const acha = t => typeof t.alvo === "function" ? t.alvo() : document.querySelector(t.alvo);
+    const vai = t => { if (aba !== t.aba || (t.aba === "diario" && modoDiario !== "lista")) { aba = t.aba; if (t.aba === "diario") modoDiario = "lista"; render(); document.querySelector(".telas")?.scrollTo?.(0, 0); } };
     let i = 0;
     // no tutorial, o lugar aceso aparece sem a moldura (fundo, borda, sombra): só o texto e o desenho
     const solta = () => document.querySelectorAll(".tour-alvo").forEach(x => x.classList.remove("tour-alvo"));
-    const fim = () => { solta(); est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); render(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); };
+    const fim = () => { solta(); est.tourVisto = est.tourVisto || hojeIso; salvar(); d.remove(); aba = "hoje"; render(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); };
     const desenha = () => {
       const t = passos[i]; if (!t) return fim();
-      const alvo = document.querySelector(t.alvo); if (!alvo) { i++; return desenha(); }
-      if (!alvo.closest("#nav")) alvo.scrollIntoView({ block: "center" });
+      vai(t); const alvo = acha(t); if (!alvo) { i++; return desenha(); }
+      // caixas maiores que meia tela: sobem para o topo e acende só a parte de cima, para sobrar lugar para a explicação
+      const alto = alvo.getBoundingClientRect().height > app.getBoundingClientRect().height * .32;
+      // rola só a lista da tela (scrollIntoView também empurrava a página inteira, e a luz ficava fora do lugar)
+      const rolo = alvo.closest(".telas");
+      if (rolo && !alvo.closest("#nav")) { const rr = rolo.getBoundingClientRect(), ra = alvo.getBoundingClientRect();
+        rolo.scrollTop += alto ? ra.top - rr.top - 70 : ra.top - rr.top - (rr.height - ra.height) / 2; }
       // a área acesa junta o elemento e o que sai dele (a lua da barra fica acima do botão)
       const a = app.getBoundingClientRect(), r0 = [alvo, ...alvo.querySelectorAll("*")].map(x => x.getBoundingClientRect()).filter(x => x.width && x.height),
         r = { left: Math.min(...r0.map(x => x.left)), top: Math.min(...r0.map(x => x.top)), right: Math.max(...r0.map(x => x.right)), bottom: Math.max(...r0.map(x => x.bottom)) },
         pad = 4, ultimo = i === passos.length - 1;
+      if (alto) r.bottom = Math.min(r.bottom, r.top + a.height * .32);
       r.width = r.right - r.left; r.height = r.bottom - r.top;
       if (false) { const m = Math.max(r.width, r.height), cx0 = (r.left + r.right) / 2, cy0 = (r.top + r.bottom) / 2; Object.assign(r, { left: cx0 - m / 2, top: cy0 - m / 2, right: cx0 + m / 2, bottom: cy0 + m / 2, width: m, height: m }); }
-      const embaixo = r.top - a.top < a.height / 2, cx = Math.min(Math.max(r.left - a.left + r.width / 2, 40), a.width - 40);
+      const embaixo = a.bottom - r.bottom >= r.top - a.top, // a explicação vai para o lado com mais espaço
+        cx = Math.min(Math.max(r.left - a.left + r.width / 2, 40), a.width - 40);
       // entre a explicação e o lugar fica um espaço para a setinha que liga uma ao outro
       const VAO = 64, pos = embaixo ? `top:${Math.round(r.bottom - a.top + VAO)}px` : `bottom:${Math.round(a.bottom - r.top + VAO)}px`;
       // a luz: o resto da tela escurece e a caixa do lugar acende inteira, no formato exato dela
@@ -4981,7 +5004,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
       const desenha = () => {
         const k0 = c.cartas[i], ultima = i === c.cartas.length - 1;
-        const k = k0.texto && k0.texto.includes("{tradicao}") ? Object.assign({}, k0, { texto: k0.t === "olho" ? textoFala({ fala: k0.texto }).replace(/([.:,]) (?=\S)/g, "$1\n") : textoFala({ fala: k0.texto }) }) : k0;
+        const k = k0.texto && k0.texto.includes("{tradicao}") ? Object.assign({}, k0, { texto: k0.t === "olho" ? textoFala({ fala: k0.texto }).replace(/([.!?]) (?=[A-ZÀ-Ú])/g, "$1\n\n") : textoFala({ fala: k0.texto }) }) : k0;
         d.querySelector("#conv-prog").style.width = ((i + 1) / c.cartas.length * 100) + "%";
         d.querySelector("#ant").style.visibility = i === 0 ? "hidden" : "visible";
         caixa.classList.toggle("espera", false);
