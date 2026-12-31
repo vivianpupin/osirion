@@ -6576,7 +6576,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const l = levaAtual(); if (!l || (est.salaLeva || 0) >= l) return "";
     return `<div class="sala-nova"><span class="sala-nova-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="rotulo">${l === 1 ? "A sala dos sons se abriu" : "Novos sons na sala"}</span>
-      <b>${l === 1 ? "Sete dias de prática abriram novos sons: o tambor, as taças e os binaurais" : esc(cap(NOMES_LEVA[l]))}</b>
+      <b>${l === 1 ? "Sete dias de prática abriram novos sons: o tambor e os binaurais" : esc(cap(NOMES_LEVA[l]))}</b>
       <p>${l === 1 ? "Cada um leva o cérebro, do seu jeito, até o ritmo do limiar do sono. Toque em O som e o cérebro para entender como." : "Cada grupo novo leva um pouco mais fundo: do adormecer para a saída do corpo."}</p>
       <div class="sala-nova-bts"><button class="bt-luz" data-acao="sala-ciencia">O som e o cérebro</button><button class="bt-luz f" data-acao="sala-nova-entrar">Entrar na sala</button></div></div>`;
   }
@@ -6586,34 +6586,35 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela ciencia-som">
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="rotulo">A sala dos sons</span><h1>O som e o cérebro</h1>
-        <p class="suave">Por que o Osirion usa som: o tambor, as taças, a natureza e os binaurais, e o que cada um faz.</p></div>
+        <p class="suave">Como o som conduz a mente até o sonho: Hathor, o tambor xamânico, os estados de consciência e os sons binaurais.</p></div>
       <svg class="cs-ondas" viewBox="0 0 320 120" aria-hidden="true">${[[30, 3.2, "#f0d79b"], [52, 2.2, "#d9c4ff"], [76, 1.2, "#a98fe0"], [100, .55, "#7d6cc0"]].map(([y, f, c]) => `<path d="${Array.from({ length: 81 }, (_, i) => `${i ? "L" : "M"}${i * 4} ${(y + Math.sin(i * f * .25) * 8).toFixed(1)}`).join("")}" stroke="${c}" stroke-width="1.2" fill="none" opacity=".85"/>`).join("")}</svg>
-      <section class="cs-sec"><h2>O cérebro tem ritmos</h2>
-        <p>Os neurônios disparam juntos, em ondas elétricas que se medem em hertz (Hz): quantas vezes por segundo a onda sobe e desce. Cada estado da mente tem o seu ritmo.</p>
+      <section class="cs-sec"><h2>O som conduz</h2>
+        <p>Todas as tradições que buscaram o outro lado usaram o som como ponte. Um som que se repete num ritmo regular arrasta a atividade do cérebro para esse mesmo ritmo. A neurociência chama isso de arrastamento, e ele aparece no eletroencefalograma, o exame que registra as ondas elétricas do cérebro.</p>
+        <p>Para quem quer sonhar consciente, isso é precioso. A passagem da vigília para o sono costuma ser um apagão. O som certo deixa essa passagem mais lenta e mais estável, e a consciência atravessa junto.</p></section>
+      <section class="cs-sec"><h2>Os estados de consciência</h2>
+        <p>As ondas do cérebro se medem em hertz (Hz), o número de vezes que a onda sobe e desce em um segundo. Cada estado de consciência tem a sua faixa.</p>
         <div class="cs-tab">${ondas.map(([n, hz, t]) => `<div><b>${n}</b><span>${hz}</span><small>${t}</small></div>`).join("")}</div>
-        <p>Para sonhar acordado e sair do corpo, o ponto que interessa é o theta: o corpo já adormece, e a mente ainda pode ficar presente.</p></section>
-      <section class="cs-sec"><h2>Um som que se repete conduz a mente</h2>
-        <p>Quando um som pulsa num ritmo regular, o cérebro tende a acompanhar esse ritmo. Os povos antigos sabiam disso muito antes de existir aparelho para medir: o tambor, o canto repetido e o sino sempre foram usados para atravessar para o outro lado. Cada tipo de som da sala faz isso de um jeito.</p></section>
-      <section class="cs-sec"><h2>O tambor</h2>
-        <p>Nas jornadas xamânicas, da Sibéria às Américas, o tambor bate firme e constante, quatro a sete vezes por segundo. É exatamente o ritmo do theta. O antropólogo Michael Harner, que estudou os xamãs e levou a jornada do tambor para o Ocidente, mostrou que essa batida leva a pessoa ao estado da jornada em poucos minutos, mesmo sem nenhuma substância. Nos anos 1990, a pesquisadora Melinda Maxfield mediu as ondas do cérebro de quem ouvia o tambor e encontrou o aumento do theta.</p>
-        <p>O tambor funciona no alto-falante. Quando ele para, é o sinal para voltar devagar.</p></section>
-      <section class="cs-sec"><h2>As taças e as jornadas gravadas</h2>
-        <p>As taças tibetanas soam longas, cheias de harmônicos, e somem devagar. A atenção segue o som até ele desaparecer, e nesse seguir a mente se aquieta. As jornadas gravadas são longas, para atravessar a noite: tons graves, ecos e batidas lentas que acompanham a descida até o sono profundo.</p></section>
-      <section class="cs-sec"><h2>A natureza</h2>
-        <p>Chuva, mar e mata têm um ruído uniforme, que cobre os barulhos da casa. Um som assim, sem surpresas, avisa ao corpo que é seguro dormir. Estudos com ruído contínuo e suave mostram um sono mais estável e menos despertares.</p></section>
-      <section class="cs-sec"><h2>O som binaural</h2>
-        <p>Com fone, cada ouvido recebe um tom puro, com frequências um pouco diferentes: por exemplo 100 Hz num ouvido e 104 Hz no outro. Nenhum dos dois sons tem batida. A batida de 4 Hz nasce dentro do cérebro, que junta os dois e passa a ouvir a diferença.</p>
-        <p>O fenômeno foi descrito em 1839 pelo físico alemão Heinrich Dove. Em 1973, o biofísico Gerald Oster mostrou como usá-lo para estudar o cérebro. É por isso que os sons binaurais só funcionam com fone: no alto-falante, os dois tons se misturam no ar antes de chegar aos ouvidos.</p></section>
+        <p>A porta do sonho consciente fica no theta. É ali que surgem as imagens do limiar, as vibrações e a sensação de flutuar, com o corpo já adormecido e a mente ainda presente.</p></section>
+      <section class="cs-sec"><h2>Hathor</h2>
+        <p>No Egito, Hathor era a senhora da música, da alegria e da embriaguez sagrada, o estado em que a pessoa sai de si e encontra os deuses. Os seus ritos eram conduzidos pelo som: o sistro, um chocalho de metal cujo tilintar agudo e contínuo enchia o templo, o menat, um colar de contas sacudido como instrumento, o tambor e o canto.</p>
+        <p>Ao lado do grande templo de Hathor, em Dendera, havia um sanatório: os doentes se banhavam na água sagrada e dormiam ali, à espera de um sonho que trouxesse a cura. Som, sono e sonho faziam parte do mesmo rito.</p></section>
+      <section class="cs-sec"><h2>O tambor xamânico</h2>
+        <p>Nas jornadas xamânicas, da Sibéria às Américas, o tambor bate de quatro a sete vezes por segundo: exatamente a faixa do theta. Em 1962, o psicólogo Andrew Neher mostrou no eletroencefalograma que a batida do tambor arrasta as ondas do cérebro. Nos anos 1990, Melinda Maxfield mediu o aumento do theta em quem ouvia o tambor das jornadas. O que os xamãs faziam por tradição, o laboratório confirmou como fisiologia.</p>
+        <p>O antropólogo Michael Harner, que estudou os xamãs e levou a jornada do tambor para o Ocidente, mostrou que essa batida leva ao estado da jornada em poucos minutos, sem nenhuma substância. O tambor toca bem no alto-falante. Quando ele para, é o sinal para voltar devagar.</p></section>
+      <section class="cs-sec"><h2>Os sons binaurais</h2>
+        <p>Com fone, cada ouvido recebe um tom contínuo, com frequências ligeiramente diferentes: 100 Hz de um lado e 104 Hz do outro. Ao integrar os dois sinais, o tronco cerebral produz a percepção de uma pulsação de 4 Hz, a diferença entre eles. Essa pulsação não existe no ar. É construída pelo próprio sistema nervoso. Descrito pelo físico Heinrich Dove em 1839 e estudado pelo biofísico Gerald Oster em 1973, o binaural leva um ritmo ao cérebro com precisão, sem nenhum som brusco. Por isso exige fone: no alto-falante, os dois tons se misturam no ar.</p></section>
       <section class="cs-sec"><h2>Robert Monroe</h2>
         <p>Robert Monroe era um empresário americano de rádio. Nos anos 1950 começou a ter vibrações e saídas do corpo sem procurar, e passou o resto da vida estudando o que acontecia. Escreveu Viagens fora do corpo (1971) e fundou o Instituto Monroe, na Virgínia.</p>
         <p>Ali criou sons com batidas binaurais para levar a pessoa a estados precisos. O mais conhecido é o Foco 10: o corpo dorme e a mente fica acordada. O Foco 12 é a consciência que se expande além do corpo. Os sons Mente desperta e O céu interior, da sala, trabalham nessas mesmas faixas.</p></section>
       <section class="cs-sec"><h2>William Buhlman</h2>
         <p>William Buhlman pesquisa as experiências fora do corpo há mais de quarenta anos, escreveu Aventuras fora do corpo e dá cursos no Instituto Monroe. Ele ensina a usar o som como apoio para chegar ao estado das vibrações e manter a consciência no momento de sair: o som segura a atenção enquanto o corpo adormece.</p></section>
+      <section class="cs-sec"><h2>O som e o sonho</h2>
+        <p>O som também chega dentro do sono. Nos laboratórios de sonho lúcido, a pessoa aprende uma prática junto com um som, e esse som é tocado baixo durante o sono REM, a fase dos sonhos vívidos. O sonhador não acorda, mas o som entra no sonho e lembra a prática. Em 2020, um estudo da Universidade Northwestern usou esse método e aumentou a chance de as pessoas perceberem que estavam sonhando. O sono escuta.</p></section>
       <section class="cs-sec"><h2>Os sons do Osirion</h2>
-        <p>A sala junta os tambores, as taças, as jornadas gravadas, a natureza e os binaurais. Os sons binaurais foram compostos para o Osirion. Cada um desce devagar de uma frequência para outra, porque o cérebro acompanha melhor uma mudança suave do que um salto. Os de adormecer descem do alfa para o theta. Os de sair do corpo ficam no theta e na fronteira com o delta. Os galácticos vão até o delta, para o repouso mais fundo.</p>
-        <p>Os estudos mostram efeito mais claro no relaxamento e na diminuição da ansiedade. O quanto as batidas conduzem as ondas do cérebro ainda é discutido pela ciência, e o efeito muda de pessoa para pessoa. O som é um apoio para a técnica, não um atalho: quem sai do corpo é você.</p></section>
+        <p>Os sons binaurais da sala foram compostos para o Osirion, e cada um desce devagar de uma frequência para outra, porque o cérebro acompanha uma mudança gradual e resiste a um salto. Os de adormecer vão do alfa ao theta. Os de sair do corpo ficam no theta e na fronteira com o delta. Os galácticos chegam ao delta, o repouso mais fundo. Ao lado deles estão o tambor e as jornadas gravadas.</p>
+        <p>As pesquisas mostram efeito sólido no relaxamento e na qualidade do sono. A intensidade do arrastamento ainda é estudada e varia de pessoa para pessoa. O som abre a porta. Quem atravessa é você.</p></section>
       <section class="cs-sec"><h2>Como usar</h2>
-        <p>Os binaurais e as taças pedem fone. O tambor e a natureza tocam bem no alto-falante. Deixe o volume baixo, quase no limite do que se ouve. Deite, feche os olhos e deixe o som tocar sem prestar atenção nele. Os sons se abrem aos poucos: a cada 7 dias de prática, um grupo novo, do adormecer até a saída do corpo.</p></section>
+        <p>Os binaurais pedem fone. O tambor toca bem no alto-falante. Volume baixo, quase no limite do que se ouve. Deite, feche os olhos e deixe o som conduzir, sem prestar atenção nele. A cada 7 dias de prática, um grupo novo de sons se abre, do adormecer até a saída do corpo.</p></section>
       <button class="bt-luz largo" data-acao="sala-nova-entrar">Entrar na sala dos sons</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
