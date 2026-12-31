@@ -3720,7 +3720,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const fios = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], n = (a.fios || []).length;
       return `<path d="M${eu.x} ${eu.y} Q${(eu.x + x) / 2 + (x < 50 ? -10 : 10)} ${(eu.y + y) / 2} ${x} ${y}" stroke="#f5c75b" stroke-width="${n ? 1.2 : .8}" stroke-opacity="${Math.min(.8, .3 + n * .2)}" ${n ? "" : 'stroke-dasharray="3 5"'} fill="none" vector-effect="non-scaling-stroke"/>`; }).join("");
     const unis = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], tam = Math.round(84 + (a.forca || .5) * 46);
-      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b><small class="${a.convite ? "chama-conv" : ""}">${a.convite ? "te chama para um encontro" : esc(NIVEIS[a.nivel || 0].nome)}</small></button>`; }).join("");
+      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b><small class="${a.convite ? "chama-conv" : ""}">${a.convite ? "te convidou para um encontro" : esc(NIVEIS[a.nivel || 0].nome)}</small></button>`; }).join("");
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
@@ -3729,7 +3729,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <p class="suave">${esc(NIVEIS[c.nivel || 0].nome)}. Ligados, vocês podem marcar noites para se encontrar no sonho.</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu-ponte"><svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">${fios}</svg>${unis}
-        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b><small>${esc(NIVEIS[nivel().i].nome)} · ${esc(chama().nome.toLowerCase())}</small></div></div>
+        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b><small>${esc(NIVEIS[nivel().i].nome)}</small></div></div>
       <button class="ponte-chamar" data-acao="ponte-chamar">Chamar alguém para a ponte</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
@@ -3837,43 +3837,37 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   const codigoPonte = () => { est.ponte = est.ponte || {}; if (!est.ponte.codigo) { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; est.ponte.codigo = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(""); salvar(); } return est.ponte.codigo; };
   function abrirChamar() {
-    const cod = codigoPonte(), link = location.origin + location.pathname.replace(/index\.html$/, "") + "?ponte=" + cod;
+    const link = location.origin + location.pathname.replace(/index\.html$/, "") + "?ponte=" + codigoPonte();
     const msg = `Quero você na minha ponte entre os mundos, no Osirion. É por ela que a gente marca noites para se encontrar no sonho. Entre por este link: ${link}`;
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
       <div class="uni-cab">${universoSvg(150, COR_NIVEL[nivel().i], 1, chama().forca)}<span class="rotulo">Chamar alguém para a ponte</span><h1>O seu universo</h1>
-        <p class="suave">Mande o link para quem você quiser. Quando a pessoa entrar no Osirion por ele, os dois universos ficam ligados na ponte.</p></div>
-      <div class="cod-ponte"><b>${cod}</b><small>o seu código</small></div>
+        <p class="suave">Mande o convite para quem você quiser. A pessoa abre o Osirion pelo link e só precisa aceitar: os dois universos ficam ligados na ponte.</p></div>
       <div class="chamar-bts">
         <a class="bt-luz largo" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
         <button class="bt-luz f largo" data-acao="ponte-copiar" data-link="${esc(msg)}">Copiar a mensagem</button>
       </div>
-      <div class="pedido-campos"><div class="tit-pedido">Recebeu o código de alguém?</div>
-        <input class="campo-enc" id="cod-outro" placeholder="Digite o código" autocapitalize="characters">
-        <button class="bt-luz" data-acao="ponte-ligar">Ligar a ponte</button></div>
-      <p class="suave miuda">Quem está ligado a você vê o seu nome, o seu nível, a sua chama e o que você já conquistou. Os seus sonhos continuam só seus: a outra pessoa só lê o sonho de um encontro, e só depois de anotar o próprio.</p>
+      <p class="suave miuda">Quem está ligado a você vê o seu nome, o seu nível e o que você já conquistou. Os seus sonhos continuam só seus: a outra pessoa só lê o sonho de um encontro, e só depois de anotar o próprio.</p>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   function abrirUniverso(id) {
     const a = amigasPonte().find(x => x.id === id); if (!a) return;
-    const desafio = nivel().i >= 2 || (a.fios || []).length >= 3, c = a.convite;
+    const c = a.convite;
     if (a.marcado && a.marcado.aceitou && !a.marcado.visto) { a.marcado.visto = true; salvar(); }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
       <div class="uni-cab">${universoSvg(190, COR_NIVEL[a.nivel || 0], 3 + amigasPonte().indexOf(a), a.forca || .5)}<span class="rotulo">O universo de</span><h1>${esc(a.nome)}</h1>
-        <p class="suave">${esc(NIVEIS[a.nivel || 0].nome)} · ${esc((a.chama || "chama acesa").toLowerCase())}</p></div>
+        <p class="suave">${esc(NIVEIS[a.nivel || 0].nome)}</p></div>
       ${(() => { const g = ganhosDe(a), gg = a.ganhos || {}; if (!g.length && !gg.marco) return "";
         return `<div class="ganhos-uni"><span class="rotulo">Como está sendo</span>
           <div class="ganhos-num">${g.map(([n, t, q]) => `<span><b>${n}</b>${esc(t)}<small>${esc(q)}</small></span>`).join("")}</div>
           ${gg.marco ? `<p class="ganho-frase">✦ ${esc(gg.marco)}</p>` : ""}${gg.tecnica ? `<p class="suave">Praticando agora: ${esc(gg.tecnica)}</p>` : ""}</div>`; })()}
       ${estadoEncontro(a)}
-      ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te chama para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
+      ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te convidou para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
         <p class="suave">${esc(c.noite)}${c.lugar ? `, ${esc(c.lugar)}` : ""}</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button></div></div>` : ""}
       <div class="uni-acoes">
         <button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
-        <button class="uni-acao ${desafio ? "" : "fechada"}"><i></i><span><b>Desafio de visão remota</b><span>${desafio ? "Esconder um alvo para " + esc(a.nome) + " ver à noite" : "Abre quando você chegar a Desperto, ou depois de três sonhos compartilhados"}</span></span></button>
-        <button class="uni-acao"><i></i><span><b>Conversar</b><span>${a.ultima ? esc(a.ultima) : "Só entre vocês"}</span></span></button>
       </div>
       ${(a.fios || []).length ? `<span class="rotulo">O fio entre vocês</span><div class="fio-uni">${a.fios.map(f => `<div><small>${esc(deIso(f.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</small>${esc(f.txt)}</div>`).join("")}</div>` : ""}
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
@@ -5809,7 +5803,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     // os sons que se abrem com a frequência aparecem na sala dos sons, sem aviso
     { const n = sonsAbertos(); if (est.sonsVistos !== n) { est.sonsVistos = n; salvar(); } }
     // quando um grupo novo da sala dos sons se abre, o aviso aparece no Agora com o sino das conquistas (uma vez por grupo)
-    if (aba === "hoje" && levaAtual() > (est.salaSino || 0) && document.querySelector(".sala-nova")) { est.salaSino = levaAtual(); salvar(); setTimeout(() => { sino(); vibrar([40, 60, 120]); }, 700); }
+    if (aba === "hoje" && levaAtual() > (est.salaSomSino || 0) && document.querySelector(".sala-nova")) { est.salaSomSino = levaAtual(); salvar(); setTimeout(() => { sino(); vibrar([40, 60, 120]); }, 700); }
     marcaIcone();
     setTimeout(mostrarMestre, 900);
   }
@@ -6582,16 +6576,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // A sala está aberta desde o início com um som simples (a chuva). A cada 7 dias de prática (a frequência, não a
   // sequência) abre um novo grupo de sons. O som da técnica da noite fica sempre aberto (e à mão, na própria técnica),
   // e a Mente desperta também (é o som do botão de dormir com binaural).
-  const SONS_LEVAS = [
-    ["chuva"],
-    ["mar", "mata", "tacas", "chuvabin", "sono", "tambor-1"],
-    ["destaque-cosmico.mp3", "destaque-caverna.mp3", "foco10", "foco12", "tambor-2", "vazio"],
-    ["foco21", "limiar", "destaque-abismo.m4a", "vialactea", "nebulosa", "tambor-3"],
-    ["vibracoes", "zumbido", "destaque-xama.m4a", "pulsar", "esferas", "orbita"],
-    ["desprendimento", "elevar", "destaque-espirito.m4a", "vazioprofundo", "poeira", "cosmos"],
-    ["alem", "destaque-templo.m4a", "destaque-terra.m4a", "buraco", "aurora", "tempo"]
-  ];
-  const DIAS_LEVA = 7;
+  // Um som de cada vez: a chuva desde o início e, a cada 3 dias de prática, um som novo. A ordem muda com a tradição:
+  // nas tradições xamânicas o primeiro é o tambor, nas outras é um binaural.
+  const ORDEM_SONS = ["chuvabin", "tambor-1", "mata", "foco12", "tacas", "mar", "tambor-2", "sono", "destaque-cosmico.mp3", "limiar", "destaque-caverna.mp3", "vazio", "foco21", "tambor-3", "destaque-abismo.m4a", "vialactea", "nebulosa", "vibracoes", "zumbido", "destaque-xama.m4a", "pulsar", "esferas", "orbita", "desprendimento", "elevar", "destaque-espirito.m4a", "vazioprofundo", "poeira", "cosmos", "alem", "destaque-templo.m4a", "destaque-terra.m4a", "buraco", "aurora", "tempo"];
+  const XAMANICAS = ["guerreiro", "indigenas", "aborigenes"];
+  function ordemSons() {
+    const o = ORDEM_SONS.slice();
+    if (XAMANICAS.includes(est.estilo)) { o.splice(o.indexOf("tambor-1"), 1); o.unshift("tambor-1"); }
+    if (est.estilo === "egito") { o.splice(o.indexOf("destaque-templo.m4a"), 1); o.splice(3, 0, "destaque-templo.m4a"); }
+    return ["chuva"].concat(o);
+  }
+  const DIAS_SOM = 3;
   let diasCache = null;
   function diasDePratica() {
     const chave = hojeIso + "|" + est.diario.length + "|" + JSON.stringify(est.hist[hojeIso] || {});
@@ -6601,19 +6596,24 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     diasCache = { chave, n }; return n;
   }
   const salaLiberada = () => true;
-  // a cada 7 dias de prática um grupo novo de sons se abre. No Agora aparece o aviso, uma vez por grupo.
-  const levaAtual = () => Math.min(SONS_LEVAS.length - 1, Math.floor(diasDePratica() / DIAS_LEVA));
-  const NOMES_LEVA = ["", "o mar, a mata, o tambor, as taças tibetanas e os primeiros binaurais", "a Mente desperta, O céu interior e as primeiras jornadas gravadas", "O limiar, a Via Láctea e a Nebulosa", "As vibrações e O zumbido do outro lado", "O desprendimento e o Elevar-se", "Além do tempo, O buraco negro e Atravessar o tempo"];
+  // a cada 3 dias de prática um som novo se abre. No Agora aparece o aviso, uma vez por som.
+  const levaAtual = () => Math.min(ordemSons().length - 1, Math.floor(diasDePratica() / DIAS_SOM));
+  function infoSom(k) {
+    const x = SONS.find(z => z[0] === k); if (x) return { nome: x[1], det: x[2] };
+    const g = DESTAQUES.concat(TAMBORES).find(z => z[0] === k);
+    return g ? { nome: g[1], det: DESC_GRAV[k] || "" } : { nome: k, det: "" };
+  }
   function cartaoSalaNova() {
-    const l = levaAtual(); if (!l || (est.salaLeva || 0) >= l) return "";
+    const l = levaAtual(); if (!l || (est.salaSom || 0) >= l) return "";
+    const k = ordemSons()[l], i = infoSom(k), tambor = /^tambor/.test(k);
     return `<div class="sala-nova"><span class="sala-nova-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="rotulo">${l === 1 ? "A sala dos sons se abriu" : "Novos sons na sala"}</span>
-      <b>${l === 1 ? "Sete dias de prática abriram novos sons: o tambor e os binaurais" : esc(cap(NOMES_LEVA[l]))}</b>
-      <p>${l === 1 ? "Cada um leva o cérebro, do seu jeito, até o ritmo do limiar do sono. Toque em O som e o cérebro para entender como." : "Cada grupo novo leva um pouco mais fundo: do adormecer para a saída do corpo."}</p>
-      <div class="sala-nova-bts"><button class="bt-luz" data-acao="sala-ciencia">O som e o cérebro</button><button class="bt-luz f" data-acao="sala-nova-entrar">Entrar na sala</button></div></div>`;
+      <span class="rotulo">Um som novo na sala dos sons</span>
+      <b>${esc(i.nome)}</b>
+      <p>${esc(tambor ? "O tambor das jornadas xamânicas, firme e constante, no ritmo do limiar do sono." : i.det)}</p>
+      <div class="sala-nova-bts"><button class="bt-luz" data-acao="sala-ciencia">O som e o cérebro</button><button class="bt-luz f" data-acao="sala-nova-entrar">Ouvir na sala</button></div></div>`;
   }
   function abrirCienciaSom() {
-    est.salaLeva = Math.max(est.salaLeva || 0, levaAtual()); salvar();
+    est.salaSom = Math.max(est.salaSom || 0, levaAtual()); salvar();
     const ondas = [["Beta", "14 a 30 Hz", "acordado, pensando, resolvendo"], ["Alfa", "8 a 13 Hz", "olhos fechados, relaxado, ainda acordado"], ["Theta", "4 a 7 Hz", "o limiar do sono, onde surgem as imagens e as vibrações"], ["Delta", "0,5 a 3 Hz", "o sono profundo"]];
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela ciencia-som">
       <div style="align-self:stretch">${voltar}</div>
@@ -6657,15 +6657,15 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       </section>
       <section class="cs-sec"><h2>Na hora de deitar</h2>
         <p>O som funciona melhor quando quase não se ouve. Baixinho, ele fica no fundo, e a mente vai atrás dele sem perceber que está sendo levada. Alto, ele vira mais uma coisa em que prestar atenção, e prende você do lado de cá. Com os binaurais, o fone é indispensável, porque cada ouvido precisa receber o seu tom. O tambor pode tocar no quarto, como tocava em volta da fogueira.</p>
-        <p>Os sons não chegam todos de uma vez. A cada sete dias de prática se abre um grupo novo, e a ordem acompanha o caminho: primeiro os que ajudam a adormecer com calma, depois os que seguram a consciência no limiar, por último os que levam para fora do corpo.</p>
+        <p>Os sons não chegam todos de uma vez. A cada três dias de prática se abre um som novo, e a ordem acompanha o caminho: primeiro os que ajudam a adormecer com calma, depois os que seguram a consciência no limiar, por último os que levam para fora do corpo.</p>
       </section>
       <button class="bt-luz largo" data-acao="sala-nova-entrar">Entrar na sala dos sons</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   // com quantos dias de prática o som se abre
-  const diaDoSom = k => { const i = SONS_LEVAS.findIndex(l => l.includes(k)); return (i < 0 ? 0 : i) * DIAS_LEVA; };
+  const diaDoSom = k => { const i = ordemSons().indexOf(k); return (i < 0 ? 0 : i) * DIAS_SOM; };
   const somAberto = k => k === "foco10" || diasDePratica() >= diaDoSom(k) || (NOITE.length && est.tecnica && tecnicaDaNoite().somSug === k);
-  const sonsAbertos = () => SONS_LEVAS.flat().filter(k => diasDePratica() >= diaDoSom(k)).length;
+  const sonsAbertos = () => ordemSons().filter(k => diasDePratica() >= diaDoSom(k)).length;
   function salaDosSons() {
     // cada som tem ao lado o botão de baixar para o celular (para tocar sem internet)
     const faixa = (attr, nome, det, arqs) => { const k = (attr.match(/="([^"]+)"/) || [])[1];
@@ -6679,7 +6679,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="sala-sons"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo">${voltar}</div>
       <h1 class="sala-tit">A sala dos sons</h1>
-      <p class="sala-sub">Deite, feche os olhos e escolha um som. A cada 7 dias de prática, novos sons se abrem.</p>
+      <p class="sala-sub">Deite, feche os olhos e escolha um som. A cada três dias de prática, um som novo se abre.</p>
       <button class="link-conta sala-ciencia" data-acao="sala-ciencia">O som e o cérebro: por que esses sons funcionam</button>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       <p class="sala-baixar">Toque em <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg> para guardar um som no celular: ele toca mesmo sem internet. <button class="link-conta" data-acao="baixar-todos">Baixar todos os sons da noite</button></p>
@@ -7349,7 +7349,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "sortear") abrirSorteio();
     else if (acao === "sala-sons") abrirModoNoite(null, "sala");
     else if (acao === "sala-ciencia") abrirCienciaSom();
-    else if (acao === "sala-nova-entrar") { est.salaLeva = Math.max(est.salaLeva || 0, levaAtual()); salvar(); fecharSobre(); render(); abrirModoNoite(null, "sala"); }
+    else if (acao === "sala-nova-entrar") { est.salaSom = Math.max(est.salaSom || 0, levaAtual()); salvar(); fecharSobre(); render(); abrirModoNoite(null, "sala"); }
     else if (acao === "estilo-depois") { est.estiloVisto = true; salvar(); render(); }
     else if (acao === "levar-abaton") { fecharSobre(); aba = "hoje"; render(); abrirPratica("noite"); }
     else if (acao === "sem-nevoeiro") { est.nevoeiro = null; salvar(); fecharSobre(); aba = "hoje"; render(); }
