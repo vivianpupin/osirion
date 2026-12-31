@@ -2573,7 +2573,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (!NOITE.length) return "";
     const { t, dia, completa } = tecnicaAtual();
     return `<button class="tecnica-noite" data-acao="tecnica"><img src="${ILUS(t.ilus)}" alt=""><span><small>A técnica da semana · ${descansando() ? `descanso até ${esc(dataCurta(est.tecDescanso))}` : completa ? "semana completa ✓" : `noite ${dia} de 7`}</small><b>${esc(t.nome)}</b>
-      <span class="suave">${esc(cap(t.de))}${somDe(t.somSug) ? ` · som: ${esc(somDe(t.somSug)[1])}` : ""}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
+      <span class="suave">${esc(cap(t.de))}</span><span class="trilho-m"><i style="width:${Math.min(7, dia) / 7 * 100}%"></i></span></span></button>`;
   }
   // ---------- Se encontrar dificuldades ----------
   // Respostas curtas para o que costuma travar a prática. Cada técnica recebe as do seu tipo e as que valem para todas.
@@ -2584,17 +2584,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ["A repetição fica mecânica", "Diga mais devagar e sinta o sentido ou a vibração de cada palavra. Poucas repetições com presença valem mais do que muitas no automático."]],
     corpo: [["Sinto medo quando vêm as vibrações", "Vibrações, zumbidos e a sensação de peso ou de queda são comuns na passagem para o sono e não fazem mal. Se vier medo, respire devagar: é o corpo adormecendo enquanto a mente fica acordada. Se quiser sair, mexa um dedo do pé ou da mão e tudo se desfaz."],
       ["Fico paralisado e não consigo me mexer", "É a paralisia do sono: o corpo já dorme e a mente acordou. Dura pouco e é inofensiva. Não lute com o corpo inteiro. Concentre-se em mexer um dedo ou em respirar devagar, e ela passa."],
-      ["Sinto as vibrações, mas não saio", "Isso já é um passo. Não force a saída: deixe as vibrações crescerem e imagine o movimento sem mexer o corpo físico. Muitas vezes a saída acontece numa das noites seguintes, quando a sensação já não assusta."]],
+      ["Sinto as vibrações, mas não saio", "Isso já é um passo. Não force a saída: deixe as vibrações crescerem e imagine o movimento sem mexer o corpo físico. O que segura a saída quase sempre é o susto: a vibração é forte, o corpo reage e você volta. Com as noites, a sensação vai ficando conhecida e o susto diminui. É nessa calma que a saída costuma acontecer."]],
     madrugada: [["Não consigo voltar a dormir", "Fique acordado o mínimo possível, com pouca luz e sem tela clara. Se o sono não voltar em uns vinte minutos, levante um instante e volte quando sentir sono. Se isso acontece sempre, guarde as técnicas da madrugada para as noites em que pode dormir mais."],
       ["Não quero acordar de madrugada", "Despertar no meio da noite é uma escolha, não uma regra. Você pode fazer a técnica ao deitar e dormir a noite inteira, ou usar só os despertares que acontecerem naturalmente."]],
-    sonho: [["Só lembro da técnica depois de acordar", "É o começo de quase todo mundo, e mostra que a intenção está chegando perto. Durante o dia, faça os testes de realidade com atenção verdadeira: o hábito do dia é o que aparece no sonho."],
+    sonho: [["Só lembro da técnica depois de acordar", "Acontece com quase todo mundo no começo. Lembrar da técnica ao acordar quer dizer que ela já está guardada na memória. O que falta é ela aparecer na hora certa, dentro do sonho. E o sonho repete o que você faz com frequência durante o dia: quem passa o dia olhando o celular sonha com o celular. Por isso, faça os testes de realidade de verdade, parando e duvidando de fato, várias vezes ao dia. Quando a dúvida virar hábito acordado, ela começa a aparecer também no sonho."],
       ["Fico lúcido e acordo logo", "A emoção da lucidez costuma acordar. Quando perceber que sonha, fique calmo e ocupe os sentidos dentro do sonho: olhe as mãos, toque o chão, esfregue uma mão na outra. Isso ajuda o sonho a ficar estável."]],
     pedido: [["O sonho não responde ao pedido", "A resposta nem sempre vem na mesma noite, nem de forma direta. Repita o pedido por alguns dias, com as mesmas palavras. Anote o que sonhar, mesmo que pareça não ter relação, e releia depois de uma semana."]],
     pesadelo: [["Tive um sonho ruim", "Ao acordar, respire fundo, acenda uma luz fraca se precisar e lembre onde você está. Se o mesmo pesadelo voltar, escreva o sonho e, durante o dia, imagine para ele um final diferente, com calma, alguns minutos por dia. É um método estudado e usado para pesadelos que se repetem."]],
-    todas: [["Adormeço antes de terminar", "Não é erro. Adormecer no meio da técnica é o caminho natural, e o que você levou até ali costuma voltar no sono. Se quiser ir mais longe na prática, faça-a um pouco mais cedo, antes de o cansaço pesar."],
+    todas: [["Adormeço antes de terminar", "Não é erro. Boa parte das técnicas foi feita para terminar assim, no adormecer. Vale entender por quê: a passagem da vigília para o sono não é um corte, é uma descida. Nos primeiros minutos, a mente ainda segura o último pensamento e começa a transformá-lo em imagem. Por isso, o que estava na sua mente no último instante, a frase, o lugar imaginado, a contagem, é o que atravessa com você para a noite. Quem adormece no meio de uma técnica muitas vezes encontra pedaços dela no sonho: o mesmo lugar, a mesma frase, a sensação de estar praticando. Se isso aconteceu, anote. Se você quer chegar ao fim dos passos com a mente acordada, faça a técnica um pouco mais cedo, antes de o cansaço pesar, ou sentado na cama."],
       ["Fico atento demais e perco o sono", "A técnica pede uma atenção leve, como quem olha a paisagem pela janela de um trem. Se perceber que está se esforçando, solte: respire mais devagar e faça só parte dos passos. Se o sono não vier, pare a técnica e simplesmente durma. A noite seguinte também conta."],
       ["A mente não para", "Pensamentos vão e vêm em qualquer prática. Não brigue com eles: perceba que se distraiu e volte ao passo em que estava, sem se cobrar. Escrever as preocupações num papel antes de deitar ajuda a mente a soltá-las."],
-      ["Não lembro de nada pela manhã", "A lembrança cresce com a repetição, não com o esforço. Ao acordar, fique imóvel e de olhos fechados alguns instantes antes de pegar o celular, e anote qualquer coisa, mesmo uma cor ou uma sensação. Dias sem lembrança fazem parte: o hábito de procurar é o que traz os sonhos de volta."],
+      ["Não lembro de nada pela manhã", "A lembrança cresce com a repetição, não com o esforço. Ao acordar, fique imóvel e de olhos fechados alguns instantes antes de pegar o celular, e anote qualquer coisa, mesmo uma cor ou uma sensação. Dias sem lembrança acontecem. Mesmo assim, procure todas as manhãs: cada vez que você procura, ensina ao cérebro que o sonho importa, e ele passa a guardar mais."],
       ["Quero parar no meio", "Pode parar a qualquer momento. Nenhuma técnica vale mais do que uma noite bem dormida. Vire de lado, solte a prática e durma."]]
   };
   // o tipo de cada técnica, pelo nome
@@ -2684,7 +2684,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <p class="tp-perg">Como você quer seguir?</p>
       ${op("ficar", ic('<path d="M15.5 4.5a8 8 0 1 0 4 11A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 3v4M17 5h4"/>'), "Continuar com esta", "Mais sete noites com a mesma técnica. Para quando ela ainda está sendo aprendida, ou quando começou a dar resultado e vale insistir.")}
       ${temProx ? op("prox", `<img class="tp-img" src="${ILUS(p.ilus)}" alt="">`, "Seguir para a próxima", `O próximo passo do caminho: “${esc(p.nome)}”. A técnica que você praticou continua guardada e pode voltar quando quiser.`) : ""}
-      ${op("descansar", ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 5h3.5L15 9h3.5"/>'), "Descansar três noites", `Três noites sem técnica, só dormindo bem. O descanso também faz parte do caminho.${temProx ? ` Depois, segue “${esc(p.nome)}”.` : ""}`)}
+      ${op("descansar", ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 5h3.5L15 9h3.5"/>'), "Descansar três noites", `Três noites sem técnica, só dormindo bem. Depois de muitas noites de prática, a atenção fica tensa na hora de adormecer. Descansar solta essa tensão, e a técnica volta com a mente mais leve.${temProx ? ` Depois, segue “${esc(p.nome)}”.` : ""}`)}
     </section>`;
   }
   function contarNoiteDaTradicao() {
@@ -3489,7 +3489,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const c = capsDoMundo(dia);
     if (dia) {
       const pr = praticasDoMomento("Dia").filter(x => x.agora || x.p.k === "teste"), temTeste = pr.some(x => x.p.k === "teste");
-      const acordar = { attr: 'data-acao="anotar-agora"', ilus: "fita-estrela", nome: "Diário dos 5 minutos", det: est.diario.some(d => isoNoite(d) === hojeIso) ? "anotado hoje" : "ao acordar, sem levantar: onde você estava? o que sentia?" };
+      const acordar = { attr: 'data-acao="anotar-agora"', ilus: "fita-estrela", nome: "Diário de sonhos", det: est.diario.some(d => isoNoite(d) === hojeIso) ? "anotado hoje" : "ao acordar, sem levantar: onde você estava? o que sentia?" };
       return `<section class="mundo-sec">${secMundo("Ao acordar", [acordar])}
         ${secMundo("A prática de agora", [...pr.map(itemPratica), temTeste ? null : itemPratica({ p: { k: "teste" }, hora: "ao longo do dia" })])}
         ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}
@@ -3514,7 +3514,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         + (livre("extras") ? secMundo("Além dos atos", (window.ARHAT.EXTRAS || []).map(p => itemPratica({ p, hora: p.hora || "uma vez ao dia", agora: true }))) : "");
     } else {
       const t = tecnicasVindas(), noite = praticasDoMomento("Noite").filter(x => !x.agora), madr = praticasDoMomento("04:00").filter(x => !x.agora);
-      corpo = secMundo("As técnicas da noite", t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: somDe(NOITE[i].somSug) ? "som: " + somDe(NOITE[i].somSug)[1] : "tocar para praticar esta" })))
+      corpo = secMundo("As técnicas da noite", t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: "tocar para praticar esta" })))
         + secMundo("Ao deitar", noite.map(itemPratica)) + secMundo("De madrugada", madr.map(itemPratica));
     }
     corpo += secMundo(dia ? "Os ensinamentos do dia" : "Os ensinamentos da noite", c.lidos.map(n => capItem(n)));
@@ -3530,7 +3530,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       { attr: 'data-acao="anotar-agora"', ilus: "fita-estrela", nome: "Anotar o sonho", det: est.diario.some(d => isoNoite(d) === hojeIso) ? "anotado hoje" : "ao acordar, antes de levantar" },
       prox ? capItem(prox, prox) : null,
       ...dia.filter(x => x.agora).map(itemPratica), temTeste ? null : itemPratica({ p: { k: "teste" }, hora: "ao longo do dia" }),
-      NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · noite ${Math.min(7, tecnicaAtual().dia)} de 7${somDe(tecnicaDaNoite().somSug) ? " · som: " + somDe(tecnicaDaNoite().somSug)[1] : ""}` } : null,
+      NOITE.length ? { attr: 'data-acao="tecnica"', ilus: tecnicaDaNoite().ilus, nome: tecnicaDaNoite().nome, det: `a técnica da semana · noite ${Math.min(7, tecnicaAtual().dia)} de 7` } : null,
       ...noite.filter(x => x.agora).map(itemPratica), ...madr.filter(x => x.agora).map(itemPratica)];
     const paraNoite = [
       salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" } : null,

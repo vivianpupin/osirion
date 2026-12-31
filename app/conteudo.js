@@ -80,7 +80,7 @@ window.ARHAT = (function () {
       frase: "A Terra Prometida é o mundo dos sonhos.",
       momentos: [
         { quando: "Ao acordar", hora: "no dia seguinte", praticas: [
-          { k: "diario", ilus: "lua", ico: "pena", nome: "Diário dos 5 minutos", det: "Sem levantar e sem abrir os olhos", texto: [
+          { k: "diario", ilus: "lua", ico: "pena", nome: "Diário de sonhos", det: "Sem levantar e sem abrir os olhos", texto: [
             { p: "Ao escrevermos nossos sonhos imediatamente após acordar, mostramos ao cérebro a importância de recordar as experiências do plano extrafísico, incentivando-o a não mais ocultar essa valiosa informação." },
             { sub: "Os primeiros 5 minutos após o despertar são cruciais!" },
             { p: "Não levante e nem abra os olhos. Mantenha o estado de “Corpo relaxado, mente desperta”." },
@@ -121,7 +121,7 @@ window.ARHAT = (function () {
       intro: "Para sutilizar nossa vibração vamos reativar as raízes receptoras do corpo! Essa prática não apenas ativa nossa memória, mas também nos aproxima gradualmente de nossos conselheiros espirituais.",
       momentos: [
         { quando: "Ao acordar", hora: "primeiros 5 min", praticas: [
-          { k: "diario", ico: "pena", nome: "Diário dos 5 minutos", det: "Onde eu estava? O que eu sentia?", irDiario: true } ] },
+          { k: "diario", ico: "pena", nome: "Diário de sonhos", det: "Onde eu estava? O que eu sentia?", irDiario: true } ] },
         { quando: "Dia", hora: "ao amanhecer e no pôr do sol", praticas: [ RESP_DOURADA, TESTE ] },
         { quando: "Noite", hora: "ao deitar", praticas: [
           { k: "noite", ilus: "fita-estrela", ico: "lua", nome: "Preparando o ambiente", det: "A chuva no quarto e a afirmação", audio: true, texto: [
