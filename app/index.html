@@ -1229,6 +1229,46 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .mundo-bt b { font-family: var(--display); font-weight: 400; font-size: 18px; color: #f0d79b; }
 .mundo-bt small { font-size: 11.5px; color: var(--areia-2); line-height: 1.35; }
 .mundo-bt.agora { box-shadow: inset 0 0 0 1px rgba(240,205,130,.55); }
+/* A ponte entre os mundos: um universo no meio dos dois mundos; lá dentro, cada pessoa é um universo no céu */
+.mundos { position: relative; }
+.ponte-bt { position: absolute; left: 50%; top: 14px; width: 48px; height: 48px; margin: 0 0 0 -24px; border-radius: 50%; border: 0; padding: 0; background: radial-gradient(circle, #1a1838 0 55%, transparent 72%); cursor: pointer; z-index: 2; }
+.ponte-bt svg { width: 100%; height: 100%; display: block; animation: uni-gira 60s linear infinite; }
+.ponte-bt .acesa { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #f5c75b; box-shadow: 0 0 10px #f5c75b; }
+@keyframes uni-gira { to { transform: rotate(360deg); } }
+.ceu-ponte { position: relative; height: min(70vh, 600px); margin: 4px -8px 0; }
+.ceu-ponte > svg.fios { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.uni { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--areia); padding: 0; cursor: pointer; }
+.uni svg { display: block; overflow: visible; filter: drop-shadow(0 0 14px var(--uc)); animation: uni-gira 90s linear infinite; }
+.uni svg + b { margin-top: -18%; }
+.uni b { font-family: var(--display); font-weight: 400; font-size: 17px; color: #f0d79b; text-shadow: 0 0 10px rgba(0,0,0,.8); }
+.uni small { font-size: 11.5px; color: var(--areia-2); text-shadow: 0 0 8px rgba(0,0,0,.9); }
+.uni small.chama-conv { color: #f5c75b; }
+.uni.eu b { color: var(--areia); }
+.ponte-chamar { align-self: center; background: none; border: 0; color: #f0d79b; font-family: var(--display); font-size: 17px; padding: 12px 18px; text-shadow: 0 0 12px rgba(245,199,91,.45); cursor: pointer; }
+.ponte-chamar::before { content: "✦ "; color: #f5c75b; }
+.uni-cab { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.uni-cab svg { filter: drop-shadow(0 0 24px var(--uc)); animation: uni-gira 90s linear infinite; margin-bottom: 6px; }
+.uni-cab h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; color: #f0d79b; }
+.uni-cab .suave { margin: 0; }
+.convite-uni { text-align: center; padding: 6px 4px; }
+.convite-uni .rotulo { color: #f5c75b; }
+.convite-uni q { display: block; font-family: var(--display); font-size: 21px; line-height: 1.35; color: var(--areia); margin: 8px 0 4px; quotes: "“" "”"; }
+.convite-uni .bts { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.bt-luz { min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(240,205,130,.55); background: rgba(245,199,91,.08); color: #f0d79b; font: inherit; font-size: 15px; cursor: pointer; }
+.bt-luz.f { border-color: rgba(201,163,95,.25); background: none; color: var(--areia-2); }
+.uni-acoes { display: flex; flex-direction: column; gap: 2px; }
+.uni-acao { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border: 0; background: none; color: var(--areia); text-align: left; cursor: pointer; }
+.uni-acao i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f5c75b; box-shadow: 0 0 12px 3px rgba(245,199,91,.45); }
+.uni-acao.fechada i { background: rgba(185,178,201,.4); box-shadow: none; }
+.uni-acao b { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; color: #f0d79b; }
+.uni-acao.fechada b { color: var(--areia-2); }
+.uni-acao span span { font-size: 13px; color: var(--areia-2); }
+.fio-uni { position: relative; margin: 6px 0 0 4px; padding-left: 22px; display: flex; flex-direction: column; gap: 16px; }
+.fio-uni::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(180deg, rgba(245,199,91,.7), rgba(245,199,91,.05)); }
+.fio-uni div { position: relative; font-size: 14.5px; color: var(--areia); }
+.fio-uni div::before { content: ""; position: absolute; left: -22px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #f5c75b; box-shadow: 0 0 10px rgba(245,199,91,.7); }
+.fio-uni small { display: block; font-size: 12px; color: var(--areia-2); letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .ponte-bt svg, .uni svg, .uni-cab svg { animation: none; } }
 .mundo-ic { display: block; width: 34px; height: 34px; border-radius: 50%; }
 .mundo-ic.sol { background: radial-gradient(circle, #ffe7ad 0 40%, #f2b85f 70%); box-shadow: 0 0 22px rgba(245,199,91,.7); }
 /* o mundo da noite acompanha a lua do céu: a fase de hoje */
@@ -3580,8 +3620,61 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="mundos">
       <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
       <i aria-hidden="true"></i>
+      <button class="ponte-bt" data-acao="ponte" aria-label="A ponte entre os mundos">${universoSvg(48, "#e9d39a", 7)}${pontePendente() ? '<span class="acesa"></span>' : ""}</button>
       <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${encontroPendente() ? `sonhar com ${esc(encontroPendente().quem)}: como foi?` : t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>`;
+  }
+  // ---------- A ponte entre os mundos: cada pessoa é um universo no céu ----------
+  // est.ponte.amigas = [{ id, nome, nivel (0 a 4), chama, forca (0 a 1), fios: [{ iso, txt }], convite: { noite, lugar, recado } }]
+  const COR_NIVEL = ["#8f8bb0", "#b9a6ff", "#f0d79b", "#9fd3ff", "#ffd27a"];
+  function universoSvg(tam, cor, semente, forca = .8) {
+    let x = semente * 9301 + 49297; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const c = tam / 2, pts = [], incl = .5 + rnd() * .25, gira = rnd() * 6.28;
+    for (let braco = 0; braco < 3; braco++) for (let k = 0; k < 70; k++) {
+      const t = k / 70, ang = gira + braco * 2.094 + t * 5, raio = c * (.06 + t * .9) * (1 + (rnd() - .5) * .25);
+      const ox = Math.cos(ang) * raio, oy = Math.sin(ang) * raio * incl;
+      const px = c + ox + (rnd() - .5) * tam * .05, py = c + oy + (rnd() - .5) * tam * .04;
+      const r = Math.max(.35, tam / 150 * (1.5 - t) * (.5 + rnd()));
+      pts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(2)}" fill="${rnd() < .25 ? "#fff8e6" : cor}" opacity="${(((1 - t) * .75 + .2) * (.45 + forca * .55)).toFixed(2)}"/>`);
+    }
+    const g = "ug" + semente + "-" + tam;
+    return `<svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true" style="--uc:${cor}"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff8e6" stop-opacity="${.55 + forca * .45}"/><stop offset=".18" stop-color="${cor}" stop-opacity=".6"/><stop offset=".55" stop-color="${cor}" stop-opacity=".16"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${c}" cy="${c}" rx="${c}" ry="${c * incl * 1.15}" fill="url(#${g})" transform="rotate(${(gira * 57.3 % 40 - 20).toFixed(0)} ${c} ${c})"/>${pts.join("")}<circle cx="${c}" cy="${c}" r="${tam * .05}" fill="#fff8e6"/></svg>`;
+  }
+  const amigasPonte = () => ((est.ponte || {}).amigas || []);
+  const pontePendente = () => amigasPonte().some(a => a.convite);
+  const POS_UNI = [[26, 20], [76, 30], [40, 52], [80, 62], [18, 74], [56, 10], [62, 80]];
+  function abrirPonte() {
+    const am = amigasPonte(), eu = { x: 50, y: 90 };
+    const fios = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], n = (a.fios || []).length;
+      return `<path d="M${eu.x} ${eu.y} Q${(eu.x + x) / 2 + (x < 50 ? -10 : 10)} ${(eu.y + y) / 2} ${x} ${y}" stroke="#f5c75b" stroke-width="${n ? 1.2 : .8}" stroke-opacity="${Math.min(.8, .3 + n * .2)}" ${n ? "" : 'stroke-dasharray="3 5"'} fill="none" vector-effect="non-scaling-stroke"/>`; }).join("");
+    const unis = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], tam = Math.round(84 + (a.forca || .5) * 46);
+      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b><small class="${a.convite ? "chama-conv" : ""}">${a.convite ? "te chama para um encontro" : esc(NIVEIS[a.nivel || 0].nome)}</small></button>`; }).join("");
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch">${voltar}</div>
+      <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
+        <p class="suave">Cada pessoa ligada a você é um universo. Os fios dourados são os sonhos que vocês já dividiram.</p></div>
+      <div class="ceu-ponte"><svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">${fios}</svg>${unis}
+        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b><small>${esc(NIVEIS[nivel().i].nome)} · ${esc(chama().nome.toLowerCase())}</small></div></div>
+      <button class="ponte-chamar" data-acao="ponte-chamar">Chamar alguém para a ponte</button>
+    </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
+  }
+  function abrirUniverso(id) {
+    const a = amigasPonte().find(x => x.id === id); if (!a) return;
+    const desafio = nivel().i >= 2 || (a.fios || []).length >= 3, c = a.convite;
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch"><button class="fechar" data-acao="ponte">← a ponte</button></div>
+      <div class="uni-cab">${universoSvg(190, COR_NIVEL[a.nivel || 0], 3 + amigasPonte().indexOf(a), a.forca || .5)}<span class="rotulo">O universo de</span><h1>${esc(a.nome)}</h1>
+        <p class="suave">${esc(NIVEIS[a.nivel || 0].nome)} · ${esc((a.chama || "chama acesa").toLowerCase())}</p></div>
+      ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te chama para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
+        <p class="suave">${esc(c.noite)}${c.lugar ? `, ${esc(c.lugar)}` : ""}</p>
+        <div class="bts"><button class="bt-luz">Aceitar</button><button class="bt-luz f">Agora não</button></div></div>` : ""}
+      <div class="uni-acoes">
+        <button class="uni-acao"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
+        <button class="uni-acao ${desafio ? "" : "fechada"}"><i></i><span><b>Desafio de visão remota</b><span>${desafio ? "Esconder um alvo para " + esc(a.nome) + " ver à noite" : "Abre quando você chegar a Desperto, ou depois de três sonhos compartilhados"}</span></span></button>
+        <button class="uni-acao"><i></i><span><b>Conversar</b><span>${a.ultima ? esc(a.ultima) : "Só entre vocês duas"}</span></span></button>
+      </div>
+      ${(a.fios || []).length ? `<span class="rotulo">O fio entre vocês</span><div class="fio-uni">${a.fios.map(f => `<div><small>${esc(deIso(f.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</small>${esc(f.txt)}</div>`).join("")}</div>` : ""}
+    </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   function abrirMundo(q, parte) {
     const dia = q === "dia", ja = parte === "ja";
@@ -6870,6 +6963,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       render(); return; }
     if (b.hasAttribute("data-fechar")) { const m = b.closest("[data-mundo-tela]") ? null : deMundo; deMundo = null; fecharSobre(); render(); if (m) abrirMundo(...m.split(":")); return; }
     if (b.dataset.mundo) { abrirMundo(b.dataset.mundo, b.dataset.parte); return; }
+    if (b.dataset.universo) { abrirUniverso(b.dataset.universo); return; }
     { const m = b.closest("[data-mundo-tela]"); if (m) deMundo = m.dataset.mundoTela; else if (!b.closest("#sobre")) deMundo = null; }
     if (b.dataset.acao === "abrir-conta") { abrirConta(); return; }
     if (b.dataset.acao === "reenviar-confirmacao") {
@@ -7045,6 +7139,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (t || ti || djSel.size) { const x = { iso: hojeIso, texto: t }; if (ti) x.titulo = ti; if (djSel.size) x.marcas = [...djSel]; if (djSonho !== null) x.sonho = chaveSonho(est.diario[djSonho]); est.dejavus.push(x); salvar(); }
       if (document.getElementById("sobre")) fecharSobre(); modoDiario = "deja"; render(); }
     else if (acao === "compartilhado") abrirCompartilhado(+b.dataset.i);
+    else if (acao === "ponte") abrirPonte();
     else if (acao === "salvar-comp") {
       const d = est.diario[+b.dataset.i], q = document.getElementById("comp-quem"), quem = q.value.trim();
       if (!quem) { q.focus(); return; }
