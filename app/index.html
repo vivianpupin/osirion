@@ -1271,6 +1271,8 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .tour-spot { position: absolute; border-radius: 18px; border: 2px solid var(--nevoeiro); box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px color-mix(in srgb, var(--nevoeiro) 60%, transparent); pointer-events: none; }
 .tour-alvo, .tour-alvo .mundo-bt, .tour-alvo .cartao-agora { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: 0 !important; }
 .tour-alvo::before, .tour-alvo::after { opacity: 0 !important; }
+.tour-seta { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; animation: tv-entra .6s ease .2s both; }
+.tour-convite { background: rgba(5,6,14,.55); }
 .tour-luz { position: absolute; box-shadow: 0 0 0 9999px rgba(5,6,14,.86), 0 0 22px 4px rgba(245,205,125,.35); background: rgba(255,226,160,.06); pointer-events: none; transition: all .35s ease; }
 .tour-voz { position: absolute; left: 28px; right: 28px; text-align: center; animation: tv-entra .6s ease both, tv-flutua 5s ease-in-out .6s infinite; }
 .tour-voz::before { content: ""; position: absolute; inset: -34px -20px; z-index: -1; background: radial-gradient(closest-side, rgba(14,12,30,.96) 55%, rgba(14,12,30,0)); }
@@ -2856,7 +2858,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const box = d.querySelector(".apresenta"); ceuFundo(d.querySelector(".ceu-fundo"), box, true);
       aoFechar = () => pararPortais();
       d.querySelector("[data-portas]").onclick = () => abrirEscolhaTradicao();
-      d.querySelector(".apr-entrar").onclick = () => { box.classList.add("atravessa"); pararPortais(); setTimeout(() => { fecharSobre(); aba = "hoje"; render(); if (tourDepois) { tourDepois = false; abrirTour(); } }, 1100); };
+      d.querySelector(".apr-entrar").onclick = () => { box.classList.add("atravessa"); pararPortais(); setTimeout(() => { fecharSobre(); aba = "hoje"; render(); if (tourDepois) { tourDepois = false; convidarTour(); } }, 1100); };
     });
   }
   // gira as portas: arrastar com o dedo, tocar numa porta do lado, nas setas ou nos pontinhos. Só o botão Seguir escolhe (um toque sem querer ao deslizar não escolhe nada).
@@ -4558,7 +4560,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       r.width = r.right - r.left; r.height = r.bottom - r.top;
       if (false) { const m = Math.max(r.width, r.height), cx0 = (r.left + r.right) / 2, cy0 = (r.top + r.bottom) / 2; Object.assign(r, { left: cx0 - m / 2, top: cy0 - m / 2, right: cx0 + m / 2, bottom: cy0 + m / 2, width: m, height: m }); }
       const embaixo = r.top - a.top < a.height / 2, cx = Math.min(Math.max(r.left - a.left + r.width / 2, 40), a.width - 40);
-      const pos = embaixo ? `top:${Math.round(r.bottom - a.top + 18)}px` : `bottom:${Math.round(a.bottom - r.top + 18)}px`;
+      // entre a explicação e o lugar fica um espaço para a setinha que liga uma ao outro
+      const VAO = 64, pos = embaixo ? `top:${Math.round(r.bottom - a.top + VAO)}px` : `bottom:${Math.round(a.bottom - r.top + VAO)}px`;
       // a luz: o resto da tela escurece e a caixa do lugar acende inteira, no formato exato dela
       const raio = parseFloat(getComputedStyle(alvo).borderTopLeftRadius) || 0;
       d.innerHTML = `<div class="tour-luz" style="left:${Math.round(r.left - a.left - pad)}px;top:${Math.round(r.top - a.top - pad)}px;width:${Math.round(r.width + pad * 2)}px;height:${Math.round(r.height + pad * 2)}px;border-radius:${Math.round(Math.min(raio + pad, 28))}px"></div>
@@ -4566,6 +4569,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
           <img class="tv-olho" src="${IMG.marca}" alt="">
           <b>${esc(t.nome)}</b><span>${esc(t.txt)}</span>
           <div class="tt-pe"><small>${i + 1} de ${passos.length}</small><button class="link" data-t="fim">Pular</button><button class="tt-ir" data-t="seguir">${ultimo ? "Pronto" : "Seguir"}</button></div></div>`;
+      // a setinha dourada: sai da explicação e aponta para o lugar aceso
+      const v = d.querySelector(".tour-voz").getBoundingClientRect();
+      const x1 = a.width / 2, y1 = (embaixo ? v.top : v.bottom) - a.top + (embaixo ? -6 : 6);
+      const x2 = r.left - a.left + r.width / 2, y2 = embaixo ? r.bottom - a.top + pad + 8 : r.top - a.top - pad - 8;
+      const my = (y1 + y2) / 2;
+      d.insertAdjacentHTML("beforeend", `<svg class="tour-seta" width="${a.width}" height="${a.height}" aria-hidden="true"><defs><marker id="tsp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0d9a4"/></marker></defs><path d="M${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="#f0d9a4" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#tsp)"/></svg>`);
     };
     d.addEventListener("click", e => {
       e.stopPropagation();
@@ -4574,6 +4583,23 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (b || e.target === d || e.target.closest(".tour-luz")) { i++; if (i >= passos.length) return fim(); desenha(); }
     });
     setTimeout(desenha, 250);
+  }
+  // Depois de entrar na tradição: a pessoa vê a tela do Agora por alguns segundos e só então o olho pergunta se quer o tutorial.
+  function convidarTour() {
+    setTimeout(() => {
+      if (document.getElementById("sobre") || document.getElementById("tour")) return;
+      if (aba !== "hoje") { aba = "hoje"; render(); }
+      const d = document.createElement("div"); d.className = "tour tour-convite"; d.id = "tour"; app.appendChild(d);
+      d.innerHTML = `<div class="tour-voz cima" style="bottom:120px"><img class="tv-olho" src="${IMG.marca}" alt="">
+        <b>Quer conhecer o app?</b><span>Eu te mostro onde fica cada coisa: o diário, a hora de dormir, as práticas e o seu caminho. Leva menos de um minuto.</span>
+        <div class="tt-pe"><button class="link" data-t="nao">Agora não</button><button class="tt-ir" data-t="sim">Mostrar</button></div></div>`;
+      d.addEventListener("click", e => {
+        const b = e.target.closest("[data-t]"); if (!b) return;
+        d.remove();
+        if (b.dataset.t === "sim") abrirTour();
+        else { est.tourVisto = est.tourVisto || hojeIso; salvar(); if (!(est.vistas || {})[INICIO_CAP] && CAPS[INICIO_CAP - 1]) abrirCapsula(INICIO_CAP); }
+      });
+    }, 4000);
   }
   // O caminho até o oráculo, no estilo do primeiro tutorial: a luz mostra o mundo da noite e, dentro dele, o oráculo.
   function tourOraculo() {
@@ -6719,7 +6745,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       segueSom = true; escolherEstilo(id); aba = "hoje";
       if (!(est.mestre || {}).inicio) { est.mestre = est.mestre || {}; est.mestre.inicio = { em: hojeIso, adiado: true }; salvar(); tourDepois = true; }
       render();
-      if (x) abrirApresentacao(x); else { fecharSobre(); if (tourDepois) { tourDepois = false; abrirTour(); } }
+      if (x) abrirApresentacao(x); else { fecharSobre(); if (tourDepois) { tourDepois = false; convidarTour(); } }
       return;
     }
     if (b.dataset.seguirEstilo) { escolherEstilo(b.dataset.seguirEstilo); fecharSobre(); render(); return; }
