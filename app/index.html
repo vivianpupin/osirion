@@ -3776,13 +3776,26 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <path class="fe-2" d="M30 62 Q90 10 150 22 T270 62" stroke="url(#fe-g)" stroke-width=".6" fill="none" opacity=".6"/>
       <g class="fe-pó">${pts.join("")}</g></svg>`;
   }
+  // como no alvo da noite: um caminho de chegada e o comando, agora com a pessoa
+  const CHEGADAS_ENC = [
+    q => `Você atravessa o nevoeiro da sua cor e, do outro lado, ${q} já está à sua espera.`,
+    q => `Uma porta aparece na parede do quarto. Você abre, e ${q} está do outro lado.`,
+    q => `Você sobe pelo teto, passa pelas nuvens e desce onde ${q} está.`,
+    q => `Um fio de luz sai do seu peito e você segue por ele até ${q}.`,
+    q => `Você mergulha num lago escuro e sai do outro lado, ao lado de ${q}.`
+  ];
+  const emLugar = l => { const m = l.trim().match(/^(a|o|as|os|uma|um) (.*)$/i); return m ? ({ a: "na", o: "no", as: "nas", os: "nos", uma: "numa", um: "num" })[m[1].toLowerCase()] + " " + m[2] : "em " + l.trim(); };
+  function comandoEncontro(quem, lugar) {
+    const k = Math.floor(deIso(noiteDeHoje()) / 864e5) % CHEGADAS_ENC.length;
+    return `<p>${esc(CHEGADAS_ENC[k](quem))}${lugar ? ` Vocês estão ${esc(emLugar(lugar))}.` : ""}</p><p class="comando">“Esta noite eu encontro ${esc(quem)} e sei que estou sonhando.”</p>`;
+  }
   // 4 · a noite do encontro, na hora de dormir
   function ponteNaNoite() {
     return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
       const k = amigasPonte().indexOf(a);
       return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
         `<div class="par-noite">${fioEtereo()}<span class="pn-a">${universoSvg(78, COR_NIVEL[nivel().i], 1, chama().forca)}</span><span class="pn-b">${universoSvg(78, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}</span></div>
-        <p>Ao deitar, traga ${esc(a.nome)} à mente e adormeça nesse foco.</p>`);
+        ${comandoEncontro(a.nome, a.marcado.lugar)}`);
     }).join("");
   }
   function ganhosDe(a) {
@@ -6250,7 +6263,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function encontroNaNoite() {
     const e = (est.encontros || []).find(x => !x.fim && x.noite === noiteDeHoje()); if (!e) return "";
     return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "O encontro marcado · tentativa " + tentativaN(e), tit: "Com " + e.quem },
-      `<p>Ao deitar, traga ${esc(e.quem)} à mente e adormeça nesse foco.</p>`);
+      comandoEncontro(e.quem, e.lugar));
   }
   const encontroPendente = () => (est.encontros || []).find(x => (!x.fim && x.noite < noiteDeHoje() && manhaDe(x.noite) <= hojeIso && (deIso(hojeIso) - deIso(manhaDe(x.noite))) / 864e5 <= 3) || (x.fim === "nao" && x.denovo === undefined && manhaDe(x.noite) === hojeIso));
   // de manhã, no Mundo da noite: como foi o encontro (até três dias depois). Primeiro o próprio sonho, depois a pergunta.
