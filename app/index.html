@@ -855,7 +855,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .conv-op.certa { border-color: var(--cristal); background: rgba(245,199,91,.12); } .conv-op.errada { opacity: .45; }
 .conv-foto { max-width: 100%; max-height: 220px; border-radius: 16px; } .conv-foto.traco { border-radius: 0; }
 .conv-pe { position: relative; min-height: 54px; display: flex; align-items: flex-end; justify-content: center; }
-.conv-dica { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(185,178,201,.55); animation: surge 1s ease .4s both; }
+.conv-dica { display: inline-block; font-size: 15px; letter-spacing: .03em; color: rgba(238,229,212,.92); padding: 9px 20px; border-radius: 999px; background: rgba(10,8,24,.55); border: 1px solid rgba(232,199,118,.35); text-shadow: 0 1px 6px rgba(0,0,0,.6); animation: surge 1s ease .4s both, dica-pulsa 2.6s ease-in-out 1.6s infinite; }
+@keyframes dica-pulsa { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .conv-dica { animation: none; } }
 .conv-cta { width: 100%; padding: 15px; border-radius: 99px; border: 0; background: linear-gradient(180deg, #f3d27e, #e2b357); color: #2a1c08; font-family: var(--display); font-size: 18px; }
 .resposta { font-size: 16.5px; line-height: 1.65; text-align: center; padding: 18px 20px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tema) 30%, transparent); background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--tema) 12%, transparent), rgba(255,255,255,.03)); animation: surge .9s ease both; }
 .resposta.oculto { animation: none; }
@@ -5015,7 +5017,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         corpo.innerHTML = `<img class="conv-olho" src="${IMG.marca}" alt="">`; pe.innerHTML = "";
         const dica = t => { pe.innerHTML = t ? `<span class="conv-dica">${t}</span>` : ""; };
         const fimBotao = rot => { pe.innerHTML = `<button class="conv-cta" id="conv-ok">${rot}</button>`; pe.querySelector("#conv-ok").onclick = e => { e.stopPropagation(); avancar(true); }; };
-        const depois = () => ultima ? fimBotao("Concluir") : dica((est.convToques || 0) < 8 ? "Toque para continuar" : "");
+        const depois = () => ultima ? fimBotao("Concluir") : dica((est.convToques || 0) < 12 ? "Toque na tela para continuar" : "");
         if (k.t === "abre") {
           corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
           fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
