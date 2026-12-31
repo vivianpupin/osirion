@@ -838,6 +838,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 /* o olho fala: sem balão, a voz sai dele mesmo, em luz */
 .conv-balao.olho { margin-top: 30px; padding: 6px 8px; background: none; box-shadow: none; color: #e4e7ff; font-family: var(--display); font-size: 22px; line-height: 1.6; text-align: center; text-shadow: 0 0 18px rgba(169,178,240,.45); }
 .conv-olho + .conv-balao.olho::before { display: none; }
+.conv-balao.olho.longo { font-size: 19px; line-height: 1.55; }
+.conv-balao.olho p { white-space: pre-line; }
 .conv-balao .w { opacity: 0; transition: opacity .7s ease; } .conv-balao .w.on { opacity: 1; }
 .conv-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -3px; background: currentColor; animation: conv-pisca 1s steps(2) infinite; }
 @keyframes conv-pisca { 50% { opacity: 0; } }
@@ -4979,7 +4981,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const mostra = html => { const x = document.createElement("div"); x.className = "conv-extra"; x.innerHTML = html; corpo.appendChild(x); return x; };
       const desenha = () => {
         const k0 = c.cartas[i], ultima = i === c.cartas.length - 1;
-        const k = k0.texto && k0.texto.includes("{tradicao}") ? Object.assign({}, k0, { texto: textoFala({ fala: k0.texto }) }) : k0;
+        const k = k0.texto && k0.texto.includes("{tradicao}") ? Object.assign({}, k0, { texto: k0.t === "olho" ? textoFala({ fala: k0.texto }).replace(/([.:,]) (?=\S)/g, "$1\n") : textoFala({ fala: k0.texto }) }) : k0;
         d.querySelector("#conv-prog").style.width = ((i + 1) / c.cartas.length * 100) + "%";
         d.querySelector("#ant").style.visibility = i === 0 ? "hidden" : "visible";
         caixa.classList.toggle("espera", false);
@@ -4991,7 +4993,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
           corpo.innerHTML = `${c.ilus ? `<img class="conv-ilus" src="${ILUS(c.ilus)}" alt="">` : ""}<span class="conv-rot">${esc(TEMAS[c.tema])}</span><h1 class="conv-tit">${esc(k.titulo)}</h1>${k.sub ? `<p class="conv-sub">${esc(k.sub)}</p>` : ""}`;
           fimBotao(nome ? `Vamos, ${esc(nome)}` : "Começar");
         } else if (k.t === "fala") balao(k.texto + (k.de ? "\n\n— " + k.de : ""), "", depois);
-        else if (k.t === "olho") { corpo.querySelector(".conv-olho").classList.add("falando"); balao(k.texto, "olho", depois); }
+        else if (k.t === "olho") { corpo.querySelector(".conv-olho").classList.add("falando"); balao(k.texto, "olho" + (k.texto.length > 170 ? " longo" : ""), depois); }
         else if (k.t === "desenho" || k.t === "foto" || k.t === "traco") {
           mostra(k.t === "desenho" ? (DESENHOS[k.d] || "") : k.t === "foto" ? `<img class="conv-foto" src="${ILUS(k.ilus)}" alt="">` : `<img class="conv-foto traco" src="img/traco/${k.img}.svg" alt="">`);
           if (k.texto) balao(k.texto, "", depois); else depois();
@@ -5039,8 +5041,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         est.vistas[c.dia] = true; salvar(); fecharSobre(); render(); if (aoTerminar) aoTerminar();
       };
       // um toque em qualquer lugar continua (menos nos botões e no que tem toque próprio)
-      caixa.addEventListener("click", e => { if (e.target.closest("button, a, input, .cartao-sorteio, details")) return; avancar(false); });
-      d.querySelector("#ant").onclick = e => { e.stopPropagation(); if (escrevendo) escrevendo(); if (i > 0) { i--; desenha(); } };
+      // um toque no lado esquerdo da tela volta ao balão anterior, para ler de novo
+      const voltarUm = () => { if (escrevendo) escrevendo(); if (i > 0) { i--; desenha(); } };
+      caixa.addEventListener("click", e => { if (e.target.closest("button, a, input, .cartao-sorteio, details")) return;
+        const cx = caixa.getBoundingClientRect(); if (i > 0 && e.clientX - cx.left < cx.width * .28) return voltarUm(); avancar(false); });
+      d.querySelector("#ant").onclick = e => { e.stopPropagation(); voltarUm(); };
       desenha();
     });
   }
