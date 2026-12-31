@@ -486,6 +486,8 @@ button img, button svg, .gravar * { -webkit-user-drag: none; pointer-events: non
 p.respiro { margin-top: 0; }
 .perguntas { display: flex; flex-direction: column; gap: 4px; text-align: center; font-family: var(--display); font-size: 19px; color: var(--areia-2); }
 textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; color: var(--areia); font: inherit; padding: 12px; }
+.campo-enc { width: 100%; background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; color: var(--areia); font: inherit; font-size: 16px; padding: 12px 14px; color-scheme: dark; }
+.campo-enc:focus { outline: none; border-color: var(--cristal); }
 .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tipo { background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; text-align: left; }
 .tipo[aria-pressed="true"] { border-color: var(--nevoeiro); background: color-mix(in srgb, var(--nevoeiro) 14%, var(--ceu-2)); }
@@ -1581,6 +1583,19 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .sono-log input { font: 400 20px var(--display); color: var(--areia); background: none; border: 0; padding: 0; color-scheme: dark; }
 .cartao.ponte { border-color: color-mix(in srgb, var(--nevoeiro) 40%, var(--ceu-3)); }
 .cartao.ponte .btn { align-self: flex-start; padding: 8px 14px; font-size: 13px; }
+.comp-fio { display: block; width: 100%; max-width: 260px; height: auto; margin: 2px auto 0; }
+.cartao.ponte.comp { border-color: color-mix(in srgb, var(--cristal) 45%, var(--ceu-3)); }
+.d1-item .editar-sonho.comp-bt { background: none; border: 1px solid color-mix(in srgb, var(--cristal) 55%, transparent); color: var(--cristal); }
+.bateu-grupo { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.bateu { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--ceu-3); background: none; color: var(--areia-2); font: inherit; font-size: 14.5px; }
+.bateu[aria-pressed="true"] { border-color: var(--cristal); color: var(--cristal); background: color-mix(in srgb, var(--cristal) 10%, transparent); }
+.enc-msg { background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 16px; padding: 14px 16px; margin: 0; }
+.cartao.enc-manha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; background: none; border: 0; border-left: 1px solid color-mix(in srgb, var(--cristal) 55%, transparent); border-radius: 0; padding: 2px 0 2px 18px; }
+.cartao.enc-manha > :not(.btn) { grid-column: 1 / -1; }
+.cartao.enc-manha .titulo-sonho { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.cartao.enc-manha p { margin: 0 0 4px; color: var(--areia-2); }
+.cartao.enc-manha .btn { width: auto; min-height: 44px; padding: 10px 12px; font-size: 14.5px; background: none; border: 1px solid var(--ceu-3); color: var(--areia); box-shadow: none; }
+.cartao.enc-manha .btn:first-of-type { border-color: color-mix(in srgb, var(--cristal) 70%, transparent); color: var(--cristal); }
 /* ---------- Duat: painel do mês ---------- */
 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .kpis > div { background: var(--ceu); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
@@ -3485,6 +3500,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     : { attr: `data-pratica="${p.k}"${ato !== undefined ? ` data-ato="${ato}"` : ""}`, ilus: p.ilus || "estrela-sol", nome: p.nome, det: feitoHoje(p.k) ? "feita hoje" : `${agora ? hora : "para repetir"} · ${p.det}` };
   // Cada mundo tem duas partes: "Agora" (só o que é deste momento do caminho, em ordem) e "Já aprendido"
   // (as práticas, técnicas e ensinamentos que já chegaram, para praticar de novo), para não acumular tudo na mesma página.
+  const itemEncontro = () => { const e = (est.encontros || []).find(x => !x.fim && x.noite >= noiteDeHoje());
+    return { attr: 'data-acao="encontro-marcar"', ilus: "morro-figuras", nome: "Sonhar com uma pessoa", det: e ? `com ${e.quem} · tentativa ${tentativaN(e)} · ${e.noite === noiteDeHoje() ? "esta noite" : deIso(e.noite).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}` : "marcar uma noite para encontrar alguém" }; };
   const secMundo = (rot, itens) => itens.filter(Boolean).length ? `<span class="rotulo">${rot}</span>${listaFerr(itens)}` : "";
   const capItem = (n, prox) => { const c = CAPS[n - 1]; return { attr: `data-capsula="${n}"`, ilus: c.ilus, nome: c.titulo, det: n === prox ? "o ensinamento de hoje" : (c.cartas[0] || {}).sub || "" }; };
   function capsDoMundo(dia) {
@@ -3507,11 +3524,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${listaFerr([CFG && testeLiberado() ? { attr: 'data-acao="lembretes"', ilus: "lua", nome: "Lembretes", det: avisosLigados() ? "ligados · tocar para mudar" : "os avisos do teste de realidade no celular" } : null, itemJejum()])}</section>`;
     }
     const noite = praticasDoMomento("Noite").filter(x => x.agora), madr = praticasDoMomento("04:00").filter(x => x.agora);
-    return `<section class="mundo-sec">${cartaoTecnica()}</section>
+    return `${(() => { const m = encontroDaManha(); return m ? `<section class="mundo-sec">${m}</section>` : ""; })()}<section class="mundo-sec">${cartaoTecnica()}</section>
       <section class="mundo-sec">${secMundo("Ao deitar", noite.map(itemPratica))}${secMundo("De madrugada · 4 da manhã", madr.map(itemPratica))}
       ${secMundo("Instrumentos da noite", [
         itemJejum(),
         salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
+        itemEncontro(),
         livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo dos alvos", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
@@ -3562,7 +3580,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="mundos">
       <button class="mundo-bt dia ${n ? "" : "agora"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
       <i aria-hidden="true"></i>
-      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${t ? esc(t.nome) : "A técnica da semana"}</small></button>
+      <button class="mundo-bt noite ${n ? "agora" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${encontroPendente() ? `sonhar com ${esc(encontroPendente().quem)}: como foi?` : t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>`;
   }
   function abrirMundo(q, parte) {
@@ -3861,6 +3879,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       d.clima && nomeClima(d.clima) ? ["Emoção", `${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}`] : null,
       d.cor ? ["Nevoeiro", esc(d.cor)] : null,
       exp.length ? ["O que aconteceu", `<span class="d1-chips">${exp.join("")}</span>`] : null,
+      d.comp ? ["Compartilhado", `com ${esc(d.comp.quem)}${(d.comp.bateu || []).length ? " · " + d.comp.bateu.map(k => esc(nomeBateu(k).toLowerCase())).join(", ") : ""}`] : null,
       d.alvo && d.alvo.nome ? ["O alvo", `${esc(d.alvo.nome)}${d.alvo.chegou === "sim" ? " · cheguei" : d.alvo.chegou === "quase" ? " · quase" : ""}`] : null,
       antes.length || d.habitos ? ["Hábitos", `<span class="d1-chips">${antes.join("")}${d.habitos ? `<span class="d1-hab">${esc(d.habitos)}</span>` : ""}</span>`] : null,
       d.sono ? ["O sono", `${esc(d.sono.dormi)} às ${esc(d.sono.acordei)}${d.h ? ` · ${String(d.h).replace(".", ",")}h` : ""}`] : null
@@ -3968,7 +3987,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${(() => { const emo = d.clima && nomeClima(d.clima) ? `<span class="d1-clima d1-emo">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>` : "";
             return semNada || (!meta.length && !emo) ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${meta.join(" · ")}</span>${emo}</span>`; })()}</span></summary>
-        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
+        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${!dj && d._i !== undefined && !d.exemplo ? `<button class="editar-sonho comp-bt" data-acao="compartilhado" data-i="${d._i}">${d.comp ? "O sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
   }
@@ -4188,7 +4207,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   let modoJornada = "caminho";
   function telaJornada() {
     const seg = `<div class="seg" role="group" aria-label="Jornada">${[["caminho", "Mapa"], ["conquistas", "Conquistas"]].map(([k, n]) => `<button data-jornada="${k}" aria-pressed="${modoJornada === k}">${n}</button>`).join("")}</div>`;
-    if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}</div>`;
+    if (modoJornada === "conquistas") return `<div class="tela">${topo()}${seg}${livre("selos") ? livroSelos() : trancado("selos")}${livre("album") ? albumAlvos() : trancado("album")}${livre("lugares") ? seusAlvos() : trancado("lugares")}${pessoasAlvo()}</div>`;
     return `<div class="tela">${topo()}${seg}${cartaoNivel()}${cartaoChama()}${livre("missoes") ? cartaoMissoes() : trancado("missoes")}${palavrasDoMestre()}${cartaoMapa()}${cartaoCeu()}${cartaoElementos()}${jaPassou()}${cartaoNomeSonho()}${cartaoJejuns()}${cartaoConta()}${cartaoConvite()}</div>`;
   }
   function telaAtos(seg) {
@@ -5413,6 +5432,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { id: "madrugada", nome: "As 4 da manhã", como: "Fazer a prática da madrugada", ilus: "estrela-cadente", ok: () => fezTec("madrugada") },
     { id: "alvo", nome: "Acertei o alvo", como: "Acertar o alvo sorteado", ilus: "rio", ok: () => Object.values(est.album).includes("sim") },
     { id: "ponte", nome: "A ponte", como: "Um ensinamento recebido em sonho, ou um sonho que depois aconteceu", ilus: "figura-fio", ok: () => est.diario.some(d => d.ponte && (d.ponte.aconteceu || d.ponte.ensino)) },
+    { id: "encontro", nome: "O encontro", como: "Um sonho compartilhado: alguém sonhou com você na mesma noite", ilus: "morro-figuras", ok: () => est.diario.some(d => d.comp) },
     { id: "capsulas", nome: "Sete ensinamentos", como: "Abrir 7 cápsulas", ilus: "meditacao-fita", ok: () => Object.keys(est.vistas).length >= 7 },
     { id: "lua", nome: "Sonho de lua cheia", como: "Anotar um sonho numa noite de lua cheia", ilus: "lua", ok: () => est.diario.some(d => d.tipo >= 1 && luaCheia(deIso(isoNoite(d)))) },
     { id: "semana", nome: "A semana inteira", como: "Cumprir as três missões de uma semana", ilus: "estrela-sol", ok: () => Object.keys(est.semanas).length > 0 }
@@ -5725,6 +5745,25 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <textarea id="p-cena" class="cena-p" placeholder="Como ele é: o cheiro, a luz, quem está lá…" maxlength="240"></textarea>
       <button class="btn fantasma largo" data-acao="add-pessoal">Guardar o lugar</button></section>`;
   }
+  // As pessoas: sonhar com alguém, em tentativas. Cada noite marcada é uma tentativa (est.encontros).
+  const mesmo = (a, b) => (a || "").trim().toLowerCase() === (b || "").trim().toLowerCase();
+  function placarPessoa(quem) {
+    const es = (est.encontros || []).filter(e => mesmo(e.quem, quem) && e.noite <= noiteDeHoje());
+    const apareceu = es.filter(e => e.apareceu || e.fim === "sim" || e.fim === "apareceu").length;
+    const comp = est.diario.filter(d => d.comp && mesmo(d.comp.quem, quem)).length;
+    return { tent: es.length, apareceu, comp };
+  }
+  const tentativaN = e => (est.encontros || []).filter(x => mesmo(x.quem, e.quem) && x.noite <= e.noite).length;
+  function pessoasAlvo() {
+    const nomes = []; (est.encontros || []).concat(est.diario.filter(d => d.comp).map(d => ({ quem: d.comp.quem }))).forEach(x => { if (!nomes.some(n => mesmo(n, x.quem))) nomes.push(x.quem.trim()); });
+    const marcada = q => (est.encontros || []).some(e => !e.fim && mesmo(e.quem, q) && e.noite === noiteDeHoje());
+    return `<section class="momento"><h2>As pessoas</h2>
+      <p class="suave">Sonhar com alguém de propósito. Escolha a pessoa e a noite: cada noite é uma tentativa. De manhã, eu pergunto se ela apareceu no seu sonho. Se ela também sonhou com você, vira um sonho compartilhado.</p>
+      ${nomes.map(q => { const pl = placarPessoa(q);
+        return `<div class="cartao pessoal"><b>${esc(q)}</b><span class="suave">${pl.tent} ${pl.tent === 1 ? "tentativa" : "tentativas"} · apareceu ${pl.apareceu} ${pl.apareceu === 1 ? "vez" : "vezes"}${pl.comp ? ` · ${pl.comp} ${pl.comp === 1 ? "sonho compartilhado" : "sonhos compartilhados"}` : ""}</span>
+        ${marcada(q) ? `<span class="suave">✦ Marcado para esta noite</span>` : `<button class="btn fantasma" data-enc-de="${esc(q)}">Tentar esta noite</button>`}</div>`; }).join("")}
+      <button class="btn fantasma largo" data-acao="encontro-marcar">Sonhar com uma pessoa</button></section>`;
+  }
   function livroSelos() {
     const SL = SELOS.filter(s => s.id !== "alvo" || livre("sorteio") || est.selos[s.id]), ganhos = SL.filter(s => est.selos[s.id]).length;
     return `<section class="selos"><div class="momento-cab"><h2>Livro de selos</h2><span class="hora">${ganhos} de ${SL.length}</span></div>
@@ -5901,11 +5940,15 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const lista = sonhos.map(({ d, i }) => `<div class="cartao ponte"><div class="data"><span>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">${d.ponte.ensino ? "ensinamento" : d.ponte.aconteceu ? "aconteceu" : "aguardando"}</span></div>
         <p>${esc(d.texto || "Sonho sem texto")}</p>
         ${d.ponte.ensino ? "" : d.ponte.aconteceu ? `<span class="suave">Em ${esc(deIso(d.ponte.aconteceu).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}: ${esc(d.ponte.como || "")}</span>` : `<button class="btn fantasma" data-aconteceu="${i}">Aconteceu</button>`}</div>`).join("");
+    const comps = est.diario.map((d, i) => ({ d, i })).filter(x => x.d.comp).reverse().map(({ d, i }) => cartaoComp(d, i)).join("");
+    const nComp = est.diario.filter(d => d.comp).length;
+    const marcados = (est.encontros || []).filter(e => !e.fim && e.noite >= noiteDeHoje()).map(e => `<div class="cartao ponte comp"><div class="data"><span>${esc(deIso(e.noite).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }))}</span><span class="selo-ex">encontro marcado</span></div><p>Com ${esc(e.quem)}${e.lugar ? `, em ${esc(e.lugar)}` : ""}.</p></div>`).join("");
     const deja = est.dejavus.slice().reverse().map(x => `<div class="cartao ponte deja"><div class="data"><span>${esc(deIso(x.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">déjà vu</span></div><p>${esc(x.texto)}</p></div>`).join("");
-    return `<section class="pontes"><div class="momento-cab"><h2>Pontes entre os mundos</h2><span class="hora">${sonhos.length + est.dejavus.length}</span></div>
-      <p class="suave">Ensinamentos recebidos em sonho, sonhos que pareciam avisar algo e déjà vus: momentos em que uma realidade toca a outra. Guarde a data; com o tempo você vê o desenho.</p>
-      ${lista}${deja}
-      <button class="btn fantasma largo" data-acao="dejavu">Tive um déjà vu agora</button></section>`;
+    return `<section class="pontes"><div class="momento-cab"><h2>Pontes entre os mundos</h2><span class="hora">${sonhos.length + nComp + est.dejavus.length}</span></div>
+      <p class="suave">Ensinamentos recebidos em sonho, sonhos que pareciam avisar algo, sonhos compartilhados e déjà vus: momentos em que uma realidade toca a outra. Guarde a data; com o tempo você vê o desenho.</p>
+      ${marcados}${comps}${lista}${deja}
+      <button class="btn fantasma largo" data-acao="dejavu">Tive um déjà vu agora</button>
+      <button class="btn fantasma largo" data-acao="encontro-marcar">Sonhar com uma pessoa</button></section>`;
   }
   function abrirAconteceu(i) {
     const d = est.diario[i];
@@ -5914,6 +5957,97 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <label class="rotulo" for="acont-tx">Como aconteceu na vida acordada</label>
       <textarea id="acont-tx" placeholder="Dois dias depois, a mesma porta azul…"></textarea>
       <button class="btn largo" data-acao="salvar-aconteceu" data-i="${i}">Guardar</button></div>`);
+  }
+
+  // ---------- O sonho compartilhado: alguém sonhou com você na mesma noite ----------
+  // d.comp = { quem, oque, bateu: [chaves], det, em }. Fica no sonho, aparece nas Pontes e dá o selo "O encontro".
+  // est.encontros = [{ quem, noite, lugar, fim }]: o encontro marcado. Na noite, a prática aparece no Dormir;
+  // de manhã, o Agora pergunta como foi e leva ao registro do sonho compartilhado.
+  const BATEU = [["lugar", "O lugar"], ["cena", "Uma cena"], ["frase", "Uma frase"], ["pessoa", "Uma pessoa"], ["objeto", "Uma roupa ou objeto"], ["sensacao", "A sensação"]];
+  const nomeBateu = k => (BATEU.find(x => x[0] === k) || [, ""])[1];
+  const noiteDeHoje = () => { const a = new Date(); if (a.getHours() < 4) a.setDate(a.getDate() - 1); return isoDe(a); };
+  const manhaDe = noite => { const a = deIso(noite); a.setDate(a.getDate() + 1); return isoDe(a); };
+  const fioComp = quem => `<svg class="comp-fio" viewBox="0 0 240 84" aria-hidden="true"><circle cx="38" cy="38" r="22" fill="rgba(238,229,212,.85)"/><circle cx="202" cy="38" r="22" fill="rgba(238,229,212,.85)"/><path d="M60 38C104 2 136 74 180 38" stroke="var(--cristal)" stroke-width="2" fill="none" stroke-dasharray="4 5"/><text x="38" y="80" fill="currentColor" font-size="12" text-anchor="middle" opacity=".7">você</text><text x="202" y="80" fill="currentColor" font-size="12" text-anchor="middle" opacity=".7">${esc(quem.length > 14 ? quem.slice(0, 13) + "…" : quem)}</text></svg>`;
+  function cartaoComp(d, i) {
+    const c = d.comp, bt = (c.bateu || []).map(k => nomeBateu(k).toLowerCase());
+    return `<div class="cartao ponte comp"><div class="data"><span>${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span><span class="selo-ex">compartilhado</span></div>
+      ${fioComp(c.quem)}
+      <p>${bt.length ? `Bateu ${esc(bt.join(", ").replace(/, ([^,]*)$/, " e $1"))}.` : `${esc(c.quem)} sonhou com você na mesma noite.`}${c.det ? ` ${esc(c.det)}` : ""}</p>
+      ${c.oque ? `<span class="suave">O sonho de ${esc(c.quem)}: ${esc(c.oque)}</span>` : ""}
+      <button class="btn fantasma" data-acao="compartilhado" data-i="${i}">Editar</button></div>`;
+  }
+  function abrirCompartilhado(i, quem) {
+    const d = est.diario[i], c = d.comp || { quem: quem || "", oque: "", bateu: [], det: "" };
+    abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Sonho compartilhado</span><h1>Quem sonhou com você?</h1>
+      <div class="cartao"><span class="suave">O seu sonho</span>${d.titulo ? `<b class="titulo-sonho">${esc(d.titulo)}</b>` : ""}<p>${esc(d.texto || "Sonho sem texto")}</p></div>
+      <label class="rotulo" for="comp-quem">O nome</label>
+      <input class="campo-enc" id="comp-quem" type="text" autocomplete="off" value="${esc(c.quem)}" placeholder="Quem sonhou com você">
+      <label class="rotulo" for="comp-oque">O que essa pessoa sonhou</label>
+      <textarea id="comp-oque" placeholder="Do jeito que ela contou">${esc(c.oque || "")}</textarea>
+      <span class="rotulo">O que bateu entre os dois sonhos</span>
+      <div class="bateu-grupo">${BATEU.map(([k, n]) => `<button class="bateu" type="button" data-bateu="${k}" aria-pressed="${(c.bateu || []).includes(k)}">${n}</button>`).join("")}</div>
+      <label class="rotulo" for="comp-det">O detalhe que bateu</label>
+      <textarea id="comp-det" placeholder="A mesma casa azul, o vestido amarelo…">${esc(c.det || "")}</textarea>
+      <button class="btn largo" data-acao="salvar-comp" data-i="${i}">Guardar o encontro</button>
+      ${d.comp ? `<button class="btn fantasma largo" data-acao="apagar-comp" data-i="${i}">Tirar a marca de compartilhado</button>` : ""}</div>`);
+  }
+  function abrirEncontro() {
+    abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Pontes entre os mundos</span><h1>Sonhar com uma pessoa</h1>
+      <p class="suave">Escolha a pessoa e a noite. Na noite marcada, a prática do encontro aparece no Dormir. De manhã, eu pergunto se ela apareceu no seu sonho. Se não der certo, você tenta de novo: cada noite é uma tentativa.</p>
+      <label class="rotulo" for="enc-quem">Com quem</label>
+      <input class="campo-enc" id="enc-quem" type="text" autocomplete="off" placeholder="O nome da pessoa">
+      <label class="rotulo" for="enc-noite">A noite</label>
+      <input class="campo-enc" id="enc-noite" type="date" value="${noiteDeHoje()}" min="${noiteDeHoje()}">
+      <label class="rotulo" for="enc-lugar">O lugar do encontro (se quiserem)</label>
+      <input class="campo-enc" id="enc-lugar" type="text" autocomplete="off" placeholder="Um lugar que os dois conhecem">
+      <button class="btn largo" data-acao="salvar-encontro">Marcar a noite</button>
+      <p class="suave miuda">Se a pessoa souber, os dois podem tentar na mesma noite. Depois de marcar, eu monto a mensagem para avisar.</p></div>`);
+  }
+  const msgEncontro = e => `Vamos nos encontrar no sonho? Na noite de ${deIso(e.noite).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}${e.lugar ? `, em ${e.lugar}` : ""}. Ao deitar, pense em mim${e.lugar ? " e no lugar" : ""}. De manhã, me conta o que você sonhou, antes de eu contar o meu.`;
+  function avisarEncontro(e) {
+    const m = msgEncontro(e);
+    abrirSobre(`<div class="tela">${voltar}<span class="rotulo">Encontro marcado</span><h1>Quer avisar ${esc(e.quem)}?</h1>
+      <p class="enc-msg">${esc(m)}</p>
+      <p class="suave">A mensagem não conta a prática, só a noite e o lugar. Os dois sonhos ficam livres para serem comparados de manhã.</p>
+      <a class="btn largo" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      ${navigator.share ? `<button class="btn fantasma largo" data-acao="enc-share">Enviar de outro jeito</button>` : ""}
+      <button class="btn fantasma largo" data-acao="enc-copiar">Copiar a mensagem</button></div>`);
+    avisarEncontro.ultima = m;
+  }
+  // na noite marcada, a prática do encontro no Dormir
+  function encontroNaNoite() {
+    const e = (est.encontros || []).find(x => !x.fim && x.noite === noiteDeHoje()); if (!e) return "";
+    const lugar = e.lugar ? esc(e.lugar) : "um lugar que vocês dois conhecem";
+    return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "O encontro marcado · tentativa " + tentativaN(e), tit: "Com " + e.quem },
+      `<p>Ao deitar, imagine ${lugar} com todos os detalhes: a luz, o chão, os sons. Depois veja ${esc(e.quem)} chegando: o rosto, a roupa, o jeito de andar.</p><p>Repita devagar, até adormecer: esta noite eu encontro ${esc(e.quem)} no sonho.</p><p class="suave miuda">Se acordar de madrugada, lembre do lugar e de ${esc(e.quem)} antes de voltar a dormir.</p>`);
+  }
+  const encontroPendente = () => (est.encontros || []).find(x => (!x.fim && x.noite < noiteDeHoje() && manhaDe(x.noite) <= hojeIso && (deIso(hojeIso) - deIso(manhaDe(x.noite))) / 864e5 <= 3) || (x.fim === "nao" && x.denovo === undefined && manhaDe(x.noite) === hojeIso));
+  // de manhã, no Mundo da noite: como foi o encontro (até três dias depois). Primeiro o próprio sonho, depois a pergunta.
+  function encontroDaManha() {
+    const ja = (est.encontros || []).find(x => x.fim === "nao" && x.denovo === undefined && manhaDe(x.noite) === hojeIso);
+    if (ja) { const k = est.encontros.indexOf(ja);
+      return `<div class="cartao enc-manha"><span class="rotulo">Sonhar com ${esc(ja.quem)}</span><b class="titulo-sonho">Tentar de novo esta noite?</b>
+        <p>Sonhar com alguém de propósito costuma levar algumas noites. Cada tentativa deixa a imagem de ${esc(ja.quem)} mais firme na sua mente na hora de adormecer.</p>
+        <button class="btn largo" data-acao="enc-denovo" data-k="${k}">Tentar de novo esta noite</button>
+        <button class="btn fantasma largo" data-acao="enc-pausa" data-k="${k}">Agora não</button></div>`; }
+    const e = (est.encontros || []).find(x => !x.fim && x.noite < noiteDeHoje() && manhaDe(x.noite) <= hojeIso);
+    if (!e) return "";
+    const k = est.encontros.indexOf(e);
+    if ((deIso(hojeIso) - deIso(manhaDe(e.noite))) / 864e5 > 3) { e.fim = "passou"; salvar(); return ""; }
+    const i = est.diario.findIndex(d => isoNoite(d) === manhaDe(e.noite)), q = esc(e.quem);
+    const cab = `<span class="rotulo">Sonhar com ${q} · tentativa ${tentativaN(e)}</span>`;
+    if (i < 0) return `<div class="cartao enc-manha">${cab}<b class="titulo-sonho">Anote o seu sonho primeiro</b>
+      <p>Antes de falar com ${q}, anote o que lembrar. Assim um sonho não contamina o outro.</p>
+      <button class="btn largo" data-acao="anotar-atalho">Anotar o meu sonho</button>
+      <button class="btn fantasma largo" data-acao="enc-nao" data-k="${k}">Não lembro de nada</button></div>`;
+    if (!e.apareceu) return `<div class="cartao enc-manha">${cab}<b class="titulo-sonho">${q} apareceu no seu sonho?</b>
+      <p>Vale qualquer aparição: o rosto, a voz, a sensação de que era ${q}, mesmo com outra aparência.</p>
+      <button class="btn largo" data-acao="enc-sim" data-k="${k}">Sim, apareceu</button>
+      <button class="btn fantasma largo" data-acao="enc-nao" data-k="${k}">Não apareceu</button></div>`;
+    return `<div class="cartao enc-manha">${cab}<b class="titulo-sonho">${q} apareceu</b>
+      <p>Agora pergunte a ${q} o que sonhou, sem contar nada do seu. Se ${q} também sonhou com você, registre o que bateu.</p>
+      <button class="btn largo" data-acao="enc-registrar" data-k="${k}">${q} sonhou comigo</button>
+      <button class="btn fantasma largo" data-acao="enc-fim" data-k="${k}">Só eu sonhei</button></div>`;
   }
 
   // ---------- Sons da noite (feitos no próprio aparelho) ----------
@@ -6274,6 +6408,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
         ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "A força da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O traço fica guardado na Jornada, em Os quatro espíritos.</p>`) : ""; })()}
+        ${encontroNaNoite()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -6840,6 +6975,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.chegou) { chegou = chegou === b.dataset.chegou ? null : b.dataset.chegou; document.querySelectorAll("[data-chegou]").forEach(x => x.setAttribute("aria-pressed", x.dataset.chegou === chegou)); return; }
     if (b.dataset.vez) { const [k, v] = b.dataset.vez.split(":"); marcarVez(k, v, vezFeita(k, v)); render(); return; }
     if (b.dataset.aconteceu) { abrirAconteceu(+b.dataset.aconteceu); return; }
+    if (b.dataset.encDe) { const q = b.dataset.encDe, ant = (est.encontros || []).filter(e => mesmo(e.quem, q)).pop(); (est.encontros = est.encontros || []).push({ quem: q, noite: noiteDeHoje(), lugar: ant ? ant.lugar : "", fim: null }); salvar(); render(); return; }
+    if (b.dataset.bateu) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); return; }
     if (b.dataset.irPessoal) { const l = novaLeitura(SEUS); l.a = +b.dataset.irPessoal; est.alvo = l; est.alvoNoite = hojeIso; chegou = null; salvar(); render(); return; }
     if (b.dataset.tiraPessoal) { if (est.alvo && est.alvo.r === SEUS) est.alvo = null; est.pessoais.splice(+b.dataset.tiraPessoal, 1); salvar(); render(); return; }
     if (b.dataset.mes) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + +b.dataset.mes, 1); render(); return; }
@@ -6907,6 +7044,30 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "salvar-dejavu") { const t = document.getElementById("deja-tx").value.trim(), ti = (document.getElementById("titulo-deja") || {}).value?.trim() || "";
       if (t || ti || djSel.size) { const x = { iso: hojeIso, texto: t }; if (ti) x.titulo = ti; if (djSel.size) x.marcas = [...djSel]; if (djSonho !== null) x.sonho = chaveSonho(est.diario[djSonho]); est.dejavus.push(x); salvar(); }
       if (document.getElementById("sobre")) fecharSobre(); modoDiario = "deja"; render(); }
+    else if (acao === "compartilhado") abrirCompartilhado(+b.dataset.i);
+    else if (acao === "salvar-comp") {
+      const d = est.diario[+b.dataset.i], q = document.getElementById("comp-quem"), quem = q.value.trim();
+      if (!quem) { q.focus(); return; }
+      d.comp = { quem, oque: document.getElementById("comp-oque").value.trim(), bateu: [...document.querySelectorAll("[data-bateu][aria-pressed=true]")].map(x => x.dataset.bateu), det: document.getElementById("comp-det").value.trim(), em: (d.comp && d.comp.em) || hojeIso };
+      (est.encontros || []).forEach(e => { if (!e.fim && manhaDe(e.noite) === isoNoite(d) && e.quem.toLowerCase() === quem.toLowerCase()) e.fim = "sim"; });
+      salvar(); fecharSobre(); render();
+    }
+    else if (acao === "apagar-comp") { delete est.diario[+b.dataset.i].comp; salvar(); fecharSobre(); render(); }
+    else if (acao === "encontro-marcar") abrirEncontro();
+    else if (acao === "salvar-encontro") {
+      const q = document.getElementById("enc-quem"), quem = q.value.trim(), noite = document.getElementById("enc-noite").value || noiteDeHoje();
+      if (!quem) { q.focus(); return; }
+      const e = { quem, noite, lugar: document.getElementById("enc-lugar").value.trim(), fim: null };
+      (est.encontros = est.encontros || []).push(e); salvar(); render(); avisarEncontro(e);
+    }
+    else if (acao === "enc-share") { navigator.share({ text: avisarEncontro.ultima }).catch(() => {}); }
+    else if (acao === "enc-copiar") { navigator.clipboard && navigator.clipboard.writeText(avisarEncontro.ultima).then(() => { b.textContent = "Copiada"; }).catch(() => {}); }
+    else if (acao === "enc-registrar") { const e = est.encontros[+b.dataset.k], i = est.diario.findIndex(d => isoNoite(d) === manhaDe(e.noite)); if (i >= 0) abrirCompartilhado(i, e.quem); }
+    else if (acao === "enc-fim") { est.encontros[+b.dataset.k].fim = "apareceu"; salvar(); render(); }
+    else if (acao === "enc-sim") { est.encontros[+b.dataset.k].apareceu = true; salvar(); render(); }
+    else if (acao === "enc-nao") { est.encontros[+b.dataset.k].fim = "nao"; salvar(); render(); }
+    else if (acao === "enc-pausa") { est.encontros[+b.dataset.k].denovo = false; salvar(); render(); }
+    else if (acao === "enc-denovo") { const e = est.encontros[+b.dataset.k]; e.denovo = true; est.encontros.push({ quem: e.quem, noite: noiteDeHoje(), lugar: e.lugar, fim: null }); salvar(); render(); }
     else if (acao === "salvar-aconteceu") { const d = est.diario[+b.dataset.i]; d.ponte = { aconteceu: hojeIso, como: document.getElementById("acont-tx").value.trim() }; salvar(); fecharSobre(); render(); }
     else if (acao === "add-pessoal") {
       const nome = document.getElementById("p-nome").value.trim(); if (!nome) { document.getElementById("p-nome").focus(); return; }
