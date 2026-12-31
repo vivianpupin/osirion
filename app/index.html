@@ -3720,7 +3720,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const fios = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], n = (a.fios || []).length;
       return `<path d="M${eu.x} ${eu.y} Q${(eu.x + x) / 2 + (x < 50 ? -10 : 10)} ${(eu.y + y) / 2} ${x} ${y}" stroke="#f5c75b" stroke-width="${n ? 1.2 : .8}" stroke-opacity="${Math.min(.8, .3 + n * .2)}" ${n ? "" : 'stroke-dasharray="3 5"'} fill="none" vector-effect="non-scaling-stroke"/>`; }).join("");
     const unis = am.map((a, k) => { const [x, y] = POS_UNI[k % POS_UNI.length], tam = Math.round(84 + (a.forca || .5) * 46);
-      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b><small class="${a.convite ? "chama-conv" : ""}">${a.convite ? "te convidou para um encontro" : esc(NIVEIS[a.nivel || 0].nome)}</small></button>`; }).join("");
+      return `<button class="uni" data-universo="${esc(a.id)}" style="left:${x}%;top:${y}%">${universoSvg(tam, COR_NIVEL[a.nivel || 0], k + 3, a.forca || .5)}<b>${esc(a.nome)}</b>${a.convite ? '<small class="chama-conv">te convidou para um encontro</small>' : ""}</button>`; }).join("");
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>
       <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
@@ -3729,7 +3729,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <p class="suave">${esc(NIVEIS[c.nivel || 0].nome)}. Ligados, vocês podem marcar noites para se encontrar no sonho.</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu-ponte"><svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">${fios}</svg>${unis}
-        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b><small>${esc(NIVEIS[nivel().i].nome)}</small></div></div>
+        <div class="uni eu" style="left:${eu.x}%;top:${eu.y}%">${universoSvg(96, COR_NIVEL[nivel().i], 1, chama().forca)}<b>Você</b></div></div>
       <button class="ponte-chamar" data-acao="ponte-chamar">Chamar alguém para a ponte</button>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
