@@ -5808,6 +5808,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (abertos.length) salvar();
     // os sons que se abrem com a frequência aparecem na sala dos sons, sem aviso
     { const n = sonsAbertos(); if (est.sonsVistos !== n) { est.sonsVistos = n; salvar(); } }
+    // quando um grupo novo da sala dos sons se abre, o aviso aparece no Agora com o sino das conquistas (uma vez por grupo)
+    if (aba === "hoje" && levaAtual() > (est.salaSino || 0) && document.querySelector(".sala-nova")) { est.salaSino = levaAtual(); salvar(); setTimeout(() => { sino(); vibrar([40, 60, 120]); }, 700); }
     marcaIcone();
     setTimeout(mostrarMestre, 900);
   }
