@@ -20,7 +20,7 @@ window.REINOS = [
   { id: "montanhas", ilus: "montanha-fita", nome: "As montanhas", alvos: [
     ["O alto do Everest", "Ar fino e gelado, um mar de nuvens abaixo e bandeiras de oração cantando no vento."],
     ["Uma caverna nos Himalaias", "Uma fogueira pequena, um sadhu meditando imóvel e o frio da pedra nas costas."],
-    ["Um pico acima das nuvens", "O alto de uma montanha pontuda, tudo branco de nuvem lá embaixo, e o céu escuro e estrelado bem perto."],
+    ["O Monte Meru, o eixo do mundo", "Uma montanha de ouro tão alta que atravessa o céu, com o Sol e a Lua girando em volta dela e os deuses morando no topo."],
     ["A Chapada dos Veadeiros", "Cristais no chão de pedra, cachoeiras ao longe e um céu de estrelas que parece perto."],
     ["Um mosteiro no alto do Tibete", "Paredes vermelhas, tambores graves, monges cantando e o vento das alturas."],
     ["O topo de um vulcão adormecido", "Pedra escura e morna, vapor saindo da terra e o horizonte inteiro à sua volta."],
@@ -243,6 +243,7 @@ window.REINOS_NOVOS = [
     ["A partida de Quetzalcóatl", "Um homem de barba, vestido de penas verdes, partindo pelo mar numa jangada feita de serpentes.", "Quetzalcóatl, a serpente emplumada, foi o deus que deu aos homens o milho, o calendário e as artes. A lenda diz que ele partiu pelo mar a leste prometendo voltar um dia."],
     ["A águia sobre o cacto", "Uma águia pousada num cacto numa ilha do lago, segurando uma serpente no bico.", "Os astecas andaram por muitos anos procurando esse sinal, que o deus Huitzilopochtli tinha prometido. Onde o encontraram, fundaram Tenochtitlan. A cena está até hoje na bandeira do México."],
     ["As linhas de Nazca", "Um beija-flor, um macaco e uma aranha gigantes desenhados no chão do deserto, vistos lá do alto.", "No deserto do Peru há centenas de figuras de até 300 metros que só se veem inteiras do céu. Foram feitas há 2 mil anos, e até hoje se discute para quem: para os deuses, para a água ou para quem voava em transe."],
+    ["A serpente de luz de Kukulcán", "O fim de tarde do equinócio em Chichén Itzá: a sombra desce a escadaria da pirâmide como uma serpente de luz até a cabeça de pedra lá embaixo.", "Os maias construíram a pirâmide de Kukulcán, a serpente emplumada, para que duas vezes por ano, nos equinócios, a luz do sol desenhe uma serpente descendo do céu para a terra. Milhares de pessoas ainda se reúnem para ver."],
     ["A Terra sem Males", "Uma terra além do mar onde ninguém adoece nem morre, e o milho cresce sozinho.", "Os guaranis caminharam durante séculos em busca de Yvy Marã Ey, a Terra sem Males, um lugar onde se chega ainda vivo, guiado pelos sonhos e pelos cantos dos pajés."],
     ["Sumé, o sábio do caminho", "Um homem de barba branca caminhando pela trilha da mata, com os bichos abrindo passagem para ele.", "Os tupis e os guaranis contavam que Sumé veio pelo mar, ensinou a plantar a mandioca e a curar, e deixou pegadas nas pedras. Muitos dizem que o Caminho de Peabiru é a trilha dele."],
     ["O Kuarup", "Troncos pintados e enfeitados no meio da aldeia do Xingu, com fogueiras, cantos e danças a noite inteira.", "No Xingu, o criador Mavutsinim quis trazer os mortos de volta à vida: cortou troncos, pintou e cantou para eles. É daí que vem o Kuarup, a grande festa em que os povos do Xingu se despedem dos seus mortos."]
