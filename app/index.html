@@ -1364,6 +1364,8 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .forca-r { -webkit-appearance: none; appearance: none; width: 86%; align-self: center; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #b48ef0, #f5c75b); outline: none; margin: 4px 0 8px; }
 .forca-r::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; box-shadow: 0 0 12px rgba(245,199,91,.8); border: 0; }
 .forca-r::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; border: 0; }
+.meu-uni { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-top: 8px; }
+.meu-uni .suave { margin: 0; max-width: 320px; }
 .lacre { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .lacre .rotulo { color: #f5c75b; }
 .lacre .suave { margin: 0; font-size: 13.5px; max-width: 300px; }
@@ -4103,6 +4105,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="ceu3d-legenda" aria-hidden="true"><span><i class="n0"></i>sem sonho</span><span><i class="n1"></i>sonho</span><span><i class="n2"></i>lucidez parcial</span><span><i class="n3"></i>lúcido</span><span><i class="n4"></i>viagem</span></div>
         <div class="ceu3d-foco" hidden><div class="cf-topo"><span class="cf-nivel"></span><b></b></div><div class="cf-num"></div><button class="cf-ver" data-universo="">Ver o universo <span aria-hidden="true">›</span></button></div>
         <button class="ceu3d-centro" aria-label="Voltar ao centro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+      ${am.length || chamadosPonte().length ? "" : (() => { const c = [0, 0, 0, 0, 0]; todasEntradas().forEach(d => c[Math.min(4, d.tipo || 0)]++);
+        return `<div class="meu-uni"><span class="rotulo">O seu universo</span>
+          <div class="placar gal-placar">${NOMES_ESTRELA.map((nm, k) => `<span>${iconeNoite(k, "mini")}<b>${c[k]}</b><small>${nm}</small></span>`).join("")}</div>
+          <p class="suave">Cada noite anotada acende uma estrela no seu universo. Quando a ponte se abrir para explorações em conjunto, outros universos aparecem aqui, ao lado do seu.</p></div>`; })()}
     </div></div>`, d => { ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true); ceu3D(d.querySelector(".ceu3d"), am); });
     if (naNuvem() && !puxada) { const antes = JSON.stringify([ponteN.amigas, ponteN.chamados]);
       puxarPonte().then(() => { const s = document.querySelector("#sobre .ceu3d"); if (s && JSON.stringify([ponteN.amigas, ponteN.chamados]) !== antes) abrirPonte(true); }); }
@@ -4369,8 +4375,6 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="tela">${topo()}
       <button class="fechar" data-aba="atos" style="align-self:flex-start">← Jornada</button>
       <div><span class="rotulo">O que as suas noites mostram</span><h1>Como você está sonhando</h1></div>
-      ${(() => { const c = [0, 0, 0, 0, 0]; todas.forEach(t => c[Math.min(4, t || 0)]++);
-        return `<div class="placar gal-placar">${NOMES_ESTRELA.map((nm, k) => `<span>${iconeNoite(k, "mini")}<b>${c[k]}</b><small>${nm}</small></span>`).join("")}</div>`; })()}
       <div class="numeros"><div><b>${todas.length}</b><span>noites</span></div><div><b>${cont[2] + cont[3] + cont[4]}</b><span>com lucidez</span></div><div><b>${cont[4]}</b><span>${cont[4] === 1 ? "viagem astral" : "viagens astrais"}</span></div></div>
       ${DEMO ? '<p class="exemplo">Os números incluem as noites de exemplo.</p>' : ""}
       ${livre("painel") ? painelMes() : `<p class="suave">O painel do mês aparece aqui quando você tiver 7 noites anotadas. Faltam ${7 - noitesAnotadas()}.</p>`}
