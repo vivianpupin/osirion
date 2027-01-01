@@ -11,6 +11,7 @@
 //   responder { id, sim }   aceita ou recusa o encontro
 //   sonho { id, txt }       guarda o sonho da manhã do encontro (lacrado); devolve o da outra pessoa se ela já anotou
 //   guardar { id, bateu }   guarda no fio entre os dois o que bateu
+//   universoIr { ed } / universoVer { ed } / universoSonho { ed, tipo, palavras }   o encontro dos universos (ed = a noite)
 import admin from "firebase-admin";
 import { createHash } from "node:crypto";
 import { db, auth, chaves, enviarDoc } from "../lib/push.mjs";
@@ -122,6 +123,28 @@ export default async req => {
     const forca = Math.max(0, Math.min(100, Math.round(+c.forca || 0)));
     await x.ref.update({ ["guardado." + uid]: { bateu, forca, em: Date.now() } });
     return Response.json({ ok: true });
+  }
+  // o encontro dos universos: numa noite de lua cheia, solstício ou equinócio, todos os sonhadores dormem com o mesmo lugar.
+  // Guarda só quem vai, as contagens e as palavras dos sonhos (sem texto e sem nome). Uma palavra só aparece quando duas pessoas ou mais sonharam com ela.
+  if (c.acao === "universoIr" || c.acao === "universoVer" || c.acao === "universoSonho") {
+    const ed = String(c.ed || ""), t = Date.parse(ed + "T12:00:00Z");
+    if (!isoOk(ed) || !(Math.abs(t - Date.now()) < 40 * 864e5)) return Response.json({ ok: false }, { status: 400 });
+    const ref = d.doc("universos/" + ed), eu = ref.collection("gente").doc(uid), minha = await eu.get();
+    let vou = minha.exists, anotei = vou && !!minha.data().anotou;
+    if (c.acao === "universoIr" && !vou) { await eu.set({ em: Date.now() }); await ref.set({ vao: FV.increment(1) }, { merge: true }); vou = true; }
+    if (c.acao === "universoSonho" && vou && !anotei) {
+      const tipo = Math.max(0, Math.min(4, Math.round(+c.tipo || 0)));
+      const pal = [...new Set((Array.isArray(c.palavras) ? c.palavras : []).map(w => limpa(w, 24).toLowerCase()).filter(w => /^[a-z]{4,24}$/.test(w)))].slice(0, 30);
+      await eu.set({ anotou: Date.now() }, { merge: true }); anotei = true;
+      const up = { anotaram: FV.increment(1) };
+      if (tipo >= 1) up.lembraram = FV.increment(1);
+      if (tipo >= 3) up.lucidos = FV.increment(1);
+      if (pal.length) up.p = Object.fromEntries(pal.map(w => [w, FV.increment(1)]));
+      await ref.set(up, { merge: true });
+    }
+    const s = await ref.get(), x = s.exists ? s.data() : {};
+    const palavras = vou ? Object.entries(x.p || {}).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 14) : [];
+    return Response.json({ ok: true, vou, anotei, vao: x.vao || 0, anotaram: x.anotaram || 0, lembraram: x.lembraram || 0, lucidos: x.lucidos || 0, palavras });
   }
   return Response.json({ ok: false }, { status: 400 });
 };
