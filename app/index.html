@@ -738,6 +738,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .mapa-bt { margin-top: 6px; }
 .semana-l { font-size: 14px; line-height: 1.5; color: var(--areia-2); text-align: center; margin: 2px 8px 4px; }
 .semana-l .link { color: #f0d79b; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.mais-alvo { display: block; margin-top: 10px; font-size: 14.5px; color: inherit; opacity: .85; text-underline-offset: 3px; }
 .leitura-alvo .passo-l { font-family: var(--display); font-size: 18px; line-height: 1.4; color: #f6e6c4; margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(240,210,150,.15); }
 /* as explorações fundas: texto corrido, linhas finas, nada de cartões */
 .tempo-l { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
@@ -5606,12 +5607,16 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   const nomeCfg = c => c.id === "alvo" ? c.alvo : ((exploDe(c.id) || {}).nome || "") + (c.esc && c.esc.length ? ": " + c.esc.join(", ") : "");
   const semCfg = c => c.id === "alvo" ? c.sem : (exploDe(c.id) || {}).escolha ? (c.esc || []).length : ((exploDe(c.id) || {}).s || []).length;
+  // da noite, a pessoa pode abrir o alvo inteiro no oráculo (a história, tudo) e voltar para a noite
+  let oraculoDaNoite = false;
+  const maisDoAlvo = a => `<button class="link mais-alvo" data-acao="alvo-ler">${a.intro ? "Ler a história e tudo sobre o lugar" : "Ver o alvo inteiro"} no oráculo</button>`;
   function abrirSorteio() {
+    const daNoite = oraculoDaNoite; oraculoDaNoite = false;
     destravaSom(); if (!est.oraculoExp) { est.oraculoExp = hojeIso; salvar(); }
     abrirSobre(`<div class="sorteio" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column">
       <canvas class="ceu-fundo" aria-hidden="true"></canvas>
       <div class="tela">
-        <div style="align-self:stretch;text-align:left">${voltar}</div>
+        <div style="align-self:stretch;text-align:left">${daNoite ? '<button class="fechar" data-acao="voltar-noite">← voltar para a noite</button>' : voltar}</div>
         <span class="rotulo">Antes de dormir</span>
         <h1>Oráculo do Outro Lado</h1>
         ${est.oraculoExp && est.oraculoExp !== hojeIso ? "" : `<p class="oraculo-exp">Explorações do outro lado: como os antigos navegadores abriam o oceano, você abre o mundo de lá.</p>`}
@@ -7743,8 +7748,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
           `${passoAPasso(tecnicaDaNoite().passos, "noite")}${dificuldades(tecnicaDaNoite(), "dif-noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
-        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: rotExplo(xp), tit: a.nome }, `<p>${esc(xp.passo)}</p><p>${esc(a.cena)}</p><p class="comando">“${esc(fraseExplo(xp, a.nome))}”</p>`))(exploAtual())
-          : a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p>${esc(a.cena)} ${esc(a.sentido)}</p><p class="comando">“${esc(a.forca ? `Esta noite eu encontro ${a.nome} e sei que estou sonhando.` : "Esta noite eu vou até lá e sei que estou sonhando.")}”</p>${a.tarefas.length ? `<p class="suave miuda">Quando estiver lá, lúcido: ${esc(a.tarefas.join(" "))}</p>` : ""}`)
+        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: rotExplo(xp), tit: a.nome }, `<p>${esc(xp.passo)}</p><p>${esc(a.cena)}</p><p class="comando">“${esc(fraseExplo(xp, a.nome))}”</p>${maisDoAlvo(a)}`))(exploAtual())
+          : a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p>${esc(a.cena)} ${esc(a.sentido)}</p><p class="comando">“${esc(a.forca ? `Esta noite eu encontro ${a.nome} e sei que estou sonhando.` : "Esta noite eu vou até lá e sei que estou sonhando.")}”</p>${a.tarefas.length ? `<p class="suave miuda">Quando estiver lá, lúcido: ${esc(a.tarefas.join(" "))}</p>` : ""}${maisDoAlvo(a)}`)
           : livre("sorteio") ? linhaNoite("alvo", "O alvo desta noite", "Sortear um alvo", 'data-acao="sortear"') : ""}
         ${!livre("despertar") ? "" : dobraNoite({ ic: "sino", rot: "Despertar de madrugada", tit: "Um sino suave" }, `
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
@@ -8374,6 +8379,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (!b.dataset.certeza) { b.dataset.certeza = "1"; b.textContent = "Toque de novo para apagar de vez"; return; }
       est.diario.splice(+b.dataset.i, 1); apagarRascunho(); salvar(); fecharSobre(); render();
     }
+    else if (acao === "alvo-ler") { oraculoDaNoite = true; abrirSorteio(); setTimeout(() => { const l = document.querySelector("#saida-s .leitura-alvo"); l && l.scrollIntoView({ block: "start" }); }, 400); }
+    else if (acao === "voltar-noite") abrirModoNoite();
     else if (acao === "dormir") { if (!anunciarCeu()) abrirModoNoite(); }
     else if (acao === "ceu-pratica") { fecharSobre(); abrirModoNoite(); const d = document.getElementById("ceu-noite"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }
     else if (acao === "ceu-seguir") { fecharSobre(); abrirModoNoite(); }
