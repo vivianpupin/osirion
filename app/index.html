@@ -1256,6 +1256,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .ponte-bt .acesa { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #f5c75b; box-shadow: 0 0 10px #f5c75b; }
 @keyframes uni-gira { to { transform: rotate(360deg); } }
 .ceu-ponte { position: relative; height: min(70vh, 600px); margin: 4px -8px 0; }
+.convite-uni.chamado p { margin: 0; } .convite-uni.chamado p + p { margin-top: 12px; } .convite-uni.chamado .chamado-t + p { margin-top: 10px; } .convite-uni.chamado .bts { margin-top: 18px; }
 .cadente { position: absolute; width: 90px; height: 1.5px; background: linear-gradient(90deg, rgba(255,240,210,0), rgba(255,240,210,.95)); border-radius: 2px; transform: rotate(-32deg); opacity: 0; pointer-events: none; animation: cadente 18s linear infinite; }
 @keyframes cadente { 0% { opacity: 0; translate: 0 0; } 1% { opacity: 1; } 5% { opacity: 0; translate: 140px -88px; } 100% { opacity: 0; translate: 140px -88px; } }
 @media (prefers-reduced-motion: reduce) { .cadente { display: none; } }
@@ -4036,8 +4037,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${est.ponteLink && !naNuvem() ? `<div class="convite-uni chamado"><span class="rotulo">Um convite para a ponte</span><b class="chamado-t">Alguém te chamou para a ponte entre os mundos</b>
         <p class="suave">Para aceitar, entre na sua conta do Osirion ou crie uma (um e-mail e uma senha). O convite continua aqui esperando.</p>
         <div class="bts"><button class="bt-luz" data-acao="abrir-conta">Entrar ou criar a conta</button></div></div>` : ""}
-      ${chamadosPonte().map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${cosmoSvg(110, cosmoDe(c), 9)}</div><b class="chamado-t">${esc(c.nome)} quer se ligar a você na ponte</b>
-        <p class="suave">Se você aceitar, o universo de ${esc(c.nome)} entra na sua ponte e vocês podem marcar noites para se encontrar no sonho.</p>
+      ${chamadosPonte().map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${cosmoSvg(110, cosmoDe(c), 9)}</div><b class="chamado-t">${esc(c.nome)} te chamou para a ponte entre os mundos</b>
+        <p class="suave">A ponte liga o seu céu de noites ao de outras pessoas que sonham. Se você aceitar, o universo de ${esc(c.nome)} aparece no seu céu, e o seu no céu de ${esc(c.nome)}.</p>
+        <p class="suave">Vocês podem combinar uma noite e um lugar para tentar se encontrar no sonho. De manhã, cada um anota o que sonhou e os dois comparam.</p>
+        <p class="suave miuda">Os seus sonhos continuam só seus. Quem está ligado a você vê o seu nível e as estrelas das suas noites, e só lê o sonho de um encontro marcado.</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu3d"><canvas aria-label="O céu da ponte: arraste para girar, aproxime com dois dedos e toque num universo"></canvas><div class="ceu3d-nomes"></div>
         <div class="ceu3d-legenda" aria-hidden="true"><span><i class="n0"></i>sem sonho</span><span><i class="n1"></i>sonho</span><span><i class="n2"></i>lucidez parcial</span><span><i class="n3"></i>lúcido</span><span><i class="n4"></i>viagem</span></div>
