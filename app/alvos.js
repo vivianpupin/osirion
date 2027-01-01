@@ -105,7 +105,11 @@ window.REINOS_NOVOS = [
     ["Os elementais do ar e do vento", "No alto de um penhasco, seres leves como pensamento passam com o vento e te levantam."],
     ["Os seres das águas profundas", "No escuro do oceano, luzes vivas e presenças muito antigas que guardam o fundo do mar."],
     ["O reino das plantas", "Você fica do tamanho de uma semente e vê a seiva subindo, as raízes conversando e as folhas bebendo a luz."],
-    ["Os guardiões da floresta", "Na mata fechada, presenças antigas que cuidam das árvores e dos bichos se mostram para você."]
+    ["Os guardiões da floresta", "Na mata fechada, presenças antigas que cuidam das árvores e dos bichos se mostram para você."],
+    ["Os povos do mar profundo", "Uma cidade de luz no fundo do oceano, com torres de coral e seres que nadam devagar entre elas, olhando você com calma.", "Quase todos os povos do mar contam de gente que vive debaixo d'água: os tritões e as nereidas dos gregos, os Nommo dos dogons, as cidades de Atlântida e Lemúria. No sonho, dá para respirar lá embaixo e visitar."],
+    ["Os povos das águas doces", "Um reino dentro de um lago escuro e parado, com casas de pedra sob a água e luzes acesas nas janelas.", "Rios, lagos e nascentes sempre tiveram os seus povos: as ondinas da tradição europeia, as iaras e os encantados dos rios da Amazônia, os espíritos das fontes dos celtas. Dizem que guardam a memória de tudo o que a água já tocou."],
+    ["Os povos do ar", "Seres leves e transparentes voando em bando no alto do céu, no meio das nuvens, brilhando quando o sol bate neles.", "Na tradição dos alquimistas, os silfos são os seres do ar, rápidos e invisíveis. Na Índia, Garuda é o rei dos pássaros que carrega o deus Vishnu, e os povos nativos da América do Norte falam do Pássaro-Trovão, que traz a chuva batendo as asas."],
+    ["A cidade de Ys, engolida pelo mar", "Os sinos de uma cidade de pedra tocando debaixo das ondas, e as ruas inteiras visíveis no fundo da água clara.", "Uma lenda da Bretanha, na França, conta que Ys era a cidade mais bela do mundo, protegida do mar por uma comporta, até ser engolida pelas ondas. Os pescadores dizem que em dias calmos ainda se ouvem os seus sinos."]
   ] },
   { id: "epicos", ilus: "voo-asas", nome: "Os seres épicos", alvos: [
     ["Nadar com as baleias", "O canto grave atravessa o seu corpo enquanto você nada ao lado de uma baleia enorme."],
