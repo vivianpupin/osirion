@@ -97,8 +97,9 @@ export default async req => {
   if (c.acao === "responder") {
     const x = await encontro(c.id);
     if (!x || x.e.para !== uid || x.e.estado !== "pedido") return Response.json({ ok: false }, { status: 404 });
-    await x.ref.update({ estado: c.sim ? "marcado" : "recusado", respondido: Date.now() });
-    if (c.sim) await avisar(d, x.outro, `${meuNome} aceitou o encontro no sonho.`);
+    const msg = limpa(c.msg, 160);
+    await x.ref.update(Object.assign({ estado: c.sim ? "marcado" : "recusado", respondido: Date.now() }, msg ? { resposta: msg } : {}));
+    if (c.sim || msg) await avisar(d, x.outro, (c.sim ? `${meuNome} aceitou o encontro no sonho.` : `${meuNome} respondeu ao seu convite.`) + (msg ? ` “${msg}”` : ""));
     return Response.json({ ok: true });
   }
   if (c.acao === "sonho") {
@@ -123,6 +124,14 @@ export default async req => {
     const forca = Math.max(0, Math.min(100, Math.round(+c.forca || 0)));
     await x.ref.update({ ["guardado." + uid]: { bateu, forca, em: Date.now() } });
     return Response.json({ ok: true });
+  }
+  // o mapa dos alvos: a contagem de viagens de todos os sonhadores para cada lugar (só o lugar e se chegou)
+  if (c.acao === "alvosVer") {
+    const ref = d.doc("alvos/contagem"), k = v => limpa(v, 60).replace(/[^a-z0-9_]/g, "");
+    if (c.viagem && k(c.viagem.k)) { const kk = k(c.viagem.k), up = { t: { [kk]: FV.increment(1) } }; if (c.viagem.chegou) up.c = { [kk]: FV.increment(1) }; await ref.set(up, { merge: true }); }
+    const x = (await ref.get()).data() || {}, n = {};
+    for (const kk of (Array.isArray(c.ks) ? c.ks : []).slice(0, 200).map(k)) if (kk && (x.t || {})[kk]) n[kk] = { t: x.t[kk], c: (x.c || {})[kk] || 0 };
+    return Response.json({ ok: true, n });
   }
   // o encontro dos universos: numa noite de lua cheia, solstício ou equinócio, todos os sonhadores dormem com o mesmo lugar.
   // Guarda só quem vai, as contagens e as palavras dos sonhos (sem texto e sem nome). Uma palavra só aparece quando duas pessoas ou mais sonharam com ela.
