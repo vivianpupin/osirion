@@ -738,7 +738,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .mapa-bt { margin-top: 6px; }
 .semana-l { font-size: 14px; line-height: 1.5; color: var(--areia-2); text-align: center; margin: 2px 8px 4px; }
 .semana-l .link { color: #f0d79b; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.leitura-alvo .passo-l { font-family: var(--display); font-size: 18px; line-height: 1.4; color: #1d2042; margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(29,32,66,.15); }
+.leitura-alvo .passo-l { font-family: var(--display); font-size: 18px; line-height: 1.4; color: #f6e6c4; margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(240,210,150,.15); }
 /* as explorações fundas: texto corrido, linhas finas, nada de cartões */
 .tempo-l { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
 .tempo-l .bateu-grupo { justify-content: center; }
@@ -786,9 +786,9 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .explo-pedido b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: #f6e6c4; }
 .explo-pedido span { font-size: 14.5px; line-height: 1.5; color: var(--areia); }
 .trilha-e { display: flex; gap: 6px; margin: -2px 0 2px; }
-.trilha-e i { flex: 1; height: 3px; border-radius: 2px; background: rgba(138,106,60,.22); }
+.trilha-e i { flex: 1; height: 3px; border-radius: 2px; background: rgba(240,210,150,.2); }
 .trilha-e i.f { background: #b48a4a; }
-.trilha-e i.a { background: #d9a441; }
+.trilha-e i.a { background: #f5c75b; }
 .explo-tela .trilha-e { width: 100%; max-width: 260px; }
 .explo-tela .trilha-e i { background: rgba(240,210,150,.2); }
 .explo-tela .trilha-e i.f { background: #b48a4a; }
@@ -1018,14 +1018,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .botao-s { border: 0; border-radius: 999px; padding: 16px 26px; font-weight: 600; font-size: 15px; color: #231a07; background: linear-gradient(180deg, #f8dc95, #d9a84a); box-shadow: 0 6px 18px rgba(0,0,0,.4); user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none; }
 .botao-s.vivo { animation: pulsa .5s ease-in-out infinite alternate; }
 @keyframes pulsa { to { transform: scale(1.06); box-shadow: 0 0 26px rgba(245,199,91,.7); } }
-.leitura-alvo { width: 100%; text-align: left; background: #ece5d6; color: #1d2042; border-radius: 18px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.leitura-alvo { width: 100%; text-align: left; background: rgba(12,14,32,.82); border: 1px solid rgba(240,210,150,.2); color: #e8dcc3; border-radius: 18px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
 .leitura-alvo .topo-l { display: flex; gap: 12px; align-items: center; }
-.leitura-alvo .topo-l img { width: 64px; height: 64px; object-fit: contain; background: #1d2042; border-radius: 14px; padding: 6px; }
-.leitura-alvo h2 { color: #1d2042; font-size: 24px; }
-.leitura-alvo .eye { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a6a3c; font-weight: 600; margin-top: 4px; }
-.leitura-alvo p, .leitura-alvo li { font-size: 15px; line-height: 1.55; color: #2d2a3e; }
+.leitura-alvo .topo-l img { width: 64px; height: 64px; object-fit: contain; background: rgba(255,255,255,.05); border-radius: 14px; padding: 6px; }
+.leitura-alvo h2 { color: #fff1d0; font-size: 24px; }
+.leitura-alvo .eye { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e0b86a; font-weight: 600; margin-top: 4px; }
+.leitura-alvo p, .leitura-alvo li { font-size: 15px; line-height: 1.55; color: #d8cfbd; }
 .leitura-alvo ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-.leitura-alvo .comando { font-family: var(--display); font-size: 19px; color: #1d2042; border-left: 2px solid #c9a35f; padding-left: 12px; }
+.leitura-alvo .comando { font-family: var(--display); font-size: 19px; color: #f6e6c4; border-left: 2px solid #c9a35f; padding-left: 12px; }
 @media (prefers-reduced-motion: reduce) { .botao-s.vivo, .altar .item.escolhido img { animation: none; } }
 
 /* Socorro e alvos */
@@ -7743,8 +7743,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
           `${passoAPasso(tecnicaDaNoite().passos, "noite")}${dificuldades(tecnicaDaNoite(), "dif-noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
-        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: rotExplo(xp), tit: a.nome }, `<p>${esc(xp.passo)}</p><p class="comando">“${esc(fraseExplo(xp, a.nome))}”</p>`))(exploAtual())
-          : a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p>`)
+        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: rotExplo(xp), tit: a.nome }, `<p>${esc(xp.passo)}</p><p>${esc(a.cena)}</p><p class="comando">“${esc(fraseExplo(xp, a.nome))}”</p>`))(exploAtual())
+          : a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p>${esc(a.cena)} ${esc(a.sentido)}</p><p class="comando">“${esc(a.forca ? `Esta noite eu encontro ${a.nome} e sei que estou sonhando.` : "Esta noite eu vou até lá e sei que estou sonhando.")}”</p>${a.tarefas.length ? `<p class="suave miuda">Quando estiver lá, lúcido: ${esc(a.tarefas.join(" "))}</p>` : ""}`)
           : livre("sorteio") ? linhaNoite("alvo", "O alvo desta noite", "Sortear um alvo", 'data-acao="sortear"') : ""}
         ${!livre("despertar") ? "" : dobraNoite({ ic: "sino", rot: "Despertar de madrugada", tit: "Um sino suave" }, `
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
