@@ -4580,7 +4580,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}${d.grau != null ? luaGrau(d.grau, 22) : ""}</div>
       ${d.cor ? `<span class="suave">Nevoeiro ${esc(d.cor)}</span>` : ""}
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, busca.trim())}</b>` : ""}
-      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra: nada ficou desta noite.</span>'}</p></div>`;
+      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra. Continue praticando com convicção.</span>'}</p></div>`;
   }
 
   // o que abre ao tocar no sonho: tudo o que a pessoa marcou naquela noite, em linhas curtas
@@ -5120,9 +5120,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div style="align-self:stretch;text-align:left">${voltar}</div>
         <span class="rotulo">Antes de dormir</span>
         <h1>Oráculo de Alvos</h1>
-        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite.</p>
+        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite!</p>
         <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
-        ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: o altar ganhou os lugares da Lua Cheia, que só aparecem nestas noites.</p>' : ""}
+        ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
         <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
           ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r === LUA || r === SEUS ? "especial" : ""}" data-k="${r}">${planetaReino(a)}</div>`; }).join("")}</div>
         <div class="barra-s" aria-hidden="true"><i id="barra-s"></i></div>
