@@ -1693,7 +1693,7 @@ textarea.estranho-txt { width: 100%; resize: none; min-height: 60px; line-height
 .ceu-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ceu-txt b { font-size: 19px; font-weight: 600; }
 .ceu-txt .suave { font-size: 13.5px; line-height: 1.45; }
-.ceu-ir { margin-top: 6px; align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: var(--cristal); color: #231a07; font-weight: 600; font-size: 13.5px; }
+.ceu-ir { margin-top: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(245,199,91,.55); background: linear-gradient(180deg, rgba(245,199,91,.14), rgba(245,199,91,.04)); color: #f1d38c; font-weight: 400; font-size: 14px; letter-spacing: .02em; box-shadow: 0 0 18px rgba(245,199,91,.1), inset 0 1px 0 rgba(255,235,190,.12); }
 .d1-meta.d1-pe { display: flex; align-items: baseline; gap: 10px; }
 .d1-pe .d1-emo { margin-left: auto; white-space: nowrap; }
 .d1-corpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -4067,7 +4067,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<button class="ponte-card" data-acao="ponte">
       <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${cosmoSvg(46, cosmoDe(a), k + 3)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
       <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
-        <span class="suave">${novos.length ? `${esc(novos[0].nome)} te chamou para a ponte` : am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
+        <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
         <span class="ceu-ir">Abrir a ponte →</span></span>
     </button>`;
   }
@@ -6273,7 +6273,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <img class="ceu-nut" src="${ILUS("nut-estrelas")}" alt="">
       <span class="ceu-txt"><span class="rotulo">O que as suas noites mostram</span><b>Como você está sonhando</b>
         <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez` : "Recordação, lucidez e o que atrapalha as noites"}</span>
-        <span class="ceu-ir">Ver como você está sonhando →</span></span>
+        <span class="ceu-ir">Ver as suas noites →</span></span>
     </button>`;
   }
   function cartaoChama() {
