@@ -4,12 +4,15 @@
 //   convidar { email }      guarda o convite para esse e-mail (e avisa, se a pessoa já tem conta)
 //   ligar { com }           aceita o convite de "com": os dois perfis ficam ligados
 //   recusar { com }         apaga o convite
+//   souDona {}              a conta da dona do Osirion se registra (confere pelo e-mail, guardado só como hash)
+//   dona {}                 devolve a conta da dona: quem entra no app recebe o chamado dela para a ponte
 //   aceitarLink { com }     quem abriu o link de "com" e aceitou: os dois perfis ficam ligados
 //   pedir { para, noite, lugar, recado }   pede um encontro
 //   responder { id, sim }   aceita ou recusa o encontro
 //   sonho { id, txt }       guarda o sonho da manhã do encontro (lacrado); devolve o da outra pessoa se ela já anotou
 //   guardar { id, bateu }   guarda no fio entre os dois o que bateu
 import admin from "firebase-admin";
+import { createHash } from "node:crypto";
 import { db, auth, chaves, enviarDoc } from "../lib/push.mjs";
 
 const FV = admin.firestore.FieldValue;
@@ -23,6 +26,8 @@ async function avisar(d, uid, body) {
     await enviarDoc(k, s, [{ title: "Osirion", body, tag: "ponte", url: "./?aba=atos&abrir=ponte" }], 86400);
   } catch (e) {}
 }
+
+const DONA = "c028e3a8e07118231793d6e5e71422d7272af8dbcb01ff4951e62032213f186c";
 
 export default async req => {
   if (!process.env.FIREBASE_SA) return Response.json({ ok: false, erro: "sem FIREBASE_SA" }, { status: 503 });
@@ -58,6 +63,17 @@ export default async req => {
     await d.doc("perfis/" + com).set({ ligados: FV.arrayUnion(uid) }, { merge: true });
     await avisar(d, com, `${meuNome} aceitou se ligar a você na ponte entre os mundos.`);
     return Response.json({ ok: true });
+  }
+  // a dona do Osirion: todo mundo que entra no app recebe o chamado dela (uma vez) para a ponte
+  if (c.acao === "souDona") {
+    if (createHash("sha256").update(meuEmail).digest("hex") !== DONA) return Response.json({ ok: false }, { status: 403 });
+    const ref = d.doc("config/dona"), ja = await ref.get();
+    if (!ja.exists || !ja.data().uid) await ref.set({ uid }, { merge: true });
+    return Response.json({ ok: true });
+  }
+  if (c.acao === "dona") {
+    const s = await d.doc("config/dona").get();
+    return Response.json({ ok: true, uid: s.exists ? s.data().uid || null : null });
   }
   // o convite por link: quem abriu o link de alguém e tocou em Aceitar fica ligado a essa pessoa
   if (c.acao === "aceitarLink") {

@@ -3830,6 +3830,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       enviarPerfil(u);
       const eu = await fs.collection("perfis").doc(u.uid).get();
       const lig = (eu.exists && eu.data().ligados) || [];
+      // o chamado da dona do Osirion: quem entra no app recebe, uma vez, o convite dela para a ponte
+      if (!est.donaVista) { try { await fnPonte("souDona").catch(() => {}); const r = await fnPonte("dona");
+        if (r.uid) { est.donaVista = 1; if (r.uid !== u.uid && !lig.includes(r.uid) && !est.ponteLink) est.ponteLink = r.uid; salvar(); } } catch (e) {} }
       const perfis = await Promise.all(lig.map(id => fs.collection("perfis").doc(id).get().catch(() => null)));
       const encs = (await fs.collection("encontros").where("membros", "array-contains", u.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (x.criado || 0) - (y.criado || 0));
       let conv = {}; if (u.email) { const cs = await fs.collection("convites").doc(u.email.toLowerCase()).get().catch(() => null); conv = cs && cs.exists ? cs.data().de || {} : {}; }
@@ -4045,11 +4048,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       puxarPonte().then(() => { const s = document.querySelector("#sobre .ceu3d"); if (s && JSON.stringify([ponteN.amigas, ponteN.chamados]) !== antes) abrirPonte(true); }); }
   }
   function cartaoPonte() {
-    const am = amigasPonte(), cham = am.filter(a => a.convite).length;
+    const am = amigasPonte(), cham = am.filter(a => a.convite).length, novos = chamadosPonte();
     return `<button class="ponte-card" data-acao="ponte">
       <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${cosmoSvg(46, cosmoDe(a), k + 3)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
       <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
-        <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
+        <span class="suave">${novos.length ? `${esc(novos[0].nome)} te chamou para a ponte` : am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
         <span class="ceu-ir">Abrir a ponte →</span></span>
     </button>`;
   }
@@ -5272,7 +5275,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // O caminho até o oráculo, no estilo do primeiro tutorial: a luz mostra o mundo da noite e, dentro dele, o oráculo.
   // quem já ouviu o ensinamento do oráculo mas nunca viu onde ele fica recebe o tutorial uma vez, no Agora
   const tourOraculoPendente = () => livre("sorteio") && est.oraculoVisto && est.oraculoVisto !== "antes" && !est.oraculoTour && aba === "hoje" && !madrugadaAgora();
-  const tourPontePendente = () => amigasPonte().length > 0 && !est.ponteTour && aba === "hoje" && !madrugadaAgora() && !tourOraculoPendente();
+  const tourPontePendente = () => (amigasPonte().length > 0 || chamadosPonte().length > 0) && !est.ponteTour && aba === "hoje" && !madrugadaAgora() && !tourOraculoPendente();
   function tourPonte() {
     est.ponteTour = hojeIso; salvar();
     tourLuz([
