@@ -3377,7 +3377,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { k: "ceu", tit: "Como você está sonhando", txt: "Quantas noites você anotou, quantas tiveram lucidez e o que ajuda ou atrapalha as suas noites. Fica na Jornada, em “Como você está sonhando”.", bt: 'data-aba="ceu"', rot: "Ver como você está sonhando" },
     { k: "teste", tit: "O teste de realidade", txt: "Uma semana de sonhos anotados. Chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => testeLiberado() },
     { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
-    { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o oráculo do mundo de lá") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
+    { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o oráculo do Outro Lado") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
   ];
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
@@ -3488,7 +3488,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (ini && ini.adiado && ini.em !== hojeIso && hr >= 4) { ini.adiado = false; ini.presenteEm = hojeIso; if (MESTRE.DIA && !ini.dia) { est.presDia = novoPresDia(); ini.dia = est.presDia.n; } salvar(); abrirPresente("inicio", true); return; } }
     // Num dia que já teve cerimônia, o mestre espera o dia seguinte.
     if (est.cerimoniaDia === hojeIso) return;
-    // O oráculo do mundo de lá se apresenta uma vez, na primeira noite em que ele abre, num ensinamento em conversa com o olho.
+    // O oráculo do Outro Lado se apresenta uma vez, na primeira noite em que ele abre, num ensinamento em conversa com o olho.
     // (quem já sorteou antes desta versão não recebe de novo)
     if (tourOraculoPendente()) { setTimeout(tourOraculo, 600); return; }
     if (tourPontePendente()) { setTimeout(tourPonte, 600); return; }
@@ -3749,7 +3749,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // ---------- Os dois mundos: o do dia e o da noite ----------
   // No Agora, um botão dividido ao meio abre a área de trabalho de cada um: as práticas daquele momento e os ensinamentos dele.
   // Dia: o que treina a consciência acordado (sinal de sonho, teste de realidade, prática do dia, lembretes).
-  // Noite: o que se faz antes e durante o sono (a técnica da semana, a sala dos sons, o oráculo do mundo de lá, as viagens, dormir).
+  // Noite: o que se faz antes e durante o sono (a técnica da semana, a sala dos sons, o oráculo do Outro Lado, as viagens, dormir).
   const CAPS_DIA = new Set([1, 4, 6, 10, 13, 32, 33, 34, 37, 54, 55, 56, 62, 67, 77, 78]);
   const deNoite = () => { const h = new Date().getHours(); return h >= 18 || h < 5; };
   let deMundo = null; // o mundo de onde a pessoa abriu alguma coisa: ao voltar, volta para ele
@@ -3804,7 +3804,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         itemJejum(),
         salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
         itemEncontro(),
-        livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo do mundo de lá", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null])}
+        livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo do Outro Lado", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
   }
@@ -3837,7 +3837,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ...noite.filter(x => x.agora).map(itemPratica), ...madr.filter(x => x.agora).map(itemPratica)];
     const paraNoite = [
       salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor e sons para dormir" } : null,
-      livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo do mundo de lá", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null,
+      livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo do Outro Lado", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null,
       ...t.veio.map(i => ({ attr: `data-tecnica="${i}"`, ilus: NOITE[i].ilus, nome: NOITE[i].nome, det: "técnica para repetir" })),
       ...noite.filter(x => !x.agora).map(itemPratica), ...madr.filter(x => !x.agora).map(itemPratica)];
     const paraDia = [...dia.filter(x => !x.agora && x.p.k !== "teste").map(itemPratica),
@@ -3940,7 +3940,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- O encontro dos universos ----------
   // Nas noites de lua cheia, solstício e equinócio, todos os sonhadores do Osirion dormem com o mesmo lugar, cada um na sua casa.
-  // O convite aparece na Agora três noites antes (só para quem já tem o oráculo do mundo de lá). Quem vai entra na contagem;
+  // O convite aparece na Agora três noites antes (só para quem já tem o oráculo do Outro Lado). Quem vai entra na contagem;
   // de manhã, a anotação do sonho soma às de todos (só o tipo de noite e palavras soltas, nunca o texto nem o nome).
   function noiteDoUniverso(iso) {
     const e = CEU.eventos.find(x => x.iso === iso && (x.tipo === "solsticio" || x.tipo === "equinocio"));
@@ -5388,7 +5388,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (!noite.alvo || !naNuvem()) return;
     fnPonte("alvosVer", { viagem: { k: chaveAlvo(noite.alvo.nome), chegou: noite.alvo.chegou === "sim" } }).catch(() => {});
   }
-  // O oráculo do mundo de lá: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
+  // O oráculo do Outro Lado: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
   const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   // o alvo sorteado pode virar um encontro da ponte: convidar alguém para ir junto ao mesmo lugar
@@ -5449,7 +5449,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="tela">
         <div style="align-self:stretch;text-align:left">${voltar}</div>
         <span class="rotulo">Antes de dormir</span>
-        <h1>Oráculo do mundo de lá</h1>
+        <h1>Oráculo do Outro Lado</h1>
         ${est.oraculoExp && est.oraculoExp !== hojeIso ? "" : `<p class="oraculo-exp">Explorações do outro lado: como os antigos navegadores abriam o oceano, você abre o mundo de lá.</p>`}
         <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite!</p>
         <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
@@ -6560,7 +6560,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const temTemplos = () => { const s = estiloAtual(); return !s || (s.ensinamentos || []).includes(5); };
   const LIBERA = {
     // o oráculo é de todos os caminhos: uma semana de sonhos anotados (e, no caminho que tem o ensinamento dos templos do sonho, depois dele)
-    sorteio: { nome: "Oráculo do mundo de lá", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (estiloAtual() ? !!(est.marcos || {}).lucido : estagioAtual() >= 3) },
+    sorteio: { nome: "Oráculo do Outro Lado", ilus: "estrela-sol", quando: "Abre depois de uma semana anotando sonhos.", ok: () => noitesAnotadas() >= 7 && (estiloAtual() ? !!(est.marcos || {}).lucido : estagioAtual() >= 3) },
     extras: { nome: "Práticas além dos atos", ilus: "estrela-terra", quando: DEPOIS, ok: atosConcluidos },
     selos: { nome: "O livro de selos", ilus: "estrela-dourada", quando: "Abre depois da sua primeira noite anotada no diário.", ok: () => noitesAnotadas() >= 1 },
     missoes: { nome: "As missões da semana", ilus: "fita-estrela-2", quando: "Abre quando você tiver 3 noites anotadas.", ok: () => noitesAnotadas() >= 3 },
