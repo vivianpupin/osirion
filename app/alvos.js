@@ -175,26 +175,7 @@ window.REINOS_NOVOS = [
     ["Os guardiões dos caminhos", "Uma encruzilhada à noite, e alguém de pé no meio dela, guardando a passagem.", "Uma linha de entidades: os exus, que guardam as encruzilhadas, protegem quem passa e abrem as passagens."]
   ] }
   ,
-  // As maravilhas: os lugares mais bonitos e emblemáticos da Terra, do universo e das civilizações.
-  { id: "terra", ilus: "estrela-terra", nome: "As maravilhas da Terra", alvos: [
-    ["O deserto do Saara", "As dunas douradas até onde a vista alcança, o vento desenhando a areia e, à noite, o céu mais estrelado do mundo."],
-    ["O Salar de Uyuni", "Um deserto de sal tão liso que, depois da chuva, vira um espelho: você caminha sobre o céu."],
-    ["O Grand Canyon", "Paredes de pedra vermelha com milhões de anos, o rio lá embaixo e o pôr do sol acendendo cada camada."],
-    ["Os Lençóis Maranhenses", "Dunas brancas sem fim e, entre elas, lagoas de água azul e morna."],
-    ["As Cataratas do Iguaçu", "A Garganta do Diabo: a água despencando de todos os lados, o estrondo, a névoa e o arco-íris."],
-    ["Os fiordes da Noruega", "Montanhas que caem direto no mar escuro e calmo, cachoeiras finas descendo pelas paredes."],
-    ["A Islândia", "Gelo e fogo: geleiras azuis, vulcões, gêiseres e praias de areia preta."],
-    ["A Capadócia ao amanhecer", "Centenas de balões subindo devagar sobre as chaminés de pedra, no céu rosado da Turquia."],
-    ["A baía de Ha Long", "Milhares de ilhas de pedra saindo da água verde-esmeralda, no Vietnã, envoltas em névoa."],
-    ["O Monte Fuji", "A montanha perfeita do Japão, com o pico nevado refletido num lago e as cerejeiras em flor."],
-    ["O deserto do Atacama", "O lugar mais seco da Terra, com lagoas de sal, flamingos e o céu mais limpo para ver as estrelas."],
-    ["A geleira Perito Moreno", "Uma parede de gelo azul na Patagônia que estala e desaba no lago, como um trovão."],
-    ["A Grande Barreira de Coral", "O maior ser vivo da Terra visto por dentro: corais de todas as cores e cardumes que passam brilhando."],
-    ["As montanhas flutuantes de Zhangjiajie", "Colunas de pedra altíssimas na China, cobertas de árvores, aparecendo e sumindo no meio das nuvens."],
-    ["O Monte Roraima", "Uma montanha de topo plano acima das nuvens, onde Brasil, Venezuela e Guiana se encontram, com plantas que só existem ali."],
-    ["A savana do Serengeti", "A grande migração: milhares de animais atravessando a planície dourada, as acácias e o sol enorme."],
-    ["O Pantanal", "A maior planície alagada do mundo: as garças, as onças, as araras e o céu refletido na água."]
-  ] },
+  // As maravilhas do universo.
   { id: "universo", ilus: "estrela-lilas", nome: "As maravilhas do universo", alvos: [
     ["Os Pilares da Criação", "Colunas enormes de gás e poeira na Nebulosa da Águia, onde estrelas estão nascendo agora."],
     ["Um buraco negro", "O disco de luz girando em volta do escuro, o espaço se curvando. Chegue perto e veja o tempo desacelerar."],
@@ -206,22 +187,75 @@ window.REINOS_NOVOS = [
     ["A cauda de um cometa", "Voar junto de um cometa, dentro da sua cauda de gelo e luz, atravessando o sistema solar."],
     ["Uma supernova", "Uma estrela explodindo e espalhando pelo espaço os elementos que um dia vão formar planetas e corpos."],
     ["A Nebulosa da Hélice", "O olho no céu: uma estrela que morreu e deixou anéis de luz azul e vermelha em volta."]
+  ] }
+  ,
+  // Os reinos com história: cada alvo tem o nome, a cena para levar à cama e a história ou a lenda do lugar.
+  { id: "forca", ilus: "montanha-fita", nome: "Os lugares de força da Terra", alvos: [
+    ["O Monte Shasta", "Uma montanha nevada e sozinha na Califórnia, com nuvens em forma de disco paradas sobre o pico.", "Para muitas tradições, é um dos centros de energia da Terra. Os povos nativos a tratavam como sagrada, e uma lenda diz que dentro dela existe Telos, uma cidade de sobreviventes da Lemúria."],
+    ["Os vórtices de Sedona", "Rochas vermelhas no deserto do Arizona, e o ar vibrando em volta delas como calor.", "Sedona é famosa pelos vórtices, pontos onde quem medita sente a energia girar. As rochas vermelhas eram lugares de cerimônia para os povos nativos."],
+    ["Uluru", "Uma rocha vermelha imensa no meio do deserto da Austrália, mudando de cor com o sol.", "É o lugar mais sagrado dos Anangu, um povo aborígene. Para eles, cada marca na pedra conta uma história do Tempo do Sonho, quando os ancestrais criaram o mundo."],
+    ["O Lago Titicaca e a Ilha do Sol", "O lago mais alto do mundo, azul-escuro entre as montanhas dos Andes, e uma ilha de pedra no meio.", "Os incas contavam que o deus criador Viracocha saiu destas águas e criou o Sol, a Lua e as estrelas. Da Ilha do Sol teriam saído os primeiros incas."],
+    ["Glastonbury e a ilha de Avalon", "Uma colina verde e alta na Inglaterra, com uma torre de pedra no topo, saindo da névoa.", "Para as lendas celtas, aqui era Avalon, a ilha das sacerdotisas, para onde o rei Artur foi levado para se curar. Dizem que várias linhas de energia da Terra se cruzam na colina."],
+    ["A Serra do Roncador", "Uma serra no Mato Grosso que ronca quando o vento passa pelas fendas das pedras.", "Em 1925, o explorador inglês Percy Fawcett entrou nessa região procurando uma cidade perdida e nunca voltou. Desde então se fala de portais, cavernas e cidades subterrâneas na serra."],
+    ["São Thomé das Letras", "Uma cidade de pedra no alto de uma serra de Minas Gerais, com grutas cheias de inscrições antigas.", "As letras nas grutas deram nome ao lugar, e ninguém sabe ao certo quem as fez. Há lendas de túneis que ligariam as grutas a Machu Picchu e de portais para outros mundos."],
+    ["A Pedra da Gávea", "Uma montanha de pedra no Rio de Janeiro com um rosto esculpido pelo tempo, olhando o mar.", "Há quem veja inscrições antigas na rocha e conte que ali estaria o túmulo de um rei de um povo navegante que chegou ao Brasil há milhares de anos."],
+    ["Newgrange no solstício", "Um monte de terra e pedra branca na Irlanda. No amanhecer mais curto do ano, um raio de sol entra pelo corredor e acende a câmara lá dentro.", "Foi construído há mais de 5 mil anos, antes das pirâmides do Egito. Só nos dias do solstício de inverno a luz chega ao fundo, como se o sol renascesse dentro da terra."],
+    ["As pedras de Carnac", "Milhares de pedras em pé enfileiradas pelos campos da Bretanha, na França, até onde a vista alcança.", "São cerca de 3 mil menires erguidos há 6 mil anos. Ninguém sabe para que serviam. Uma lenda diz que eram soldados transformados em pedra por um mago."],
+    ["O Lago Manasarovar", "Um lago azul e calmo aos pés do Monte Kailash, no Tibete, com a montanha refletida na água.", "É sagrado para hindus, budistas e jainistas. Dizem que foi criado primeiro na mente do deus Brahma, e que os deuses descem para se banhar nele antes do amanhecer."],
+    ["As Sete Cidades do Piauí", "Formações de pedra no sertão que parecem ruínas de sete cidades, com pinturas antigas nas paredes.", "As rochas têm formas de muralhas, arcos e rostos, e as paredes guardam pinturas de milhares de anos. Por isso nasceu a lenda de que ali houve uma civilização esquecida."]
   ] },
-  { id: "civilizacao", ilus: "estrela-dourada", nome: "As maravilhas da civilização", alvos: [
-    ["O Taj Mahal", "O palácio de mármore branco erguido por amor, refletido no espelho d'água ao amanhecer."],
-    ["Petra", "A cidade esculpida na pedra rosa do deserto da Jordânia, que se revela no fim de um desfiladeiro."],
-    ["Angkor Wat", "O maior templo do mundo, no Camboja, com as torres em flor de lótus refletidas no lago ao nascer do sol."],
-    ["A Muralha da China", "A muralha que serpenteia por montanhas sem fim, com as torres de vigia no meio da névoa."],
-    ["Chichén Itzá", "A pirâmide maia onde, no equinócio, a sombra desenha uma serpente descendo a escadaria."],
-    ["As pirâmides de Gizé", "As três pirâmides e a Esfinge no deserto, ao amanhecer, antes de qualquer pessoa chegar."],
-    ["O Partenon", "O templo de Atena no alto da Acrópole, em Atenas, com as colunas douradas pelo fim de tarde."],
-    ["Alhambra", "O palácio mouro de Granada, com os arcos rendados, as fontes e os jardins de água."],
-    ["Os templos de Bagan", "Milhares de templos espalhados pela planície de Mianmar, vistos de um balão ao nascer do sol."],
-    ["O Templo Dourado de Amritsar", "O templo de ouro no meio do lago sagrado, na Índia, com cânticos o dia inteiro."],
-    ["O Palácio de Potala", "O palácio branco e vermelho no alto de Lhasa, no Tibete, onde viviam os dalai-lamas."],
-    ["Borobudur", "O grande templo budista de Java, uma montanha de pedra com centenas de estupas, surgindo da névoa."],
-    ["Teotihuacan", "A cidade dos deuses, no México: a Avenida dos Mortos e a Pirâmide do Sol."],
-    ["Os templos de Kyoto", "O pavilhão dourado no lago, os portões vermelhos de Fushimi em fila e os jardins de pedra."]
+  { id: "dentro", ilus: "estrela-terra", nome: "O mundo de dentro da Terra", alvos: [
+    ["A caverna de Son Doong", "Uma caverna tão grande que tem floresta, rio e nuvens próprias lá dentro, e a luz entrando por um buraco no teto.", "Fica no Vietnã e é a maior caverna do mundo: caberia um quarteirão de prédios dentro dela. Só foi explorada em 2009."],
+    ["A caverna dos cristais", "Cristais brancos gigantes, maiores que árvores, atravessando uma gruta quente e dourada.", "Fica em Naica, no México, a 300 metros de profundidade. Os cristais chegam a 12 metros e levaram centenas de milhares de anos para crescer."],
+    ["A Caverna dos Tayos", "Uma entrada escura na mata do Equador, pássaros noturnos saindo dela e túneis de pedra lisa lá dentro.", "O povo Shuar desce nela há séculos. Uma lenda fala de uma biblioteca de placas de metal escondida nos túneis, e o astronauta Neil Armstrong participou de uma expedição até lá em 1976."],
+    ["Telos, sob o Monte Shasta", "Uma cidade de luz dentro da montanha, com cristais no teto e um povo calmo e alto.", "Segundo a lenda, quando a Lemúria afundou, parte do seu povo se abrigou dentro do Monte Shasta e vive ali até hoje."],
+    ["Xibalba, o mundo de baixo dos maias", "Uma escada de pedra descendo por um cenote de água verde até um reino de rios e salões escuros.", "No Popol Vuh, o livro sagrado dos maias, os gêmeos Hunahpú e Xbalanqué desceram a Xibalba, venceram os senhores de lá com astúcia e depois subiram ao céu como o Sol e a Lua."],
+    ["Os cenotes de Yucatán", "Um poço redondo na pedra, com água azul transparente e raízes descendo do alto até a água.", "Os maias viam os cenotes como portas para o mundo de baixo e faziam oferendas neles. Por baixo da península, centenas de cenotes se ligam por rios subterrâneos."],
+    ["Ukhu Pacha, o mundo de dentro dos incas", "As entranhas da montanha, onde dormem as sementes, a água que vai brotar e os antepassados.", "Os incas dividiam o mundo em três: o de cima, o do meio e o de dentro, Ukhu Pacha. De lá vêm as nascentes, a fertilidade e os ancestrais. As cavernas eram as portas."],
+    ["As cavernas pintadas", "Uma gruta iluminada por tochas, e nas paredes cavalos, bisões e mãos pintados em vermelho e preto.", "Em Lascaux e em Chauvet, na França, há pinturas de mais de 17 mil anos. Muitos estudiosos acham que eram feitas por xamãs em transe, como portais para o mundo dos espíritos."],
+    ["Mictlán, o mundo dos mortos dos astecas", "Um caminho de nove níveis descendo pela terra, guiado por um cão de pelo dourado.", "Para os astecas, a alma atravessava nove regiões durante quatro anos até chegar ao descanso, e um cão, o xoloitzcuintle, ajudava a cruzar o rio."],
+    ["Akakor, a cidade escondida da Amazônia", "Passagens de pedra sob a floresta, levando a salões iluminados onde vive um povo antigo.", "Uma lenda amazônica fala de Akakor, uma cidade de um povo muito antigo que teria se refugiado em cidades subterrâneas quando os invasores chegaram."]
+  ] },
+  { id: "apogeu", ilus: "estrela-dourada", nome: "As civilizações no seu apogeu", alvos: [
+    ["Tebas no auge do Egito", "O templo de Karnak inteiro pintado de cores vivas, sacerdotes com incenso e o Nilo cheio de barcos.", "Por volta de 1500 antes de Cristo, Tebas era a capital do Egito. Karnak, o maior templo da época, tinha colunas do tamanho de árvores, todas pintadas, e milhares de sacerdotes."],
+    ["Tikal no auge dos maias", "Pirâmides brancas e vermelhas acima da floresta, o som de tambores e os sacerdotes olhando Vênus.", "No século 8, Tikal tinha dezenas de milhares de pessoas. Os maias calculavam o ano e os movimentos de Vênus com mais precisão que os europeus da época."],
+    ["Cusco, o umbigo do mundo", "O Templo do Sol com paredes cobertas de ouro, brilhando no sol dos Andes.", "Cusco quer dizer umbigo, e era o centro do Império Inca. No Coricancha, o Templo do Sol, as paredes eram forradas de ouro e havia um jardim de plantas e animais feitos de ouro."],
+    ["Teotihuacan no apogeu", "A Avenida dos Mortos cheia de gente, as pirâmides pintadas de vermelho e o mercado colorido.", "Por volta do ano 450, era uma das maiores cidades do mundo, com talvez 100 mil pessoas. Os astecas, que chegaram séculos depois, a chamaram de cidade onde os homens viram deuses."],
+    ["Tenochtitlan sobre o lago", "Uma cidade branca flutuando num lago azul, com canais, jardins e canoas cheias de flores.", "A capital dos astecas foi erguida numa ilha, com jardins flutuantes chamados chinampas. Em 1500 era maior que qualquer cidade da Espanha."],
+    ["A Amazônia pré-colombiana", "Aldeias enormes ligadas por estradas no meio da floresta, pomares, lagos e praças redondas.", "Antes de 1500, milhões de pessoas viviam na Amazônia, em cidades-jardim ligadas por estradas. Elas criaram a terra preta, um solo fértil que existe até hoje, e plantaram boa parte da floresta que conhecemos."],
+    ["O Caminho de Peabiru", "Uma trilha estreita de terra batida atravessando matas e campos, do mar até as montanhas.", "Era uma rede de caminhos de cerca de 3 mil quilômetros, ligando o litoral do Brasil aos Andes. Os guaranis diziam que foi aberto por Sumé, um sábio de barba branca que veio pelo mar e ensinou a plantar."],
+    ["Angkor no apogeu", "Templos de pedra com torres em flor de lótus, reservatórios de água imensos e elefantes nas ruas.", "No século 12, Angkor, no Camboja, era a maior cidade do mundo antes da era industrial, com um sistema de canais e lagos que sustentava quase um milhão de pessoas."],
+    ["A Babilônia de Nabucodonosor", "A Porta de Ishtar de tijolos azuis com leões e dragões dourados, e os jardins subindo em terraços.", "Por volta de 600 antes de Cristo, a Babilônia era a maior cidade do mundo. Seus astrônomos anotavam o céu toda noite, e é deles a divisão da hora em 60 minutos."],
+    ["A Alexandria de Hipátia", "A biblioteca, o farol enorme sobre o mar e uma mulher ensinando astronomia a um grupo de alunos.", "Hipátia foi matemática, astrônoma e filósofa em Alexandria, por volta do ano 400. Ensinava a homens e mulheres e é lembrada como uma das últimas guardiãs do saber da cidade."],
+    ["Mohenjo-daro, no Vale do Indo", "Ruas retas de tijolo, casas com poços e banheiros, e um grande tanque de água para banhos sagrados.", "Há 4.500 anos, o povo do Vale do Indo construiu cidades planejadas com esgoto, coisa que a Europa só teria milhares de anos depois. Sua escrita até hoje ninguém conseguiu ler."],
+    ["Cnossos, a Creta minoica", "Um palácio de colunas vermelhas, paredes pintadas de golfinhos e jovens saltando sobre touros.", "Os minoicos viveram em Creta há 3.500 anos. O palácio de Cnossos tinha tantos corredores que deu origem à lenda do labirinto do Minotauro."],
+    ["Caral, a cidade mais antiga das Américas", "Pirâmides de pedra no deserto do Peru, praças redondas afundadas e flautas de osso tocando.", "Caral tem cerca de 5 mil anos. Os arqueólogos quase não encontraram armas ali: parece ter sido uma cidade de música, comércio e observação do céu."],
+    ["O Grande Zimbábue", "Muralhas curvas de pedra encaixada sem nenhuma argamassa, numa colina da África.", "Entre os séculos 11 e 15, foi a capital de um reino rico em ouro no sul da África. As muralhas chegam a 11 metros e estão de pé até hoje, pedra sobre pedra."]
+  ] },
+  { id: "lendas", ilus: "rio-estrelas", nome: "As lendas antigas", alvos: [
+    ["A escada de Jacó", "Uma escada de luz que sai do chão onde você dorme e sobe até o céu, com anjos subindo e descendo.", "Na Bíblia, Jacó adormeceu no deserto com a cabeça numa pedra e sonhou com uma escada que ligava a Terra ao céu. Ao acordar, disse: este lugar é a porta do céu. É um dos sonhos mais antigos que se conhece."],
+    ["O Jardim do Éden", "Um jardim entre quatro rios, com árvores carregadas de frutos e uma árvore no centro que brilha.", "A Bíblia situa o Éden onde nascem quatro rios, entre eles o Tigre e o Eufrates, na antiga Mesopotâmia. No centro ficavam a árvore da vida e a árvore do conhecimento."],
+    ["A Arca no Monte Ararat", "Uma montanha nevada e, no alto, um barco de madeira enorme pousado entre as pedras.", "Na Bíblia, depois do dilúvio a arca de Noé parou nos montes de Ararat, na Turquia. Histórias parecidas de um grande dilúvio existem entre os sumérios, os gregos, os maias e os povos indígenas do Brasil."],
+    ["A Torre de Babel", "Uma torre em espiral subindo até as nuvens, com gente de todos os povos falando ao mesmo tempo.", "Na Bíblia, os homens quiseram construir uma torre que chegasse ao céu, e suas línguas foram confundidas. A lenda pode ter vindo dos zigurates da Babilônia, torres de degraus dedicadas ao céu."],
+    ["A sarça ardente no Sinai", "Um arbusto no deserto pegando fogo sem se queimar, e uma voz vindo do meio das chamas.", "Na Bíblia, Moisés viu no Monte Sinai um arbusto que ardia sem se consumir e ouviu Deus falar do meio dele. Tirou as sandálias, porque ali o chão era sagrado."],
+    ["O templo de Salomão", "Um templo de pedra branca e cedro com portas de ouro, em Jerusalém, e uma sala escura no centro.", "Segundo a Bíblia, o rei Salomão construiu o templo para guardar a Arca da Aliança. Muitas lendas falam da sua sabedoria e dos segredos guardados no templo."],
+    ["Viracocha saindo do lago", "Das águas do Titicaca, ao amanhecer, sobe um homem de luz e o Sol nasce atrás dele.", "Para os incas, Viracocha é o criador. Ele saiu do Lago Titicaca, acendeu o Sol e a Lua e andou pelo mundo ensinando, até desaparecer caminhando sobre o mar."],
+    ["A águia sobre o cacto", "Uma águia pousada num cacto numa ilha do lago, segurando uma serpente no bico.", "Os astecas andaram por muitos anos procurando esse sinal, que o deus Huitzilopochtli tinha prometido. Onde o encontraram, fundaram Tenochtitlan. A cena está até hoje na bandeira do México."],
+    ["A Terra sem Males", "Uma terra além do mar onde ninguém adoece nem morre, e o milho cresce sozinho.", "Os guaranis caminharam durante séculos em busca de Yvy Marã Ey, a Terra sem Males, um lugar onde se chega ainda vivo, guiado pelos sonhos e pelos cantos dos pajés."],
+    ["Sumé, o sábio do caminho", "Um homem de barba branca caminhando pela trilha da mata, com os bichos abrindo passagem para ele.", "Os tupis e os guaranis contavam que Sumé veio pelo mar, ensinou a plantar a mandioca e a curar, e deixou pegadas nas pedras. Muitos dizem que o Caminho de Peabiru é a trilha dele."]
+  ] },
+  { id: "encantados", ilus: "estrela-verde", nome: "Os encantados da mata e das águas", alvos: [
+    ["O Curupira", "Um menino de cabelo de fogo e pés virados para trás, assobiando no meio da mata.", "É o protetor das florestas no Brasil. Com os pés virados, deixa pegadas que confundem quem entra na mata para destruir. Quem respeita a floresta não tem nada a temer."],
+    ["A Caipora", "Uma mulher pequena montada num porco-do-mato, com o corpo coberto de folhas.", "Guardiã dos bichos da mata. Protege os animais da caça sem respeito, e quem lhe deixa fumo e mel na entrada da floresta tem boa jornada."],
+    ["A Iara, mãe-d'água", "Uma mulher de cabelos longos cantando numa pedra no meio do rio, à luz da lua.", "A mãe das águas dos rios, nas lendas indígenas e caboclas. Seu canto atrai quem está na margem para o fundo do rio, onde fica o seu reino."],
+    ["O Boto encantado", "Um rapaz de roupa branca e chapéu dançando numa festa à beira do rio, à noite.", "Na Amazônia, o boto-cor-de-rosa vira homem nas noites de festa e volta para o rio antes do amanhecer. É um dos encantados mais conhecidos das águas."],
+    ["O Boitatá", "Uma serpente de fogo azul correndo pelos campos à noite, sem queimar nada.", "É a cobra de fogo que protege os campos e as matas contra quem põe fogo nelas. Os tupis a chamavam de mboi tatá, coisa de fogo."],
+    ["Os encantados dos rios", "Uma cidade no fundo de um rio da Amazônia, com luzes, música e gente que não envelhece.", "Na encantaria da Amazônia e do Maranhão, os encantados são seres que não morreram: se encantaram. Vivem no fundo dos rios e nas matas, e os pajés caboclos viajam até eles para pedir cura."],
+    ["Mami Wata", "Uma mulher das águas de cabelos longos, com uma serpente nos ombros e um espelho na mão, saindo do mar.", "É o espírito das águas em muitos povos da África Ocidental e Central. Traz cura, beleza e prosperidade, e quem a encontra em sonho volta mudado."],
+    ["Ananse, a aranha das histórias", "Uma aranha enorme e sábia tecendo uma teia que sobe até o céu.", "Para o povo Ashanti, de Gana, todas as histórias do mundo pertenciam ao deus do céu, até Ananse subir pela sua teia e trazê-las para os humanos. Ele é o dono das histórias."],
+    ["Os Nommo dos dogons", "Seres das águas, meio peixe e meio gente, descendo de uma arca do céu numa nuvem de poeira.", "Os dogons, do Mali, contam que os Nommo vieram do céu, da região de Sirius, e ensinaram a fala, a agricultura e a ordem do mundo."],
+    ["Mbaba Mwana Waresa", "Uma mulher no alto de uma cabana de arco-íris, derramando chuva sobre campos verdes.", "É a deusa zulu da chuva, da colheita e do arco-íris, na África do Sul. Dizem que ela vive numa casa feita de arco-íris e ensinou os zulus a fazer cerveja de sorgo para as festas."],
+    ["A dança de transe dos San", "Uma fogueira no deserto do Kalahari, mulheres batendo palmas e cantando, e curandeiros dançando até sair do corpo.", "Os San, povo mais antigo do sul da África, dançam a noite inteira até os curandeiros entrarem em transe e viajarem ao mundo dos espíritos para curar. Eles pintavam essas viagens nas rochas há milhares de anos."]
   ] }
 ];
 // Como chegar: o caminho de entrada no sonho.
@@ -450,11 +484,12 @@ window.EXPLORACOES = [
       { t: "O voo", lugar: "Voar sobre a sua cidade", foco: "Dê um pulo e suba. Voe sobre a sua cidade." },
       { t: "O corpo", lugar: "Ver o próprio corpo dormindo", foco: "Volte ao seu quarto, atravesse a parede e olhe para você dormindo." }
     ] },
-  { id: "colonia", nome: "A terra antes da colonização", sub: "a floresta e os antigos povos", ilus: "estrela-verde",
-    aprender: "O Brasil e as Américas antes de 1500: a floresta inteira, os rios limpos e os povos que viviam aqui, os antigos índios, com os seus cantos, as suas aldeias e a sua cerâmica.",
-    metas: ["Ver a floresta como era", "Chegar a uma aldeia e conhecer o povo", "Aprender um canto, uma planta ou um desenho"],
+  { id: "colonia", nome: "A terra antes da colonização", sub: "a Amazônia, o Peabiru e os antigos povos", ilus: "estrela-verde",
+    aprender: "O Brasil e as Américas antes de 1500: as cidades-jardim da Amazônia, o Caminho de Peabiru, que ia do mar aos Andes, e os povos que viviam aqui, com os seus cantos, as suas aldeias e a sua cerâmica.",
+    metas: ["Ver a floresta como era, cheia de gente", "Caminhar pelo Peabiru", "Chegar a uma aldeia e conhecer o povo", "Aprender um canto, uma planta ou um desenho"],
     s: [
-      { t: "A Amazônia", lugar: "A Amazônia antes da colonização", foco: "A floresta antes de tudo: as árvores gigantes, os bichos, o rio." },
+      { t: "A Amazônia", lugar: "A Amazônia pré-colombiana", foco: "Chegue a uma das cidades-jardim da floresta. Ande pelas estradas e veja como viviam." },
+      { t: "O Caminho de Peabiru", lugar: "O Caminho de Peabiru", foco: "Caminhe pela trilha da mata em direção às montanhas. Procure as pegadas de Sumé nas pedras." },
       { t: "Os tupi-guarani", lugar: "Uma aldeia tupi-guarani", cena: "Uma aldeia na Mata Atlântica, à beira do mar, com as ocas em roda e fumaça subindo.", foco: "Eles buscavam a Terra sem Males, um lugar sem doença e sem morte: pergunte onde fica." },
       { t: "Os marajoaras", lugar: "A ilha de Marajó antiga", cena: "Na ilha de Marajó, mãos pintando uma cerâmica com linhas e espirais, à beira do rio.", foco: "Veja as mãos que desenham a cerâmica e aprenda um desenho." }
     ] },
@@ -481,13 +516,22 @@ window.EXPLORACOES = [
       { t: "O escuro", lugar: "Mergulhar fundo no mar", foco: "Passe da luz e encontre os seres que brilham no fundo." },
       { t: "As Marianas", lugar: "A Fossa das Marianas", foco: "Desça até o ponto mais fundo da Terra, a 11 km. O que vive ali?" }
     ] },
-  { id: "centro", nome: "O centro da Terra", sub: "o sol de dentro e os povos de lá", ilus: "estrela-terra",
-    aprender: "Descer pelas cavernas até o centro do planeta, onde muitas tradições falam de povos que vivem dentro da Terra, como Agartha.",
-    metas: ["Descer pelas cavernas", "Encontrar o sol de dentro", "Conhecer quem vive lá"],
+  { id: "centro", nome: "Os mundos de dentro da Terra", sub: "as grandes cavernas e o que vive lá dentro", ilus: "estrela-terra",
+    aprender: "Entrar na Terra pelas grandes cavernas e descer cada vez mais: a caverna que tem floresta e nuvens, os cristais gigantes, o mundo de baixo dos maias e, no fundo, as cidades de que tantas lendas falam, como Agartha e Telos.",
+    metas: ["Entrar numa grande caverna", "Tocar os cristais gigantes", "Atravessar o mundo de baixo", "Encontrar quem vive dentro da Terra"],
     s: [
-      { t: "A descida", lugar: "O centro da Terra", foco: "Entre por uma caverna e desça sempre." },
-      { t: "O sol de dentro", lugar: "O centro da Terra", foco: "Chegue ao lugar iluminado por dentro." },
-      { t: "Os povos", lugar: "As civilizações intraterrenas", foco: "Encontre quem vive ali e pergunte como vivem." }
+      { t: "A grande caverna", lugar: "A caverna de Son Doong", foco: "Entre pela boca da caverna e ande até a floresta que cresce lá dentro. Olhe a luz que desce do teto." },
+      { t: "Os cristais", lugar: "A caverna dos cristais", foco: "Desça até os cristais gigantes. Toque neles e sinta o que vibra." },
+      { t: "O mundo de baixo", lugar: "Xibalba, o mundo de baixo dos maias", foco: "Desça pelo cenote e atravesse os rios e salões escuros. Não tenha pressa." },
+      { t: "As cidades de dentro", lugar: "As civilizações intraterrenas", foco: "Siga a luz que vem do fundo até uma cidade. Pergunte quem são e desde quando vivem ali." }
+    ] },
+  { id: "encantados", nome: "Os encantados da mata e das águas", sub: "os guardiões da floresta e dos rios", ilus: "estrela-verde",
+    aprender: "As lendas da mata e dos rios do Brasil não são só histórias de criança: para os povos indígenas e caboclos, os encantados são seres de verdade, que protegem a natureza e curam. Ir até eles com respeito e pedir que mostrem o seu mundo.",
+    metas: ["Receber do Curupira a licença para entrar na mata", "Ouvir o canto da Iara sem medo", "Chegar à cidade dos encantados no fundo do rio"],
+    s: [
+      { t: "A mata", lugar: "O Curupira", foco: "Entre na mata pedindo licença. Espere o assobio e siga o guardião." },
+      { t: "O rio", lugar: "A Iara, mãe-d'água", foco: "Sente-se na pedra do rio à noite e escute o canto. Deixe a água te levar." },
+      { t: "O fundo do rio", lugar: "Os encantados dos rios", foco: "Desça até a cidade do fundo do rio e peça um ensinamento ou uma cura." }
     ] },
   { id: "vulcao", nome: "Dentro do vulcão", sub: "o fogo da Terra", ilus: "maos-chama",
     aprender: "Subir um vulcão adormecido e entrar nele, até o fogo da Terra, sem se queimar. No sonho, o fogo não queima: ensina.",
@@ -507,25 +551,29 @@ window.EXPLORACOES = [
 
 // As civilizações para escolher (uma por semana). lugar: o alvo do oráculo, quando existe.
 window.CIVILIZACOES = [
-  ["O Egito", "Dormir num templo e sentir o Ba, a parte da alma que sai à noite como um pássaro com rosto humano.", "O Egito antigo"],
-  ["Os maias", "Palenque e Chichén Itzá: o calendário do tempo e o céu que eles liam como um livro."],
-  ["Os incas", "Machu Picchu e Cusco: o Sol como pai, a montanha como avó, o caminho de pedra pelos Andes.", "Machu Picchu antes da colonização"],
-  ["Os povos antigos do Peru", "Caral, a cidade mais antiga das Américas; as linhas de Nazca, que só se veem do alto; o templo de Chavín, debaixo da terra."],
+  ["O Egito", "Dormir num templo e sentir o Ba, a parte da alma que sai à noite como um pássaro com rosto humano.", "Tebas no auge do Egito"],
+  ["Os maias", "Palenque e Chichén Itzá: o calendário do tempo e o céu que eles liam como um livro.", "Tikal no auge dos maias"],
+  ["Os incas", "Machu Picchu e Cusco: o Sol como pai, a montanha como avó, o caminho de pedra pelos Andes.", "Cusco, o umbigo do mundo"],
+  ["Os povos antigos do Peru", "Caral, a cidade mais antiga das Américas; as linhas de Nazca, que só se veem do alto; o templo de Chavín, debaixo da terra.", "Caral, a cidade mais antiga das Américas"],
   ["Tiwanaku e Puma Punku", "As pedras cortadas como máquina, perto do lago Titicaca: toque nelas e pergunte como foram feitas.", "Puma Punku"],
-  ["Os astecas e Teotihuacan", "A cidade onde, diziam, os homens viravam deuses: suba a Pirâmide do Sol."],
+  ["Os astecas e Teotihuacan", "A cidade onde, diziam, os homens viravam deuses: suba a Pirâmide do Sol.", "Teotihuacan no apogeu"],
   ["Os olmecas", "As cabeças gigantes de pedra, o povo mais antigo do México: olhe nos olhos delas."],
   ["Os aborígenes da Austrália", "O Tempo do Sonho: para eles, o mundo foi sonhado antes de existir, e os caminhos dos ancestrais ainda cantam na terra."],
   ["Os dogons", "O povo do Mali que conhecia Sirius e a sua estrela companheira antes dos telescópios. Pergunte como sabiam."],
   ["Os sumérios", "A primeira escrita, as tábuas de argila e os zigurates: leia uma tábua."],
-  ["A Babilônia", "Os jardins suspensos e os astrólogos que mediam o céu do alto das torres."],
+  ["A Babilônia", "Os jardins suspensos e os astrólogos que mediam o céu do alto das torres.", "A Babilônia de Nabucodonosor"],
   ["A Índia védica", "Os rishis, sábios que ouviram os textos sagrados em meditação; o Ganges ao amanhecer e o som do Om.", "A Índia dos rishis"],
   ["Os celtas e os druidas", "Os sacerdotes da floresta e das pedras: Stonehenge no solstício, o carvalho sagrado.", "Stonehenge no solstício"],
-  ["Os minoicos de Creta", "O palácio de Cnossos, o labirinto e as sacerdotisas das serpentes."],
+  ["Os minoicos de Creta", "O palácio de Cnossos, o labirinto e as sacerdotisas das serpentes.", "Cnossos, a Creta minoica"],
   ["A Grécia dos mistérios", "Delfos e Elêusis: os rituais secretos em que se aprendia a não temer a morte.", "Um templo de Delfos"],
-  ["Angkor", "Os templos do Camboja engolidos pela floresta: entre no maior deles ao amanhecer."],
+  ["Angkor", "Os templos do Camboja engolidos pela floresta: entre no maior deles ao amanhecer.", "Angkor no apogeu"],
   ["Göbekli Tepe", "O templo mais antigo que se conhece, com 11 mil anos: os pilares com animais.", "Göbekli Tepe"],
   ["Rapa Nui", "Os moais olhando a ilha: quem os ergueu e por quê.", "Rapa Nui"],
   ["Atlântida", "A cidade do mar: pergunte o que sabiam e o que aconteceu.", "Atlântida"],
   ["Lemúria", "O continente perdido do Pacífico das tradições místicas: um povo que vivia em paz com a natureza."],
-  ["Hiperbórea", "A terra do norte onde o sol nunca se punha, segundo os gregos."]
+  ["Hiperbórea", "A terra do norte onde o sol nunca se punha, segundo os gregos."],
+  ["A Amazônia pré-colombiana", "As cidades-jardim da floresta, ligadas por estradas, antes de 1500.", "A Amazônia pré-colombiana"],
+  ["O Caminho de Peabiru", "A trilha dos guaranis do mar aos Andes.", "O Caminho de Peabiru"],
+  ["O Grande Zimbábue", "O reino do ouro no sul da África e as suas muralhas de pedra.", "O Grande Zimbábue"],
+  ["Mohenjo-daro", "As cidades planejadas do Vale do Indo, com uma escrita que ninguém lê.", "Mohenjo-daro, no Vale do Indo"]
 ];

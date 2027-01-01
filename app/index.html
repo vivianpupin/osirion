@@ -5261,7 +5261,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = alvoDe(l); if (!a) return "";
     return `<div class="leitura-alvo">${l.r === LUA ? '<img class="traco" src="img/traco/terra-lua.svg" alt="">' : ""}
       <div class="topo-l"><img src="${ILUS(a.ilus)}" alt=""><div><span class="eye">${esc(a.reino)}</span><h2>${esc(a.nome)}</h2></div></div>
-      ${a.intro ? `<span class="eye">Quem é</span><p>${esc(a.intro)}</p>` : ""}
+      ${a.intro ? `<span class="eye">${a.forca ? "Quem é" : "A história"}</span><p>${esc(a.intro)}</p>` : ""}
       ${xp ? `<span class="eye">${esc(rotExplo(xp))}</span>${trilhaExplo(xp)}<p class="passo-l">${esc(xp.passo)}</p>` : ""}
       <span class="eye">Como chegar</span>
       <p>${esc(a.chegada)}</p>
@@ -5448,7 +5448,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     fnPonte("alvosVer", { viagem: { k: chaveAlvo(noite.alvo.nome), chegou: noite.alvo.chegou === "sim" } }).catch(() => {});
   }
   // O oráculo do Outro Lado: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
-  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], terra: ["budha", 60], universo: ["guru", 250], civilizacao: ["surya", 20] };
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], universo: ["guru", 250], forca: ["mangala", 40], dentro: ["ketu", 30], apogeu: ["surya", 20], lendas: ["shani", 300], encantados: ["budha", 60] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   // o alvo sorteado pode virar um encontro da ponte: convidar alguém para ir junto ao mesmo lugar
   const convidarDoOraculo = () => amigasPonte().length && alvoDe(est.alvo) ? '<button class="btn fantasma largo" data-acao="oraculo-convidar">Convidar alguém para explorar o outro lado</button>' : "";
@@ -5572,7 +5572,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="bateu-grupo">${CIVS.map(c => `<button class="bateu" aria-pressed="${esc1.includes(c[0])}" data-acao="explo-esc" data-v="${esc(c[0])}" title="${esc(c[1])}">${esc(c[0])}</button>`).join("")}${esc1.filter(n => !CIVS.some(c => c[0] === n)).map(n => `<button class="bateu" aria-pressed="true" data-acao="explo-esc" data-v="${esc(n)}">${esc(n)}</button>`).join("")}</div>
         <div class="explo-outra"><input class="campo-enc" id="explo-outra" maxlength="60" placeholder="Ou escreva outra civilização"><button class="bt-luz f" data-acao="explo-outra">Pôr</button></div>`
       : e.escolha === "forcas" ? `<div class="tit-pedido">Escolha as forças, uma por semana (até quatro)</div>${FORCAS().map(R => `<small class="grupo-f">${esc(R.nome)}</small><div class="bateu-grupo">${R.alvos.map(a => `<button class="bateu" aria-pressed="${esc1.includes(a[0])}" data-acao="explo-esc" data-v="${esc(a[0])}">${esc(a[0])}</button>`).join("")}</div>`).join("")}` : "";
-    const quem = e.escolha === "forcas" ? sem.map(w => { const a = alvoDe(w.l); return a && a.intro ? `<li><b>${esc(a.nome)}</b> ${esc(a.intro)}</li>` : ""; }).join("") : "";
+    const vistos = {}, quem = sem.map(w => { const a = alvoDe(w.l); if (!a || !a.intro || vistos[a.nome]) return ""; vistos[a.nome] = 1; return `<li><b>${esc(a.nome)}</b> ${esc(a.intro)}</li>`; }).join("");
     abrirSobre(`<div class="sorteio explo-tela" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch;text-align:left"><button class="fechar" data-acao="sortear">← o oráculo</button></div>
       <img class="explo-ilus" src="${ILUS(e.ilus)}" alt="">
@@ -5584,7 +5584,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <span class="eye-n">As metas${ativa ? " · toque na que você cumpriu" : ""}</span>
       <ul class="explo-metas">${e.metas.map((m, k) => `<li>${ativa ? `<button class="meta-b" data-acao="explo-meta" data-k="${k}" aria-pressed="${!!(xp.x.feitas || {})[k]}"><i></i>${esc(m)}</button>` : esc(m)}</li>`).join("")}</ul></div>
       ${ativa ? "" : escolhas}
-      ${quem ? `<div class="explo-bloco"><span class="eye-n">Quem são</span><ul class="explo-quem">${quem}</ul></div>` : ""}
+      ${quem ? `<div class="explo-bloco"><span class="eye-n">${e.escolha === "forcas" || e.id === "encantados" ? "Quem são" : "As histórias"}</span><ul class="explo-quem">${quem}</ul></div>` : ""}
       ${sem.length ? `<div class="explo-bloco"><span class="eye-n">Semana a semana</span><ol class="explo-semanas">${sem.map((w, i) => `<li class="${ativa ? (i < xp.w ? "feito" : i === xp.w ? "agora" : "") : ""}"><small>Semana ${i + 1}${ativa && i === xp.w ? " · agora" : ""}</small><b>${esc(w.t)}</b><p>${esc(ativa && i === xp.w ? xp.passo : w.foco || passoNoite(w, 0))}</p></li>`).join("")}</ol></div>` : ""}
       ${ativa ? `<button class="bt-luz f largo" data-acao="explo-parar">Parar a exploração</button>`
         : `${xp ? `<p class="suave miuda">Você está em outra exploração (${esc(xp.x.nome)}). Começar esta encerra aquela.</p>` : ""}
