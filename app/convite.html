@@ -56,125 +56,88 @@ h1 { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing:
 .btn { appearance: none; border: 0; width: 100%; padding: 16px; border-radius: 16px; font: 600 16px "Karla", sans-serif; background: linear-gradient(180deg, #f5d897, #d9a94e); color: #1a1408; text-decoration: none; text-align: center; display: block; cursor: pointer; }
 .btn.fantasma { background: transparent; color: var(--areia); border: 1px solid var(--borda); font-weight: 400; }
 .nota { font-size: 13px; color: var(--areia-2); margin: 0; text-align: center; }
-.qr { width: 180px; height: 180px; border-radius: 14px; overflow: hidden; align-self: center; }
-.qr svg { display: block; width: 100%; height: 100%; }
 [hidden] { display: none !important; }
 .seta { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); font-size: 30px; color: var(--ouro); animation: pula 1.4s ease-in-out infinite; pointer-events: none; }
 @keyframes pula { 50% { transform: translate(-50%, 8px); } }
+body:has(.so-logo) { background: radial-gradient(120% 80% at 50% 46%, #0d0e22 0%, #08091a 40%, #040409 100%) fixed; overflow: hidden; }
+.selo { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 44px); width: 13px; height: 23px; margin-left: -6.5px; fill: none; stroke: #c9a35f; stroke-width: 30; opacity: 0; animation: selo 3s 4s ease-out forwards; z-index: 1; }
+@keyframes selo { to { opacity: .5; } }
+body.indo .selo { opacity: 0; transition: opacity .5s; }
+#ceu { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.so-logo { position: relative; z-index: 1; height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 40px 24px calc(48px + env(safe-area-inset-bottom)); text-align: center; pointer-events: none; }
+.so-logo .btn { pointer-events: auto; }
+.convite-s { margin: 0 0 52px; font: 400 13px "Karla", sans-serif; letter-spacing: .08em; color: rgba(200,194,220,.6); opacity: 0; animation: entra 3s 2.6s ease-out forwards; }
+.olho { position: relative; width: 92px; margin: 0 0 26px; opacity: 0; animation: entra 3s 1s ease-out forwards; }
+.olho::before { content: ""; position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: radial-gradient(circle, rgba(110,110,190,.10), rgba(0,0,0,0) 65%); animation: respira 6s ease-in-out infinite; }
+.olho img { position: relative; display: block; width: 100%; opacity: .92; }
+.so-logo h1 { margin: 0 0 12px .5em; font-size: 20px; letter-spacing: .5em; color: #d9bd82; opacity: 0; animation: entra 3s 3.4s ease-out forwards; }
+.entrar { pointer-events: auto; display: inline-block; padding: 12px 40px 12px calc(40px + .34em); border: 1px solid rgba(217,189,130,.4); border-radius: 999px; font: 400 12px "Karla", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #e6cf9a; text-decoration: none; background: rgba(0,0,0,.25); opacity: 0; animation: entra 2s 3.4s ease-out forwards; transition: background .3s, border-color .3s; }
+.entrar:active { background: rgba(217,189,130,.12); border-color: rgba(217,189,130,.9); }
+@keyframes respira { 50% { transform: scale(1.12); opacity: .7; } }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body.indo .so-logo { opacity: 0; transition: opacity .5s ease; }
+@media (prefers-reduced-motion: reduce) { .olho::before { animation: none; } .convite-s, .olho, .so-logo h1, .entrar { animation-duration: .4s; animation-delay: 0s; } }
 </style>
 </head>
 <body>
-<main class="pagina">
-  <div class="capa" role="img" aria-label="Ilustração: figuras que se soltam do corpo sob a lua"></div>
-  <div class="corpo">
-    <img class="icone" src="icone-512.png" alt="">
-    <h1>OSIRION</h1>
-    <p class="sub">Sonho lúcido e viagem astral</p>
-    <p class="por">de Vivian Pupin</p>
-    <p class="texto">Um caminho, noite após noite, para lembrar dos sonhos, despertar dentro deles e viajar além do corpo.</p>
-    <ul class="lista">
-      <li><span>☾</span>A prática da noite, com sons para atravessar</li>
-      <li><span>✎</span>O diário dos sonhos e o céu das suas noites</li>
-      <li><span>✦</span>Seis estágios, do primeiro sonho lembrado à viagem astral</li>
-    </ul>
-
-    <!-- iPhone no Safari (ou no Chrome do iPhone) -->
-    <section class="caixa" data-caso="iphone" hidden>
-      <h2>Instale no seu iPhone</h2>
-      <ol class="passos">
-        <li><span>Toque em <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> <b>Compartilhar</b> <span data-onde>na barra de baixo</span> (se não aparecer, toque antes nos <b>⋯</b>)</span></li>
-        <li><span>Role e toque em <b>Adicionar à Tela de Início</b> <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
-        <li><span>Toque em <b>Adicionar</b> e abra o Osirion pelo ícone na tela</span></li>
-      </ol>
-      <p class="nota">Pelo ícone ele abre como um app, em tela cheia, e pode mandar os lembretes da noite.</p>
-    </section>
-
-    <!-- Android com o botão de instalar do Chrome -->
-    <section class="caixa" data-caso="android-botao" hidden>
-      <h2>Instale no seu celular</h2>
-      <button class="btn" id="instalar">Instalar o Osirion</button>
-      <p class="nota">Ele aparece na tela inicial como um app.</p>
-    </section>
-
-    <!-- Android sem o botão (outro navegador, ou o Chrome ainda não ofereceu) -->
-    <section class="caixa" data-caso="android" hidden>
-      <h2>Instale no seu celular</h2>
-      <ol class="passos">
-        <li><span>No Chrome, toque nos <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg> <b>três pontinhos</b> lá em cima</span></li>
-        <li><span>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></span></li>
-        <li><span>Abra o Osirion pelo ícone na tela</span></li>
-      </ol>
-    </section>
-
-    <!-- Dentro do Instagram, WhatsApp e outros: precisa abrir no navegador -->
-    <section class="caixa" data-caso="dentro" hidden>
-      <h2>Abra no navegador</h2>
-      <ol class="passos">
-        <li><span>Toque nos <b>três pontinhos</b> <svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg> no canto da tela</span></li>
-        <li><span>Escolha <b data-nav>Abrir no navegador</b></span></li>
-        <li><span>Lá, esta página mostra como instalar</span></li>
-      </ol>
-      <button class="btn fantasma" data-copiar>Ou copie o link e cole no navegador</button>
-    </section>
-
-    <!-- Computador -->
-    <section class="caixa" data-caso="computador" hidden>
-      <h2>Abra no celular</h2>
-      <p class="nota">O Osirion é feito para o celular, ao lado da cama. Aponte a câmera para o código:</p>
-      <div class="qr"><svg viewBox="-2 -2 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#eee5d4"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM27 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z" fill="#0a0b18"/></svg></div>
-    </section>
-
-    <a class="btn" href="/?chamado=1" id="abrir">Abrir o Osirion</a>
-<script>{ const q = location.search; if (/[?&]ponte=/.test(q)) document.getElementById("abrir").href = "/" + q; }</script>
-    <button class="btn fantasma" id="mandar">Mandar para alguém</button>
-    <p class="nota" id="res" hidden></p>
-  </div>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<main class="so-logo">
+  <div class="olho"><img src="img/olho-marca.png" alt=""></div>
+  <h1>OSIRION</h1>
+  <p class="convite-s">Sonho lúcido e viagem astral</p>
+  <a class="entrar" href="/?chamado=1" id="abrir">Entrar</a>
 </main>
-<div class="seta" id="seta" hidden>↓</div>
-<script>
-(function () {
-  var ua = navigator.userAgent, url = "https://ooosirion.netlify.app/convite";
-  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var android = /Android/.test(ua);
-  var dentro = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|TikTok|musical_ly|Snapchat|Twitter|LinkedInApp/i.test(ua);
-  var mostra = function (c) { document.querySelector('[data-caso="' + c + '"]').hidden = false; };
-  var res = function (t) { var n = document.getElementById("res"); n.textContent = t; n.hidden = false; };
-  var copiar = function () {
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { res("Link copiado. Cole no Safari ou no Chrome."); }, function () { res(url); });
-    else res(url);
-  };
-  if (dentro) {
-    mostra("dentro");
-    if (ios) document.querySelector("[data-nav]").textContent = "Abrir no Safari";
-  } else if (ios) {
-    mostra("iphone");
-    // no Safari do iPad e no Chrome do iPhone o botão Compartilhar fica em cima
-    if (/CriOS|FxiOS|EdgiOS/.test(ua) || /iPad|Macintosh/.test(ua)) document.querySelector("[data-onde]").textContent = "lá em cima, na barra do endereço";
-    else document.getElementById("seta").hidden = false;
-  } else if (android) {
-    mostra("android");
-  } else {
-    mostra("computador");
-  }
-  // O Chrome do Android oferece instalar com um toque
-  var pedido = null;
-  addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); pedido = e;
-    document.querySelector('[data-caso="android"]').hidden = true; mostra("android-botao");
-  });
-  document.getElementById("instalar").onclick = function () {
-    if (!pedido) return; pedido.prompt();
-    pedido.userChoice.then(function (r) { if (r.outcome === "accepted") res("Pronto! Abra o Osirion pelo ícone na tela inicial."); pedido = null; });
-  };
-  addEventListener("appinstalled", function () { res("Pronto! Abra o Osirion pelo ícone na tela inicial."); });
-  document.querySelectorAll("[data-copiar]").forEach(function (b) { b.onclick = copiar; });
-  document.getElementById("mandar").onclick = function () {
-    if (navigator.share) navigator.share({ title: "Osirion", text: "Osirion: sonho lúcido e viagem astral. Abre e instala no celular:", url: url }).catch(function () {});
-    else copiar();
-  };
-  addEventListener("scroll", function () { document.getElementById("seta").hidden = true; }, { once: true });
+<svg class="selo" viewBox="380 190 520 910" aria-hidden="true"><path d="M520 210 622 320 722 210M622 320V1080M410 535H622M400 608H545M622 530 745 420 805 545 885 460M478 855H760M515 750 725 960M725 750 515 960"/></svg>
+<script>{
+  const q = location.search, abrir = document.getElementById("abrir");
+  if (/[?&]ponte=/.test(q)) abrir.href = "/" + q;
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
-})();
-</script>
+  // O céu em 3D: estrelas em volta, o céu gira devagar e segue o dedo; ao entrar, a viagem acelera
+  const c = document.getElementById("ceu"), g = c.getContext("2d"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, R; const tam = () => { R = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * R; c.height = H * R; g.setTransform(R, 0, 0, R, 0, 0); };
+  tam(); addEventListener("resize", tam);
+  let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const pts = [];
+  for (let k = 0; k < 800; k++) { const u = rnd() * 2 - 1, th = rnd() * 6.283, r = Math.sqrt(1 - u * u), d = 60 + rnd() * 140, t = rnd();
+    pts.push({ x: r * Math.cos(th) * d, y: u * d * .8, z: r * Math.sin(th) * d, s: .4 + Math.pow(rnd(), 3) * 1.8, c: t < .1 ? [230, 200, 140] : [200, 206, 230], f: rnd() * 6.28 }); }
+  const nucleos = [];
+  const galaxia = (cx, cy, cz, n, tint, inc) => { nucleos.push([cx, cy, cz]); for (let k = 0; k < n; k++) { const br = k % 2, a = rnd() * 6.28, rr = Math.pow(rnd(), .6) * 24, ang = rr * .45 + br * 3.14 + a * .12 + (rnd() - .5) * .7;
+      const x = Math.cos(ang) * rr, z = Math.sin(ang) * rr; pts.push({ x: cx + x, y: cy + z * Math.sin(inc) + (rnd() - .5) * 1.4, z: cz + z * Math.cos(inc), s: .35 + rnd() * .7, c: rr < 5 ? [255, 236, 200] : tint, f: rnd() * 6.28, gal: 1 }); } };
+  
+  let rot = 0, pit = .08, vel = quieto ? 0 : .00035, arr = null, voo = 0, t0 = performance.now(), cad = [];
+  addEventListener("pointerdown", e => { arr = [e.clientX, e.clientY]; });
+  addEventListener("pointermove", e => { if (!arr) return; rot += (e.clientX - arr[0]) * .005; pit = Math.max(-.6, Math.min(.6, pit + (e.clientY - arr[1]) * .004)); arr = [e.clientX, e.clientY]; });
+  addEventListener("pointerup", () => { arr = null; }); addEventListener("pointercancel", () => { arr = null; });
+  const quadro = agora => {
+    const tt = (agora - t0) / 1000, luz = Math.min(1, tt / 2.2);
+    rot += vel * (1 + voo * 30); const cam = 0 - voo * 120, foco = Math.min(W, H) * 1.1;
+    g.clearRect(0, 0, W, H);
+    const neb = g.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .42, Math.max(W, H) * .75);
+    neb.addColorStop(0, "rgba(22,22,48," + .5 * luz + ")"); neb.addColorStop(1, "rgba(5,6,13,0)"); g.fillStyle = neb; g.fillRect(0, 0, W, H);
+    const cr = Math.cos(rot), sr = Math.sin(rot), cp = Math.cos(pit), sp = Math.sin(pit);
+    g.globalCompositeOperation = "lighter";
+    for (const p of pts) {
+      let x = p.x * cr - p.z * sr, z = p.x * sr + p.z * cr, y = p.y * cp - z * sp; z = p.y * sp + z * cp; z -= cam;
+      if (z < 2) continue; const k = foco / z, px = W / 2 + x * k, py = H * .45 + y * k;
+      if (px < -20 || px > W + 20 || py < -20 || py > H + 20) continue;
+      const bri = luz * Math.min(1, 150 / z) * (p.gal ? .2 : .32 + .22 * Math.sin(tt * 1.6 + p.f)), rad = Math.max(.5, p.s * k * (p.gal ? .022 : .032));
+      g.fillStyle = "rgba(" + p.c[0] + "," + p.c[1] + "," + p.c[2] + "," + Math.min(1, bri) + ")";
+      if (voo > 0 && !p.gal) { g.strokeStyle = g.fillStyle; g.lineWidth = rad; g.beginPath(); g.moveTo(px, py); g.lineTo(W / 2 + (px - W / 2) * (1 - voo * .35), H * .45 + (py - H * .45) * (1 - voo * .35)); g.stroke(); }
+      else { g.beginPath(); g.arc(px, py, rad, 0, 6.283); g.fill(); }
+    }
+    if (!quieto && Math.random() < .0025 && tt > 4) cad.push({ x: Math.random() * W, y: Math.random() * H * .5, a: 2.3 + Math.random() * .6, v: 7 + Math.random() * 5, l: 1 });
+    cad = cad.filter(s => s.l > 0); for (const s of cad) { s.x += Math.cos(s.a) * s.v; s.y += Math.sin(s.a) * s.v; s.l -= .02;
+      const gr = g.createLinearGradient(s.x, s.y, s.x - Math.cos(s.a) * 90, s.y - Math.sin(s.a) * 90); gr.addColorStop(0, "rgba(255,236,200," + s.l + ")"); gr.addColorStop(1, "rgba(255,236,200,0)");
+      g.strokeStyle = gr; g.lineWidth = 1.2; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - Math.cos(s.a) * 90, s.y - Math.sin(s.a) * 90); g.stroke(); }
+    for (const n of nucleos) { let x = n[0] * cr - n[2] * sr, z = n[0] * sr + n[2] * cr, y = n[1] * cp - z * sp; z = n[1] * sp + z * cp; z -= cam; if (z < 2) continue;
+      const k = foco / z, px = W / 2 + x * k, py = H * .45 + y * k, rr = 7 * k, gr = g.createRadialGradient(px, py, 0, px, py, rr);
+      gr.addColorStop(0, "rgba(255,230,190," + .12 * luz + ")"); gr.addColorStop(1, "rgba(255,230,190,0)"); g.fillStyle = gr; g.beginPath(); g.arc(px, py, rr, 0, 6.283); g.fill(); }
+    g.globalCompositeOperation = "source-over";
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+  abrir.addEventListener("click", e => { if (quieto) return; e.preventDefault(); document.body.classList.add("indo");
+    const ini = performance.now(); const sobe = () => { voo = Math.min(1, (performance.now() - ini) / 900); if (voo < 1) requestAnimationFrame(sobe); else location.href = abrir.href; }; sobe(); });
+}</script>
 </body>
 </html>

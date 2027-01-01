@@ -977,7 +977,8 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .nivel-card { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; background: linear-gradient(160deg, color-mix(in srgb, var(--nevoeiro) 16%, var(--ceu-2)), var(--ceu-2)); }
 .nivel-card > img { width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--nevoeiro) 60%, transparent)); }
 .nivel-card .degraus, .nivel-card > p { grid-column: 1 / -1; }
-.degraus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.degraus { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 4px; }
+.degraus span { overflow-wrap: normal; word-break: normal; hyphens: none; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .degraus span { font-size: 10.5px; text-align: center; padding: 6px 2px; border-radius: 8px; background: var(--ceu); color: var(--areia-2); border-top: 2px solid var(--ceu-3); }
 .degraus .feito { border-top-color: var(--cristal); color: var(--areia); }
 .degraus .aqui { border-top-color: var(--nevoeiro); color: var(--areia); background: color-mix(in srgb, var(--nevoeiro) 18%, var(--ceu)); font-weight: 600; }
@@ -2890,7 +2891,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const s = estiloAtual(); if (!s) return "";
     const k = passoAtual(), c = passoDe(s);
     const tecs = s.tecnicas.filter(t => NOITE[t]).map((t, i) => `<button class="lua-item ${i < k ? "feita" : i === k ? "atual" : "futura"}" ${i <= k ? `data-tecnica="${t}"` : "disabled"}><span class="lua-ic" aria-hidden="true"></span>
-        <span><b>${esc(NOITE[t].nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? (c.noites ? `A técnica de agora · ${Math.min(7, c.noites)} de 7 noites` : "A técnica de agora · conta quando você marcar, à noite") : "Chega com as noites"}</span></span></button>`);
+        <span><b>${esc(NOITE[t].nome)}</b><span class="suave">${i < k ? "Já recebida · toque para repetir" : i === k ? (c.noites ? `A técnica de agora · ${Math.min(7, c.noites)} de 7 noites` : "A técnica de agora · 0 de 7 noites") : "Chega com as noites"}</span></span></button>`);
     return `<section class="luas"><span class="rotulo">A sua tradição</span><h1>${esc(s.nome)}</h1><p class="suave">${esc(s.sub)}.</p>${s.origem ? `<p class="origem-trad"><span class="rotulo">De onde vem</span>${esc(s.origem)}</p>` : ""}
       <span class="rotulo">As técnicas da noite</span>${aosPoucos(tecs, k, "Ver todas as técnicas")}</section>${ensinamentosTradicao(s)}`;
   }
@@ -3267,7 +3268,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { k: "diario", tit: "O seu diário", txt: "Tudo começa pela lembrança. Amanhã, ao acordar, fique parado e anote o que lembrar, mesmo que seja só um pedaço. Você pode escrever ou gravar com a voz.", bt: 'data-aba="diario"', rot: "Abrir o diário" },
     { k: "dormir", tit: "A hora de dormir", txt: "Ao deitar, toque na lua no meio da barra de baixo. A tela fica vermelha, para não despertar os olhos, e ali estão a afirmação, a técnica e o som da noite.", bt: 'data-acao="dormir"', rot: "Conhecer o Dormir" },
     { k: "som", tit: "O som da técnica", txt: "Cada técnica da noite tem um som que combina com ela. Guarde o som no celular e ele toca mesmo sem internet.", bt: () => est.tecnicaEscolhida ? 'data-acao="tecnica"' : 'data-acao="escolher-tecnica"', rot: "Ver a técnica e o som" },
-    { k: "ceu", tit: "Como você está sonhando", txt: "Quantas noites você anotou, quantas tiveram lucidez e o que ajuda ou atrapalha as suas noites. Fica na Jornada, em “Como você está sonhando”.", bt: 'data-aba="ceu"', rot: "Ver os resultados" },
+    { k: "ceu", tit: "Como você está sonhando", txt: "Quantas noites você anotou, quantas tiveram lucidez e o que ajuda ou atrapalha as suas noites. Fica na Jornada, em “Como você está sonhando”.", bt: 'data-aba="ceu"', rot: "Ver como você está sonhando" },
     { k: "teste", tit: "O teste de realidade", txt: "Uma semana de sonhos anotados. Chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => testeLiberado() },
     { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
     { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o oráculo dos alvos") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
@@ -3576,7 +3577,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (!recebidas.length) return "";
     const aberta = recebidas.filter(f => !m[f.k].cumpriu && !m[f.k].adiado).pop();
     return aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : "";
-    return `<section class="ja-passou"><div class="momento-cab"><h2>As palavras do mestre</h2></div>
+    return `<section class="ja-passou"><div class="momento-cab"><h2>O mestre</h2></div>
       ${aberta ? `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>` : ""}
       ${recebidas.map(f => `<details class="mestre-item"><summary><b>${esc(f.titulo)}</b><span class="suave">${m[f.k].adiado ? "boas-vindas" : m[f.k].cumpriu ? "missão cumprida" : "missão aberta"}</span></summary>
         <div class="mestre-fala">${emLinhas(textoFala(f))}</div>
@@ -3839,7 +3840,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const eu = await fs.collection("perfis").doc(u.uid).get();
       const lig = (eu.exists && eu.data().ligados) || [];
       // o chamado da dona do Osirion: quem entra no app recebe, uma vez, o convite dela para a ponte
+      // o chamado da dona só chega depois de 7 dias de prática; a própria dona se registra logo na primeira vez
       if (!est.donaVista) { try { await fnPonte("souDona").catch(() => {}); const r = await fnPonte("dona");
+        if (r.uid && r.uid !== u.uid && diasDePratica() < 7) r.uid = null;
         if (r.uid) { est.donaVista = 1; if (r.uid !== u.uid && !lig.includes(r.uid) && !est.ponteLink) est.ponteLink = r.uid; salvar(); } } catch (e) {} }
       const perfis = await Promise.all(lig.map(id => fs.collection("perfis").doc(id).get().catch(() => null)));
       const encs = (await fs.collection("encontros").where("membros", "array-contains", u.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (x.criado || 0) - (y.criado || 0));
@@ -3931,14 +3934,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     // quem está no céu: a pessoa no centro; as outras em anéis de 6, 9, 12… em volta, com um pouco de altura
     const corpos = [{ id: null, nome: meuNome, p: [0, 0, 0], g: galaxia3D(meuCosmo(), 1, noitesPublicas()), fios: 0, nivel: NIVEIS[nivel().i].nome }];
     { let k = 0, anel = 0, q = 6; while (k < am.length) { const nq = Math.min(q, am.length - k);
-      for (let j = 0; j < nq; j++, k++) { const a = am[k], t = j * 2 * Math.PI / nq + anel * .5 + ((k * 31) % 9 - 4) * .04, r = 9 + anel * 6 + ((k * 17) % 5) * .5, h = ((k * 53) % 9 - 4) * 1.1;
+      for (let j = 0; j < nq; j++, k++) { const a = am[k], t = j * 2 * Math.PI / nq + anel * .5 + ((k * 31) % 9 - 4) * .04, r = (am.length <= 3 ? 6 : 9) + anel * 6 + ((k * 17) % 5) * .5, h = ((k * 53) % 9 - 4) * 1.1;
         corpos.push({ id: a.id, nome: a.nome, p: [Math.cos(t) * r, h, Math.sin(t) * r], g: galaxia3D(cosmoDe(a), k + 3, a.noites), fios: (a.fios || []).length, nivel: NIVEIS[a.nivel || 0].nome }); }
       anel++; q += 3; } }
     // o fundo: estrelas numa esfera grande
     const fundo = []; { let x = 777; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
       for (let k = 0; k < 1400; k++) { const u = rnd() * 2 - 1, th = rnd() * 6.28, r = Math.sqrt(1 - u * u); fundo.push([r * Math.cos(th) * 120, u * 120, r * Math.sin(th) * 120, .3 + rnd() * .9]); } }
     const maxR = corpos.reduce((m, c) => Math.max(m, Math.hypot(c.p[0], c.p[2])), 0);
-    const inicio = { yaw: .5, pitch: .42, dist: Math.max(12, maxR * 1.5 + 5), alvo: [0, 0, 0] };
+    const inicio = { yaw: .5, pitch: .42, dist: Math.max(12, maxR * (box.clientHeight > box.clientWidth * 1.1 ? 2.3 : 1.5) + 5), alvo: [0, 0, 0] };
     const cam = Object.assign({}, inicio, { alvo: [0, 0, 0] }), voo = { de: null, para: null, t: 1 };
     let W = 0, H = 0, dpr = 1, ocioso = 0, focado = null;
     const medir = () => { dpr = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
@@ -3953,7 +3956,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       foco.hidden = false; foco.querySelector("b").textContent = c.nome; foco.querySelector(".cf-nivel").textContent = c.nivel;
       foco.querySelector(".cf-num").innerHTML = [[tot, tot === 1 ? "noite" : "noites"], [k[3] + k[2], "com lucidez"], [k[4], k[4] === 1 ? "viagem" : "viagens"], [c.fios, c.fios === 1 ? "encontro" : "encontros"]]
         .filter(([n], j) => j === 0 || n).map(([n, t]) => `<span><i>${n}</i>${t}</span>`).join("");
-      const bt = foco.querySelector(".cf-ver"); bt.hidden = !c.id; bt.dataset.universo = c.id || ""; };
+      const bt = foco.querySelector(".cf-ver"); bt.hidden = !c.id; bt.dataset.universo = c.id || "";
+      // o universo de outra pessoa: depois do voo até ele, abre a página inteira dela (nível, ganhos, encontros)
+      if (c.id) setTimeout(() => { if (focado === i && box.isConnected) abrirUniverso(c.id); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 200 : 1300); };
     box.querySelector(".ceu3d-centro").onclick = () => { focado = null; foco.hidden = true; voar([0, 0, 0], inicio.dist); voo.pitch = [cam.pitch, inicio.pitch]; };
     nomesEl.onclick = e => { const b = e.target.closest(".ceu3d-nome"); if (b) { e.stopPropagation(); focar(+b.dataset.i); } };
     // gestos: um dedo gira, dois dedos aproximam; um toque curto escolhe o universo mais perto
@@ -4076,10 +4081,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="pedido-fio">
         <div class="uni" style="left:50%;top:13%">${cosmoSvg(110, cosmoDe(a), k + 3)}<b>${esc(a.nome)}</b></div>
         <svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fio-vai" d="M50 84 C30 64 70 38 50 18" stroke="#f5c75b" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>
-        <div class="uni eu" style="left:50%;top:88%">${cosmoSvg(80, meuCosmo(), 1)}<b>Você</b></div>
+        <div class="uni eu" style="left:50%;top:88%">${cosmoSvg(80, meuCosmo(), 1)}<b>${esc(chamado())}</b></div>
       </div>
       <div class="pedido-campos">
-        <span class="rotulo">Encontro entre mundos</span>
+        <span class="rotulo">Um encontro do lado de lá</span>
         <div class="tit-pedido">Em que noite?</div>
         <div class="bateu-grupo" data-grupo="noite"><button class="bateu" aria-pressed="true" data-v="${noiteDeHoje()}">Esta noite</button><button class="bateu" aria-pressed="false" data-v="${amanha}">Amanhã</button><button class="bateu" aria-pressed="false" data-v="${isoMais(noiteDeHoje(), 2)}">${esc(cap(deIso(isoMais(noiteDeHoje(), 2)).toLocaleDateString("pt-BR", { weekday: "long" })))}</button></div>
         <div class="tit-pedido">Onde vocês se encontram?</div>
@@ -4147,7 +4152,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function ponteNaNoite() {
     return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
       const k = amigasPonte().indexOf(a);
-      return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro entre mundos", tit: "Com " + a.nome },
+      return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro do lado de lá", tit: "Com " + a.nome },
         `<div class="par-noite">${fioEtereo()}<span class="pn-a">${cosmoSvg(78, meuCosmo(), 1)}</span><span class="pn-b">${cosmoSvg(78, cosmoDe(a), k + 3)}</span></div>
         ${comandoEncontro(a.nome, a.marcado.lugar)}`);
     }).join("");
@@ -4192,12 +4197,15 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         return `<div class="ganhos-uni"><span class="rotulo">Como está sendo</span>
           <div class="ganhos-num">${g.map(([n, t, q]) => `<span><b>${n}</b>${esc(t)}<small>${esc(q)}</small></span>`).join("")}</div>
           ${gg.marco ? `<p class="ganho-frase">✦ ${esc(gg.marco)}</p>` : ""}${gg.tecnica ? `<p class="suave">Praticando agora: ${esc(gg.tecnica)}</p>` : ""}</div>`; })()}
+      ${(() => { const ns = a.noites || "", k = [0, 0, 0, 0, 0]; for (const ch of ns) k[+ch]++; if (!ns.length) return "";
+        const enc = (a.fios || []).length, l = [[ns.length, ns.length === 1 ? "noite no céu" : "noites no céu"], [k[2] + k[3], "com lucidez"], [k[4], k[4] === 1 ? "viagem astral" : "viagens astrais"], [enc, enc === 1 ? "encontro com você" : "encontros com você"]].filter(([n], j) => j < 1 || n);
+        return `<div class="ganhos-uni"><span class="rotulo">Desde o começo</span><div class="ganhos-num">${l.map(([n, t]) => `<span><b>${n}</b>${esc(t)}</span>`).join("")}</div></div>`; })()}
       ${estadoEncontro(a)}
       ${c ? `<div class="convite-uni"><span class="rotulo">${esc(a.nome)} te convidou para um encontro</span><q>${esc(c.recado || "Me encontra no sonho?")}</q>
         <p class="suave">${esc(cap(/^\d{4}-/.test(c.noite || "") ? dataNoite(c.noite) : c.noite || ""))}${c.lugar ? `, ${esc(/^\d{4}-/.test(c.noite || "") ? emLugar(c.lugar) : c.lugar)}` : ""}</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button></div></div>` : ""}
       <div class="uni-acoes">
-        <button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}"><i></i><span><b>Encontro entre mundos</b><span>Marcar uma noite para se encontrarem no sonho</span></span></button>
+        <button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}"><i></i><span><b>Marcar um encontro do lado de lá</b><span>Escolham uma noite e um lugar. De manhã, cada um conta o que viu.</span></span></button>
       </div>
       ${(a.fios || []).length ? `<span class="rotulo">O fio entre vocês</span><div class="fio-uni">${a.fios.map(f => `<div><small>${esc(deIso(f.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</small>${esc(f.txt)}</div>`).join("")}</div>` : ""}
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
@@ -5120,7 +5128,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // O que o olho fala depois de cada trecho da prática do nevoeiro (pelo começo do parágrafo).
   const OLHO_NEVOEIRO = {
     "Vá além disso": "Não brigue com os pensamentos. Deixe que passem, como carros lá fora.",
-    "Estamos tão acostumados": "Nas primeiras noites é comum adormecer antes de ver qualquer coisa. Faz parte do treino.",
+    "Estamos tão acostumados": "Nas primeiras noites é comum adormecer antes de ver qualquer coisa. Com algumas noites de treino, você fica consciente por mais tempo.",
     "Durante o trajeto": "Se vier um zumbido ou uma vibração, fique quieto e continue. Você está perto.",
     "À medida": "Feche os olhos agora e olhe para o escuro: esse é o lugar onde as imagens aparecem.",
     "Nesse estágio": "Quando a luz vier, não tente agarrar. Só olhe para ela."
@@ -6221,7 +6229,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const it = presentesRecebidos(); if (!it.length) return "";
     const esp = it.filter(x => !x.feito).length;
     return `<button class="mapa-card" data-acao="mapa-presentes"><span class="livro-ic"><img src="${IMG.marca}" alt=""></span>
-      <span class="mapa-txt"><b>O mestre</b>
+      <span class="mapa-txt"><b>Os presentes do mestre</b>
         <span class="suave">tudo o que ele disse e deixou · ${esp ? `${esp} esperando por você` : "tudo feito"}</span></span>
       <span class="mapa-ir" aria-hidden="true">›</span></button>`;
   }
@@ -6251,7 +6259,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="livro-pres"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo"><button class="fechar" data-fechar>← Jornada</button></div>
       <img class="lv-olho" src="${IMG.marca}" alt="">
-      <h1 class="sala-tit">O mestre</h1>
+      <h1 class="sala-tit">Os presentes do mestre</h1>
       <p class="sala-sub">Cada vez que você dá um passo no caminho, o mestre fala com você e deixa um presente: uma prática e uma missão para cumprir. Na manhã seguinte chega o presente do dia, uma prática curta. Aqui fica tudo, do mais novo ao mais antigo.</p>
       <div class="sala-orn" aria-hidden="true"><i></i><span>✦</span><i></i></div>
       ${itens.length ? grupos : '<p class="sala-sub">Os presentes chegam com as palavras do mestre.</p>'}
@@ -6265,7 +6273,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <img class="ceu-nut" src="${ILUS("nut-estrelas")}" alt="">
       <span class="ceu-txt"><span class="rotulo">O que as suas noites mostram</span><b>Como você está sonhando</b>
         <span class="suave">${n ? `${n} ${n === 1 ? "noite anotada" : "noites anotadas"} · ${luc} com lucidez` : "Recordação, lucidez e o que atrapalha as noites"}</span>
-        <span class="ceu-ir">Ver meus resultados →</span></span>
+        <span class="ceu-ir">Ver como você está sonhando →</span></span>
     </button>`;
   }
   function cartaoChama() {
@@ -7041,7 +7049,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       return `<div class="faixa-linha"><button class="faixa" ${attr} aria-pressed="false"><span class="pp" aria-hidden="true"></span><span class="faixa-t"><b>${esc(nome)}</b>${min ? `<i class="faixa-min">${min} min</i>` : ""}<small>${esc(det)}</small></span></button><button class="baixar-som" data-baixar="${esc(arqs.join("|"))}" aria-label="Baixar ${esc(nome)} para o celular"><svg viewBox="0 0 24 24"><path class="seta" d="M12 4v11M7 10l5 5 5-5M5 19h14"/><path class="certo" d="M6 12.5l4 4 8-9"/></svg></button></div>`; };
     const arqTambor = k => "sons/" + k + (/\.(mp3|m4a)$/.test(k) ? "" : ".mp3"), arqsFundo = k => ["entrada", "fundo", "saida"].map(f => arqSom(k, f));
     const grupo = (tit, sub, itens, fone) => `<section class="sala-grupo"><div class="sala-cab"><h2>${esc(tit)}</h2>${fone ? '<span class="sala-fone">com fone</span>' : ""}</div>${sub ? `<p>${esc(sub)}</p>` : ""}<div class="faixas">${itens.join("")}</div></section>`;
-    const SUB_GRUPO = {"Natureza": "Sem batidas. Tocam bem no alto-falante do celular.", "Para adormecer": "Levam o cérebro, devagar, do relaxamento ao ritmo do sono.", "Para sair do corpo": "O corpo dorme e a mente fica acordada: é desse ponto que se sai do corpo. Use junto com a técnica da noite.", "Galácticos": "Paisagens amplas para aquietar a mente e descer ao repouso.", "Atravessar o tempo": "Uma faixa longa para as noites de prática prolongada."};
+    const SUB_GRUPO = {"Natureza": "Sem batidas. Tocam bem no alto-falante do celular.", "Para adormecer": "Levam o cérebro, devagar, do relaxamento ao ritmo do sono.", "Para sair do corpo": "Mantêm a mente acordada enquanto o corpo dorme e preparam cada etapa da saída: o limiar, as vibrações, o zumbido. Use junto com a técnica da noite.", "Galácticos": "Paisagens amplas para aquietar a mente e descer ao repouso.", "Atravessar o tempo": "Uma faixa longa para as noites de prática prolongada."};
     const fundo = SONS_GRUPOS.map(([g, l]) => { const [tit, fone] = g.split(" · "); return grupo(tit, SUB_GRUPO[tit] || "", l.map(([k, n, det]) => faixa(`data-som="${k}"`, n, det, arqsFundo(k))), !!fone); }).join("");
     return `<div class="sala-sons"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div class="sala-topo">${voltar}</div>

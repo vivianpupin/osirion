@@ -18,7 +18,7 @@ window.REINOS = [
   ] },
   { id: "montanhas", ilus: "montanha-fita", nome: "As montanhas", alvos: [
     ["O alto do Everest", "Ar fino e gelado, um mar de nuvens abaixo e bandeiras de oração cantando no vento."],
-    ["Uma caverna nos Himalaias", "Uma fogueira pequena, um Sadhu meditando imóvel e o frio da pedra nas costas."],
+    ["Uma caverna nos Himalaias", "Uma fogueira pequena, um sadhu meditando imóvel e o frio da pedra nas costas."],
     ["O Monte Kailash", "Uma montanha sagrada coberta de neve, perfeita, refletida num lago azul."],
     ["A Chapada dos Veadeiros", "Cristais no chão de pedra, cachoeiras ao longe e um céu de estrelas que parece perto."],
     ["Um mosteiro no alto do Tibete", "Paredes vermelhas, tambores graves, monges cantando e o vento das alturas."],
@@ -59,7 +59,7 @@ window.REINOS = [
     ["A sala do seu próprio coração", "Um quarto quente e iluminado dentro do peito, onde você pode cuidar do que precisa."]
   ] },
   { id: "mestres", ilus: "meditacao-figura", nome: "Os mestres", alvos: [
-    ["Os Sadhus dos Himalaias", "Homens de cabelos longos e cinzas no corpo, meditando em silêncio na montanha."],
+    ["Os sadhus do Himalaia", "Homens de cabelos longos e cinzas no corpo, meditando em silêncio na montanha."],
     ["Uma xamã da floresta", "Uma mulher pintada de urucum que canta ao lado do fogo e sabe o caminho dos sonhos."],
     ["Um sábio tibetano da yoga dos sonhos", "Um lama sorridente que ensina a reconhecer o sonho dentro do sonho."],
     ["Uma sacerdotisa de Ísis", "Vestes brancas, um templo à beira do Nilo e um segredo guardado para você."],
