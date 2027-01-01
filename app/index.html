@@ -3665,7 +3665,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (hr >= 4 && hr < 12 && rasc) c = { rot: "Ao acordar", tit: "Completar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
       txt: rasc === 1 ? "Você gravou um sonho de madrugada.\nAgora conte como foi a noite." : `Você gravou ${rasc} sonhos de madrugada.\nAgora conte como foi a noite.`, bt: `<button class="btn largo" data-acao="anotar-agora">Completar</button>` };
     else if (hr >= 4 && hr < 12 && !anotou) c = { rot: "Ao acordar", tit: "Anotar o sonho", arte: `<span class="moeda-antiga mini"><span class="relevo"><i class="olho-g"></i></span></span>`,
-      txt: (instrucoesAcordar() || ["O que ficou da noite?", "Mesmo um pedaço já serve."]).join("\n"), bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
+      txt: (instrucoesAcordar() || ["Antes de levantar, conte o que lembrar: um lugar, uma pessoa, uma cor, o que sentiu."]).join("\n"), bt: `<button class="btn largo" data-acao="anotar-agora">Anotar agora</button>` };
     else if (noite && descansando()) { const { t } = tecnicaAtual();
       c = { rot: "Esta noite", tit: "Noite de descanso", arte: `<img src="${ILUS(t.ilus)}" alt="">`, txt: `Sem técnica até ${dataCurta(est.tecDescanso)}. Só durma bem. Depois, “${t.nome}”.`,
         bt: `<button class="btn largo" data-acao="dormir">Vou dormir</button><button class="btn fantasma largo" data-tecp="voltar">Voltar à técnica agora</button>` }; }
@@ -4580,7 +4580,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div style="display:flex;align-items:center;gap:8px">${iconeNoite(d.tipo, "peq")}${d.grau != null ? luaGrau(d.grau, 22) : ""}</div>
       ${d.cor ? `<span class="suave">Nevoeiro ${esc(d.cor)}</span>` : ""}
       ${d.titulo ? `<b class="titulo-sonho">${realcar(d.titulo, busca.trim())}</b>` : ""}
-      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra. Continue praticando com convicção.</span>'}</p></div>`;
+      <p>${d.texto ? realcar(d.texto, busca.trim()) : '<span class="suave">Noite negra: nada ficou desta noite.</span>'}</p></div>`;
   }
 
   // o que abre ao tocar no sonho: tudo o que a pessoa marcou naquela noite, em linhas curtas
@@ -4755,7 +4755,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         return `<div class="placar placar-diario">${["Noite negra", "Sonhos", "Lucidez parcial", "Sonho lúcido", "Viagem astral"].map((n, k) => `<span>${iconeNoite(k, "mini")}<b>${cont[k]}</b><small>${n}</small></span>`).join("")}</div>`; })() : ""}
       ${climaDaSemana()}
       <div class="lista-sonhos d1" id="lista-sonhos">${achadas.length ? listaDayOne(achadas)
-        : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar. Até um fragmento conta.</p></div>'}</div>
+        : '<div class="vazio-diario"><p>Nenhum sonho anotado ainda.</p><p class="suave">Amanhã cedo, antes de levantar, anote o que lembrar: um lugar, uma cena, o que sentiu.</p></div>'}</div>
       <button class="btn largo" data-modo="gravar">Anotar um sonho</button>`;
   }
   // Buscar: só a busca nos sonhos
@@ -5120,9 +5120,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div style="align-self:stretch;text-align:left">${voltar}</div>
         <span class="rotulo">Antes de dormir</span>
         <h1>Oráculo de Alvos</h1>
-        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite!</p>
+        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite.</p>
         <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
-        ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
+        ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: o altar ganhou os lugares da Lua Cheia, que só aparecem nestas noites.</p>' : ""}
         <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
           ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r === LUA || r === SEUS ? "especial" : ""}" data-k="${r}">${planetaReino(a)}</div>`; }).join("")}</div>
         <div class="barra-s" aria-hidden="true"><i id="barra-s"></i></div>
@@ -6115,7 +6115,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${lista.length ? lista.map(d => `<details class="elem-sonho"><summary><span class="elem-noite">${esc(deIso(isoNoite(d)).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}</span>${d.titulo ? `<b>${esc(cap(d.titulo))}</b>` : ""}<span class="elem-trecho">${esc((d.texto || "").trim().slice(0, 140).replace(/\s+\S*$/, ""))}…</span></summary><div class="elem-todo">${emLinhas((d.texto || "").trim())}</div></details>`).join("")
         : `<p class="suave">Quando ${esc(x.artigo)} aparecer nos seus sonhos, o que você contar no diário vem para cá.</p>`}` : "";
     const faltam = ELEMENTOS.filter(e => !temElemento(e.id));
-    return `<div class="tela elem-tela">${voltar}<span class="rotulo">Contatos com as forças da natureza</span><h1>Os quatro espíritos</h1><p class="suave elem-leg">A terra, a água, o ar e o fogo estão em nós e em tudo o que vive. No sonho, cada um deles pode ser encontrado. O encontro desperta a lembrança da nossa natureza infinita, protege e abre caminho para a travessia.</p><p class="suave elem-leg">A cada encontro, um traço se revela.</p>${pedra}${conversas}
+    return `<div class="tela elem-tela">${voltar}<span class="rotulo">Contatos com as forças da natureza</span><h1>Os quatro espíritos</h1><p class="suave elem-leg">A terra, a água, o ar e o fogo estão em nós e em tudo o que vive. No sonho, cada um deles pode ser encontrado. O encontro desperta a lembrança da nossa natureza infinita, protege e abre caminho para a travessia.</p>${pedra}${conversas}
       ${faltam.length ? `<h2 class="elem-h">${ganhos.length ? "Ainda por encontrar" : "Terra, água, ar e fogo"}</h2>${faltam.map(e => `<details class="elem-l"${e === est0 ? " open" : ""}><summary><b>${esc(e.nome)}</b><span class="suave">${e === est0 ? "a força desta estação" : "a força d" + (e.estacao === "primavera" ? "a " : "o ") + esc(e.estacao)}</span></summary>
         <div class="elem-c">${emLinhas(e.pratica)}<button class="btn fantasma largo" data-elem="${e.id}">Encontrei ${esc(e.artigo)} no sonho</button></div></details>`).join("")}` : ""}</div>`;
   }
@@ -6384,7 +6384,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${aberta ? (aberta.ir && podeIr(aberta) ? `<button class="missao missao-mestre" data-acao="mestre-ir" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}<span class="missao-link">${IR_MISSAO[aberta.ir]} ›</span></span></button>`
         : `<button class="missao missao-mestre" data-acao="mestre-presente" data-k="${aberta.k}"><span class="marca-m">✦</span><span><small>Missão do mestre</small>${esc(aberta.missao)}</span></button>`) : ""}
       ${s.lista.map(x => `<button class="missao ${x.ok ? "ok" : ""}" ${x.m.ir()}><span class="marca-m">${x.ok ? "✦" : ""}</span><span>${esc(x.m.txt)}<span class="trilho-m"><i style="width:${x.v / x.m.meta * 100}%"></i></span></span><b>${x.v}/${x.m.meta}</b><span class="missao-ir" aria-hidden="true">›</span></button>`).join("")}
-      <p class="suave miuda">${s.completa ? "Semana cumprida. O selo da semana inteira é seu." : "Cumpra as três até domingo e ganhe o selo da semana inteira. Toda segunda chegam missões novas."}</p></section>`;
+      <p class="suave miuda">${s.completa ? "Semana cumprida: o selo da semana fica na Jornada, em Conquistas." : "Cumpra as três até domingo e ganhe o selo da semana inteira. Toda segunda chegam missões novas."}</p></section>`;
   }
   // O mapa da jornada: uma carta celeste antiga, como uma carta de tarô gravada em ouro. Do corpo, no centro, a consciência
   // viaja para fora, esfera por esfera (os estados que Monroe descreveu, com os nomes do Arhat), em espiral pela galáxia, até o santuário na borda do céu.
@@ -7241,7 +7241,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
-        ${descansando() ? '<p class="suave miuda descanso-noite">Noites de descanso: sem técnica. Só durma bem.</p>' : ""}
+        ${descansando() ? '<p class="suave miuda descanso-noite">Noites de descanso: sem técnica, para o corpo e a mente se recuperarem.</p>' : ""}
         ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
           `${passoAPasso(tecnicaDaNoite().passos, "noite")}${dificuldades(tecnicaDaNoite(), "dif-noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
@@ -7249,7 +7249,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
           : livre("sorteio") ? linhaNoite("alvo", "O alvo desta noite", "Sortear um alvo", 'data-acao="sortear"') : ""}
         ${!livre("despertar") ? "" : dobraNoite({ ic: "sino", rot: "Despertar de madrugada", tit: "Um sino suave" }, `
           <button class="desp" id="desp" aria-pressed="false"><b>${despertar()}</b><span>Um sino suave cinco horas depois de deitar${temMadrugada ? ", para a prática da madrugada" : ""}. Toque para ligar.</span></button>
-          <p class="suave miuda">Funciona com o Osirion aberto nesta tela, o celular carregando e o som ligado. A tela fica escura, mas acordada. <button class="link" id="ouvir-sino">Ouvir o sino</button></p>`)}
+          <p class="suave miuda">Funciona com o Osirion aberto nesta tela, o celular carregando e o som ligado. <button class="link" id="ouvir-sino">Ouvir o sino</button></p>`)}
         ${linhaNoite("barca", "A história da noite", HISTORIAS[0].nome, 'data-historia="0"')}
         ${salaLiberada() ? linhaNoite("som", "Sons para dormir", "A sala dos sons", 'data-acao="sala-sons"') : ""}
         <button class="btn largo apagar" id="apagar">Apagar a luz</button>
