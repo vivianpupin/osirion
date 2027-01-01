@@ -739,6 +739,60 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .semana-l { font-size: 14px; line-height: 1.5; color: var(--areia-2); text-align: center; margin: 2px 8px 4px; }
 .semana-l .link { color: #f0d79b; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .leitura-alvo .passo-l { font-family: var(--display); font-size: 18px; line-height: 1.4; color: #1d2042; margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(29,32,66,.15); }
+/* as explorações fundas: texto corrido, linhas finas, nada de cartões */
+.tempo-l { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
+.tempo-l .bateu-grupo { justify-content: center; }
+.tempo-l .junto-l { color: #f0d79b; font-size: 14px; text-underline-offset: 3px; }
+.grandes-l { width: 100%; text-align: left; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(240,210,150,.18); display: flex; flex-direction: column; }
+.grandes-l .rotulo { color: #e9c98a; }
+.grandes-l > p { margin: 6px 0 10px; }
+.gl { display: flex; flex-direction: column; gap: 2px; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(240,210,150,.12); padding: 12px 0; color: inherit; font: inherit; }
+.gl b { font-family: var(--display); font-weight: 400; font-size: 18px; color: #f6e6c4; }
+.gl small { font-size: 13.5px; color: var(--areia-2); }
+.gl.ativa b { color: #f5c75b; }
+.gl.ativa small { color: #f0d79b; }
+.explo-tela .tela { gap: 12px; padding-bottom: 40px; }
+.explo-ilus { width: 96px; height: 96px; object-fit: contain; opacity: .92; margin-top: 6px; }
+.explo-tela h1 { margin: 0; }
+.explo-tempo { margin: 0; color: #f0d79b; font-size: 15px; }
+.explo-bloco { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(240,210,150,.16); }
+.explo-bloco p { margin: 0; line-height: 1.55; }
+.eye-n { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #e9c98a; font-weight: 600; margin-top: 6px; }
+.explo-metas, .explo-quem { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.explo-metas li { line-height: 1.45; padding-left: 18px; position: relative; }
+.explo-metas li:not(:has(button))::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #e9c98a; }
+.meta-b { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; line-height: 1.45; margin-left: -18px; display: flex; gap: 10px; align-items: flex-start; }
+.meta-b i { flex: none; width: 14px; height: 14px; margin-top: .2em; border-radius: 50%; border: 1px solid #e9c98a; }
+.meta-b[aria-pressed=true] i { background: #f5c75b; box-shadow: 0 0 10px rgba(245,199,91,.7); border-color: #f5c75b; }
+.meta-b[aria-pressed=true] { color: #f6e6c4; }
+.explo-quem li { line-height: 1.5; color: var(--areia); }
+.explo-quem b { display: block; font-family: var(--display); font-weight: 400; font-size: 17px; color: #f6e6c4; }
+.explo-semanas { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid rgba(240,210,150,.25); display: flex; flex-direction: column; gap: 14px; }
+.explo-semanas li { position: relative; }
+.explo-semanas li::before { content: ""; position: absolute; left: -21px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #0b0d1e; border: 1px solid #e9c98a; }
+.explo-semanas li.feito::before { background: #e9c98a; }
+.explo-semanas li.agora::before { background: #f5c75b; box-shadow: 0 0 12px rgba(245,199,91,.8); }
+.explo-semanas small { display: block; font-size: 12px; color: var(--areia-2); }
+.explo-semanas b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; color: #f6e6c4; }
+.explo-semanas p { color: var(--areia); font-size: 14.5px; }
+.explo-semanas li.agora small { color: #f3d08a; }
+.explo-tela .tit-pedido { align-self: stretch; text-align: left; font-size: 17px; }
+.explo-tela .bateu-grupo { align-self: stretch; justify-content: flex-start; }
+.grupo-f { align-self: flex-start; font-size: 12.5px; color: var(--areia-2); margin-top: 6px; }
+.explo-outra { align-self: stretch; display: flex; gap: 8px; }
+.explo-outra .bt-luz { flex: none; width: auto; padding-inline: 18px; }
+.explo-pedido { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 0 14px; border-bottom: 1px solid rgba(240,210,150,.18); }
+.explo-pedido small { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e9c98a; }
+.explo-pedido b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: #f6e6c4; }
+.explo-pedido span { font-size: 14.5px; line-height: 1.5; color: var(--areia); }
+.trilha-e { display: flex; gap: 6px; margin: -2px 0 2px; }
+.trilha-e i { flex: 1; height: 3px; border-radius: 2px; background: rgba(138,106,60,.22); }
+.trilha-e i.f { background: #b48a4a; }
+.trilha-e i.a { background: #d9a441; }
+.explo-tela .trilha-e { width: 100%; max-width: 260px; }
+.explo-tela .trilha-e i { background: rgba(240,210,150,.2); }
+.explo-tela .trilha-e i.f { background: #b48a4a; }
+.explo-tela .trilha-e i.a { background: #f5c75b; }
 .oraculo-exp { font-size: 14px; line-height: 1.5; font-style: italic; color: var(--areia); margin: 0; max-width: 320px; }
 .cartao { background: var(--ceu-2); border: 1px solid var(--ceu-3); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 .cartao .data { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--areia-2); }
@@ -2382,10 +2436,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   // Não é toda noite que tem alvo: ele vale para a noite em que foi sorteado (e para a manhã seguinte, no diário).
   const alvoDaNoite = () => est.alvo && (est.alvoNoite === hojeIso || est.alvoNoite === isoMais(hojeIso, -1)) ? alvoDe(est.alvo) : null;
   function alvoDe(l) {
+    if (l && l.v) return { reino: l.v.reino, ilus: l.v.ilus, nome: l.v.nome, cena: l.v.cena, virtual: true, chegada: window.CHEGADAS[l.c], sentido: window.SENTIDOS[l.s], tarefas: (l.t || []).map(k => window.TAREFAS[k]), pergunta: window.PERGUNTAS[l.q] };
     const R = l && typeof l === "object" ? reino(l.r) : null;
     if (!R || !R.alvos[l.a]) return null;
-    const [nome, cena] = R.alvos[l.a];
-    return { reino: R.nome, ilus: R.ilus, nome, cena, chegada: window.CHEGADAS[l.c], sentido: window.SENTIDOS[l.s], tarefas: l.t.map(k => window.TAREFAS[k]), pergunta: window.PERGUNTAS[l.q] };
+    const [nome, cena, intro] = R.alvos[l.a];
+    return { reino: R.nome, ilus: R.ilus, nome, cena, intro, forca: !!R.forca, chegada: window.CHEGADAS[l.c], sentido: window.SENTIDOS[l.s], tarefas: (l.t || []).map(k => window.TAREFAS[k]), pergunta: window.PERGUNTAS[l.q] };
   }
   const alvoTexto = l => { const a = alvoDe(l); return a ? `${a.nome}. ${a.chegada} Esta noite eu vou até lá e sei que estou sonhando.` : ""; };
 
@@ -4013,7 +4068,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         encs.filter(e => (e.membros || []).includes(id)).forEach(e => {
           const g = (e.guardado || {})[u.uid], an = e.anotou || {};
           if (g) { a.fios.push({ iso: isoDe(new Date(g.em)), forca: g.forca, txt: "Encontro " + emLugar(e.lugar || "um lugar") + ((g.bateu || []).length ? ": bateu " + g.bateu.join(", ") : "") }); return; }
-          const x = { enc: e.id, noite: e.noite, lugar: e.lugar, recado: e.recado };
+          const x = Object.assign({ enc: e.id, noite: e.noite, lugar: e.lugar, recado: e.recado }, e.explo ? { explo: e.explo } : {});
+          // explorar junto: quando o convite é aceito, a exploração começa dos dois lados (uma vez só)
+          if (e.estado === "junto" && e.explo) { const j = est.exploJ = est.exploJ || {}; if (!j[e.id]) { j[e.id] = 1; comecarExplo(e.explo, e.noite, a.nome, e.id); } return; }
+          if (e.estado === "parado") { if (est.explo && est.explo.enc === e.id && e.parou !== u.uid) { est.explo.parou = a.nome; delete est.explo.com; delete est.explo.enc; salvar(); } return; }
           if (e.estado === "pedido") { if (e.para === u.uid) a.convite = x; else a.pedido = x; }
           // a mensagem que a pessoa mandou junto com a resposta fica à vista por uma semana
           if (e.resposta && e.de === u.uid && Date.now() - (e.respondido || 0) < 7 * 864e5) { a.resposta = e.resposta; a.respostaVista = !!vistos["r" + e.id]; a.respostaId = e.id; }
@@ -4238,8 +4296,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
   const LUGARES_ENC = ["a cachoeira", "a casa de praia", "uma floresta", "o alto de uma montanha", "a sua casa"];
-  function abrirPedido(id, pre) {
-    const a = amigasPonte().find(x => x.id === id); if (!a) return;
+  function abrirPedido(id, pre, cfg) {
+    const a = amigasPonte().find(x => x.id === id); if (!a) return; pedidoCfg = cfg || null;
     const k = amigasPonte().indexOf(a), amanha = isoMais(noiteDeHoje(), 1);
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch"><button class="fechar" data-universo="${esc(a.id)}">← ${esc(a.nome)}</button></div>
@@ -4249,16 +4307,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="uni eu" style="left:50%;top:88%">${cosmoSvg(80, meuCosmo(), 1)}<b>${esc(chamado())}</b></div>
       </div>
       <div class="pedido-campos">
-        <span class="rotulo">Um encontro do lado de lá</span>
-        <div class="tit-pedido">Em que noite?</div>
+        <span class="rotulo">${cfg ? "Explorar junto" : "Um encontro do lado de lá"}</span>
+        ${cfg ? `<div class="explo-pedido" data-explo><small>A exploração</small><b>${esc(nomeCfg(cfg))}</b><span>${esc(cap(nomeTempo(semCfg(cfg))))}, no mesmo ritmo: vocês vão ao mesmo lugar nas mesmas noites.</span></div>` : ""}
+        <div class="tit-pedido">${cfg ? "Começar quando?" : "Em que noite?"}</div>
         <div class="bateu-grupo" data-grupo="noite"><button class="bateu" aria-pressed="true" data-v="${noiteDeHoje()}">Esta noite</button><button class="bateu" aria-pressed="false" data-v="${amanha}">Amanhã</button><button class="bateu" aria-pressed="false" data-v="${isoMais(noiteDeHoje(), 2)}">${esc(cap(deIso(isoMais(noiteDeHoje(), 2)).toLocaleDateString("pt-BR", { weekday: "long" })))}</button></div>
-        <div class="tit-pedido">Onde vocês se encontram?</div>
+        ${cfg ? "" : `        <div class="tit-pedido">Onde vocês se encontram?</div>
         <div class="bateu-grupo" data-grupo="lugar">${(pre ? [pre].concat(LUGARES_ENC.filter(x => x !== pre)) : LUGARES_ENC).map((l, j) => `<button class="bateu" aria-pressed="${!j}" data-v="${esc(l)}">${esc(cap(l))}</button>`).join("")}</div>
-        <input class="campo-enc" id="ped-lugar" placeholder="Ou escreva outro lugar">
+        <input class="campo-enc" id="ped-lugar" placeholder="Ou escreva outro lugar">`}
         <div class="tit-pedido">Um recado para ${esc(a.nome)}</div>
         <input class="campo-enc" id="ped-recado" placeholder="Vou te esperar na pedra grande">
-        <button class="bt-luz largo" data-acao="ponte-mandar" data-id="${esc(a.id)}">Mandar o pedido</button>
-        <p class="suave miuda">${esc(a.nome)} recebe um aviso no celular. Quando aceitar, na noite marcada vocês recebem a prática do encontro para fazer ao deitar.</p>
+        <button class="bt-luz largo" data-acao="ponte-mandar" data-id="${esc(a.id)}">${cfg ? "Mandar o convite" : "Mandar o pedido"}</button>
+        <p class="suave miuda">${cfg ? `${esc(a.nome)} recebe um aviso no celular. Quando aceitar, a exploração começa na noite escolhida para você e para ${esc(a.nome)}, e cada um vê “com ${esc(a.nome)}” no alvo da noite.` : `${esc(a.nome)} recebe um aviso no celular. Quando aceitar, na noite marcada vocês recebem a prática do encontro para fazer ao deitar.`}</p>
       </div>
     </div></div>`, d => {
       ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true);
@@ -4401,6 +4460,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function janelaConvite(a) {
     const c = a.convite; if (!c) return; const data = /^\d{4}-/.test(c.noite || "");
+    if (c.explo) return telaConvite(a, `<div class="dp-cab"><span class="rotulo">Um convite da ponte entre os mundos</span><h2>Explorar junto</h2><p>${esc(a.nome)} quer explorar o outro lado com você, no mesmo ritmo: o mesmo lugar, nas mesmas noites.</p></div>
+      <div class="explo-pedido"><small>A exploração</small><b>${esc(nomeCfg(c.explo))}</b></div>
+      ${c.recado ? `<div class="dp-sonho"><b>${esc(a.nome)}</b><p>“${esc(c.recado)}”</p></div>` : ""}
+      <div class="dp-par"><span class="acesa"><small>Quando</small><b>${esc(cap(data ? dataNoite(c.noite) : c.noite || ""))}</b></span><span><small>Quanto tempo</small><b>${esc(cap(nomeTempo(semCfg(c.explo))))}</b></span></div>
+      <button class="bt-luz largo" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar e explorar junto</button>
+      <button class="bt-luz f largo" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button>
+      ${ponteN.amigas && naNuvem() ? `<div class="conv-msg"><span class="tit-pedido">Ou escreva uma mensagem para ${esc(a.nome)}</span><input class="campo-enc" id="resp-recado" maxlength="160" placeholder="Pode ser na semana que vem?">
+      <button class="bt-luz f largo" data-acao="ponte-msg" data-id="${esc(a.id)}">Enviar a mensagem</button></div>` : ""}`);
     telaConvite(a, `<div class="dp-cab"><span class="rotulo">Um convite da ponte entre os mundos</span><h2>Encontro no sonho</h2><p>${esc(a.nome)} quer te encontrar do lado de lá.</p></div>
       <div class="dp-sonho"><b>${esc(a.nome)}</b><p>“${esc(c.recado || "Me encontra no sonho?")}”</p></div>
       <div class="dp-par"><span class="acesa"><small>Quando</small><b>${esc(cap(data ? dataNoite(c.noite) : c.noite || ""))}</b></span><span><small>O lugar</small><b>${esc(cap(c.lugar || "Onde o sonho levar"))}</b></span></div>
@@ -5188,19 +5255,20 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = alvoDe(est.alvo);
     const todos = REINOS.concat(NOVOS), mini = todos.map((x, k) => { const p = posRoda(k * 360 / todos.length, 40); return `<img src="${ILUS(x.ilus)}" alt="" style="left:${p.x}%;top:${p.y}%">`; }).join("");
     return `<button class="sorteio-card" data-acao="sortear"><span class="roda-mini" aria-hidden="true">${mini}<img class="centro" src="${IMG.marca}" alt="" style="left:50%;top:50%"></span>
-      <span><small>Antes de dormir</small><b>O alvo desta noite</b><span class="tx">${a && ehExplo(est.alvo, exploAtual()) ? `Exploração da semana, noite ${exploAtual().n + 1} de 7: ${esc(a.nome)}.` : a ? "Esta noite: " + esc(a.nome) + ". Toque para ver ou sortear de novo." : "Sorteie o lugar que você vai imaginar ao deitar."}</span></span></button>`;
+      <span><small>Antes de dormir</small><b>O alvo desta noite</b><span class="tx">${a && ehExplo(est.alvo, exploAtual()) ? `${esc(rotExplo(exploAtual()))}: ${esc(a.nome)}.` : a ? "Esta noite: " + esc(a.nome) + ". Toque para ver ou sortear de novo." : "Sorteie o lugar que você vai imaginar ao deitar."}</span></span></button>`;
   }
   function leituraAlvo(l, xp) {
     const a = alvoDe(l); if (!a) return "";
     return `<div class="leitura-alvo">${l.r === LUA ? '<img class="traco" src="img/traco/terra-lua.svg" alt="">' : ""}
       <div class="topo-l"><img src="${ILUS(a.ilus)}" alt=""><div><span class="eye">${esc(a.reino)}</span><h2>${esc(a.nome)}</h2></div></div>
-      ${xp ? `<span class="eye">A exploração da semana · noite ${xp.n + 1} de 7</span><p class="passo-l">${esc(xp.passos[xp.n])}</p>` : ""}
+      ${a.intro ? `<span class="eye">Quem é</span><p>${esc(a.intro)}</p>` : ""}
+      ${xp ? `<span class="eye">${esc(rotExplo(xp))}</span>${trilhaExplo(xp)}<p class="passo-l">${esc(xp.passo)}</p>` : ""}
       <span class="eye">Como chegar</span>
       <p>${esc(a.chegada)}</p>
       <span class="eye">A imagem para levar à cama</span>
       <p>${esc(a.cena)} ${esc(a.sentido)}</p>
       <span class="eye">O comando, antes de adormecer</span>
-      <p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p>
+      <p class="comando">“${esc(xp ? fraseExplo(xp, a.nome) : a.forca ? `Esta noite eu encontro ${a.nome} e sei que estou sonhando.` : "Esta noite eu vou até lá e sei que estou sonhando.")}”</p>
       <span class="eye">Quando estiver lá, lúcido</span>
       <ul>${a.tarefas.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       <span class="eye">Amanhã cedo, no diário</span>
@@ -5262,7 +5330,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (/cachoeira|queda/.test(n)) return "cachoeira";
     if (/rio|mar\b|lago|ganges|agua|oceano|baleia|golfinho|nilo|fonte|onda/.test(n)) return "agua";
     if (/lua|estrela|sirius|pleiades|sol\b|planeta|saturno|marte|jupiter|orion|galaxia|via lactea|cometa|aurora/.test(n)) return "esfera";
-    if (/montanha|everest|kailash|himalaia|caverna|pico|vulcao|shasta|andes/.test(n)) return "montanha";
+    if (/montanha|everest|kailash|himalaia|caverna|gruta|pico|vulcao|shasta|andes/.test(n)) return "montanha";
     return "portal";
   }
   function abrirMapaAlvos() {
@@ -5309,6 +5377,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         portal(X, Y, Z, s, cor) { base(X, Y, Z, s * 1.1, cor); for (let k = 0; k < 900; k++) { const a = R() * Math.PI, rr = s * (0.95 + R() * .12); add(X + Math.cos(a) * rr, Y + Math.sin(a) * rr * 1.3, Z + (R() - .5) * 3, OURO[(R() * 4) | 0], .5 + R() * .6, .35 + R() * .45); }
           for (let k = 0; k < 300; k++) { const a = R() * Math.PI, rr = Math.sqrt(R()) * s * .9; add(X + Math.cos(a) * rr, Y + Math.sin(a) * rr * 1.3, Z, "#fff3dc", .5, .08 + R() * .12); } }
       };
+      // quantas semanas cada lugar já teve numa exploração (as terminadas e a de agora)
+      const sems = {}, xpA = exploAtual(), somaS = (x, ate) => (x.s || []).slice(0, ate).forEach(w => { const a = alvoDe(w.l); if (a) sems[a.nome] = (sems[a.nome] || 0) + 1; });
+      Object.values(est.exploFeitas || {}).forEach(f => f.s ? somaS(f, f.s.length) : f.lugar && (sems[f.lugar] = (sems[f.lugar] || 0) + (f.sem || 1)));
+      if (xpA) somaS(xpA.x, xpA.w + 1);
       // os lugares com forma: sim = desenho inteiro; quase = esboço (poucas partículas, apagado)
       const L = [];
       REI.forEach(g => g.R0.alvos.forEach(([nome], a) => { const v = alb[`${g.r}-${a}`], e = g.est[a];
@@ -5316,7 +5388,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         const forma = formaDoLugar(nome), s = 17, ini = P.length;
         FORMAS[forma](e.x, e.y, e.z, s, g.cor, v === "quase");
         if (v === "quase") { for (let k = P.length - 1; k >= ini; k--) if (R() < .65) P.splice(k, 1); else P[k][5] *= .45; }
-        L.push({ nome, v, g, x: e.x, y: e.y + 10, z: e.z, s, forma }); }));
+        // os territórios: cada semana passada neste lugar numa exploração acende um anel em volta dele
+        for (let w = 0; w < Math.min(4, (sems[nome] || 0)); w++) { const rr = s * (1.9 + w * .55); for (let k = 0; k < 260; k++) { const b = R() * 6.283; add(e.x + Math.cos(b) * rr, e.y + .5 + (R() - .5) * .8, e.z + Math.sin(b) * rr, OURO[(R() * 4) | 0], .5 + R() * .5, .3 + R() * .35); } }
+        L.push({ nome, v, g, x: e.x, y: e.y + 10, z: e.z, s, forma, sem: sems[nome] || 0 }); }));
       for (let k = 0; k < 1000; k++) { const u = R() * 2 - 1, a = R() * 6.283, q = Math.sqrt(1 - u * u), rr = 1400 + R() * 600; add(Math.cos(a) * q * rr, u * rr * .7 + 100, Math.sin(a) * q * rr, "#fff", .6 + R() * .9, .15 + R() * .5); }
       const D0 = () => W < 520 ? 880 : 820, cam = { yaw: .5, pitch: .85, dist: D0(), tx: 0, ty: 0, tz: 0, cy: .46 }, alvo = { dist: D0(), tx: 0, ty: 0, tz: 0, cy: .46 };
       let arr = null, pin = null, auto = true, tempo = 0, foco = null;
@@ -5348,6 +5422,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         const tr = prim && (prim.texto || "").trim(), p = sus.querySelector("p"); p.textContent = "";
         if (tr) p.append(`“${tr.length > 140 ? tr.slice(0, 138).replace(/\s+\S*$/, "") + "…" : tr}” Do seu diário.`);
         if (l.v === "quase") p.append((tr ? " " : "") + "Na noite em que você chegar, o desenho se completa.");
+        if (l.sem) p.append((p.textContent ? " " : "") + (l.sem === 1 ? "Uma semana explorando este lugar: um anel de território." : `${l.sem === 4 ? "Uma lua" : l.sem + " semanas"} explorando este lugar: ${l.sem} anéis de território.`));
         if (n && n.t) { p.append(document.createElement("br")); p.append(`${n.t.toLocaleString("pt-BR")} ${n.t === 1 ? "viagem" : "viagens"} de sonhadores para cá. ${(n.c || 0).toLocaleString("pt-BR")} ${n.c === 1 ? "chegou" : "chegaram"}.`); }
         sus.hidden = false; };
       const abrir = l => { foco = l; mostra(l); auto = false; box.classList.add("foco"); alvo.tx = l.x; alvo.ty = l.y; alvo.tz = l.z; alvo.dist = 210; alvo.cy = W < 520 ? .3 : .44; };
@@ -5373,7 +5448,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     fnPonte("alvosVer", { viagem: { k: chaveAlvo(noite.alvo.nome), chegou: noite.alvo.chegou === "sim" } }).catch(() => {});
   }
   // O oráculo do Outro Lado: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
-  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200] };
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], terra: ["budha", 60], universo: ["guru", 250], civilizacao: ["surya", 20] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   // o alvo sorteado pode virar um encontro da ponte: convidar alguém para ir junto ao mesmo lugar
   const convidarDoOraculo = () => amigasPonte().length && alvoDe(est.alvo) ? '<button class="btn fantasma largo" data-acao="oraculo-convidar">Convidar alguém para explorar o outro lado</button>' : "";
@@ -5388,9 +5463,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela")));
   }
   const ORBITAS = [.36, .5, .64, .78, .92];
-  // As explorações de uma semana: sete noites com o mesmo alvo, um passo por noite (alvos.js, EXPLORACOES).
-  const EXPLO = window.EXPLORACOES || [];
-  // Qualquer alvo pode virar uma exploração de uma semana. Três lugares têm passos próprios (alvos.js); os outros, estes.
+  // As explorações fundas (alvos.js, EXPLORACOES): ficar no mesmo lugar uma semana, duas, três ou uma lua (28 noites).
+  // Voltar ao mesmo lugar grava o caminho; cada semana tem um foco e cada noite, o seu passo. Pode ser a dois, pela ponte.
+  const EXPLO = window.EXPLORACOES || [], CIVS = window.CIVILIZACOES || [];
+  const exploDe = id => EXPLO.find(e => e.id === id);
+  // qualquer alvo sorteado: a primeira semana é para chegar; as outras, para conhecer, aprofundar e trazer de volta
   const PASSOS_SEMANA = [
     "Chegue e só sinta: o chão, o ar, a luz. Não procure nada ainda.",
     "Ande pelo lugar e guarde três marcas: são elas que trazem você de volta.",
@@ -5400,22 +5477,135 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     "Pergunte ao lugar o que ele tem para te mostrar.",
     "Traga algo de volta: um objeto, uma palavra, uma imagem. De manhã, anote."
   ];
-  function exploAtual() {
-    const x = est.explo; if (!x || !x.l) return null; const a = alvoDe(x.l); if (!a) { est.explo = null; return null; }
-    const n = Math.round((deIso(noiteDeHoje()) - deIso(x.ini)) / 864e5);
-    if (n >= 7 || n < 0) { est.explo = null; salvar(); return null; }
-    const e = EXPLO.find(e => e.r === x.l.r && e.alvo === a.nome);
-    return { n, l: x.l, passos: e ? e.passos : PASSOS_SEMANA };
+  const FOCOS = {
+    conhecer: { t: "Conhecer", foco: "Volte ao lugar e ande por onde ainda não foi. Encontre quem vive ali e peça que mostre o lugar." },
+    aprofundar: { t: "Aprofundar", foco: "Vá ao coração do lugar. Pergunte o que ele guarda e fique mais tempo ali, em silêncio." },
+    trazer: { t: "Trazer de volta", foco: "Peça um presente ao lugar: um objeto, uma palavra, um ensinamento. De manhã, anote." }
+  };
+  const PASSOS_CIV = ["Chegue e veja o lugar como era, vivo: o chão, as construções, a luz, as pessoas.", "Ande pelo lugar e guarde o que vê: as cores, os sons, as roupas.",
+    "Encontre alguém que viveu ali e peça que mostre o lugar.", "Fique com essa pessoa e veja como ela vive.",
+    "Pergunte o que eles sabiam e você não sabe.", "Peça que mostrem como fazem: o céu, as pedras, os rituais.",
+    "Traga algo de volta: um desenho, um número, uma palavra. De manhã, anote."];
+  const PASSOS_FORCA = ["Chame pelo nome e espere a presença chegar.", "Chame de novo e fique perto. Veja como a presença se mostra.",
+    "Peça a energia dela e deixe entrar no seu corpo.", "Receba de novo, agora mais fundo.",
+    "Pergunte o que ela tem para te ensinar.", "Pergunte o que você pode levar dela para a vida acordada.",
+    "Agradeça e traga de volta o que recebeu. De manhã, anote."];
+  const TEMPOS = [[1, "1 semana"], [2, "2 semanas"], [3, "3 semanas"], [4, "1 lua"]];
+  const nomeTempo = n => ["", "uma semana", "duas semanas", "três semanas", "uma lua"][n] || n + " semanas";
+  const FORCAS = () => NOVOS.filter(R => R.forca);
+  function acharAlvo(nome) {
+    const rs = REINOS.map((_, i) => i).concat(NOVOS.map((_, i) => NOVOS0 + i));
+    for (const r of rs) { const a = reino(r).alvos.findIndex(x => x[0] === nome); if (a >= 0) return { r, a }; }
+    return null;
   }
-  const ehExplo = (l, xp) => xp && l && l.r === xp.l.r && l.a === xp.l.a;
-  // a cada noite da exploração, o alvo volta a ser o mesmo lugar
-  function mantemExplo() { const x = exploAtual(); if (x && est.alvoNoite !== hojeIso) { est.alvo = Object.assign({}, x.l); est.alvoNoite = hojeIso; salvar(); } }
-  // depois do alvo: ficar com ele a semana inteira (ou parar, se já está)
+  // o lugar de uma semana: o alvo do oráculo, quando existe; senão, um lugar só da exploração (com a sua cena)
+  function leituraDe(nome, cena, rotulo, ilus) {
+    const k = acharAlvo(nome), l = novaLeitura(k ? k.r : 0);
+    if (k) return Object.assign(l, { r: k.r, a: k.a });
+    return Object.assign(l, { r: -1, a: 0, v: { nome, cena: cena || "O lugar como você o imagina, com todos os detalhes.", reino: rotulo || "Uma exploração", ilus: ilus || "olho" } });
+  }
+  // cfg: { id: "alvo", alvo, sem } (um alvo sorteado) ou { id, esc } (uma grande exploração)
+  function montarExplo(cfg) {
+    if (cfg.id === "alvo") {
+      const l = leituraDe(cfg.alvo), n = Math.max(1, Math.min(4, cfg.sem || 1)), meio = [[], [], ["conhecer"], ["conhecer", "aprofundar"]][n - 1];
+      const s = [{ t: "Chegar", passos: PASSOS_SEMANA }].concat(meio.map(k => FOCOS[k]), n > 1 ? [FOCOS.trazer] : []).map(w => Object.assign({}, w, { l }));
+      return { id: "alvo", nome: cfg.alvo, s, metas: ["Chegar ao lugar", "Encontrar quem vive ali", "Trazer algo de volta"] };
+    }
+    const e = exploDe(cfg.id); if (!e) return null;
+    let sem = e.s;
+    if (e.escolha === "civ") sem = (cfg.esc || []).map(n => { const c = CIVS.find(x => x[0] === n) || [n, ""]; return { t: c[0], lugar: c[2] || c[0], cena: c[2] ? "" : (c[1] || "O lugar como era, vivo, com as pessoas que viveram lá."), tipo: "civ" }; });
+    if (e.escolha === "forcas") sem = (cfg.esc || []).map(n => ({ t: n, lugar: n, tipo: "forca" }));
+    if (!sem || !sem.length) return null;
+    return { id: e.id, nome: e.nome, esc: cfg.esc, s: sem.map(w => Object.assign({}, w, { l: leituraDe(w.lugar, w.cena, e.nome, e.ilus) })), metas: e.metas };
+  }
+  function comecarExplo(cfg, ini, com, enc) {
+    const x = montarExplo(cfg); if (!x) return;
+    est.explo = Object.assign(x, { ini: ini || noiteDeHoje(), feitas: {}, cfg }, com ? { com, enc } : {});
+    salvar(); const xp = exploAtual(); // quem aceita um convite atrasado entra na semana e na noite em que a outra pessoa já está
+    if (xp) { est.alvo = Object.assign({}, xp.s.l); est.alvoNoite = hojeIso; chegou = null; salvar(); }
+  }
+  const passoNoite = (s, d) => s.passos ? s.passos[d] : s.tipo === "civ" ? PASSOS_CIV[d] : s.tipo === "forca" ? PASSOS_FORCA[d] : s.foco;
+  function exploAtual() {
+    let x = est.explo; if (!x) return null;
+    if (!x.s) { // a versão de uma semana só (antes das explorações fundas)
+      if (!x.l || !alvoDe(x.l)) { est.explo = null; return null; }
+      x = est.explo = { id: "alvo", nome: alvoDe(x.l).nome, ini: x.ini, s: [{ t: "Chegar", passos: PASSOS_SEMANA, l: x.l }], metas: [], feitas: {} }; salvar();
+    }
+    const n = Math.round((deIso(noiteDeHoje()) - deIso(x.ini)) / 864e5), W = x.s.length;
+    if (n < 0) return null; // começa numa noite que ainda não chegou (um convite para amanhã)
+    if (n >= W * 7) { (est.exploFeitas = est.exploFeitas || {})[x.id + "-" + x.ini] = { nome: x.nome, s: x.s.map(w => ({ l: w.l })), com: x.com }; est.explo = null; salvar(); return null; }
+    const w = Math.floor(n / 7), d = n % 7, s = x.s[w];
+    return { n, w, d, W, s, x, passo: passoNoite(s, d) };
+  }
+  const ehExplo = (l, xp) => { if (!xp || !l) return false; const a = alvoDe(l), b = alvoDe(xp.s.l); return !!(a && b && a.nome === b.nome); };
+  const rotExplo = xp => (xp.x.com ? `Com ${xp.x.com} · ` : "") + (xp.W === 1 ? `A exploração da semana · noite ${xp.d + 1} de 7` : `Semana ${xp.w + 1} de ${xp.W} · ${xp.s.t} · noite ${xp.d + 1}`);
+  const trilhaExplo = xp => xp.W > 1 ? `<span class="trilha-e" aria-hidden="true">${xp.x.s.map((_, i) => `<i class="${i < xp.w ? "f" : i === xp.w ? "a" : ""}"></i>`).join("")}</span>` : "";
+  const emPrimeira = n => n.replace(/\bseus\b/g, "meus").replace(/\bsuas\b/g, "minhas").replace(/\bseu\b/g, "meu").replace(/\bsua\b/g, "minha");
+  const fraseExplo = (xp, nome0) => { const nome = emPrimeira(nome0); return xp.s.tipo === "forca" ? `Esta noite eu encontro ${nome}${xp.x.com ? ", junto com " + xp.x.com : ""}, e sei que estou sonhando.`
+    : `Esta noite eu volto ${irA(nome)}${xp.x.com ? ", junto com " + xp.x.com : ""}, e sei que estou sonhando.`; };
+  // a cada noite da exploração, o alvo é o lugar da semana
+  function mantemExplo() { const x = exploAtual(); if (x && est.alvoNoite !== hojeIso) { est.alvo = Object.assign({}, x.s.l); est.alvoNoite = hojeIso; salvar(); } }
+  // embaixo do alvo sorteado: ficar mais tempo nele (ou ver a exploração em andamento)
   function semanaDoAlvo() {
     if (!alvoDe(est.alvo)) return ""; const xp = exploAtual();
-    return ehExplo(est.alvo, xp) ? `<p class="semana-l">Você está explorando este lugar: noite ${xp.n + 1} de 7. <button class="link" data-acao="explo-parar">Parar</button></p>`
-      : `<p class="semana-l">Quer ir mais fundo? <button class="link" data-acao="explo-semana">Explorar este lugar por uma semana</button>: sete noites com o mesmo alvo, um passo por noite.</p>`;
+    if (ehExplo(est.alvo, xp)) return `<p class="semana-l">Você está em ${esc(xp.x.id === "alvo" ? "uma exploração deste lugar" : xp.x.nome)}: ${xp.W > 1 ? `semana ${xp.w + 1} de ${xp.W}` : `noite ${xp.d + 1} de 7`}. ${xp.x.id === "alvo" ? "" : `<button class="link" data-acao="explo" data-id="${esc(xp.x.id)}">Ver a exploração</button> · `}<button class="link" data-acao="explo-parar">Parar</button></p>`;
+    return `<div class="tempo-l"><p class="semana-l">Os lugares importantes pedem mais tempo. Quanto mais noites no mesmo lugar, mais fundo você explora e mais territórios conquista.</p>
+      <div class="bateu-grupo" data-grupo="tempo">${TEMPOS.map(([n, t], j) => `<button class="bateu" aria-pressed="${!j}" data-acao="explo-tempo" data-v="${n}">${t}</button>`).join("")}</div>
+      <button class="bt-luz largo" data-acao="explo-alvo">Explorar este lugar por uma semana</button>
+      ${amigasPonte().length ? `<button class="link junto-l" data-acao="explo-junto-alvo">Ou convidar alguém para explorar junto</button>` : ""}</div>`;
   }
+  // as grandes explorações, numa lista de texto no oráculo (a da chuva de meteoros só perto de uma chuva de verdade)
+  const meteorosPerto = () => (CEU.eventos || []).some(e => e.tipo === "estrelas" && Math.abs((deIso(e.iso) - deIso(noiteDeHoje())) / 864e5) <= 3);
+  const tempoExplo = e => e.escolha ? "uma semana para cada escolha" : e.meteoros ? "uma semana" : cap(nomeTempo(e.s.length));
+  function secaoExplo() {
+    const xp = exploAtual(), L = EXPLO.filter(e => !e.meteoros || meteorosPerto());
+    return `<div class="grandes-l"><span class="rotulo">As grandes explorações</span>
+      <p class="suave miuda">Lugares para ficar mais tempo e ir mais fundo, de uma semana a uma lua. Por sua conta ou com alguém da ponte.</p>
+      ${L.map(e => `<button class="gl${xp && xp.x.id === e.id ? " ativa" : ""}" data-acao="explo" data-id="${e.id}"><b>${esc(e.nome)}</b><small>${xp && xp.x.id === e.id ? "em andamento · " + esc(rotExplo(xp).replace(/^Com [^·]+· /, "")) : esc(tempoExplo(e) + " · " + e.sub)}</small></button>`).join("")}</div>`;
+  }
+  let exploEsc = []; // as escolhas (civilizações ou forças) antes de começar
+  function abrirExplo(id) {
+    const e = exploDe(id); if (!e) return; const xp = exploAtual(), ativa = xp && xp.x.id === id;
+    if (!ativa && e.escolha && !exploEsc.length) exploEsc = e.escolha === "civ" ? ["Os maias", "Os incas"] : ["Ganesha", "Oxum"];
+    const esc1 = ativa ? xp.x.esc || [] : exploEsc, sem = ativa ? xp.x.s : (montarExplo({ id, esc: esc1 }) || { s: [] }).s;
+    const escolhas = e.escolha === "civ" ? `<div class="tit-pedido">Escolha as civilizações, uma por semana (até quatro)</div>
+        <div class="bateu-grupo">${CIVS.map(c => `<button class="bateu" aria-pressed="${esc1.includes(c[0])}" data-acao="explo-esc" data-v="${esc(c[0])}" title="${esc(c[1])}">${esc(c[0])}</button>`).join("")}${esc1.filter(n => !CIVS.some(c => c[0] === n)).map(n => `<button class="bateu" aria-pressed="true" data-acao="explo-esc" data-v="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+        <div class="explo-outra"><input class="campo-enc" id="explo-outra" maxlength="60" placeholder="Ou escreva outra civilização"><button class="bt-luz f" data-acao="explo-outra">Pôr</button></div>`
+      : e.escolha === "forcas" ? `<div class="tit-pedido">Escolha as forças, uma por semana (até quatro)</div>${FORCAS().map(R => `<small class="grupo-f">${esc(R.nome)}</small><div class="bateu-grupo">${R.alvos.map(a => `<button class="bateu" aria-pressed="${esc1.includes(a[0])}" data-acao="explo-esc" data-v="${esc(a[0])}">${esc(a[0])}</button>`).join("")}</div>`).join("")}` : "";
+    const quem = e.escolha === "forcas" ? sem.map(w => { const a = alvoDe(w.l); return a && a.intro ? `<li><b>${esc(a.nome)}</b> ${esc(a.intro)}</li>` : ""; }).join("") : "";
+    abrirSobre(`<div class="sorteio explo-tela" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch;text-align:left"><button class="fechar" data-acao="sortear">← o oráculo</button></div>
+      <img class="explo-ilus" src="${ILUS(e.ilus)}" alt="">
+      <span class="rotulo">As grandes explorações</span><h1>${esc(e.nome)}</h1>
+      <p class="explo-tempo">${ativa ? esc(rotExplo(xp)) : e.escolha ? (esc1.length ? `${esc1.length} ${esc1.length === 1 ? "escolhida" : "escolhidas"}: ${nomeTempo(esc1.length)}` : "Escolha pelo menos uma") : esc(cap(nomeTempo(e.s.length))) + " · " + e.s.length * 7 + " noites"}</p>
+      ${ativa ? trilhaExplo(xp) : ""}
+      ${ativa && xp.x.parou ? `<p class="suave miuda">${esc(xp.x.parou)} parou a exploração. Você continua por sua conta, no mesmo ritmo.</p>` : ""}
+      <div class="explo-bloco"><span class="eye-n">O que aprender</span><p>${esc(e.aprender)}</p>
+      <span class="eye-n">As metas${ativa ? " · toque na que você cumpriu" : ""}</span>
+      <ul class="explo-metas">${e.metas.map((m, k) => `<li>${ativa ? `<button class="meta-b" data-acao="explo-meta" data-k="${k}" aria-pressed="${!!(xp.x.feitas || {})[k]}"><i></i>${esc(m)}</button>` : esc(m)}</li>`).join("")}</ul></div>
+      ${ativa ? "" : escolhas}
+      ${quem ? `<div class="explo-bloco"><span class="eye-n">Quem são</span><ul class="explo-quem">${quem}</ul></div>` : ""}
+      ${sem.length ? `<div class="explo-bloco"><span class="eye-n">Semana a semana</span><ol class="explo-semanas">${sem.map((w, i) => `<li class="${ativa ? (i < xp.w ? "feito" : i === xp.w ? "agora" : "") : ""}"><small>Semana ${i + 1}${ativa && i === xp.w ? " · agora" : ""}</small><b>${esc(w.t)}</b><p>${esc(ativa && i === xp.w ? xp.passo : w.foco || passoNoite(w, 0))}</p></li>`).join("")}</ol></div>` : ""}
+      ${ativa ? `<button class="bt-luz f largo" data-acao="explo-parar">Parar a exploração</button>`
+        : `${xp ? `<p class="suave miuda">Você está em outra exploração (${esc(xp.x.nome)}). Começar esta encerra aquela.</p>` : ""}
+          <button class="bt-luz largo" data-acao="explo-ir" data-id="${e.id}" ${sem.length ? "" : "disabled"}>Começar esta noite</button>
+          ${amigasPonte().length ? `<button class="bt-luz f largo" data-acao="explo-junto" data-id="${e.id}" ${sem.length ? "" : "disabled"}>Convidar alguém para explorar junto</button>` : ""}`}
+      </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".explo-tela")));
+  }
+  // convidar para explorar junto: a exploração vai no pedido da ponte
+  let pedidoCfg = null;
+  function abrirExploJunto(cfg) {
+    const am = amigasPonte(); if (!am.length) return; pedidoCfg = cfg;
+    if (am.length === 1) { abrirPedido(am[0].id, null, cfg); return; }
+    abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
+      <div style="align-self:stretch"><button class="fechar" data-acao="sortear">← o oráculo</button></div>
+      <span class="rotulo">Explorar junto</span><h2>Quem você quer convidar?</h2>
+      <p class="suave">A pessoa recebe o convite com a exploração e o tempo, e responde sim, agora não ou com uma mensagem.</p>
+      <div class="uni-acoes">${am.map(a => `<button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}" data-junto="1"><i></i><span><b>${esc(a.nome)}</b></span></button>`).join("")}</div>
+    </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
+  }
+  const nomeCfg = c => c.id === "alvo" ? c.alvo : ((exploDe(c.id) || {}).nome || "") + (c.esc && c.esc.length ? ": " + c.esc.join(", ") : "");
+  const semCfg = c => c.id === "alvo" ? c.sem : (exploDe(c.id) || {}).escolha ? (c.esc || []).length : ((exploDe(c.id) || {}).s || []).length;
   function abrirSorteio() {
     destravaSom(); if (!est.oraculoExp) { est.oraculoExp = hojeIso; salvar(); }
     abrirSobre(`<div class="sorteio" style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column">
@@ -5434,6 +5624,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <button class="botao-s" id="botao-s" type="button">Segure para concentrar</button>
         <div id="saida-s" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
         ${mapaAlvosTem() ? '<button class="btn fantasma largo mapa-bt" data-acao="mapa-alvos">Meu mapa</button>' : ""}
+        ${secaoExplo()}
       </div></div>`, d => {
       const box = d.querySelector(".sorteio"); ceuFundo(d.querySelector(".ceu-fundo"), box);
       const itens = [...d.querySelectorAll(".altar .item")], n = itens.length;
@@ -7552,7 +7743,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${NOITE.length && !descansando() ? dobraNoite({ cls: "sec-tec", ic: "lua", rot: "A técnica da semana", tit: tecnicaDaNoite().nome, st: tecFeitaHoje() ? "feito" : "" },
           `${passoAPasso(tecnicaDaNoite().passos, "noite")}${dificuldades(tecnicaDaNoite(), "dif-noite")}<button class="check tec-check" data-tec-check aria-pressed="${tecFeitaHoje()}" ${!tecFeitaHoje() && mestreFeitoHoje() ? "disabled" : ""}><i></i>Vou fazer a técnica esta noite</button><p class="suave miuda">A noite só conta para a técnica quando você marca aqui.</p>${somDe(tecnicaDaNoite().somSug) ? `<div class="tec-som">${cartaoSomSug(tecnicaDaNoite())}</div>` : ""}`) : ""}
         ${dobraNoite({ cls: "ritual", id: "ritual", ic: "gota", rot: "A purificação", tit: ritualDaNoite().nome, st: (est.hist[hojeIso] || {}).ritual ? "feito" : "" }, `<p class="suave miuda d-expl">Um ritual curto para limpar o quarto e você antes de dormir. Muda a cada noite.</p><div id="ritual-corpo">${cartaoRitual()}</div>`)}
-        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: `A exploração da semana · noite ${xp.n + 1} de 7`, tit: a.nome }, `<p>${esc(xp.passos[xp.n])}</p><p class="comando">“Esta noite eu volto ${esc(irA(a.nome))} e sei que estou sonhando.”</p>`))(exploAtual())
+        ${a && ehExplo(est.alvo, exploAtual()) ? (xp => dobraNoite({ ic: "alvo", rot: rotExplo(xp), tit: a.nome }, `<p>${esc(xp.passo)}</p><p class="comando">“${esc(fraseExplo(xp, a.nome))}”</p>`))(exploAtual())
           : a ? dobraNoite({ ic: "alvo", rot: "O alvo desta noite", tit: a.nome }, `<p>${esc(a.chegada)}</p><p class="comando">“Esta noite eu vou até lá e sei que estou sonhando.”</p>`)
           : livre("sorteio") ? linhaNoite("alvo", "O alvo desta noite", "Sortear um alvo", 'data-acao="sortear"') : ""}
         ${!livre("despertar") ? "" : dobraNoite({ ic: "sino", rot: "Despertar de madrugada", tit: "Um sino suave" }, `
@@ -8135,8 +8326,16 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "entrar") { est.nevoeiro = est.nevoeiro || CORES[0].v; salvar(); fecharSobre(); aba = "hoje"; render(); }
     else if (acao === "sortear") abrirSorteio();
     else if (acao === "mapa-alvos") abrirMapaAlvos();
-    else if (acao === "explo-semana") { if (alvoDe(est.alvo)) { est.explo = { ini: noiteDeHoje(), l: Object.assign({}, est.alvo) }; est.alvoNoite = hojeIso; salvar(); } abrirSorteio(); }
-    else if (acao === "explo-parar") { est.explo = null; salvar(); abrirSorteio(); }
+    else if (acao === "explo-tempo") { const g = b.closest(".tempo-l"); g.querySelectorAll(".bateu").forEach(x => x.setAttribute("aria-pressed", x === b)); g.querySelector("[data-acao=explo-alvo]").textContent = "Explorar este lugar por " + nomeTempo(+b.dataset.v); }
+    else if (acao === "explo-alvo") { const a = alvoDe(est.alvo); if (a) { const t = b.closest(".tempo-l").querySelector("[aria-pressed=true]"); comecarExplo({ id: "alvo", alvo: a.nome, sem: t ? +t.dataset.v : 1 }); } abrirSorteio(); }
+    else if (acao === "explo") { exploEsc = []; abrirExplo(b.dataset.id); }
+    else if (acao === "explo-esc") { const v = b.dataset.v, i = exploEsc.indexOf(v); if (i >= 0) exploEsc.splice(i, 1); else if (exploEsc.length < 4) exploEsc.push(v); const y = document.querySelector(".explo-tela").scrollTop; abrirExplo(document.querySelector("[data-acao=explo-ir]").dataset.id); document.querySelector(".explo-tela").scrollTop = y; }
+    else if (acao === "explo-outra") { const c = document.getElementById("explo-outra"), v = c.value.trim(); if (!v) { c.focus(); return; } if (exploEsc.length < 4 && !exploEsc.includes(v)) exploEsc.push(v); const y = document.querySelector(".explo-tela").scrollTop; abrirExplo("civ"); document.querySelector(".explo-tela").scrollTop = y; }
+    else if (acao === "explo-ir") { const e = exploDe(b.dataset.id); comecarExplo({ id: e.id, esc: e.escolha ? exploEsc.slice() : undefined }); exploEsc = []; abrirExplo(e.id); }
+    else if (acao === "explo-junto") { const e = exploDe(b.dataset.id); abrirExploJunto({ id: e.id, esc: e.escolha ? exploEsc.slice() : undefined }); }
+    else if (acao === "explo-junto-alvo") { const a = alvoDe(est.alvo); if (a) { const t = document.querySelector(".tempo-l [aria-pressed=true]"); abrirExploJunto({ id: "alvo", alvo: a.nome, sem: t ? +t.dataset.v : 1 }); } }
+    else if (acao === "explo-meta") { const xp = exploAtual(); if (xp) { const f = xp.x.feitas = xp.x.feitas || {}, k = b.dataset.k; if (f[k]) delete f[k]; else { f[k] = hojeIso; vibrar(30); } salvar(); b.setAttribute("aria-pressed", !!f[k]); } }
+    else if (acao === "explo-parar") { const x = est.explo, aberta = document.querySelector(".explo-tela"); if (x && x.enc && naNuvem()) fnPonte("parar", { id: x.enc }); est.explo = null; salvar(); if (aberta && x) abrirExplo(x.id); else abrirSorteio(); }
     else if (acao === "uni-ir") { if (!naNuvem()) { abrirConta(); return; } const ed = b.dataset.ed; b.disabled = true; b.textContent = "Um instante…";
       fnPonte("universoIr", { ed }).then(j => { est.uni = est.uni || {}; est.uni[ed] = est.uni[ed] || {}; salvar(); atualizarAvisos(); uniN[ed] = Object.assign(j, { em: Date.now() }); render(); })
         .catch(() => { b.disabled = false; b.textContent = "Sem conexão. Tentar de novo"; }); }
@@ -8203,7 +8402,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "ponte") { const cv = amigasPonte().find(x => x.convite), rp = amigasPonte().find(x => x.resposta && !x.respostaVista);
       if (cv) janelaConvite(cv); else if (rp) janelaResposta(rp); else abrirPonte(); }
     else if (acao === "ponte-convite") { const a = amigasPonte().find(x => x.id === b.dataset.id); if (a) janelaConvite(a); }
-    else if (acao === "ponte-pedir") abrirPedido(b.dataset.id, b.dataset.lugar);
+    else if (acao === "ponte-pedir") abrirPedido(b.dataset.id, b.dataset.lugar, b.dataset.junto ? pedidoCfg : null);
     else if (acao === "oraculo-convidar") abrirConvidarAlvo();
     else if (acao === "ponte-chamar") abrirChamar();
     else if (acao === "ponte-copiar") { marcaPonteHoje(); try { navigator.clipboard.writeText(b.dataset.link).then(() => { b.textContent = "Mensagem copiada"; }, () => {}); } catch (e) {} }
@@ -8220,7 +8419,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
       let pedido = null, resposta = null, bat = null, forca = 50;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
-        pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; }
+        const jx = d.querySelector("[data-explo]") && pedidoCfg;
+        pedido = { noite: sel("noite").dataset.v, lugar: jx ? nomeCfg(jx).slice(0, 80) : d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; if (jx) pedido.explo = jx; }
       else if (acao === "ponte-aceitar" || acao === "ponte-recusar" || acao === "ponte-msg") { if (acao === "ponte-msg" && !((document.getElementById("resp-recado") || {}).value || "").trim()) { document.getElementById("resp-recado").focus(); return; } resposta = acao === "ponte-aceitar"; }
       else if (acao === "ponte-guardar") { const dp = b.closest(".dp") || document; bat = [...dp.querySelectorAll(".bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase()); forca = +((dp.querySelector("#forca-r") || {}).value || 50); }
       // na nuvem: a função avisa a outra pessoa e guarda dos dois lados
@@ -8232,6 +8432,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         return;
       }
       if (pedido) a.pedido = Object.assign(pedido, { em: hojeIso });
+      else if (resposta === true && a.convite.explo) { comecarExplo(a.convite.explo, a.convite.noite, a.nome); delete a.convite; }
       else if (resposta === true) { a.marcado = { noite: noiteDeHoje(), lugar: ({ "na ": "a ", "no ": "o ", "numa ": "uma ", "num ": "um " }[((a.convite.lugar || "").match(/^(na|no|numa|num) /) || [""])[0]] || "") + (a.convite.lugar || "").replace(/^(na|no|numa|num|em) /, "") || "um lugar que vocês conhecem" }; delete a.convite; }
       else if (resposta === false) delete a.convite;
       else if (bat) { (a.fios = a.fios || []).push({ iso: hojeIso, txt: "Encontro " + emLugar(a.marcado.lugar) + (bat.length ? ": bateu " + bat.join(", ") : "") }); delete a.marcado; }

@@ -90,16 +90,26 @@ export default async req => {
   if (c.acao === "pedir") {
     const para = limpa(c.para, 128);
     if (!ligado(para) || !isoOk(c.noite)) return Response.json({ ok: false }, { status: 400 });
-    const ref = await d.collection("encontros").add({ membros: [uid, para], de: uid, para, noite: c.noite, lugar: limpa(c.lugar, 80), recado: limpa(c.recado, 160), estado: "pedido", anotou: {}, guardado: {}, criado: Date.now() });
-    await avisar(d, para, `${meuNome} te convidou para um encontro no sonho.`);
+    // explorar junto: a exploração (qual, quanto tempo, as escolhas) vai no convite
+    const ex = c.explo && typeof c.explo === "object" ? { id: limpa(c.explo.id, 20), alvo: limpa(c.explo.alvo, 80), sem: Math.max(1, Math.min(4, Math.round(+c.explo.sem) || 1)), esc: Array.isArray(c.explo.esc) ? c.explo.esc.slice(0, 4).map(x => limpa(x, 60)).filter(Boolean) : [] } : null;
+    const ref = await d.collection("encontros").add(Object.assign({ membros: [uid, para], de: uid, para, noite: c.noite, lugar: limpa(c.lugar, 80), recado: limpa(c.recado, 160), estado: "pedido", anotou: {}, guardado: {}, criado: Date.now() }, ex && ex.id ? { explo: ex } : {}));
+    await avisar(d, para, ex && ex.id ? `${meuNome} te convidou para explorar junto do lado de lá.` : `${meuNome} te convidou para um encontro no sonho.`);
     return Response.json({ ok: true, id: ref.id });
   }
   if (c.acao === "responder") {
     const x = await encontro(c.id);
     if (!x || x.e.para !== uid || x.e.estado !== "pedido") return Response.json({ ok: false }, { status: 404 });
     const msg = limpa(c.msg, 160);
-    await x.ref.update(Object.assign({ estado: c.sim ? "marcado" : "recusado", respondido: Date.now() }, msg ? { resposta: msg } : {}));
-    if (c.sim || msg) await avisar(d, x.outro, (c.sim ? `${meuNome} aceitou o encontro no sonho.` : `${meuNome} respondeu ao seu convite.`) + (msg ? ` “${msg}”` : ""));
+    await x.ref.update(Object.assign({ estado: c.sim ? (x.e.explo ? "junto" : "marcado") : "recusado", respondido: Date.now() }, msg ? { resposta: msg } : {}));
+    if (c.sim || msg) await avisar(d, x.outro, (c.sim ? (x.e.explo ? `${meuNome} aceitou explorar junto com você.` : `${meuNome} aceitou o encontro no sonho.`) : `${meuNome} respondeu ao seu convite.`) + (msg ? ` “${msg}”` : ""));
+    return Response.json({ ok: true });
+  }
+  // quem para uma exploração a dois avisa a outra pessoa, que pode continuar por sua conta
+  if (c.acao === "parar") {
+    const x = await encontro(c.id);
+    if (!x || x.e.estado !== "junto") return Response.json({ ok: false }, { status: 404 });
+    await x.ref.update({ estado: "parado", parou: uid, parado: Date.now() });
+    await avisar(d, x.outro, `${meuNome} parou a exploração que vocês faziam juntos. Você pode continuar por sua conta.`);
     return Response.json({ ok: true });
   }
   if (c.acao === "sonho") {

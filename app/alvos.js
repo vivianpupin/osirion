@@ -24,7 +24,7 @@ window.REINOS = [
     ["A Chapada dos Veadeiros", "Cristais no chão de pedra, cachoeiras ao longe e um céu de estrelas que parece perto."],
     ["Um mosteiro no alto do Tibete", "Paredes vermelhas, tambores graves, monges cantando e o vento das alturas."],
     ["O topo de um vulcão adormecido", "Pedra escura e morna, vapor saindo da terra e o horizonte inteiro à sua volta."],
-    ["A sua caverna", "Uma caverna na montanha que é só sua, com uma luz acesa lá dentro esperando por você."]
+    ["A sua gruta interior", "Uma gruta na montanha que é só sua, com uma luz acesa lá dentro esperando por você."]
   ] },
   { id: "ceu", ilus: "lua", nome: "O céu e as estrelas", alvos: [
     ["A Lua", "Passos leves sobre a poeira cinza e a Terra azul flutuando inteira no céu negro."],
@@ -133,6 +133,96 @@ window.REINOS_NOVOS = [
     ["As bases ocultas", "Os relatos falam de bases não humanas sob o gelo da Antártida e na face oculta da Lua. Vá ver com os seus olhos."],
     ["Uma vimana", "Nos textos antigos da Índia, a vimana é um carro voador dos deuses: no Ramayana, a vimana Pushpaka leva Rama pelos céus. Suba nela."]
   ] }
+  ,
+  // As forças sagradas: cada alvo tem o nome, a cena para levar à cama e uma breve apresentação para quem não conhece.
+  { id: "india", ilus: "meditacao-figura", nome: "Os deuses da Índia", forca: true, alvos: [
+    ["Shiva", "No alto do Kailash, Shiva medita imóvel, com a lua no cabelo e um rio descendo da cabeça dele.", "O que transforma: desfaz o velho para o novo nascer. É o grande meditador do monte Kailash e o dançarino que move o universo."],
+    ["Ganesha", "Um elefante sábio sentado num trono de flores, com um doce na mão e um ratinho aos pés.", "O deus com cabeça de elefante, que tira os obstáculos e abre os começos. Na Índia, ele é chamado antes de tudo."],
+    ["Durga", "Uma mulher luminosa sobre um tigre, cada mão segurando uma arma ou uma flor.", "A mãe guerreira, de muitos braços, montada num tigre. Vence o que é ruim e dá coragem e proteção."],
+    ["Hanuman", "Um macaco enorme e dourado que salta sobre o oceano, com uma montanha na mão.", "O macaco de força imensa e coração devoto, que voa e atravessa o mar de um salto. Ensina a coragem e a lealdade."],
+    ["Kali", "Uma deusa de pele escura dançando, com os cabelos soltos e o céu da noite atrás dela.", "A mãe escura, a força do tempo que tudo leva. Parece assustadora, mas corta o medo e o que prende você."],
+    ["Krishna", "Um jovem de pele azul tocando flauta à beira de um rio, entre vacas e flores.", "O deus de pele azul que toca flauta: o amor, a alegria e a sabedoria. Foi ele quem ensinou o guerreiro Arjuna no Bhagavad Gita, um dos livros sagrados da Índia."],
+    ["Lakshmi", "Uma mulher sentada numa flor de lótus aberta, com moedas de ouro caindo das mãos.", "A deusa da prosperidade, da beleza e da boa sorte, que traz abundância para a casa e para a vida."],
+    ["Saraswati", "Uma mulher vestida de branco tocando um instrumento de cordas à beira de um rio, com um cisne ao lado.", "A deusa do conhecimento, da música, das artes e das palavras. Inspira quem estuda, escreve e cria."]
+  ] },
+  { id: "egito", ilus: "nut-estrelas", nome: "Os deuses do Egito", forca: true, alvos: [
+    ["Osíris", "Um rei de pele verde, sentado num trono, com o cajado e o mangual cruzados no peito.", "O senhor do outro lado. Morreu, foi recomposto por Ísis e voltou à vida: por isso guarda o caminho entre a morte e o renascer. Dele vem o nome do Osirion."],
+    ["Ísis", "Uma mulher de asas abertas, com um trono sobre a cabeça, à beira do Nilo.", "A grande mãe e maga, que juntou os pedaços de Osíris e o trouxe de volta. As asas dela protegem e curam."],
+    ["Hórus", "Um falcão dourado voando alto sobre o deserto, e o olho dele brilhando.", "O filho de Ísis e Osíris, com cabeça de falcão. O olho dele, o Olho de Hórus, vê tudo e protege."],
+    ["Anúbis", "Um homem com cabeça de chacal negro esperando à porta de um túmulo, com uma tocha.", "O guia das almas, com cabeça de chacal. Conduz quem atravessa para o outro lado e conhece todos os caminhos de lá."],
+    ["Thoth", "Um escriba com cabeça de íbis escrevendo num rolo de papiro, à luz da lua.", "O deus da escrita, da sabedoria e da magia, com cabeça de íbis. Inventou os hieróglifos e guarda todos os saberes."],
+    ["Hathor", "Uma mulher com um disco de sol entre chifres, dançando ao som de sistros.", "A deusa da alegria, da música e do amor, com chifres de vaca e o sol entre eles."],
+    ["Rá", "Uma barca de ouro navegando no céu, com um sol de fogo no meio dela.", "O sol. Atravessa o céu de dia numa barca e, à noite, navega pelo mundo de baixo até renascer de manhã."],
+    ["Sekhmet", "Uma mulher com cabeça de leoa, num templo de pedra quente ao meio-dia.", "A leoa do sol, feroz e curadora ao mesmo tempo: os médicos do Egito eram os seus sacerdotes."],
+    ["Maat", "Uma mulher com uma pena de avestruz no cabelo, segurando uma balança dourada.", "A verdade e o equilíbrio do mundo. Na balança do outro lado, o coração é pesado contra a pena dela."]
+  ] },
+  // A Umbanda: religião brasileira, do começo do século 20, que junta raízes africanas, indígenas e espíritas.
+  // Os orixás são as forças da natureza; as entidades são espíritos que trabalham em grupos chamados linhas.
+  { id: "umbanda", ilus: "maos-chama", nome: "As forças da Umbanda", forca: true, alvos: [
+    ["Oxalá", "Um velho vestido de branco, apoiado num cajado, numa luz muito calma.", "Orixá. O pai, a paz e a criação. A sua cor é o branco."],
+    ["Iemanjá", "Uma mulher de azul e prata saindo das ondas à noite, com a lua no mar.", "Orixá. A mãe das águas do mar, rainha do oceano."],
+    ["Oxum", "Uma mulher de amarelo-ouro numa cachoeira, olhando-se num espelho.", "Orixá. As águas doces, as cachoeiras, o amor e o ouro."],
+    ["Iansã", "Uma mulher de vermelho no meio do vento, com raios no céu.", "Orixá. Os ventos, as tempestades e os raios. A força da coragem."],
+    ["Xangô", "Um rei no alto de uma pedreira, com um machado de duas lâminas, e o trovão em volta.", "Orixá. A justiça, o trovão e as pedreiras."],
+    ["Ogum", "Um guerreiro com espada de ferro abrindo uma trilha no meio da mata.", "Orixá. O guerreiro do ferro, que abre os caminhos."],
+    ["Oxóssi", "Um caçador com arco e flecha, em silêncio, no coração da floresta.", "Orixá. O caçador das matas, da fartura e do conhecimento."],
+    ["Nanã", "Uma senhora muito velha à beira de um lago de lama, sem pressa.", "Orixá. A avó, a lama e a sabedoria mais antiga."],
+    ["Obaluaê", "Uma figura coberta de palha, que cura com o toque.", "Orixá. A doença e a cura, coberto de palha da cabeça aos pés."],
+    ["Os caboclos", "Um indígena forte no meio da mata, com ervas na mão e o olhar firme.", "Uma linha de entidades: espíritos de indígenas, com a força da mata. Curam com ervas e dão firmeza."],
+    ["Os pretos-velhos", "Um velho sentado num banquinho, com o cachimbo aceso, que te olha com paciência.", "Uma linha de entidades: espíritos de antigos escravizados, sábios e pacientes. Aconselham e benzem."],
+    ["As crianças", "Crianças rindo e brincando num quintal cheio de doces e de luz.", "Uma linha de entidades, os erês: a alegria, a pureza e a brincadeira que cura."],
+    ["Os ciganos", "Uma roda de ciganos em volta de uma fogueira, com música, dança e lenços coloridos.", "Uma linha de entidades: espíritos de povos ciganos, viajantes e livres. Trazem a alegria, a dança, a leitura da sorte e a força de quem não tem medo da estrada."],
+    ["Os guardiões dos caminhos", "Uma encruzilhada à noite, e alguém de pé no meio dela, guardando a passagem.", "Uma linha de entidades: os exus, que guardam as encruzilhadas, protegem quem passa e abrem as passagens."]
+  ] }
+  ,
+  // As maravilhas: os lugares mais bonitos e emblemáticos da Terra, do universo e das civilizações.
+  { id: "terra", ilus: "estrela-terra", nome: "As maravilhas da Terra", alvos: [
+    ["O deserto do Saara", "As dunas douradas até onde a vista alcança, o vento desenhando a areia e, à noite, o céu mais estrelado do mundo."],
+    ["O Salar de Uyuni", "Um deserto de sal tão liso que, depois da chuva, vira um espelho: você caminha sobre o céu."],
+    ["O Grand Canyon", "Paredes de pedra vermelha com milhões de anos, o rio lá embaixo e o pôr do sol acendendo cada camada."],
+    ["Os Lençóis Maranhenses", "Dunas brancas sem fim e, entre elas, lagoas de água azul e morna."],
+    ["As Cataratas do Iguaçu", "A Garganta do Diabo: a água despencando de todos os lados, o estrondo, a névoa e o arco-íris."],
+    ["Os fiordes da Noruega", "Montanhas que caem direto no mar escuro e calmo, cachoeiras finas descendo pelas paredes."],
+    ["A Islândia", "Gelo e fogo: geleiras azuis, vulcões, gêiseres e praias de areia preta."],
+    ["A Capadócia ao amanhecer", "Centenas de balões subindo devagar sobre as chaminés de pedra, no céu rosado da Turquia."],
+    ["A baía de Ha Long", "Milhares de ilhas de pedra saindo da água verde-esmeralda, no Vietnã, envoltas em névoa."],
+    ["O Monte Fuji", "A montanha perfeita do Japão, com o pico nevado refletido num lago e as cerejeiras em flor."],
+    ["O deserto do Atacama", "O lugar mais seco da Terra, com lagoas de sal, flamingos e o céu mais limpo para ver as estrelas."],
+    ["A geleira Perito Moreno", "Uma parede de gelo azul na Patagônia que estala e desaba no lago, como um trovão."],
+    ["A Grande Barreira de Coral", "O maior ser vivo da Terra visto por dentro: corais de todas as cores e cardumes que passam brilhando."],
+    ["As montanhas flutuantes de Zhangjiajie", "Colunas de pedra altíssimas na China, cobertas de árvores, aparecendo e sumindo no meio das nuvens."],
+    ["O Monte Roraima", "Uma montanha de topo plano acima das nuvens, onde Brasil, Venezuela e Guiana se encontram, com plantas que só existem ali."],
+    ["A savana do Serengeti", "A grande migração: milhares de animais atravessando a planície dourada, as acácias e o sol enorme."],
+    ["O Pantanal", "A maior planície alagada do mundo: as garças, as onças, as araras e o céu refletido na água."]
+  ] },
+  { id: "universo", ilus: "estrela-lilas", nome: "As maravilhas do universo", alvos: [
+    ["Os Pilares da Criação", "Colunas enormes de gás e poeira na Nebulosa da Águia, onde estrelas estão nascendo agora."],
+    ["Um buraco negro", "O disco de luz girando em volta do escuro, o espaço se curvando. Chegue perto e veja o tempo desacelerar."],
+    ["A galáxia de Andrômeda", "A nossa vizinha, uma espiral de um trilhão de estrelas, vista de perto."],
+    ["Júpiter", "O gigante de tempestades: as faixas coloridas, a Grande Mancha Vermelha e as auroras nos polos."],
+    ["O Olympus Mons, em Marte", "O maior vulcão do sistema solar, três vezes mais alto que o Everest, no deserto vermelho de Marte."],
+    ["Europa, a lua de gelo", "Uma lua de Júpiter coberta de gelo, com um oceano escondido embaixo. Atravesse o gelo e mergulhe."],
+    ["A superfície do Sol", "O mar de fogo, as labaredas que sobem em arcos e a luz que não queima você no sonho."],
+    ["A cauda de um cometa", "Voar junto de um cometa, dentro da sua cauda de gelo e luz, atravessando o sistema solar."],
+    ["Uma supernova", "Uma estrela explodindo e espalhando pelo espaço os elementos que um dia vão formar planetas e corpos."],
+    ["A Nebulosa da Hélice", "O olho no céu: uma estrela que morreu e deixou anéis de luz azul e vermelha em volta."]
+  ] },
+  { id: "civilizacao", ilus: "estrela-dourada", nome: "As maravilhas da civilização", alvos: [
+    ["O Taj Mahal", "O palácio de mármore branco erguido por amor, refletido no espelho d'água ao amanhecer."],
+    ["Petra", "A cidade esculpida na pedra rosa do deserto da Jordânia, que se revela no fim de um desfiladeiro."],
+    ["Angkor Wat", "O maior templo do mundo, no Camboja, com as torres em flor de lótus refletidas no lago ao nascer do sol."],
+    ["A Muralha da China", "A muralha que serpenteia por montanhas sem fim, com as torres de vigia no meio da névoa."],
+    ["Chichén Itzá", "A pirâmide maia onde, no equinócio, a sombra desenha uma serpente descendo a escadaria."],
+    ["As pirâmides de Gizé", "As três pirâmides e a Esfinge no deserto, ao amanhecer, antes de qualquer pessoa chegar."],
+    ["O Partenon", "O templo de Atena no alto da Acrópole, em Atenas, com as colunas douradas pelo fim de tarde."],
+    ["Alhambra", "O palácio mouro de Granada, com os arcos rendados, as fontes e os jardins de água."],
+    ["Os templos de Bagan", "Milhares de templos espalhados pela planície de Mianmar, vistos de um balão ao nascer do sol."],
+    ["O Templo Dourado de Amritsar", "O templo de ouro no meio do lago sagrado, na Índia, com cânticos o dia inteiro."],
+    ["O Palácio de Potala", "O palácio branco e vermelho no alto de Lhasa, no Tibete, onde viviam os dalai-lamas."],
+    ["Borobudur", "O grande templo budista de Java, uma montanha de pedra com centenas de estupas, surgindo da névoa."],
+    ["Teotihuacan", "A cidade dos deuses, no México: a Avenida dos Mortos e a Pirâmide do Sol."],
+    ["Os templos de Kyoto", "O pavilhão dourado no lago, os portões vermelhos de Fushimi em fila e os jardins de pedra."]
+  ] }
 ];
 // Como chegar: o caminho de entrada no sonho.
 window.CHEGADAS = [
@@ -177,44 +267,265 @@ window.REINO_LUA = { id: "luacheia", ilus: "fita-estrela-lilas", nome: "A Lua Ch
   ["A roda das sacerdotisas", "Mulheres de branco em roda, cantando para a lua, abrem um lugar para você."]
 ] };
 
-// As explorações de uma semana: sete noites seguidas com o mesmo alvo, um passo por noite.
+// As explorações fundas: ficar no mesmo lugar por uma semana, duas, três ou uma lua (28 noites).
+// Cada semana tem um lugar (um alvo do oráculo ou um lugar da própria exploração), um foco e o que fazer a cada noite.
 // Voltar ao mesmo lugar toda noite grava o caminho na mente; cada volta fica mais fácil e vai mais fundo.
-// r = o reino (índice em REINOS), alvo = o nome do lugar nesse reino.
+// s: as semanas. Cada uma: t (título), lugar (o nome do alvo), cena (a imagem para levar à cama, se o lugar não for um alvo),
+// foco (o que fazer toda noite daquela semana) ou passos (um por noite, sete). escolha: "civ" ou "forcas" (a pessoa escolhe as semanas).
 window.EXPLORACOES = [
-  { id: "caverna", r: 1, alvo: "A sua caverna", nome: "A sua caverna",
-    sub: "Encontrar um lugar no mundo de lá que é só seu.",
-    intro: "Sete noites buscando a sua caverna: um lugar no mundo de lá que é só seu, para onde você pode voltar sempre que precisar descansar ou pensar. Repetir o mesmo alvo toda noite grava o caminho na mente, e cada volta fica mais fácil.",
-    passos: [
-      "Chegue à montanha. Não procure a caverna ainda: sinta o chão, o vento e de onde vem a luz.",
-      "Suba a trilha e guarde o que encontrar pelo caminho: pedras, plantas, animais. São as marcas para voltar.",
-      "Encontre a entrada. Ela pode ser pequena ou escondida. Pare diante dela e peça para entrar.",
-      "Entre. Veja as paredes, o chão e o que ilumina o lugar. Toque em alguma coisa com as mãos.",
-      "Arrume a caverna com o que te faz bem: uma manta, um fogo, um objeto seu.",
-      "Fique em silêncio lá dentro e escute. Pode chegar alguém, um animal ou um som.",
-      "Dê um nome à caverna. Com nome, ela fica sua, e você volta quando quiser."
+  { id: "vida", nome: "Voltar a uma vida passada", sub: "quem você foi e o que ficou", ilus: "estrela-sol",
+    aprender: "Quem você foi, em que época e lugar, e o que dessa vida continua com você hoje: um medo, um talento, um lugar que te chama.",
+    metas: ["Descobrir a época e o lugar", "Saber o seu nome nessa vida", "Ver um momento importante dessa vida", "Entender o que ela ensina hoje"],
+    s: [
+      { t: "Chegar", lugar: "Uma vida passada", passos: ["Olhe para os seus pés. Que chão é esse, e o que você está calçando?", "Olhe para as suas mãos e para as suas roupas. São de que época?", "Olhe em volta: a paisagem, as construções, o clima.", "Procure outras pessoas. Como elas se vestem e falam?", "Encontre a casa onde você mora nessa vida.", "Entre na casa e veja quem está lá.", "Pergunte a alguém em que ano vocês estão. De manhã, anote."] },
+      { t: "Conhecer", lugar: "Uma vida passada", passos: ["Descubra o seu nome: pergunte a alguém ou procure escrito.", "Vá ao trabalho da pessoa que você foi. O que as suas mãos sabem fazer?", "Encontre a sua família nessa vida.", "Procure alguém que você reconhece da vida de hoje.", "Veja o que essa pessoa que você foi ama.", "Veja o que ela teme.", "Pergunte a ela o que ela deseja."] },
+      { t: "O que ficou", lugar: "Uma vida passada", passos: ["Procure um momento importante dessa vida: uma festa, uma despedida, uma escolha.", "Fique nesse momento e sinta tudo o que ela sentiu.", "Veja como essa vida termina, sem medo: você está só olhando.", "Pergunte o que dessa vida continua com você hoje.", "Receba um presente dessa vida: um objeto, uma palavra, um talento.", "Agradeça à pessoa que você foi.", "Despeça-se e volte. De manhã, anote, mesmo que pareça pouco."] }
     ] },
-  { id: "vida", r: 0, alvo: "Uma vida passada", nome: "Uma vida passada",
-    sub: "Visitar uma vida que você já viveu.",
-    intro: "Sete noites para visitar uma vida que você já viveu. Nas primeiras noites podem vir só imagens soltas; com a repetição, elas se juntam numa época, num lugar e numa pessoa.",
-    passos: [
-      "Olhe para os seus pés. Que chão é esse, e o que você está calçando?",
-      "Olhe para as suas mãos e para as suas roupas. São de que época?",
-      "Encontre a casa onde você mora nessa vida. Entre e veja quem está lá.",
-      "Descubra o seu nome: pergunte a alguém ou procure escrito em algum lugar.",
-      "Vá ao trabalho da pessoa que você foi. O que as suas mãos sabem fazer?",
-      "Procure um momento importante dessa vida: uma festa, uma despedida, uma escolha.",
-      "Pergunte o que dessa vida continua com você hoje. De manhã, anote, mesmo que pareça pouco."
+  { id: "civ", nome: "As civilizações antigas e místicas", sub: "você escolhe: dos maias a Atlântida", ilus: "estrela-fita", escolha: "civ",
+    aprender: "Como povos de milhares de anos atrás ergueram pedras enormes, olhavam o céu e sonhavam. Você escolhe quais visitar, uma por semana, na ordem que quiser.",
+    metas: ["Ver o lugar como era, vivo", "Encontrar alguém que viveu lá", "Aprender uma coisa que eles sabiam", "Voltar com um desenho, um número ou uma palavra"] },
+  { id: "forcas", nome: "Receber a energia das forças sagradas", sub: "você escolhe: deuses da Índia, do Egito e as forças da Umbanda", ilus: "maos-chama", escolha: "forcas",
+    aprender: "Encontrar uma força sagrada por semana, receber a energia dela e perguntar o que ela ensina. Você escolhe quais, entre os deuses da Índia, os deuses do Egito e as forças da Umbanda.",
+    metas: ["Sentir a presença da força", "Receber a energia dela no corpo", "Ouvir o que ela tem para te ensinar"] },
+  { id: "himalaia", nome: "Os mestres do Himalaia", sub: "meditar dentro do sonho", ilus: "montanha-fita",
+    aprender: "A yoga dos sonhos tibetana: reconhecer o sonho enquanto ele acontece e meditar dentro dele. Os sadhus (os ascetas da Índia, que deixam tudo para meditar) ensinam o silêncio. E, no fim, Shambhala, o reino escondido onde, segundo os tibetanos, vivem os mestres que guardam o ensinamento.",
+    metas: ["Meditar dentro do sonho", "Receber um ensinamento de um mestre", "Subir o Kailash, a montanha sagrada", "Encontrar a passagem para Shambhala"],
+    s: [
+      { t: "A caverna", lugar: "Uma caverna nos Himalaias", foco: "A fogueira, o sadhu, o silêncio. Sente-se com ele e medite ali mesmo, dentro do sonho." },
+      { t: "O sábio tibetano", lugar: "Um sábio tibetano da yoga dos sonhos", foco: "Peça que ele ensine a reconhecer o sonho enquanto ele acontece." },
+      { t: "O Kailash", lugar: "O Monte Kailash", foco: "Dê a volta na montanha sagrada e comece a subir." },
+      { t: "Shambhala", lugar: "Shambhala", foco: "Procure a fenda de luz nas montanhas e entre no reino escondido." }
     ] },
-  { id: "templo", r: 4, alvo: "O templo de Asclépio em Epidauro", nome: "O templo de cura",
-    sub: "Dormir no templo de Asclépio e pedir uma cura.",
-    intro: "Sete noites dormindo no templo de Asclépio, o deus grego da cura. Em Epidauro, as pessoas dormiam no templo para receber a cura em sonho. Leve sempre o mesmo pedido: repetir a intenção é o que abre a porta do templo.",
-    passos: [
-      "Chegue ao templo à noite. Lave as mãos e o rosto na fonte da entrada.",
-      "Deite-se na sala de pedra, no lugar que for seu, e diga em voz baixa o que você veio curar.",
-      "Escute a água e as tochas. Espere: alguém vem até você.",
-      "Quando a presença chegar, mostre onde dói, no corpo ou na vida.",
-      "Receba o que ela der: um toque, uma palavra, um objeto, uma imagem.",
-      "Pergunte o que você pode fazer acordado para ajudar a cura.",
-      "Agradeça e saia devagar. De manhã, anote tudo, mesmo o que parecer sem sentido."
+  { id: "templo", nome: "O templo de cura", sub: "um pedido, uma cura", ilus: "figura-deitada",
+    aprender: "Em Epidauro, na Grécia, as pessoas dormiam no templo de Asclépio, o deus grego da cura, para receber a cura em sonho. Leve sempre o mesmo pedido: repetir a intenção é o que abre a porta do templo.",
+    metas: ["Dormir no templo", "Receber a presença que cura", "Saber o que fazer depois de acordar para ajudar a cura"],
+    s: [
+      { t: "O pedido", lugar: "O templo de Asclépio em Epidauro", passos: ["Chegue ao templo à noite. Lave as mãos e o rosto na fonte da entrada.", "Deite-se na sala de pedra e diga em voz baixa o que você veio curar.", "Escute a água e as tochas. Espere.", "Repita o pedido, do mesmo jeito.", "Sinta o lugar do corpo ou da vida que precisa de cura.", "Espere: alguém vem até você.", "Quando a presença chegar, mostre onde dói."] },
+      { t: "A cura", lugar: "O templo de Asclépio em Epidauro", passos: ["Receba o que ela der: um toque, uma palavra, um objeto, uma imagem.", "Deixe a cura agir. Não se levante ainda.", "Pergunte o que você pode fazer depois de acordar para ajudar a cura.", "Pergunte se há algo que você precisa soltar.", "Receba de novo, agora mais fundo.", "Agradeça.", "Saia devagar. De manhã, anote tudo, mesmo o que parecer sem sentido."] }
+    ] },
+  { id: "gruta", nome: "A sua gruta interior", sub: "um lugar só seu", ilus: "montanha-fita",
+    aprender: "Uma gruta dentro de você, só sua, para onde você volta sempre que precisar descansar, pensar ou se curar. Cada canto dela guarda uma parte sua.",
+    metas: ["Encontrar a entrada", "Arrumar a gruta com o que te faz bem", "Abrir o canto fechado", "Dar um nome a ela"],
+    s: [
+      { t: "A chegada", lugar: "A sua gruta interior", foco: "Da montanha até a entrada: guarde as marcas do caminho e, diante da entrada, peça para entrar." },
+      { t: "O lugar", lugar: "A sua gruta interior", foco: "Entre, veja as paredes e a luz, e arrume a gruta com o que te faz bem: uma manta, um fogo, um objeto seu." },
+      { t: "O que estava guardado", lugar: "A sua gruta interior", foco: "Abra o canto mais escuro e veja o que tem lá. Na última noite, dê um nome à gruta." }
+    ] },
+  { id: "corpo", nome: "Conversar com o seu corpo", sub: "ouvir o que ele pede", ilus: "figura-deitada",
+    aprender: "O corpo sabe coisas que a cabeça não sabe. No sonho, dá para entrar nele como num lugar: o coração vira uma sala, a barriga um lago, as costas uma montanha. E perguntar.",
+    metas: ["Entrar no próprio corpo como num lugar", "Abrir a sala do coração", "Perguntar a uma parte do corpo o que ela precisa", "Dar ao corpo o que ele pediu"],
+    s: [
+      { t: "A entrada", lugar: "O seu corpo por dentro", cena: "O seu corpo visto por dentro, como uma paisagem: rios, salas, montanhas, tudo vivo e respirando.", foco: "Entre no corpo pela respiração. Veja como ele é por dentro." },
+      { t: "A sala do coração", lugar: "A sala do seu próprio coração", foco: "Atravesse o peito. Abra o que está fechado e deixe a luz entrar." },
+      { t: "A conversa", lugar: "O seu corpo por dentro", cena: "O seu corpo visto por dentro, como uma paisagem: rios, salas, montanhas, tudo vivo e respirando.", foco: "Vá até onde dói ou pesa. Pergunte o que essa parte precisa e escute." },
+      { t: "O cuidado", lugar: "O seu corpo por dentro", cena: "O seu corpo visto por dentro, como uma paisagem: rios, salas, montanhas, tudo vivo e respirando.", foco: "Dê ao corpo o que ele pediu, ali mesmo. De manhã, faça uma coisa por ele." }
+    ] },
+  { id: "floresta", nome: "A sua floresta interior", sub: "o mundo que é só seu", ilus: "estrela-verde",
+    aprender: "Dentro de cada pessoa há uma floresta: partes cuidadas, partes escuras, clareiras, rios. Conhecer a sua é conhecer você por dentro.",
+    metas: ["Entrar na sua floresta", "Encontrar a clareira do centro", "Cuidar de uma parte esquecida"],
+    s: [
+      { t: "A entrada", lugar: "A sua floresta interior", cena: "Uma floresta que só você conhece, com árvores antigas, uma luz própria e um caminho que começa aos seus pés.", foco: "Encontre a borda da sua floresta e entre. Como são as árvores, a luz, o chão?" },
+      { t: "A clareira", lugar: "A sua floresta interior", cena: "Uma floresta que só você conhece, com árvores antigas, uma luz própria e um caminho que começa aos seus pés.", foco: "Procure o centro da floresta. Quem vive ali?" },
+      { t: "O que foi esquecido", lugar: "A sua floresta interior", cena: "Uma floresta que só você conhece, com árvores antigas, uma luz própria e um caminho que começa aos seus pés.", foco: "Vá até a parte mais escura ou seca e cuide dela: água, luz, uma semente." }
+    ] },
+  { id: "animais", nome: "Os seus animais de poder", sub: "o que protege, ensina, cura e guia", ilus: "estrela-verde",
+    aprender: "Nos xamanismos, cada pessoa tem animais aliados, que protegem, ensinam e curam. Eles vivem no mundo de baixo, e a descida é pela terra, pela raiz de uma árvore ou por uma caverna. Um animal por semana.",
+    metas: ["Descer ao mundo de baixo", "Encontrar os quatro animais", "Aprender o que cada um sabe fazer"],
+    s: [
+      { t: "O que protege", lugar: "Um animal de poder", foco: "Desça pela raiz de uma árvore e espere o animal que aparece três vezes. Peça que ele fique ao seu lado." },
+      { t: "O que ensina", lugar: "Um animal de poder", foco: "Siga o segundo animal e deixe ele mostrar o que sabe fazer." },
+      { t: "O que cura", lugar: "Um animal de poder", foco: "Mostre onde dói e deixe o terceiro animal cuidar." },
+      { t: "O que guia", lugar: "Um animal de poder", foco: "Peça ao quarto animal que te leve aonde você precisa ir." }
+    ] },
+  { id: "planta", nome: "A sua planta de cura", sub: "a planta que é sua", ilus: "estrela-verde",
+    aprender: "No jardim das plantas medicinais, uma planta é sua: a que cura o que você precisa curar agora.",
+    metas: ["Entrar no jardim", "Encontrar a sua planta", "Saber para que ela serve"],
+    s: [
+      { t: "O jardim", lugar: "Um jardim de plantas medicinais", foco: "Caminhe entre as plantas. Sinta o cheiro de cada uma." },
+      { t: "A planta", lugar: "Um jardim de plantas medicinais", foco: "Pare diante da que te chama. Pergunte o nome dela e para que serve." }
+    ] },
+  { id: "cristal", nome: "O templo de cristal", sub: "deitar na luz e soltar o peso", ilus: "estrela-lilas",
+    aprender: "Um templo feito de luz, onde o corpo é limpo e recarregado. Para quem anda cansada, pesada ou sem força.",
+    metas: ["Entrar no templo", "Deitar na luz", "Sair mais leve"],
+    s: [
+      { t: "A luz", lugar: "Um templo de cristal", foco: "Entre no templo e deite-se no centro. Deixe a luz atravessar você." },
+      { t: "A limpeza", lugar: "Um templo de cristal", foco: "Veja o que sai do corpo com a luz: cor, peso, forma. Deixe ir." }
+    ] },
+  { id: "medo", nome: "O seu medo", sub: "parar, olhar e perguntar", ilus: "olho",
+    aprender: "No sonho, o que assusta pode ser encarado sem perigo. Em vez de fugir, parar, olhar e perguntar quem ele é.",
+    metas: ["Parar diante do que assusta", "Perguntar o que ele quer", "Ver o medo mudar de forma"],
+    s: [
+      { t: "Parar", lugar: "O seu medo", cena: "Aquilo que te assusta nos sonhos, parado à sua frente, e você de pé, sem correr.", foco: "Quando o medo aparecer, não corra. Vire-se e olhe para ele." },
+      { t: "A pergunta", lugar: "O seu medo", cena: "Aquilo que te assusta nos sonhos, parado à sua frente, e você de pé, sem correr.", foco: "Pergunte: quem é você? O que você quer de mim? Escute." }
+    ] },
+  { id: "pazes", nome: "Fazer as pazes", sub: "soltar uma mágoa", ilus: "figura-fio",
+    aprender: "Reencontrar alguém com quem ficou uma mágoa, viva ou que já partiu, e fazer as pazes no sonho, onde é mais fácil dizer.",
+    metas: ["Encontrar a pessoa", "Dizer o que ficou guardado", "Soltar a mágoa"],
+    s: [
+      { t: "O encontro", lugar: "Uma amizade perdida", foco: "Chame a pessoa e espere. Sente-se perto dela." },
+      { t: "As pazes", lugar: "Uma amizade perdida", foco: "Diga o que ficou guardado e ouça o lado dela. Se puder, abrace." }
+    ] },
+  { id: "partiu", nome: "Encontrar quem partiu", sub: "quem partiu, os avós, os ancestrais", ilus: "figura-fio",
+    aprender: "Reencontrar quem já morreu: uma pessoa querida, os avós, os ancestrais. Dizer o que ficou sem dizer e ouvir o que eles têm para você.",
+    metas: ["Encontrar a pessoa e reconhecer o rosto", "Dizer o que ficou sem dizer", "Receber uma mensagem e anotar de manhã"],
+    s: [
+      { t: "Quem partiu", lugar: "Quem partiu", foco: "Chame a pessoa pelo nome e espere. Veja onde ela está." },
+      { t: "Os avós", lugar: "Os seus avós", foco: "Sente-se com eles. Pergunte como foi a vida deles." },
+      { t: "Os ancestrais", lugar: "Os seus ancestrais", foco: "Vá mais para trás, aos que vieram antes. O que eles te deixaram?" }
+    ] },
+  { id: "crianca", nome: "A criança que você foi", sub: "do que ela precisava", ilus: "figura-salto",
+    aprender: "Voltar à casa da infância e encontrar você criança. Ver do que ela precisava e dar isso a ela agora.",
+    metas: ["Encontrar a criança e brincar com ela", "Perguntar do que ela precisa", "Trazer a criança com você"],
+    s: [
+      { t: "A casa", lugar: "A criança que você foi", foco: "Volte à casa da infância, cômodo por cômodo, até encontrar a criança." },
+      { t: "O abraço", lugar: "A criança que você foi", foco: "Pergunte o que ela quer, dê, e traga a criança pela mão." }
+    ] },
+  { id: "conselho", nome: "O conselho dos sábios", sub: "uma pergunta da sua vida", ilus: "figura-estrela",
+    aprender: "Encontrar os seus guias e levar a eles uma pergunta real da sua vida. Um conselho de anciãos que te conhece.",
+    metas: ["Encontrar o primeiro guia", "Sentar no conselho", "Receber uma resposta para a sua pergunta"],
+    s: [
+      { t: "Os seus guias", lugar: "Os seus guias", foco: "Chame, espere e guarde como o guia aparece." },
+      { t: "O conselho", lugar: "O conselho dos sábios", foco: "Peça que te levem ao conselho. Quem está sentado ali?" },
+      { t: "A pergunta", lugar: "O conselho dos sábios", foco: "Faça a sua pergunta e volte com a resposta." }
+    ] },
+  { id: "futuro", nome: "O seu eu do futuro", sub: "como você chegou lá", ilus: "figura-estrela",
+    aprender: "Encontrar quem você vai ser daqui a muitos anos e perguntar como chegou lá.",
+    metas: ["Encontrar o seu eu do futuro", "Ver onde ele vive", "Receber um conselho"],
+    s: [
+      { t: "O encontro", lugar: "O seu eu do futuro", foco: "Peça para encontrar você daqui a vinte anos. Como você está?" },
+      { t: "O conselho", lugar: "O seu eu do futuro", foco: "Pergunte o que fazer agora para chegar até lá." }
+    ] },
+  { id: "xama", nome: "A xamã da floresta", sub: "as plantas e os cantos", ilus: "estrela-verde",
+    aprender: "A Amazônia antes da colonização e a xamã que conhece as plantas e os cantos. Aprender como a floresta cura.",
+    metas: ["Entrar na floresta de antes", "Encontrar a xamã", "Aprender um canto ou uma planta"],
+    s: [
+      { t: "A floresta", lugar: "A Amazônia antes da colonização", foco: "A floresta antes de tudo: os sons, as árvores enormes. Caminhe devagar." },
+      { t: "A xamã", lugar: "Uma xamã da floresta", foco: "Siga a fumaça até ela e sente-se perto." },
+      { t: "O ensinamento", lugar: "Uma xamã da floresta", foco: "Peça um canto ou uma planta, e para que serve." }
+    ] },
+  { id: "biblioteca", nome: "A Biblioteca de Alexandria", sub: "o livro da sua pergunta", ilus: "estrela-dourada",
+    aprender: "A maior biblioteca do mundo antigo, que queimou. No sonho, os livros continuam lá. Leve uma pergunta e peça o livro que responde.",
+    metas: ["Entrar na biblioteca", "Encontrar o bibliotecário", "Ler uma frase e trazer de volta"],
+    s: [
+      { t: "A entrada", lugar: "A Biblioteca de Alexandria", foco: "Suba a escadaria e entre. Sinta o cheiro dos rolos de papiro." },
+      { t: "O bibliotecário", lugar: "A Biblioteca de Alexandria", foco: "Peça o livro da sua pergunta." },
+      { t: "A leitura", lugar: "A Biblioteca de Alexandria", foco: "Abra e leia uma frase. De manhã, escreva." }
+    ] },
+  { id: "elementos", nome: "Os quatro elementos", sub: "terra, água, fogo e ar", ilus: "estrela-verde",
+    aprender: "Os elementais são os seres da natureza de cada elemento, nas tradições antigas. Uma semana com cada um: terra, água, fogo e ar.",
+    metas: ["Sentir cada elemento no corpo", "Encontrar um ser de cada elemento", "Saber qual elemento é mais seu"],
+    s: [
+      { t: "A terra", lugar: "Os elementais da terra", foco: "Entre na terra como raiz. Quem vive ali?" },
+      { t: "A água", lugar: "Os elementais da água", foco: "Seja água: rio, chuva, mar." },
+      { t: "O fogo", lugar: "Os elementais do fogo", foco: "Entre numa fogueira sem se queimar." },
+      { t: "O ar", lugar: "Os elementais do ar e do vento", foco: "Seja vento e viaje nele." }
+    ] },
+  { id: "estrelas", nome: "Viajar às estrelas", sub: "da Lua ao começo de tudo", ilus: "estrela-lilas",
+    aprender: "Sair da Terra e ir cada vez mais longe: as estrelas que tantos povos dizem ser a origem, a galáxia vista de fora e o começo de tudo.",
+    metas: ["Ver a Terra de fora", "Chegar a uma estrela", "Ver a Via Láctea inteira", "Voltar ao primeiro instante"],
+    s: [
+      { t: "A Lua", lugar: "A Lua", foco: "Saia pela janela, suba e pise na Lua. Olhe a Terra." },
+      { t: "Sirius e as Plêiades", lugar: "Sirius", foco: "Entre na luz da estrela mais brilhante e visite as sete irmãs." },
+      { t: "Fora da galáxia", lugar: "A Via Láctea vista de fora", foco: "Lance-se para cima até ver a Via Láctea inteira." },
+      { t: "O começo", lugar: "O nascimento do universo", foco: "Atravesse a nebulosa onde as estrelas nascem e volte ao primeiro instante." }
+    ] },
+  { id: "contato", nome: "O contato", sub: "os seres das estrelas", ilus: "estrela-cadente",
+    aprender: "Encontrar os seres das estrelas. Muitas tradições falam deles, e no sonho dá para pedir o encontro: uma nave, uma luz, uma presença.",
+    metas: ["Pedir o encontro", "Entrar na nave", "Perguntar quem são e o que sabem de você"],
+    s: [
+      { t: "O chamado", lugar: "Os seres das estrelas", foco: "Vá a um lugar aberto à noite, olhe o céu e chame." },
+      { t: "A nave", lugar: "Uma vimana", foco: "Quando a luz chegar, entre. Como é lá dentro?" },
+      { t: "A conversa", lugar: "Os seres das estrelas", foco: "Pergunte quem eles são e o que querem te mostrar." }
+    ] },
+  { id: "meteoros", nome: "A chuva de meteoros", sub: "só nas noites em que ela acontece", ilus: "estrela-cadente", meteoros: true,
+    aprender: "Algumas vezes por ano, a Terra passa pela poeira de um cometa e o céu se enche de estrelas cadentes. Esta exploração só aparece nessas noites: subir e ver a chuva lá de cima, no meio dela.",
+    metas: ["Subir acima das nuvens", "Ver a chuva de meteoros de perto", "Voar junto com uma estrela cadente"],
+    s: [
+      { t: "As noites da chuva", lugar: "A chuva de meteoros", cena: "O céu inteiro cheio de estrelas cadentes, e você lá em cima, acima das nuvens, no meio delas.", foco: "Suba acima das nuvens, fique no meio da chuva e voe junto com uma estrela." }
+    ] },
+  { id: "universo", nome: "Sair do corpo", sub: "o primeiro passo da viagem astral", ilus: "voo-asas",
+    aprender: "Do voo sobre a sua cidade até olhar o próprio corpo dormindo na cama. É o primeiro passo da viagem astral.",
+    metas: ["Voar de propósito", "Atravessar uma parede", "Ver o próprio corpo dormindo"],
+    s: [
+      { t: "O voo", lugar: "Voar sobre a sua cidade", foco: "Dê um pulo e suba. Voe sobre a sua cidade." },
+      { t: "O corpo", lugar: "Ver o próprio corpo dormindo", foco: "Volte ao seu quarto, atravesse a parede e olhe para você dormindo." }
+    ] },
+  { id: "colonia", nome: "A terra antes da colonização", sub: "a floresta e os antigos povos", ilus: "estrela-verde",
+    aprender: "O Brasil e as Américas antes de 1500: a floresta inteira, os rios limpos e os povos que viviam aqui, os antigos índios, com os seus cantos, as suas aldeias e a sua cerâmica.",
+    metas: ["Ver a floresta como era", "Chegar a uma aldeia e conhecer o povo", "Aprender um canto, uma planta ou um desenho"],
+    s: [
+      { t: "A Amazônia", lugar: "A Amazônia antes da colonização", foco: "A floresta antes de tudo: as árvores gigantes, os bichos, o rio." },
+      { t: "Os tupi-guarani", lugar: "Uma aldeia tupi-guarani", cena: "Uma aldeia na Mata Atlântica, à beira do mar, com as ocas em roda e fumaça subindo.", foco: "Eles buscavam a Terra sem Males, um lugar sem doença e sem morte: pergunte onde fica." },
+      { t: "Os marajoaras", lugar: "A ilha de Marajó antiga", cena: "Na ilha de Marajó, mãos pintando uma cerâmica com linhas e espirais, à beira do rio.", foco: "Veja as mãos que desenham a cerâmica e aprenda um desenho." }
+    ] },
+  { id: "inicio", nome: "O início da Terra", sub: "o fogo, os mares e os dinossauros", ilus: "estrela-terra",
+    aprender: "Voltar ao tempo em que o planeta nasceu: a Terra de fogo, os primeiros mares e os animais que viveram aqui antes de nós.",
+    metas: ["Ver a Terra nascer", "Tocar o primeiro mar", "Andar entre os dinossauros"],
+    s: [
+      { t: "O fogo", lugar: "O dia em que a Terra nasceu", foco: "A Terra ainda quente, vulcões por toda parte, o céu vermelho." },
+      { t: "Os primeiros mares", lugar: "O dia em que a Terra nasceu", foco: "A chuva que durou séculos e encheu os oceanos. Entre na água." },
+      { t: "Os dinossauros", lugar: "A era dos dinossauros", foco: "As florestas gigantes e os animais enormes. Chegue perto de um." }
+    ] },
+  { id: "antartida", nome: "A Antártida", sub: "o gelo e o que está debaixo dele", ilus: "estrela-lilas",
+    aprender: "O continente de gelo no fim do mundo, quase sem ninguém. E o que pode estar guardado debaixo do gelo.",
+    metas: ["Chegar ao gelo", "Ver a aurora do sul", "Descer para debaixo do gelo"],
+    s: [
+      { t: "O gelo", lugar: "A Antártida", foco: "O branco sem fim, o vento, os pinguins. Caminhe até o silêncio." },
+      { t: "Debaixo do gelo", lugar: "A Antártida", foco: "Atravesse o gelo e desça. O que está guardado ali?" }
+    ] },
+  { id: "oceano", nome: "O fundo do oceano", sub: "as baleias e o ponto mais fundo", ilus: "ondas",
+    aprender: "Respirar debaixo d'água e descer cada vez mais: as baleias, o escuro, os seres que brilham e o ponto mais fundo do planeta.",
+    metas: ["Respirar debaixo d'água", "Nadar com as baleias", "Chegar ao fundo da Fossa das Marianas"],
+    s: [
+      { t: "O mergulho", lugar: "Nadar com as baleias", foco: "Entre no mar, respire e desça devagar. Espere o canto das baleias." },
+      { t: "O escuro", lugar: "Mergulhar fundo no mar", foco: "Passe da luz e encontre os seres que brilham no fundo." },
+      { t: "As Marianas", lugar: "A Fossa das Marianas", foco: "Desça até o ponto mais fundo da Terra, a 11 km. O que vive ali?" }
+    ] },
+  { id: "centro", nome: "O centro da Terra", sub: "o sol de dentro e os povos de lá", ilus: "estrela-terra",
+    aprender: "Descer pelas cavernas até o centro do planeta, onde muitas tradições falam de povos que vivem dentro da Terra, como Agartha.",
+    metas: ["Descer pelas cavernas", "Encontrar o sol de dentro", "Conhecer quem vive lá"],
+    s: [
+      { t: "A descida", lugar: "O centro da Terra", foco: "Entre por uma caverna e desça sempre." },
+      { t: "O sol de dentro", lugar: "O centro da Terra", foco: "Chegue ao lugar iluminado por dentro." },
+      { t: "Os povos", lugar: "As civilizações intraterrenas", foco: "Encontre quem vive ali e pergunte como vivem." }
+    ] },
+  { id: "vulcao", nome: "Dentro do vulcão", sub: "o fogo da Terra", ilus: "maos-chama",
+    aprender: "Subir um vulcão adormecido e entrar nele, até o fogo da Terra, sem se queimar. No sonho, o fogo não queima: ensina.",
+    metas: ["Chegar à boca do vulcão", "Entrar no fogo sem medo", "Sair com a força do fogo"],
+    s: [
+      { t: "A boca", lugar: "O topo de um vulcão adormecido", foco: "Suba a pedra escura e morna até a cratera. Olhe para dentro." },
+      { t: "O fogo", lugar: "O topo de um vulcão adormecido", foco: "Desça até a lava e entre nela. Sinta o calor sem dor." }
+    ] },
+  { id: "everest", nome: "Subir o Everest", sub: "o mar de nuvens lá de cima", ilus: "montanha-fita",
+    aprender: "A montanha mais alta do mundo, onde o ar é fino e o céu fica perto. Lá em cima, o mar de nuvens.",
+    metas: ["Chegar ao acampamento", "Subir até o topo", "Ver o mar de nuvens lá de cima"],
+    s: [
+      { t: "A subida", lugar: "O alto do Everest", foco: "Do acampamento, entre as bandeiras de oração, suba passo a passo." },
+      { t: "O topo", lugar: "O alto do Everest", foco: "Chegue ao cume e fique. Olhe o mundo inteiro." }
     ] }
+];
+
+// As civilizações para escolher (uma por semana). lugar: o alvo do oráculo, quando existe.
+window.CIVILIZACOES = [
+  ["O Egito", "Dormir num templo e sentir o Ba, a parte da alma que sai à noite como um pássaro com rosto humano.", "O Egito antigo"],
+  ["Os maias", "Palenque e Chichén Itzá: o calendário do tempo e o céu que eles liam como um livro."],
+  ["Os incas", "Machu Picchu e Cusco: o Sol como pai, a montanha como avó, o caminho de pedra pelos Andes.", "Machu Picchu antes da colonização"],
+  ["Os povos antigos do Peru", "Caral, a cidade mais antiga das Américas; as linhas de Nazca, que só se veem do alto; o templo de Chavín, debaixo da terra."],
+  ["Tiwanaku e Puma Punku", "As pedras cortadas como máquina, perto do lago Titicaca: toque nelas e pergunte como foram feitas.", "Puma Punku"],
+  ["Os astecas e Teotihuacan", "A cidade onde, diziam, os homens viravam deuses: suba a Pirâmide do Sol."],
+  ["Os olmecas", "As cabeças gigantes de pedra, o povo mais antigo do México: olhe nos olhos delas."],
+  ["Os aborígenes da Austrália", "O Tempo do Sonho: para eles, o mundo foi sonhado antes de existir, e os caminhos dos ancestrais ainda cantam na terra."],
+  ["Os dogons", "O povo do Mali que conhecia Sirius e a sua estrela companheira antes dos telescópios. Pergunte como sabiam."],
+  ["Os sumérios", "A primeira escrita, as tábuas de argila e os zigurates: leia uma tábua."],
+  ["A Babilônia", "Os jardins suspensos e os astrólogos que mediam o céu do alto das torres."],
+  ["A Índia védica", "Os rishis, sábios que ouviram os textos sagrados em meditação; o Ganges ao amanhecer e o som do Om.", "A Índia dos rishis"],
+  ["Os celtas e os druidas", "Os sacerdotes da floresta e das pedras: Stonehenge no solstício, o carvalho sagrado.", "Stonehenge no solstício"],
+  ["Os minoicos de Creta", "O palácio de Cnossos, o labirinto e as sacerdotisas das serpentes."],
+  ["A Grécia dos mistérios", "Delfos e Elêusis: os rituais secretos em que se aprendia a não temer a morte.", "Um templo de Delfos"],
+  ["Angkor", "Os templos do Camboja engolidos pela floresta: entre no maior deles ao amanhecer."],
+  ["Göbekli Tepe", "O templo mais antigo que se conhece, com 11 mil anos: os pilares com animais.", "Göbekli Tepe"],
+  ["Rapa Nui", "Os moais olhando a ilha: quem os ergueu e por quê.", "Rapa Nui"],
+  ["Atlântida", "A cidade do mar: pergunte o que sabiam e o que aconteceu.", "Atlântida"],
+  ["Lemúria", "O continente perdido do Pacífico das tradições místicas: um povo que vivia em paz com a natureza."],
+  ["Hiperbórea", "A terra do norte onde o sol nunca se punha, segundo os gregos."]
 ];
