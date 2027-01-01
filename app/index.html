@@ -3296,7 +3296,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<div class="tela">${topo()}
       ${noites7()}
       ${perguntaTecnica()}
-      ${atalhoAnotar()}
+      ${!est.diario.length && hojeIso === (est.inicio || est.travessia) ? "" : atalhoAnotar()}
       ${cartaoAgora()}
       ${perguntaMissao()}
       ${cartaoGuia()}

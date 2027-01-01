@@ -32,7 +32,7 @@ window.ESTAGIOS = [
 // a prática do dia muda junto com a técnica da semana).
 // `chamada`: a frase curta do cartão da escolha. `origem`: de onde vem a tradição (na página dela). `ensinamentos`: as cápsulas, em sequência. `sons`: a ordem em que os sons aparecem (os que faltam vêm na última técnica).
 window.ESTILOS = [
-  { id: "arhat", nome: "O caminho do Arhat", chamada: "Seis atos para tornar-se um Arhat: desperto no dia e na noite.", sub: "O livro da Vivian: do sonho lembrado à viagem astral, em seis atos", origem: "Do livro Arhat, de Vivian Pupin.", ilus: "figura-dourada" },
+  { id: "arhat", nome: "O caminho do Arhat", chamada: "Seis atos para tornar-se um Arhat: desperto no dia e na noite.", sub: "Do sonho lembrado à viagem astral, em seis atos", origem: "Do livro Arhat.", ilus: "figura-dourada" },
   { id: "guerreiro", nome: "O homem pássaro", chamada: "O voo dos feiticeiros do deserto.", sub: "Os xamãs: a arte de sonhar de Dom Juan, nos livros de Castaneda", origem: "Dos livros de Carlos Castaneda (1968–1998), que contam os ensinamentos de Dom Juan Matus, xamã yaqui do México.", ilus: "voo-asas",
     dia: [{ k: "dialogo" }, { k: "historia" }, { k: "sombras" }, { k: "conselheira" }, { k: "marcha" }, { k: "ver" }], tecnicas: [1, 3, 12, 13, 39, 40, 47, 74, 75, 76], ensinamentos: [168, 54, 165, 169, 130, 79, 170, 4, 171, 140, 172, 30, 173, 3, 174, 67, 141, 175, 10, 34, 176, 160, 164, 177, 163, 161, 178, 162, 49, 74, 50, 142, 33, 143, 144, 16, 32, 8, 18, 31, 12, 68, 80, 82, 83, 86, 84, 9],
     sons: ["mata", "chuva", "mar", "foco10", "limiar", "zumbido"] },
