@@ -143,7 +143,7 @@ export default async req => {
     if (c.acao === "universoIr" && !vou) { await eu.set({ em: Date.now() }); await ref.set({ vao: FV.increment(1) }, { merge: true }); vou = true; }
     if (c.acao === "universoSonho" && vou && !anotei) {
       const tipo = Math.max(0, Math.min(4, Math.round(+c.tipo || 0)));
-      const pal = [...new Set((Array.isArray(c.palavras) ? c.palavras : []).map(w => limpa(w, 24).toLowerCase()).filter(w => /^[a-z]{4,24}$/.test(w)))].slice(0, 30);
+      const pal = [...new Set((Array.isArray(c.palavras) ? c.palavras : []).map(w => limpa(w, 24).toLowerCase()).filter(w => /^\p{Ll}{4,24}$/u.test(w)))].slice(0, 30);
       await eu.set({ anotou: Date.now() }, { merge: true }); anotei = true;
       const up = { anotaram: FV.increment(1) };
       if (tipo >= 1) up.lembraram = FV.increment(1);
