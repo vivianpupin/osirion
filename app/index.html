@@ -223,6 +223,11 @@ html:has(.abertura-app), html:has(.abertura-app) body, html:has(.caverna), html:
 .abertura-app .ab-frase p:nth-child(1) { animation-delay: 1s; }
 .abertura-app .ab-frase p:nth-child(2) { animation-delay: 3.6s; }
 .abertura-app .ab-frase p:nth-child(3) { animation-delay: 5.6s; color: var(--areia); }
+.abertura-app .ab-relato p:nth-child(2) { animation-delay: .8s; }
+.abertura-app .ab-relato p:nth-child(3) { animation-delay: 3.4s; color: var(--areia); }
+.abertura-app .ab-relato p:nth-child(4) { animation-delay: 6.4s; }
+.abertura-app .ab-relato p:nth-child(5) { animation-delay: 8.6s; }
+.abertura-app .ab-relato .rotulo { opacity: 0; animation: ab-texto 1.4s .2s ease-out forwards; }
 .abertura-app .btn-trav { margin-top: 18px; border: 1px solid color-mix(in srgb, var(--cristal) 60%, transparent); background: none; color: var(--cristal); border-radius: 999px; padding: 11px 26px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; animation: ab-texto 1.6s 8.4s ease-out forwards; }
 .abertura-app img { position: relative; width: 120px; height: auto; animation: ab-olho 2.2s ease-out both; }
 .abertura-app .ab-luz { position: absolute; left: 50%; top: 40%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--nevoeiro) 26%, transparent) 0%, color-mix(in srgb, var(--nevoeiro) 10%, transparent) 35%, transparent 70%); filter: blur(12px); animation: ab-luz 2.2s ease-out both; }
@@ -1522,11 +1527,20 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .ganho-frase { margin: 0; font-family: var(--display); font-size: 17px; color: var(--areia); }
 .ganhos-uni .suave { margin: 0; font-size: 13px; }
 .mundos ~ .ponte-card, .mundos ~ .pe-w { margin-top: 10px; }
-.ponte-card { position: relative; display: block; width: 100%; height: 132px; padding: 0; border-radius: 22px; border: 1px solid rgba(201,163,95,.35); background: radial-gradient(60% 90% at 50% 100%, rgba(120,100,220,.25), transparent 70%), linear-gradient(180deg, #0c0c24, #06061a); color: inherit; cursor: pointer; overflow: hidden; }
-.pc-arco { position: absolute; left: 0; right: 0; top: 12px; width: 100%; height: 70px; }
-.pc-uni { position: absolute; top: 38px; }
-.pc-uni.e { left: 6%; }
-.pc-uni.d { right: 6%; }
+.ponte-card { position: relative; display: block; width: 100%; height: 150px; padding: 0; border-radius: 22px; border: 1px solid rgba(201,163,95,.35); background: radial-gradient(60% 90% at 50% 100%, rgba(120,100,220,.25), transparent 70%), linear-gradient(180deg, #0c0c24, #06061a); color: inherit; cursor: pointer; overflow: hidden; }
+.ponte-card > span, .ponte-card > b { background: none !important; box-shadow: none !important; border: 0 !important; }
+.pc-arco { position: absolute; left: 0; right: 0; top: 10px; width: 100%; height: 64px; }
+.pc-uni { position: absolute; top: 28px; width: 64px; height: 64px; }
+.pc-uni svg { display: block; }
+.pc-uni.e { left: 7%; }
+.pc-uni.d { right: 7%; }
+.pc-uni.m { left: 50%; margin-left: -32px; top: 10px; }
+.pc-nome { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 21px; color: #f6e6c4; letter-spacing: .01em; }
+.conv-par.tres .conv-u b { font-size: 14px; }
+.conv-recado { font-family: var(--display); font-size: 18px; color: #f6e6c4; text-align: center; margin: 0 0 6px; }
+details.conv-msg > summary { list-style: none; text-align: center; cursor: pointer; margin-top: 4px; }
+details.conv-msg > summary::-webkit-details-marker { display: none; }
+details.conv-msg[open] { display: flex; flex-direction: column; gap: 10px; }
 .pc-uni.m { left: 50%; margin-left: -32px; }
 .conv-par.tres .conv-u b { font-size: 14px; }
 .pc-nome { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 21px; color: #f6e6c4; letter-spacing: .01em; }
@@ -3943,7 +3957,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function mundosBotao() {
     const n = deNoite(), t = NOITE.length ? tecnicaDaNoite() : null;
     return `${cartaoSalaNova()}<div class="mundos">
-      <button class="mundo-bt dia ${n ? "" : "ativo"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>${testeLiberado() ? `${testesHoje()} de ${metaTestes()} testes hoje` : "o que se faz acordado"}</small></button>
+      <button class="mundo-bt dia ${n ? "" : "ativo"}" data-mundo="dia"><span class="mundo-ic sol" aria-hidden="true"></span><b>Mundo do dia</b><small>as práticas e os testes de hoje</small></button>
       <i aria-hidden="true"></i>
       ${pontePendente() ? `<button class="ponte-bt" data-acao="ponte" aria-label="Alguém te espera na ponte entre os mundos">${universoSvg(48, "#e9d39a", 7)}<span class="acesa"></span></button>` : ""}
       <button class="mundo-bt noite ${n ? "ativo" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${encontroPendente() ? `sonhar com ${esc(encontroPendente().quem)}: como foi?` : t ? esc(t.nome) : "A técnica da semana"}</small></button>
@@ -4534,14 +4548,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function janelaConvite(a) {
     const c = a.convite; if (!c) return; const data = /^\d{4}-/.test(c.noite || "");
-    if (c.explo) return telaConvite(a, `<div class="dp-cab"><span class="rotulo">Um convite da ponte entre os mundos</span><h2>Uma expedição</h2><p>${esc(a.nome)} quer explorar o outro lado com você.</p></div>
-      <div class="explo-pedido"><small>Para onde</small><b>${esc(nomeCfg(c.explo))}</b>${c.explo.nomes && c.explo.nomes.length ? `<span>Também vão: ${esc(c.explo.nomes.join(" e "))}</span>` : ""}</div>
-      ${c.recado ? `<div class="dp-sonho"><b>${esc(a.nome)}</b><p>“${esc(c.recado)}”</p></div>` : ""}
-      <div class="dp-par"><span class="acesa"><small>Quando</small><b>${c.noite && c.noite < noiteDeHoje() ? "Já começou: você entra esta noite" : esc(cap(data ? dataNoite(c.noite) : c.noite || ""))}</b></span><span><small>Quanto tempo</small><b>${esc(cap(nomeTempo(semCfg(c.explo))))}</b></span></div>
-      <button class="bt-luz largo" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar e entrar na expedição</button>
+    if (c.explo) { const quando = !c.noite || c.noite <= noiteDeHoje() ? "começa esta noite" : "começa " + (data ? dataNoite(c.noite) : c.noite), tempo = nomeTempo(semCfg(c.explo)), com = (c.explo.nomes || []).length ? " · com " + c.explo.nomes.join(" e ") : "";
+      return telaConvite(a, `<div class="dp-cab"><span class="rotulo">Uma expedição</span><h2>${esc(nomeCfg(c.explo))}</h2><p>${esc(a.nome)} quer explorar o outro lado com você.</p><p class="suave miuda">${esc(cap(tempo))} · ${esc(quando)}${esc(com)}</p></div>
+      ${c.recado ? `<p class="conv-recado">“${esc(c.recado)}”</p>` : ""}
+      <button class="bt-luz largo" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button>
       <button class="bt-luz f largo" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button>
-      ${ponteN.amigas && naNuvem() ? `<div class="conv-msg"><span class="tit-pedido">Ou escreva uma mensagem para ${esc(a.nome)}</span><input class="campo-enc" id="resp-recado" maxlength="160" placeholder="Pode ser na semana que vem?">
-      <button class="bt-luz f largo" data-acao="ponte-msg" data-id="${esc(a.id)}">Enviar a mensagem</button></div>` : ""}`, c.explo.nomes);
+      ${ponteN.amigas && naNuvem() ? `<details class="conv-msg"><summary class="link">Responder com uma mensagem</summary><input class="campo-enc" id="resp-recado" maxlength="160" placeholder="Pode ser na semana que vem?">
+      <button class="bt-luz f largo" data-acao="ponte-msg" data-id="${esc(a.id)}">Enviar a mensagem</button></details>` : ""}`, c.explo.nomes); }
     telaConvite(a, `<div class="dp-cab"><span class="rotulo">Um convite da ponte entre os mundos</span><h2>Encontro no sonho</h2><p>${esc(a.nome)} quer te encontrar do lado de lá.</p></div>
       <div class="dp-sonho"><b>${esc(a.nome)}</b><p>“${esc(c.recado || "Me encontra no sonho?")}”</p></div>
       <div class="dp-par"><span class="acesa"><small>Quando</small><b>${esc(cap(data ? dataNoite(c.noite) : c.noite || ""))}</b></span><span><small>O lugar</small><b>${esc(cap(c.lugar || "Onde o sonho levar"))}</b></span></div>
@@ -5554,7 +5567,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     fnPonte("alvosVer", { viagem: { k: chaveAlvo(noite.alvo.nome), chegou: noite.alvo.chegou === "sim" } }).catch(() => {});
   }
   // O oráculo do Outro Lado: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
-  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], universo: ["guru", 250], forca: ["mangala", 40], dentro: ["ketu", 30], apogeu: ["surya", 20], lendas: ["shani", 300], encantados: ["budha", 60] };
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], universo: ["guru", 250], forca: ["mangala", 40], dentro: ["ketu", 30], apogeu: ["surya", 20], lendas: ["shani", 300], encantados: ["budha", 60], templos: ["surya", 300] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   // o alvo sorteado pode virar um encontro da ponte: convidar alguém para ir junto ao mesmo lugar
   const convidarDoOraculo = () => amigasPonte().length && alvoDe(est.alvo) ? '<button class="btn fantasma largo" data-acao="oraculo-convidar">Convidar alguém para explorar o outro lado</button>' : "";

@@ -9,7 +9,7 @@ window.REINOS = [
     ["Puma Punku", "Blocos de pedra cortados com perfeição no alto dos Andes, sob um céu muito azul e frio."],
     ["A Biblioteca de Alexandria", "Rolos de papiro até o teto, sábios conversando baixo e a luz do mar entrando pelas janelas."],
     ["Machu Picchu ao amanhecer", "Terraços verdes na neblina, lhamas no silêncio e o sol nascendo entre as montanhas."],
-    ["Um templo de Delfos", "Colunas brancas na encosta, o som de uma fonte e uma sacerdotisa que espera a sua pergunta."],
+    ["O Oráculo de Delfos", "Colunas brancas na encosta do monte, o som de uma fonte e uma sacerdotisa sentada sobre a fenda da terra, esperando a sua pergunta.", "Por mais de mil anos, reis e gente simples subiram até Delfos, na Grécia, para fazer uma pergunta à Pítia, a sacerdotisa de Apolo, que respondia em transe. Na entrada do templo estava escrito: conhece-te a ti mesmo. No sonho, leve a sua pergunta."],
     ["A Índia dos rishis", "Uma floresta antiga à beira do Ganges, fogueiras de oferenda e cantos em sânscrito."],
     ["Viver no tempo dos faraós", "Tebas em festa, barcas no Nilo levando estátuas dos deuses e o templo de Karnak pintado de cores vivas."],
     ["Göbekli Tepe", "Pilares de pedra em círculo, gravados com raposas, javalis e aves, erguidos há mais de 11 mil anos."],
@@ -264,7 +264,20 @@ window.REINOS_NOVOS = [
     ["Os Nommo dos dogons", "Seres das águas, meio peixe e meio gente, descendo de uma arca do céu numa nuvem de poeira.", "Os dogons, do Mali, contam que os Nommo vieram do céu, da região de Sirius, e ensinaram a fala, a agricultura e a ordem do mundo."],
     ["Mbaba Mwana Waresa", "Uma mulher no alto de uma cabana de arco-íris, derramando chuva sobre campos verdes.", "É a deusa zulu da chuva, da colheita e do arco-íris, na África do Sul. Dizem que ela vive numa casa feita de arco-íris e ensinou os zulus a fazer cerveja de sorgo para as festas."],
     ["A dança de transe dos San", "Uma fogueira no deserto do Kalahari, mulheres batendo palmas e cantando, e curandeiros dançando até sair do corpo.", "Os San, povo mais antigo do sul da África, dançam a noite inteira até os curandeiros entrarem em transe e viajarem ao mundo dos espíritos para curar. Eles pintavam essas viagens nas rochas há milhares de anos."]
-  ] }
+  ] },
+  { id: "templos", ilus: "estrela-dourada", nome: "Os templos e as iniciações", alvos: [
+    ["O carvalho de Dodona", "Um carvalho enorme num vale da Grécia, com as folhas sussurrando ao vento e pombas pousadas nos galhos.", "Dodona é o oráculo mais antigo da Grécia, de Zeus. As sacerdotisas escutavam o vento nas folhas do carvalho sagrado e o voo das pombas, e dali tiravam as respostas. Leve uma pergunta e escute a árvore."],
+    ["O oráculo de Amon no deserto", "Um templo de pedra num oásis do Saara, cercado de palmeiras, e um sacerdote que vem receber você na porta.", "No oásis de Siwa, no Egito, ficava o oráculo do deus Amon, tão respeitado que Alexandre, o Grande, atravessou o deserto para consultá-lo. Ninguém sabe o que ouviu: ele só disse que tinha recebido a resposta que o seu coração queria."],
+    ["Os mistérios de Elêusis", "Uma procissão de tochas à noite, subindo para um salão escuro onde algo vai ser mostrado.", "Por quase dois mil anos, os gregos se iniciaram em Elêusis nos mistérios de Deméter e da sua filha Perséfone, que desce ao mundo dos mortos e volta. Quem passava dizia que perdia o medo da morte. O que se via lá dentro nunca foi contado."],
+    ["O Osireion de Abidos", "Um templo de pedras gigantes afundado na terra, com água ao redor das colunas, no silêncio de Abidos.", "É o santuário escondido sob a terra que dá nome ao Osirion, em Abidos, no Egito, dedicado a Osíris, o deus que atravessa o mundo da noite e renasce. Abidos era o lugar mais sagrado do Egito: todo egípcio desejava ir até lá uma vez na vida."],
+    ["O templo de Karnak", "Uma floresta de colunas de pedra gravadas, mais altas que árvores, com o sol entrando em faixas entre elas.", "Karnak, em Tebas, é o maior conjunto de templos já construído. Os faraós aumentaram o templo por quase dois mil anos. Só o salão das colunas tem 134 delas, e os sacerdotes guardavam lá os segredos de Amon."],
+    ["O templo de Ísis em Philae", "Um templo numa ilha do Nilo, com as colunas refletidas na água e o som dos barcos chegando.", "Philae foi o último templo onde se celebrou a religião do antigo Egito, séculos depois de ela acabar em todo o resto do país. Era dedicado a Ísis, a deusa que juntou os pedaços de Osíris e o trouxe de volta à vida."],
+    ["O Hipogeu de Malta", "Salas escavadas na rocha, debaixo da terra, pintadas de vermelho, e uma voz que ecoa por todas elas.", "Em Malta, há mais de cinco mil anos, escavaram um templo inteiro na pedra, três andares para baixo. Numa das salas, chamada de sala do oráculo, uma voz grave ressoa por todo o templo. Dizem que ali se dormia para receber sonhos."],
+    ["Newgrange no solstício", "Uma câmara de pedra escura no fundo de um monte, e um raio de sol que entra devagar até acender o chão.", "Newgrange, na Irlanda, é mais antigo que as pirâmides. Uma vez por ano, no amanhecer do dia mais curto do inverno, o sol entra por uma abertura e ilumina a câmara do fundo por dezessete minutos."],
+    ["Chavín de Huántar", "Galerias de pedra escuras e estreitas debaixo de um templo nos Andes, e uma pedra esculpida com um rosto de jaguar no centro.", "Há três mil anos, nos Andes do Peru, Chavín era um centro de iniciação. Quem entrava andava no escuro por corredores cheios de ecos e água correndo, até chegar diante do Lanzón, a pedra sagrada com o rosto do deus."],
+    ["A subida de Borobudur", "Uma montanha de pedra em degraus na Indonésia, com estátuas de Buda dentro de sinos de pedra, ao nascer do sol sobre a névoa.", "Borobudur é uma mandala de pedra. O peregrino sobe dando voltas, passando por centenas de relevos que contam o caminho do desejo até a iluminação, e chega no topo, onde não há mais imagens: só o céu."],
+    ["O Palácio de Potala", "Um palácio branco e vermelho no alto de uma montanha do Tibete, com mil janelas e monges cantando lá dentro.", "Em Lhasa, no Tibete, o Potala foi a morada dos Dalai Lamas. O nome vem de uma montanha sagrada da Índia, a morada de Avalokiteshvara, o ser da compaixão. Lá dentro ficam salas de meditação e milhares de textos sagrados."]
+  ] },
 ];
 // Como chegar: o caminho de entrada no sonho.
 window.CHEGADAS = [
@@ -541,6 +554,22 @@ window.EXPLORACOES = [
       { t: "O rio", lugar: "A Iara, mãe-d'água", foco: "Sente-se na pedra do rio à noite e escute o canto. Deixe a água te levar." },
       { t: "O fundo do rio", lugar: "Os encantados dos rios", foco: "Desça até a cidade do fundo do rio e peça um ensinamento ou uma cura." }
     ] },
+  { id: "oraculos", nome: "Os grandes oráculos", sub: "uma pergunta da sua vida, levada a três oráculos", ilus: "olho",
+    aprender: "Os antigos atravessavam mares e desertos para fazer uma pergunta a um oráculo. Escolha uma pergunta verdadeira, uma só, e leve a mesma pergunta a três oráculos, uma semana em cada. De manhã, anote a resposta como ela veio: uma imagem, uma palavra, uma sensação.",
+    metas: ["Escolher a sua pergunta", "Ouvir a resposta da Pítia em Delfos", "Escutar as folhas do carvalho de Dodona", "Receber a resposta de Amon no deserto"],
+    s: [
+      { t: "Delfos", lugar: "O Oráculo de Delfos", foco: "Suba a encosta, beba da fonte e faça a sua pergunta à Pítia. Receba a resposta como ela vier." },
+      { t: "Dodona", lugar: "O carvalho de Dodona", foco: "Sente-se sob o carvalho, faça a mesma pergunta e escute o vento nas folhas." },
+      { t: "O deserto", lugar: "O oráculo de Amon no deserto", foco: "Atravesse o deserto até o oásis e faça a pergunta pela última vez. Compare as três respostas de manhã." }
+    ] },
+  { id: "iniciacoes", nome: "Os templos de iniciação", sub: "descer no escuro e voltar com a luz", ilus: "estrela-dourada",
+    aprender: "Nos templos de iniciação, a pessoa descia ao escuro, atravessava o medo e voltava transformada. Era o que os antigos faziam acordados e que o sonho permite fazer de novo: entrar, passar pela prova e trazer a luz de volta.",
+    metas: ["Descer ao escuro sem medo", "Ver o que é mostrado", "Trazer um sinal da iniciação"],
+    s: [
+      { t: "A descida", lugar: "Chavín de Huántar", foco: "Entre nas galerias escuras e caminhe até a pedra sagrada. Não tenha pressa." },
+      { t: "A revelação", lugar: "Os mistérios de Elêusis", foco: "Siga a procissão de tochas e entre no salão. Veja o que é mostrado." },
+      { t: "O renascimento", lugar: "O Osireion de Abidos", foco: "Desça ao santuário de Osíris e saia de lá como quem renasce. Traga um sinal." }
+    ] },
   { id: "vulcao", nome: "Dentro do vulcão", sub: "o fogo da Terra", ilus: "maos-chama",
     aprender: "Subir um vulcão adormecido e entrar nele, até o fogo da Terra, sem se queimar. No sonho, o fogo não queima: ensina.",
     metas: ["Chegar à boca do vulcão", "Entrar no fogo sem medo", "Sair com a força do fogo"],
@@ -573,7 +602,7 @@ window.CIVILIZACOES = [
   ["A Índia védica", "Os rishis, sábios que ouviram os textos sagrados em meditação; o Ganges ao amanhecer e o som do Om.", "A Índia dos rishis"],
   ["Os celtas e os druidas", "Os sacerdotes da floresta e das pedras: Stonehenge no solstício, o carvalho sagrado.", "Stonehenge no solstício"],
   ["Os minoicos de Creta", "O palácio de Cnossos, o labirinto e as sacerdotisas das serpentes.", "Cnossos, a Creta minoica"],
-  ["A Grécia dos mistérios", "Delfos e Elêusis: os rituais secretos em que se aprendia a não temer a morte.", "Um templo de Delfos"],
+  ["A Grécia dos mistérios", "Delfos e Elêusis: os rituais secretos em que se aprendia a não temer a morte.", "O Oráculo de Delfos"],
   ["Angkor", "Os templos do Camboja engolidos pela floresta: entre no maior deles ao amanhecer.", "Angkor no apogeu"],
   ["Göbekli Tepe", "O templo mais antigo que se conhece, com 11 mil anos: os pilares com animais.", "Göbekli Tepe"],
   ["Rapa Nui", "Os moais olhando a ilha: quem os ergueu e por quê.", "Rapa Nui"],
