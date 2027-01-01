@@ -1321,6 +1321,49 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .enc-estado { text-align: center; }
 .enc-estado .rotulo { color: #f5c75b; }
 .enc-estado p { margin: 6px 0 0; font-family: var(--display); font-size: 18px; color: var(--areia); }
+/* O encontro: a noite com as duas galáxias, o diário da ponte, os dois sonhos e a força do fio */
+.enc-noite { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0 -8px 4px; }
+.enc-ceu { width: 100%; max-width: 420px; height: auto; display: block; }
+.enc-ceu text { font-family: var(--display); font-size: 17px; fill: #d9a9a0; }
+.enc-noite h2 { font-family: var(--display); font-weight: 400; font-size: 22px; color: #e7b9b0; margin: 0 0 12px; }
+.enc-frase { margin: 0 8px; border: 1px solid rgba(168,58,58,.45); border-radius: 16px; padding: 14px 16px; font-family: var(--display); font-size: 16px; line-height: 1.5; color: #d9a9a0; }
+@media (prefers-reduced-motion: no-preference) { .gn-a, .gn-b { transform-box: fill-box; transform-origin: center; animation: gn-gira 240s linear infinite; } .gn-b { animation-duration: 300s; animation-direction: reverse; } }
+@keyframes gn-gira { to { transform: rotate(360deg); } }
+.dp-anotar { display: flex; flex-direction: column; gap: 6px; }
+.dp-anotar .rotulo, .dp-cab .rotulo { color: #e9c98a; }
+.dp-anotar h1 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.15; margin: 2px 0 0; color: #f6e6c4; }
+.dp-anotar > p, .dp-cab p { margin: 0; color: var(--areia-2); font-size: 14.5px; }
+.dp-par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.dp-par span { border-radius: 14px; padding: 10px 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(240,210,150,.16); display: flex; flex-direction: column; min-width: 0; }
+.dp-par b { font-family: var(--display); font-weight: 400; font-size: 16px; color: #f6e6c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-par small { font-size: 13px; color: var(--areia-2); }
+.dp-par .acesa small { color: #f3d08a; }
+.dp-dica { margin: 8px 0 0 !important; font-size: 14.5px !important; line-height: 1.5; }
+.dp { display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
+.dp-cab { text-align: center; display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.dp-cab h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; color: #f6e6c4; }
+.dp-sonho { border-radius: 18px; padding: 16px 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(240,210,150,.2); text-align: left; }
+.dp-sonho b { font-family: var(--display); font-weight: 400; font-size: 19px; color: #f0d08a; }
+.dp-sonho p { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--areia); overflow-wrap: anywhere; }
+.dp-sonho mark { background: none; color: #f6d48a; border-bottom: 1.5px solid rgba(245,199,91,.7); padding: 0 1px; }
+.dp-sonho .bt-luz { margin-top: 12px; }
+.dp-ok { display: block; margin-top: 8px; font-size: 13px; color: #f0c35e; }
+.dp-sonho.fechado { display: flex; align-items: center; gap: 14px; }
+.dp-sonho.fechado > div { flex: 1; min-width: 0; }
+.dp-sonho.fechado small { font-size: 13px; color: var(--areia-2); }
+.dp-linhas { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 8px; }
+.dp-linhas i { display: block; height: 8px; border-radius: 5px; background: rgba(240,220,180,.12); }
+.dp-linhas i:nth-child(2) { width: 80%; } .dp-linhas i:nth-child(3) { width: 55%; }
+.dp-selo { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #f7dc93, #c99a3c); box-shadow: 0 0 22px rgba(245,199,91,.35); }
+.dp-selo img { width: 34px; height: 34px; object-fit: contain; filter: brightness(.35) sepia(1); }
+.dp-nota { text-align: center; margin: 4px 0 0; font-size: 14.5px; color: var(--areia-2); }
+.dp .tit-pedido { text-align: center; margin-top: 10px; }
+.dp .bateu-grupo { justify-content: center; }
+.dp > .bt-luz { align-self: center; }
+.forca-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.forca-r { -webkit-appearance: none; appearance: none; width: 86%; align-self: center; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #b48ef0, #f5c75b); outline: none; margin: 4px 0 8px; }
+.forca-r::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; box-shadow: 0 0 12px rgba(245,199,91,.8); border: 0; }
+.forca-r::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #f3e6c7; border: 0; }
 .lacre { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .lacre .rotulo { color: #f5c75b; }
 .lacre .suave { margin: 0; font-size: 13.5px; max-width: 300px; }
@@ -3855,7 +3898,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         const d = p.data(), id = p.id, a = { id, nome: d.nome || "Alguém", nivel: d.nivel || 0, cosmo: d.cosmo, ganhos: d.ganhos || {}, noites: typeof d.noites === "string" ? d.noites.slice(-400) : "", fios: [] };
         encs.filter(e => (e.membros || []).includes(id)).forEach(e => {
           const g = (e.guardado || {})[u.uid], an = e.anotou || {};
-          if (g) { a.fios.push({ iso: isoDe(new Date(g.em)), txt: "Encontro " + emLugar(e.lugar || "um lugar") + ((g.bateu || []).length ? ": bateu " + g.bateu.join(", ") : "") }); return; }
+          if (g) { a.fios.push({ iso: isoDe(new Date(g.em)), forca: g.forca, txt: "Encontro " + emLugar(e.lugar || "um lugar") + ((g.bateu || []).length ? ": bateu " + g.bateu.join(", ") : "") }); return; }
           const x = { enc: e.id, noite: e.noite, lugar: e.lugar, recado: e.recado };
           if (e.estado === "pedido") { if (e.para === u.uid) a.convite = x; else a.pedido = x; }
           else if (e.estado === "marcado") a.marcado = Object.assign(x, { aceitou: e.de === u.uid, visto: !!vistos[e.id], delaAnotou: !!an[id], euAnotei: !!an[u.uid], dela: ponteN.sonhos[e.id] || null, lido: !!vistos["l" + e.id] });
@@ -4108,22 +4151,43 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const tiraAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function palavrasComuns(a, b) { const pal = t => new Set(tiraAcento(t).match(/[a-z]{4,}/g) || []), pa = pal(a), pb = pal(b); return new Set([...pa].filter(w => pb.has(w) && !PARADAS_P.has(w))); }
   const marcarComuns = (t, com) => esc(t).replace(/[A-Za-zÀ-ÿ]{4,}/g, w => com.has(tiraAcento(w)) ? `<mark>${w}</mark>` : w);
+  // a manhã do encontro que ainda espera: a noite já passou (até três dias) e o fio ainda não foi guardado
+  const manhaPonte = () => amigasPonte().find(a => a.marcado && a.marcado.noite < noiteDeHoje() && (deIso(noiteDeHoje()) - deIso(a.marcado.noite)) / 864e5 <= 3);
+  const meuSonhoEnc = m => est.diario.find(d => !d.rascunho && (d.iso === manhaDe(m.noite) || d.iso === m.noite));
+  const noiteDe = iso => "Noite de " + deIso(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+  // a força do fio: o arco entre as duas estrelas acende e engrossa conforme a pessoa desliza (0 a 100), como o grau de lucidez
+  function forcaFio(v) {
+    const f = v / 100, w = (.6 + f * 2.6).toFixed(2), al = (.15 + f * .85).toFixed(2);
+    let x = 7; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647, pts = [];
+    for (let k = 0; k < 24; k++) { const t = .06 + rnd() * .88, px = 40 + t * 262, py = 70 - Math.sin(t * Math.PI) * 56 + (rnd() - .5) * 10;
+      pts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(.5 + rnd() * .9).toFixed(2)}" fill="#fff3d0" opacity="${((.2 + rnd() * .8) * f).toFixed(2)}"/>`); }
+    return `<svg class="forca-svg" viewBox="0 0 342 96" aria-hidden="true"><defs><filter id="ff-b" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="${(3 + f * 6).toFixed(1)}"/></filter></defs>
+      <path d="M40 70 Q171 -42 302 70" stroke="#f5c75b" stroke-opacity="${(al * .6).toFixed(2)}" stroke-width="${(w * 5).toFixed(1)}" fill="none" filter="url(#ff-b)"/>
+      <path d="M40 70 Q171 -42 302 70" stroke="#ffe7b0" stroke-opacity="${al}" stroke-width="${w}" fill="none"/>${pts.join("")}
+      <circle cx="40" cy="70" r="8" fill="#f3d08a"/><circle cx="302" cy="70" r="8" fill="#f3d08a"/></svg>`;
+  }
   function estadoEncontro(a) {
     if (a.pedido) return `<div class="enc-estado"><span class="rotulo">Pedido enviado</span><p>Encontro ${esc(dataNoite(a.pedido.noite))}, ${esc(emLugar(a.pedido.lugar))}. Esperando ${esc(a.nome)} aceitar.</p></div>`;
     const m = a.marcado; if (!m) return "";
     if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">${m.aceitou ? esc(a.nome) + " aceitou o encontro" : "Encontro marcado"}</span><p>${esc(cap(dataNoite(m.noite)))}, ${esc(emLugar(m.lugar))}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
-    const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
-    if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
-      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>${esc(chamado())}</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela || m.delaAnotou ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela || m.delaAnotou ? "anotou" : "ainda não anotou"}</small></span></div>
-      <p class="suave">Os dois sonhos se abrem quando os dois estiverem anotados. Assim ninguém lê o sonho do outro antes de escrever o seu, e o que bater é de verdade.</p>
-      ${meu ? "" : `<button class="bt-luz" data-acao="anotar-atalho">Anotar o meu sonho</button>`}</div>`;
-    const meuT = [meu.titulo, meu.texto].filter(Boolean).join(". "), com = palavrasComuns(meuT, dela);
-    return `<div class="lacre aberto"><span class="rotulo">A manhã do encontro · aberto</span>
-      <div class="lacre-dois"><div><b>${esc(chamado())}</b><p>${marcarComuns(meuT, com)}</p></div><div><b>${esc(a.nome)}</b><p>${marcarComuns(dela, com)}</p></div></div>
+    const meu = meuSonhoEnc(m), dela = m.dela, meuT = meu ? [meu.titulo, meu.texto].filter(Boolean).join(". ") : "";
+    const com = dela && meu ? palavrasComuns(meuT, dela) : new Set();
+    const cab = `<div class="dp-cab"><span class="rotulo">Diário da ponte · com ${esc(a.nome)}</span><h2>${esc(cap(m.lugar || "O encontro"))}</h2><p>${esc(noiteDe(m.noite))}</p></div>`;
+    const cMeu = meu ? `<div class="dp-sonho"><b>${esc(chamado())}</b><p>${com.size ? marcarComuns(meuT, com) : esc(meuT || "Sonho sem texto")}</p>${dela ? "" : '<small class="dp-ok">✓ anotado</small>'}</div>`
+      : `<div class="dp-sonho vazio"><b>${esc(chamado())}</b><p>Você ainda não anotou o seu sonho.</p><button class="bt-luz" data-acao="anotar-atalho">Anotar o meu sonho</button></div>`;
+    const cDela = dela ? `<div class="dp-sonho"><b>${esc(a.nome)}</b><p>${marcarComuns(dela, com)}</p></div>`
+      : `<div class="dp-sonho fechado"><div><b>${esc(a.nome)}</b><span class="dp-linhas"><i></i><i></i><i></i></span><small>${m.delaAnotou ? "anotou" : "ainda não anotou"}</small></div><span class="dp-selo"><img src="${IMG.marca}" alt=""></span></div>`;
+    if (!meu || !dela) return `<div class="dp">${cab}${cMeu}${cDela}
+      <p class="dp-nota">${meu ? `O sonho de ${esc(a.nome)} se abre quando ${m.delaAnotou ? "o app buscar de novo" : "for anotado"}. Avisamos você.` : `Os dois sonhos se abrem quando os dois estiverem anotados, para ninguém ler o do outro antes de escrever o seu.`}</p></div>`;
+    return `<div class="dp aberto">${cab}${cMeu}${cDela}
       <div class="tit-pedido">O que bateu?</div>
       <div class="bateu-grupo">${BATEU.map(([k, n]) => `<button class="bateu" aria-pressed="false" data-v="${k}" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">${esc(n)}</button>`).join("")}</div>
+      <div class="tit-pedido">A força do fio</div>
+      <div class="forca" id="forca-fio">${forcaFio(50)}</div>
+      <input type="range" class="forca-r" id="forca-r" min="0" max="100" value="50" aria-label="A força do fio entre vocês" oninput="this.previousElementSibling.innerHTML = window.__forcaFio(+this.value)">
       <button class="bt-luz" data-acao="ponte-guardar" data-id="${esc(a.id)}">Guardar no fio entre vocês</button></div>`;
   }
+  window.__forcaFio = forcaFio;
   // o fio entre os dois universos: um arco de luz que respira, com poeira de estrelas
   function fioEtereo() {
     let x = 11; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647, pts = [];
@@ -4150,13 +4214,33 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const k = Math.floor(deIso(noiteDeHoje()) / 864e5) % CHEGADAS_ENC.length;
     return `<p>${esc(CHEGADAS_ENC[k](quem))}${lugar ? ` Vocês estão ${esc(emLugar(lugar))}.` : ""}</p><p class="comando">“Esta noite eu encontro ${esc(quem)} e sei que estou sonhando.”</p>`;
   }
-  // 4 · a noite do encontro, na hora de dormir
-  function ponteNaNoite() {
-    return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).map(a => {
-      const k = amigasPonte().indexOf(a);
-      return dobraNoite({ cls: "sec-enc", ic: "lua", rot: "Encontro do lado de lá", tit: "Com " + a.nome },
-        `<div class="par-noite">${fioEtereo()}<span class="pn-a">${cosmoSvg(78, meuCosmo(), 1)}</span><span class="pn-b">${cosmoSvg(78, cosmoDe(a), k + 3)}</span></div>
-        ${comandoEncontro(a.nome, a.marcado.lugar)}`);
+  // 4 · a noite do encontro, na hora de dormir: as duas galáxias ligadas pelo fio, no alto do modo noite
+  function galaxiaNoite(cx, cy, R, inc, rot, n, semente) {
+    let x = semente * 7919 + 13; const r = () => (x = (x * 16807) % 2147483647) / 2147483647, c = [];
+    for (let k = 0; k < n; k++) { const bojo = r() < .3, rr = bojo ? Math.pow(r(), 1.6) * R * .35 : Math.pow(r(), .8) * R,
+      an = rr / R * 3 + (k % 2) * Math.PI + (r() - .5) * (bojo ? 6.3 : 1.4), px = Math.cos(an) * rr + (r() - .5) * rr * .28, py = Math.sin(an) * rr + (r() - .5) * rr * .28,
+      X = cx + px * Math.cos(rot) - py * inc * Math.sin(rot), Y = cy + px * Math.sin(rot) + py * inc * Math.cos(rot), t = rr / R;
+      c.push(`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(.35 + r() * .75).toFixed(2)}" fill="${t < .15 ? "#ffe1cd" : `rgb(${225 + r() * 30 | 0},${105 + r() * 70 | 0},${95 + r() * 45 | 0})`}" opacity="${(t < .15 ? .15 + r() * .25 : .15 + r() * .45).toFixed(2)}"/>`); }
+    return `<circle cx="${cx}" cy="${cy}" r="${R * 1.5}" fill="url(#gn-h)"/>${c.join("")}<circle cx="${cx}" cy="${cy}" r="10" fill="url(#gn-n)"/>`;
+  }
+  function ponteNaNoite(parte) {
+    return amigasPonte().filter(a => a.marcado && a.marcado.noite === noiteDeHoje()).slice(0, 1).map(a => {
+      const k = amigasPonte().indexOf(a), nm = n => esc(n.length > 14 ? n.slice(0, 13) + "…" : n);
+      let x = 5; const r = () => (x = (x * 16807) % 2147483647) / 2147483647, fundo = [], po = [];
+      for (let i = 0; i < 120; i++) fundo.push(`<circle cx="${(r() * 390).toFixed(0)}" cy="${(r() * 270).toFixed(0)}" r="${(r() * .9 + .2).toFixed(2)}" fill="#e6968c" opacity="${(.08 + r() * .25).toFixed(2)}"/>`);
+      for (let i = 0; i < 40; i++) { const t = r(), px = (1 - t) ** 3 * 95 + 3 * (1 - t) ** 2 * t * 150 + 3 * (1 - t) * t * t * 250 + t ** 3 * 300, py = (1 - t) ** 3 * 160 + 3 * (1 - t) ** 2 * t * 40 + 3 * (1 - t) * t * t * 30 + t ** 3 * 140;
+        po.push(`<circle cx="${(px + (r() - .5) * 8).toFixed(1)}" cy="${(py + (r() - .5) * 8).toFixed(1)}" r="${(r() * 1.1 + .2).toFixed(2)}" fill="#ffdcc8" opacity="${(.2 + r() * .6).toFixed(2)}"/>`); }
+      const fio = "M95 160 C150 40 250 30 300 140";
+      const ceu = `<div class="enc-noite"><svg class="enc-ceu" viewBox="0 0 390 270" aria-hidden="true"><defs>
+        <radialGradient id="gn-h"><stop offset="0" stop-color="#ff9678" stop-opacity=".22"/><stop offset="1" stop-color="#ff7864" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gn-n"><stop offset="0" stop-color="#fff0dc" stop-opacity=".95"/><stop offset="1" stop-color="#ffc8aa" stop-opacity="0"/></radialGradient>
+        <filter id="gn-b"><feGaussianBlur stdDeviation="4"/></filter></defs>${fundo.join("")}
+        <path d="${fio}" stroke="#ffa082" stroke-opacity=".25" stroke-width="10" fill="none" filter="url(#gn-b)"/><path d="${fio}" stroke="#ffa082" stroke-opacity=".4" stroke-width=".8" fill="none"/>${po.join("")}
+        <g class="gn-a">${galaxiaNoite(95, 160, 64, .5, -.35, 1500, 1)}</g><g class="gn-b">${galaxiaNoite(300, 140, 48, .6, .5, 1100, k + 3)}</g>
+        <text x="95" y="236" text-anchor="middle">${nm(chamado())}</text><text x="300" y="222" text-anchor="middle">${nm(a.nome)}</text></svg></div>`;
+      if (parte !== "texto") return ceu;
+      return `<div class="enc-noite"><h2>Esta noite você encontra ${esc(a.nome)}</h2>
+        <p class="enc-frase">“Vou encontrar ${esc(a.nome)}${a.marcado.lugar ? " " + esc(emLugar(a.marcado.lugar)) : ""} e lembrar quando acordar.”</p></div>`;
     }).join("");
   }
   function ganhosDe(a) {
@@ -4657,8 +4741,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${pes >= 2 ? `<p class="cs-pesadelo">No próximo pesadelo, em vez de fugir, atravesse.<br>O pesadelo pode virar a porta da lucidez.</p>` : ""}</section>`;
   }
   function telaLista() {
-    const todas = todasEntradas(), achadas = comDejavus(todas);
-    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button><button class="btn-cal" data-modo="estranhos"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3"/></svg>Senso crítico</button></span></div>
+    const todas = todasEntradas(), achadas = comDejavus(todas), pm = manhaPonte();
+    return `${pm ? estadoEncontro(pm) : ""}<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button><button class="btn-cal" data-modo="estranhos"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3"/></svg>Senso crítico</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       ${cartaoRascunhos()}
@@ -4798,13 +4882,17 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = alvoDaNoite(), hora = agoraHM();
     // as dicas de como anotar aparecem só na primeira semana de uso; depois a tela fica limpa
     // de manhã, ao pegar o celular: as instruções de como lembrar. Abrindo o diário em outra hora, só o anotar.
-    const ensina = manha && instrucoesAcordar();
+    const pm = manhaPonte(), pmM = pm && pm.marcado, pmAberta = pm && !meuSonhoEnc(pmM);
+    const ensina = !pmAberta && manha && instrucoesAcordar();
     // nas três primeiras vezes que a pessoa anota, o app ensina como contar; depois sai
     const primeiras = est.diario.length < 3;
     // os hábitos valem para a noite toda: no segundo sonho da mesma noite, já vêm marcados
     const antesHoje = est.diario.find(d => d.iso === hojeIso && (d.antes || d.habitos));
     if (antesHoje && !antesSel.size && !habitosTxt) { antesSel = new Set(antesHoje.antes || []); habitosTxt = antesHoje.habitos || ""; }
     return `<div class="tela diario anotar ${manha ? "manha" : ""}">${seg}${cartaoRascunhos()}
+      ${pmAberta ? `<div class="dp-anotar"><span class="rotulo">Diário da ponte · com ${esc(pm.nome)}</span><h1>O que você viu ${esc(pmM.lugar ? emLugar(pmM.lugar) : "no encontro")}?</h1><p>${esc(noiteDe(pmM.noite))}</p>
+        <div class="dp-par"><span class="acesa"><b>${esc(chamado())}</b><small>escrevendo…</small></span><span class="${pmM.delaAnotou ? "acesa" : ""}"><b>${esc(pm.nome)}</b><small>${pmM.delaAnotou ? "já anotou" : "ainda não anotou"}</small></span></div>
+        <p class="dp-dica">Conte tudo, até o que parecer sem importância: cor, roupa, frase, sensação. O sonho de ${esc(pm.nome)} só aparece depois que você guardar o seu.</p></div>` : ""}
       ${ensina ? `<div class="perguntas">${(() => { let depois = false, primeira = false; return ensina.map(l => { if (!l) { depois = primeira = true; return ""; } const cls = primeira ? ' class="perg-espaco"' : ""; primeira = false; return `<span${cls}${depois ? ' style="color:var(--areia)"' : ""}>${l}</span>`; }).join(""); })()}</div>` : ""}
       <div class="an-meio"><button class="gravar" id="gravar" data-acao="gravar"><span class="moeda-antiga"><span class="relevo"><i class="olho-g"></i></span></span><span class="gravar-t">Toque e conte</span></button></div>
       <p class="suave" id="gravar-tx" style="text-align:center"></p>
@@ -4821,7 +4909,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "como cuidei do meu dia", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
       ${abaMais("O sono", "a hora que dormiu e acordou", `<div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>`)}
       </div>
-      <button class="btn largo" data-acao="salvar-sonho">Guardar a noite</button>
+      <button class="btn largo" data-acao="salvar-sonho">${pmAberta ? "Guardar e esperar " + esc(pm.nome) : "Guardar a noite"}</button>
     </div>`;
   }
 
@@ -7140,12 +7228,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = est.alvoNoite === hojeIso ? alvoDe(est.alvo) : null, temMadrugada = !!acharPratica("madrugada");
     abrirSobre(sala ? salaDosSons() : `<div class="modo-noite"><div class="tela">
         <div class="topo">${voltar}<span class="rotulo">Modo noite</span></div>
-        <div class="relogio" id="relogio">${agoraHM()}</div>
+        ${ponteNaNoite()}<div class="relogio" id="relogio">${agoraHM()}</div>${ponteNaNoite("texto")}
         <button class="btn fantasma largo mad-abrir" data-mad-abrir hidden>Gravar o que lembro</button>
         <div class="afirm-bloco"><span class="rotulo">A afirmação desta noite</span><p class="afirm-noite">“${esc(afirmacaoDaNoite() || ATOS[est.ato].frase)}”</p><p class="suave miuda">Deitado, olhos fechados: repita devagar, com convicção, até adormecer.</p></div>
         ${(() => { const e = ceuDaNoite(); return e ? dobraNoite({ cls: "sec-ceu", id: "ceu-noite", ic: "lua", rot: "O céu desta noite", tit: e.nome, st: (est.ceu || {})[e.iso] ? "feito" : "" }, cartaoEventoCeu(e)) : ""; })()}
         ${(() => { const x = elementoDaEstacao(); return x && !temElemento(x.id) ? dobraNoite({ cls: "sec-elem", ic: "lua", rot: "A força da estação", tit: x.nome }, `${emLinhas(x.pratica)}<button class="btn fantasma largo" data-elem="${x.id}">Encontrei ${esc(x.artigo)} no sonho</button><p class="suave miuda">Marque de manhã, se o encontro aconteceu. O traço fica guardado na Jornada, em Os quatro espíritos.</p>`) : ""; })()}
-        ${encontroNaNoite()}${ponteNaNoite()}
+        ${encontroNaNoite()}
         ${seguirLua() || (NOITE.length && tecnicaDaNoite().lua) ? cartaoLua() : ""}
         ${nevoeiroNaNoite()}
         ${presentesNaNoite()}
@@ -7784,7 +7872,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       est.estagio = k + 1; est.estagioDesde = hojeIso; est.ato = ESTAGIOS[k + 1].ato; salvar(); render(); atualizarAvisos();
       celebrar("Novo ato", ESTAGIOS[k + 1].nome, `Objetivo: ${ESTAGIOS[k + 1].objetivo}. ${ATOS[ESTAGIOS[k + 1].ato].frase}`, ATOS[ESTAGIOS[k + 1].ato].ilus);
     }
-    else if (acao === "anotar-atalho") { madCompleto = false; madGuardou = null; aba = "diario"; modoDiario = "gravar"; manha = false; render(); }
+    else if (acao === "anotar-atalho") { if (document.getElementById("sobre")) fecharSobre(); madCompleto = false; madGuardou = null; aba = "diario"; modoDiario = "gravar"; manha = false; render(); }
     else if (acao === "anotar-agora") { const hr = new Date().getHours(); madCompleto = false; madGuardou = null; aba = "diario"; modoDiario = "gravar"; manha = hr >= 4 && hr < 12; render(); }
     else if (acao === "dejavu") { djSel = new Set(); djSonho = null; if (document.getElementById("sobre")) fecharSobre(); aba = "diario"; modoDiario = "deja"; render(); }
     else if (acao === "gravar-deja") gravarVoz(b, document.getElementById("deja-tx"), document.getElementById("gravar-tx"), "Toque e conte");
@@ -7808,15 +7896,15 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (sim) { est.ponte.amigas = est.ponte.amigas || []; est.ponte.amigas.push(Object.assign({ fios: [] }, c)); } salvar(); abrirPonte(); }
     else if (acao && acao.startsWith("ponte-")) {
       const a = amigasPonte().find(x => x.id === b.dataset.id); if (!a) return;
-      let pedido = null, resposta = null, bat = null;
+      let pedido = null, resposta = null, bat = null, forca = 50;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
         pedido = { noite: sel("noite").dataset.v, lugar: d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; }
       else if (acao === "ponte-aceitar" || acao === "ponte-recusar") resposta = acao === "ponte-aceitar";
-      else if (acao === "ponte-guardar") bat = [...document.querySelectorAll("#sobre .lacre .bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase());
+      else if (acao === "ponte-guardar") { const dp = b.closest(".dp") || document; bat = [...dp.querySelectorAll(".bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase()); forca = +((dp.querySelector("#forca-r") || {}).value || 50); }
       // na nuvem: a função avisa a outra pessoa e guarda dos dois lados
       if (ponteN.amigas && naNuvem()) {
         if (pedido) marcaPonteHoje();
-        const ida = pedido ? fnPonte("pedir", Object.assign({ para: a.id }, pedido)) : resposta !== null ? fnPonte("responder", { id: a.convite.enc, sim: resposta }) : bat ? fnPonte("guardar", { id: a.marcado.enc, bateu: bat }) : null;
+        const ida = pedido ? fnPonte("pedir", Object.assign({ para: a.id }, pedido)) : resposta !== null ? fnPonte("responder", { id: a.convite.enc, sim: resposta }) : bat ? fnPonte("guardar", { id: a.marcado.enc, bateu: bat, forca }) : null;
         if (!ida) return; b.disabled = true; const t0 = b.textContent; b.textContent = "Um instante…";
         ida.then(() => puxarPonte()).then(() => abrirUniverso(a.id), () => { b.disabled = false; b.textContent = t0; const n = document.createElement("p"); n.className = "nota-c conta-erro"; n.textContent = "Não deu certo agora. Confira a internet e tente de novo."; b.after(n); });
         return;
@@ -7898,6 +7986,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       mesVisto = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render();
       // de manhã o app abre direto no diário; a pergunta do nevoeiro (enquanto a pessoa ainda não viu) vem depois de guardar
       if (nevoeiroDepois) { nevoeiroDepois = false; est.perguntou = diaLocal(); salvar(); abrirNevoeiro(); }
+      else if (manhaPonte() && naNuvem()) puxarPonte().then(() => { if (aba === "diario" && modoDiario === "lista" && !document.getElementById("sobre")) render(); });
     }
     else if (acao === "acordado") { registrar("testes"); if (testesHoje() >= metaTestes()) marcar("teste"); salvar(); fecharSobre(); render(); }
     else if (acao === "adiantar") { est.adianta = (est.adianta || 0) + 1; salvar(); render(); }

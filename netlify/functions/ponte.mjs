@@ -119,7 +119,8 @@ export default async req => {
     const x = await encontro(c.id);
     if (!x) return Response.json({ ok: false }, { status: 404 });
     const bateu = (Array.isArray(c.bateu) ? c.bateu : []).slice(0, 8).map(b => limpa(b, 30));
-    await x.ref.update({ ["guardado." + uid]: { bateu, em: Date.now() } });
+    const forca = Math.max(0, Math.min(100, Math.round(+c.forca || 0)));
+    await x.ref.update({ ["guardado." + uid]: { bateu, forca, em: Date.now() } });
     return Response.json({ ok: true });
   }
   return Response.json({ ok: false }, { status: 400 });
