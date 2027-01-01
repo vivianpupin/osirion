@@ -176,7 +176,7 @@ window.MESTRE = {
       missao: "Sorteie um novo alvo e durma com ele por três noites." },
     { k: "trinta", titulo: "Um mês",
       fala: "Trinta dias no caminho.\n\nVocê já não dorme do mesmo jeito. O sono deixou de ser um apagão e virou um território, com lugares, rostos e trilhas que você reconhece.\n\nE quem conhece um território pode escolher para onde ir.",
-      quando: "noite", ir: "sortear", presente: { nome: "Os alvos", texto: "O oráculo dos alvos está no Agora, no mundo da noite. Ele mostra um lugar para visitar em sonho. Você não escolhe: é a sincronicidade da noite.\n\nAntes de dormir, imagine o lugar com todos os sentidos e adormeça dentro dele. De manhã, o diário pergunta se você chegou." },
+      quando: "noite", ir: "sortear", presente: { nome: "Os alvos", texto: "O oráculo dos alvos mostra um lugar para visitar em sonho. Você não escolhe: é a sincronicidade da noite.\n\nAntes de dormir, imagine o lugar com todos os sentidos e adormeça dentro dele. De manhã, o diário pergunta se você chegou." },
       missao: "Sorteie um alvo e durma com ele esta noite, como se já estivesse lá.",
       // com o oráculo ainda fechado, o presente do mês não fala de alvos
       fechado: { quando: "dia", ir: "ceu", presente: { nome: "O mapa do mês", texto: "No Diário, abra o Céu e veja o mês inteiro. Cada estrela é uma noite que você trouxe de volta." },

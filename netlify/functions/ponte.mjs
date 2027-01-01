@@ -4,6 +4,7 @@
 //   convidar { email }      guarda o convite para esse e-mail (e avisa, se a pessoa já tem conta)
 //   ligar { com }           aceita o convite de "com": os dois perfis ficam ligados
 //   recusar { com }         apaga o convite
+//   aceitarLink { com }     quem abriu o link de "com" e aceitou: os dois perfis ficam ligados
 //   pedir { para, noite, lugar, recado }   pede um encontro
 //   responder { id, sim }   aceita ou recusa o encontro
 //   sonho { id, txt }       guarda o sonho da manhã do encontro (lacrado); devolve o da outra pessoa se ela já anotou
@@ -56,6 +57,17 @@ export default async req => {
     await d.doc("perfis/" + uid).set({ ligados: FV.arrayUnion(com) }, { merge: true });
     await d.doc("perfis/" + com).set({ ligados: FV.arrayUnion(uid) }, { merge: true });
     await avisar(d, com, `${meuNome} aceitou se ligar a você na ponte entre os mundos.`);
+    return Response.json({ ok: true });
+  }
+  // o convite por link: quem abriu o link de alguém e tocou em Aceitar fica ligado a essa pessoa
+  if (c.acao === "aceitarLink") {
+    const com = limpa(c.com, 128);
+    if (!com || com === uid || !(await perfil(com))) return Response.json({ ok: false, erro: "sem perfil" }, { status: 404 });
+    if (!ligado(com)) {
+      await d.doc("perfis/" + uid).set({ ligados: FV.arrayUnion(com) }, { merge: true });
+      await d.doc("perfis/" + com).set({ ligados: FV.arrayUnion(uid) }, { merge: true });
+      await avisar(d, com, `${meuNome} aceitou o seu chamado e entrou na sua ponte entre os mundos.`);
+    }
     return Response.json({ ok: true });
   }
   if (c.acao === "pedir") {

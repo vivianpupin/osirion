@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@300;400;600&display=swap">
 <script>
   // Quem salvou esta página na tela de início cai direto no app.
-  if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) location.replace("/");
+  if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) location.replace("/" + location.search);
 </script>
 <style>
 :root { --fundo: #07080f; --areia: #eee5d4; --areia-2: #b9b2c9; --ouro: #f0cd82; --borda: #272b4d; color-scheme: dark; }
@@ -125,6 +125,7 @@ h1 { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing:
     </section>
 
     <a class="btn" href="/" id="abrir">Abrir o Osirion</a>
+<script>{ const q = location.search; if (/[?&]ponte=/.test(q)) document.getElementById("abrir").href = "/" + q; }</script>
     <button class="btn fantasma" id="mandar">Mandar para alguém</button>
     <p class="nota" id="res" hidden></p>
   </div>
