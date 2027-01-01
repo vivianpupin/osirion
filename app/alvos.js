@@ -14,7 +14,8 @@ window.REINOS = [
     ["Viver no tempo dos faraós", "Tebas em festa, barcas no Nilo levando estátuas dos deuses e o templo de Karnak pintado de cores vivas."],
     ["Göbekli Tepe", "Pilares de pedra em círculo, gravados com raposas, javalis e aves, erguidos há mais de 11 mil anos."],
     ["Stonehenge no solstício", "O círculo de pedras na planície e o sol nascendo exatamente no eixo que os antigos marcaram."],
-    ["Rapa Nui", "Os moais de pedra de costas para o mar, olhando a ilha, e o vento do Pacífico em toda parte."]
+    ["Rapa Nui", "Os moais de pedra de costas para o mar, olhando a ilha, e o vento do Pacífico em toda parte."],
+    ["Uma vida passada", "Uma porta antiga que se abre para outra época, e do outro lado você é outra pessoa."]
   ] },
   { id: "montanhas", ilus: "montanha-fita", nome: "As montanhas", alvos: [
     ["O alto do Everest", "Ar fino e gelado, um mar de nuvens abaixo e bandeiras de oração cantando no vento."],
@@ -22,7 +23,8 @@ window.REINOS = [
     ["O Monte Kailash", "Uma montanha sagrada coberta de neve, perfeita, refletida num lago azul."],
     ["A Chapada dos Veadeiros", "Cristais no chão de pedra, cachoeiras ao longe e um céu de estrelas que parece perto."],
     ["Um mosteiro no alto do Tibete", "Paredes vermelhas, tambores graves, monges cantando e o vento das alturas."],
-    ["O topo de um vulcão adormecido", "Pedra escura e morna, vapor saindo da terra e o horizonte inteiro à sua volta."]
+    ["O topo de um vulcão adormecido", "Pedra escura e morna, vapor saindo da terra e o horizonte inteiro à sua volta."],
+    ["A sua caverna", "Uma caverna na montanha que é só sua, com uma luz acesa lá dentro esperando por você."]
   ] },
   { id: "ceu", ilus: "lua", nome: "O céu e as estrelas", alvos: [
     ["A Lua", "Passos leves sobre a poeira cinza e a Terra azul flutuando inteira no céu negro."],
@@ -174,3 +176,45 @@ window.REINO_LUA = { id: "luacheia", ilus: "fita-estrela-lilas", nome: "A Lua Ch
   ["Subir pelo raio de lua", "Um feixe de luz prateada desce até a sua janela, e você sobe por ele."],
   ["A roda das sacerdotisas", "Mulheres de branco em roda, cantando para a lua, abrem um lugar para você."]
 ] };
+
+// As explorações de uma semana: sete noites seguidas com o mesmo alvo, um passo por noite.
+// Voltar ao mesmo lugar toda noite grava o caminho na mente; cada volta fica mais fácil e vai mais fundo.
+// r = o reino (índice em REINOS), alvo = o nome do lugar nesse reino.
+window.EXPLORACOES = [
+  { id: "caverna", r: 1, alvo: "A sua caverna", nome: "A sua caverna",
+    sub: "Encontrar um lugar no mundo de lá que é só seu.",
+    intro: "Sete noites buscando a sua caverna: um lugar no mundo de lá que é só seu, para onde você pode voltar sempre que precisar descansar ou pensar. Repetir o mesmo alvo toda noite grava o caminho na mente, e cada volta fica mais fácil.",
+    passos: [
+      "Chegue à montanha. Não procure a caverna ainda: sinta o chão, o vento e de onde vem a luz.",
+      "Suba a trilha e guarde o que encontrar pelo caminho: pedras, plantas, animais. São as marcas para voltar.",
+      "Encontre a entrada. Ela pode ser pequena ou escondida. Pare diante dela e peça para entrar.",
+      "Entre. Veja as paredes, o chão e o que ilumina o lugar. Toque em alguma coisa com as mãos.",
+      "Arrume a caverna com o que te faz bem: uma manta, um fogo, um objeto seu.",
+      "Fique em silêncio lá dentro e escute. Pode chegar alguém, um animal ou um som.",
+      "Dê um nome à caverna. Com nome, ela fica sua, e você volta quando quiser."
+    ] },
+  { id: "vida", r: 0, alvo: "Uma vida passada", nome: "Uma vida passada",
+    sub: "Visitar uma vida que você já viveu.",
+    intro: "Sete noites para visitar uma vida que você já viveu. Nas primeiras noites podem vir só imagens soltas; com a repetição, elas se juntam numa época, num lugar e numa pessoa.",
+    passos: [
+      "Olhe para os seus pés. Que chão é esse, e o que você está calçando?",
+      "Olhe para as suas mãos e para as suas roupas. São de que época?",
+      "Encontre a casa onde você mora nessa vida. Entre e veja quem está lá.",
+      "Descubra o seu nome: pergunte a alguém ou procure escrito em algum lugar.",
+      "Vá ao trabalho da pessoa que você foi. O que as suas mãos sabem fazer?",
+      "Procure um momento importante dessa vida: uma festa, uma despedida, uma escolha.",
+      "Pergunte o que dessa vida continua com você hoje. De manhã, anote, mesmo que pareça pouco."
+    ] },
+  { id: "templo", r: 4, alvo: "O templo de Asclépio em Epidauro", nome: "O templo de cura",
+    sub: "Dormir no templo de Asclépio e pedir uma cura.",
+    intro: "Sete noites dormindo no templo de Asclépio, o deus grego da cura. Em Epidauro, as pessoas dormiam no templo para receber a cura em sonho. Leve sempre o mesmo pedido: repetir a intenção é o que abre a porta do templo.",
+    passos: [
+      "Chegue ao templo à noite. Lave as mãos e o rosto na fonte da entrada.",
+      "Deite-se na sala de pedra, no lugar que for seu, e diga em voz baixa o que você veio curar.",
+      "Escute a água e as tochas. Espere: alguém vem até você.",
+      "Quando a presença chegar, mostre onde dói, no corpo ou na vida.",
+      "Receba o que ela der: um toque, uma palavra, um objeto, uma imagem.",
+      "Pergunte o que você pode fazer acordado para ajudar a cura.",
+      "Agradeça e saia devagar. De manhã, anote tudo, mesmo o que parecer sem sentido."
+    ] }
+];
