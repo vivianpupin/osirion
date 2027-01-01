@@ -1566,6 +1566,13 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .lista-cab { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .lista-cab h1 { margin: 0; font-size: 28px; white-space: nowrap; }
 .lista-botoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.estranho-ex { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: var(--areia-2); }
+textarea.estranho-txt { width: 100%; resize: none; min-height: 60px; line-height: 1.45; }
+.estranho-intro { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--areia-2); }
+.estranhos { display: flex; flex-direction: column; gap: 10px; }
+.estranho-item { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia); font: inherit; cursor: pointer; }
+.estranho-item small { font-size: 12px; color: var(--areia-2); }
+.estranho-item span { font-size: 15px; line-height: 1.5; }
 .btn-cal { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--ceu-3); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; color: var(--areia-2); cursor: pointer; }
 .btn-cal svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .lista-sonhos { display: flex; flex-direction: column; gap: 8px; }
@@ -4173,7 +4180,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<svg class="lua-grau" viewBox="0 0 96 96" width="${tam}" height="${tam}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="48" cy="48" r="30"/></clipPath></defs><circle cx="48" cy="48" r="30" fill="#f5c75b" style="filter:drop-shadow(0 0 ${(2 + 12 * k).toFixed(1)}px #f5c75b)"/><circle cx="${(40 - 56 * k).toFixed(1)}" cy="48" r="31" fill="#2a2f55" clip-path="url(#${id})"/></svg>`;
   }
   const grauLua = (sufixo, v, tipo) => `<div class="grau-lua ${tipo >= 2 ? "" : "oculto"}" id="grau${sufixo}"><span class="grau-img" id="grau-img${sufixo}">${luaGrau(v, 92)}</span><input type="range" id="grau-r${sufixo}" min="0" max="100" value="${v}" aria-label="Grau de lucidez"></div>`;
-  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set(), habitosTxt = "";
+  let tipoEscolhido = 1, manha = false, modoAnota = "gravar", expSel = new Set(), chegou = null, climaSel = null, antesSel = new Set(), antesEd = new Set(), habitosTxt = "", estranhoTxt = "";
   // Antes de dormir: o que a pessoa comeu e bebeu na noite anterior. Com o tempo, o painel mostra o que vem antes das noites lúcidas.
   const ANTES = [["meditacao", "Meditação"], ["exleve", "Exercício leve"], ["exforte", "Exercício forte"], ["agua", "Hidratação"], ["leve", "Jantar leve"], ["pesado", "Refeição pesada"], ["tarde", "Comi tarde"], ["jejum", "Jejum"], ["cha", "Chá"], ["alcool", "Álcool"], ["cafe", "Cafeína"], ["doce", "Açúcar"]];
   const IC_ANTES = {
@@ -4189,7 +4196,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     meditacao: '<circle cx="12" cy="5.5" r="2"/><path d="M12 8.5v5M7 13.5l5-2 5 2M5 18.5c2-2 4.5-2.5 7-2.5s5 .5 7 2.5"/>',
     exleve: '<circle cx="13" cy="4.5" r="1.8"/><path d="M12 8l-1 6 3 3v4M11 14l-3 7M12 8l3 3 3 .5M12 8l-3 2.5"/>',
     exforte: '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>' };
-  document.addEventListener("input", e => { if (e.target.id === "habitos-txt") habitosTxt = e.target.value; });
+  document.addEventListener("input", e => { if (e.target.id === "habitos-txt") habitosTxt = e.target.value; if (e.target.id === "estranho-txt") estranhoTxt = e.target.value; });
   // cada parte de "Mais detalhes" abre e fecha sozinha: a pessoa preenche só o que quiser
   const abaMais = (tit, dica, corpo) => `<details class="mais"><summary><span><b>${tit}</b>${dica ? `<span>${dica}</span>` : ""}</span></summary>${corpo}</details>`;
   const botoesAntes = (attr, sel) => `<div class="climas antes-tiles" role="group" aria-label="Hábitos antes de dormir">${ANTES.map(([k, n]) => `<button class="clima" ${attr}="${k}" aria-pressed="${sel.has(k)}"><svg class="ic-noite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC_ANTES[k]}</svg><small>${n}</small></button>`).join("")}</div>`;
@@ -4291,6 +4298,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       d.clima && nomeClima(d.clima) ? ["Emoção", `${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}`] : null,
       d.cor ? ["Nevoeiro", esc(d.cor)] : null,
       exp.length ? ["O que aconteceu", `<span class="d1-chips">${exp.join("")}</span>`] : null,
+      d.estranho ? ["Desconfiei", esc(d.estranho)] : null,
       d.comp ? ["Compartilhado", `com ${esc(d.comp.quem)}${(d.comp.bateu || []).length ? " · " + d.comp.bateu.map(k => esc(nomeBateu(k).toLowerCase())).join(", ") : ""}`] : null,
       d.alvo && d.alvo.nome ? ["O alvo", `${esc(d.alvo.nome)}${d.alvo.chegou === "sim" ? " · cheguei" : d.alvo.chegou === "quase" ? " · quase" : ""}`] : null,
       antes.length || d.habitos ? ["Hábitos", `<span class="d1-chips">${antes.join("")}${d.habitos ? `<span class="d1-hab">${esc(d.habitos)}</span>` : ""}</span>`] : null,
@@ -4440,7 +4448,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function telaLista() {
     const todas = todasEntradas(), achadas = comDejavus(todas);
-    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button></span></div>
+    return `<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button><button class="btn-cal" data-modo="estranhos"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3"/></svg>Desconfianças</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       ${cartaoRascunhos()}
@@ -4466,6 +4474,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="lista-sonhos" id="lista-sonhos">${t ? (ach.length ? ach.map(itemSonho).join("") : '<p class="suave" style="text-align:center">Nada com essa palavra.</p>') : ""}</div>`;
   }
   // Sonhos repetidos: as palavras que voltam nos sonhos e o sinal de sonho
+  // As desconfianças: o que, dentro do sonho, acendeu o senso crítico. O próximo passo é a pergunta e o teste de realidade.
+  function telaEstranhos() {
+    const l = est.diario.filter(d => (d.estranho || "").trim()).slice().reverse();
+    return `<h1 style="margin:0">O que me fez desconfiar</h1>
+      <p class="estranho-intro">Um relógio que muda de hora quando você olha de novo, uma casa que não é a sua mas no sonho é, alguém que já morreu conversando com você. Às vezes, no meio do sonho, uma coisa assim causa um estranhamento, nem que seja por um segundo. É o senso crítico acordando dentro do sonho. Na maioria das vezes o sonho engole essa dúvida e segue. O passo seguinte é não deixar passar: perguntar “será que estou sonhando?” e fazer o teste de realidade: olhar as mãos, contar os dedos, ler de novo um texto e ver se ele mudou. É essa pergunta que transforma a desconfiança em lucidez, e é por isso que o teste de realidade treinado de dia é tão importante: ele vira hábito e aparece sozinho na hora em que você estranha alguma coisa no sonho.</p>
+      ${l.length ? `<div class="estranhos">${l.map(d => `<button class="estranho-item" data-ver-dia="${esc(d.iso)}"><small>${esc(deIso(d.iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }))}${d.titulo ? " · " + esc(d.titulo) : ""}${d.tipo >= 3 ? " · ficou lúcido" : ""}</small><span>${esc(d.estranho)}</span></button>`).join("")}</div>`
+        : '<p class="suave">Ainda não tem nenhuma. Ao anotar um sonho, abra “O que me fez desconfiar” e escreva o que pareceu estranho. Com o tempo, esta lista mostra o que o seu sonho costuma repetir: é isso que você vai aprender a estranhar.</p>'}`;
+  }
   function telaRepetidos() {
     const ps = palavrasQueSeRepetem(), si = ps.find(([, n]) => n >= 3);
     return `<h1 style="margin:0">Sonhos repetidos</h1>
@@ -4565,6 +4581,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const seg = `<button class="fechar" data-modo="lista" style="align-self:flex-start">← Meus sonhos</button>`;
     if (modoDiario === "buscar") return `<div class="tela">${topo()}${seg}${telaBuscar()}</div>`;
     if (modoDiario === "repetidos") return `<div class="tela">${topo()}${seg}${telaRepetidos()}</div>`;
+    if (modoDiario === "estranhos") return `<div class="tela">${topo()}${seg}${telaEstranhos()}</div>`;
     if (modoDiario === "calendario") return `<div class="tela">${topo()}${seg}${telaCalendario()}</div>`;
     if (modoDiario === "deja") return telaDeja(seg);
     if (madGuardou || (!madCompleto && madrugadaAgora())) return telaMadrugada();
@@ -4588,6 +4605,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="abas-mais"><span class="rotulo">Mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
       ${abaMais("O que aconteceu", "nevoeiro, vibrações, voo…", botoesExp(expSel))}
+      ${abaMais("O que me fez desconfiar", "algo estranho que acendeu o senso crítico", `<p class="estranho-ex">Um relógio que muda de hora, um lugar que não existe, alguém que já morreu. Se algo assim te fez estranhar o sonho, nem que seja por um segundo, escreva aqui.</p><textarea id="estranho-txt" class="hab-txt estranho-txt" maxlength="300" rows="2" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(estranhoTxt)}</textarea>`)}
       ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
         <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>`) : ""}
       ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "como cuidei do meu dia", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
@@ -7093,6 +7111,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
       <span class="rotulo">Emoção do sonho</span>
       ${botoesClima("data-clima-ed", climaEd)}
+      <span class="rotulo">O que me fez desconfiar</span>
+      <textarea id="estranho-ed" class="hab-txt estranho-txt" maxlength="300" rows="2" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(d.estranho || "")}</textarea>
       <span class="rotulo">Hábitos antes de dormir</span>
       ${botoesAntes("data-antes-ed", antesEd)}
       <input id="habitos-ed" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(d.habitos || "")}" autocomplete="off">
@@ -7498,6 +7518,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       if (climaEd) d.clima = climaEd; else delete d.clima;
       if (antesEd.size) d.antes = [...antesEd]; else delete d.antes;
       const hed = ((document.getElementById("habitos-ed") || {}).value || "").trim(); if (hed) d.habitos = hed; else delete d.habitos;
+      { const ee = ((document.getElementById("estranho-ed") || {}).value || "").trim(); if (ee) d.estranho = ee; else delete d.estranho; }
       { const gr = document.getElementById("grau-r-ed"); if (tipoEd >= 2 && gr) d.grau = +gr.value; else delete d.grau; } apagarRascunho();
       if (tipoEd > 0 && !d.cor) d.cor = nomeCor().toLowerCase();
       delete d.rascunho; delete d.em;
@@ -7625,6 +7646,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const htx = ((document.getElementById("habitos-txt") || {}).value || "").trim();
       if (antesSel.size) noite.antes = [...antesSel];
       if (htx) noite.habitos = htx;
+      { const et = ((document.getElementById("estranho-txt") || {}).value || estranhoTxt || "").trim(); if (et) noite.estranho = et; estranhoTxt = ""; }
       if (tipoEscolhido >= 2) noite.grau = grauSel;
       if (dormi && acordei) { noite.sono = { dormi, acordei }; noite.h = Math.round(((min(acordei) - min(dormi) + 1440) % 1440) / 6) / 10; }
       if (expSel.has("ponte")) noite.ponte = { aconteceu: null, ensino: true };
