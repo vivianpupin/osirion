@@ -2567,6 +2567,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       : `<div class="conta-card"><span class="rotulo">Sua conta</span><p>O seu diário está guardado só neste celular. Crie uma conta para não perder nada.</p><button class="btn fantasma largo" data-acao="abrir-conta">Guardar minha jornada</button><button class="link-conta" data-acao="tour" style="align-self:flex-start;padding-left:0">Como funciona o app</button>${botaoRecomecar()}</div>`;
   }
   function cartaoConvite() {
+    // só a dona do Osirion convida pessoas novas
+    if (!est.souDona) return "";
     return `<div class="conta-card"><span class="rotulo">Convide alguém</span><p>Mande o Osirion para quem também quer sonhar acordado. O link abre uma página que ensina a instalar no celular.</p><button class="btn fantasma largo" data-acao="convidar">Enviar o convite</button><p class="nota-c" id="convite-res" hidden></p></div>`;
   }
   function abrirConta() {
@@ -3841,8 +3843,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const lig = (eu.exists && eu.data().ligados) || [];
       // o chamado da dona do Osirion: quem entra no app recebe, uma vez, o convite dela para a ponte
       // o chamado da dona só chega depois de 7 dias de prática; a própria dona se registra logo na primeira vez
-      if (!est.donaVista) { try { await fnPonte("souDona").catch(() => {}); const r = await fnPonte("dona");
-        if (r.uid && r.uid !== u.uid && diasDePratica() < 7) r.uid = null;
+      if (!est.donaVista || est.souDona === undefined) { try { await fnPonte("souDona").catch(() => {}); const r = await fnPonte("dona");
+        if (r.uid) { est.souDona = r.uid === u.uid ? 1 : 0; salvar(); }
+        if (r.uid && r.uid !== u.uid && (diasDePratica() < 7 || est.donaVista)) r.uid = null;
         if (r.uid) { est.donaVista = 1; if (r.uid !== u.uid && !lig.includes(r.uid) && !est.ponteLink) est.ponteLink = r.uid; salvar(); } } catch (e) {} }
       const perfis = await Promise.all(lig.map(id => fs.collection("perfis").doc(id).get().catch(() => null)));
       const encs = (await fs.collection("encontros").where("membros", "array-contains", u.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (x.criado || 0) - (y.criado || 0));
@@ -4051,8 +4054,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <div class="bts"><button class="bt-luz" data-acao="abrir-conta">Entrar ou criar a conta</button></div></div>` : ""}
       ${chamadosPonte().map(c => `<div class="convite-uni chamado"><span class="rotulo">Um novo universo</span><div class="chamado-uni">${cosmoSvg(110, cosmoDe(c), 9)}</div><b class="chamado-t">${esc(c.nome)} te chamou para a ponte entre os mundos</b>
         <p class="suave">A ponte liga o seu céu de noites ao de outras pessoas que sonham. Se você aceitar, o universo de ${esc(c.nome)} aparece no seu céu, e o seu no céu de ${esc(c.nome)}.</p>
-        <p class="suave">Vocês podem combinar uma noite e um lugar para tentar se encontrar no sonho. De manhã, cada um anota o que sonhou e os dois comparam.</p>
-        <p class="suave miuda">Os seus sonhos continuam só seus. Quem está ligado a você vê o seu nível e as estrelas das suas noites, e só lê o sonho de um encontro marcado.</p>
+        <p class="suave">Vocês podem combinar uma noite e um lugar para tentar se encontrar no sonho.</p>
         <div class="bts"><button class="bt-luz" data-acao="ponte-ligar-sim" data-id="${esc(c.id)}">Aceitar</button><button class="bt-luz f" data-acao="ponte-ligar-nao" data-id="${esc(c.id)}">Agora não</button></div></div>`).join("")}
       <div class="ceu3d"><canvas aria-label="O céu da ponte: arraste para girar, aproxime com dois dedos e toque num universo"></canvas><div class="ceu3d-nomes"></div>
         <div class="ceu3d-legenda" aria-hidden="true"><span><i class="n0"></i>sem sonho</span><span><i class="n1"></i>sonho</span><span><i class="n2"></i>lucidez parcial</span><span><i class="n3"></i>lúcido</span><span><i class="n4"></i>viagem</span></div>
@@ -4067,7 +4069,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return `<button class="ponte-card" data-acao="ponte">
       <span class="ponte-mini" aria-hidden="true">${am.slice(0, 3).map((a, k) => `<span style="left:${[8, 46, 26][k]}%;top:${[10, 2, 46][k]}%">${cosmoSvg(46, cosmoDe(a), k + 3)}</span>`).join("") || `<span style="left:30%;top:20%">${universoSvg(56, "#e9d39a", 7)}</span>`}</span>
       <span class="ceu-txt"><span class="rotulo">Sonhar junto</span><b>A ponte entre os mundos</b>
-        <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : "Chame quem você quiser para sonhar junto"}</span>
+        <span class="suave">${am.length ? `${am.length} ${am.length === 1 ? "pessoa ligada" : "pessoas ligadas"} a você${cham ? ` · ${cham === 1 ? "1 convite" : cham + " convites"} esperando` : ""}` : ""}</span>
         <span class="ceu-ir">Abrir a ponte →</span></span>
     </button>`;
   }
@@ -4112,12 +4114,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (m.noite >= noiteDeHoje()) return `<div class="enc-estado"><span class="rotulo">${m.aceitou ? esc(a.nome) + " aceitou o encontro" : "Encontro marcado"}</span><p>${esc(cap(dataNoite(m.noite)))}, ${esc(emLugar(m.lugar))}. Ao deitar, a prática do encontro estará junto com a técnica da semana.</p></div>`;
     const meu = est.diario.find(d => d.iso === manhaDe(m.noite) || d.iso === m.noite), dela = m.dela;
     if (!meu || !dela) return `<div class="lacre"><span class="rotulo">A manhã do encontro</span>
-      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>Você</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela || m.delaAnotou ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela || m.delaAnotou ? "anotou" : "ainda não anotou"}</small></span></div>
+      <div class="lacre-par"><span class="estrela-lacre ${meu ? "acesa" : ""}"><i></i><b>${esc(chamado())}</b><small>${meu ? "anotou" : "ainda não anotou"}</small></span><span class="estrela-lacre ${dela || m.delaAnotou ? "acesa" : ""}"><i></i><b>${esc(a.nome)}</b><small>${dela || m.delaAnotou ? "anotou" : "ainda não anotou"}</small></span></div>
       <p class="suave">Os dois sonhos se abrem quando os dois estiverem anotados. Assim ninguém lê o sonho do outro antes de escrever o seu, e o que bater é de verdade.</p>
       ${meu ? "" : `<button class="bt-luz" data-acao="anotar-atalho">Anotar o meu sonho</button>`}</div>`;
     const meuT = [meu.titulo, meu.texto].filter(Boolean).join(". "), com = palavrasComuns(meuT, dela);
     return `<div class="lacre aberto"><span class="rotulo">A manhã do encontro · aberto</span>
-      <div class="lacre-dois"><div><b>Você</b><p>${marcarComuns(meuT, com)}</p></div><div><b>${esc(a.nome)}</b><p>${marcarComuns(dela, com)}</p></div></div>
+      <div class="lacre-dois"><div><b>${esc(chamado())}</b><p>${marcarComuns(meuT, com)}</p></div><div><b>${esc(a.nome)}</b><p>${marcarComuns(dela, com)}</p></div></div>
       <div class="tit-pedido">O que bateu?</div>
       <div class="bateu-grupo">${BATEU.map(([k, n]) => `<button class="bateu" aria-pressed="false" data-v="${k}" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">${esc(n)}</button>`).join("")}</div>
       <button class="bt-luz" data-acao="ponte-guardar" data-id="${esc(a.id)}">Guardar no fio entre vocês</button></div>`;
