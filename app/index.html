@@ -3808,7 +3808,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         if (!meu || (m.euAnotei && !m.delaAnotou)) continue;
         try { const r = await fnPonte("sonho", { id: m.enc, txt: m.euAnotei ? "" : [meu.titulo, meu.texto].filter(Boolean).join(". ") }); m.euAnotei = true; if (r.dela) { m.dela = ponteN.sonhos[m.enc] = r.dela; m.delaAnotou = true; } } catch (e) {} }
       ponteN.em = Date.now();
-    })().catch(() => {}).finally(() => { ponteN.carregando = null; });
+    })().catch(e => {
+      // sem as regras da ponte instaladas no Firestore, a leitura é recusada: o servidor instala (uma vez) e a ponte tenta de novo
+      if (e && e.code === "permission-denied" && !ponteN.regras) { ponteN.regras = 1; fetch("/.netlify/functions/regras", { method: "POST" }).then(r => r.json()).then(j => { if (j.ok) setTimeout(puxarERefazer, 5000); }).catch(() => {}); }
+    }).finally(() => { ponteN.carregando = null; });
     return ponteN.carregando;
   }
   // depois de puxar, se nada estiver aberto por cima, o Agora e a Jornada se refazem (o universo aceso, o cartão da ponte)
