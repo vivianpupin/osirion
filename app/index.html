@@ -210,6 +210,12 @@ html:has(.abertura-app), html:has(.abertura-app) body, html:has(.caverna), html:
 /* Primeira vez: o nome some devagar e a frase aparece aos poucos, pequena, e só depois o botão. */
 .abertura-app .ab-marca { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity 1.6s ease, transform 1.6s ease; }
 .abertura-app.com-frase .ab-marca { opacity: 0; transform: scale(.92); }
+.abertura-app.chamando .ab-marca, .abertura-app.chamando .ab-selo { opacity: 0 !important; transform: scale(.88); }
+.abertura-app .ab-marca { transition: opacity 2.4s ease, transform 2.4s ease; }
+.abertura-app .ab-chamado { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 0 44px; text-align: center; pointer-events: none; }
+.abertura-app .ab-chamado p { margin: 0; font-family: var(--display); font-size: 25px; line-height: 1.35; letter-spacing: .02em; color: #f5dfab; text-shadow: 0 0 24px rgba(245,190,90,.35); opacity: 0; animation: ab-chama 5.2s ease forwards; }
+@keyframes ab-chama { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .abertura-app .ab-chamado p { animation-duration: 2.2s; } }
 .abertura-app .ab-frase { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -42%); width: min(300px, 82%); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .abertura-app .ab-frase p { margin: 0; font-family: var(--display); font-size: 15.5px; line-height: 1.65; letter-spacing: .02em; color: var(--areia-2); text-wrap: balance; opacity: 0; animation: ab-texto 1.8s ease-out forwards; }
 .abertura-app .ab-frase p:nth-child(1) { animation-delay: 1s; }
@@ -2200,6 +2206,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ouro-i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a8"/><stop offset=".5" stop-color="#c9a35f"/><stop offset="1" stop-color="#f0d590"/></linearGradient></defs></svg>
 <div class="celular" id="app">
   <div class="abertura-app" id="abertura-app" aria-label="Osirion"><div class="ab-marca"><div class="ab-luz"></div><img src="img/olho-marca.png" alt=""><span class="ab-nome">OSIRION</span></div><svg class="ab-selo" viewBox="380 190 520 910" aria-hidden="true"><path d="M520 210 622 320 722 210M622 320V1080M410 535H622M400 608H545M622 530 745 420 805 545 885 460M478 855H760M515 750 725 960M725 750 515 960"/></svg></div>
+  <script>try { if (/[?&](chamado|ponte)=/.test(location.search) && !(JSON.parse(localStorage.getItem("arhat") || "{}").travessia)) document.getElementById("abertura-app").classList.add("chamando"); } catch (e) {}</script>
   <div class="nevoa" aria-hidden="true"></div>
   <div class="telas" id="telas"></div>
   <nav class="nav" id="nav" aria-label="Seções">
@@ -5179,7 +5186,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         f.querySelector("#ab-volta").onclick = () => { f.remove(); frase(true); };
       };
     };
-    const fim = () => setTimeout(est.travessia ? sai : frase, Math.max(quieto ? 400 : 1200, (quieto ? 700 : 2200) - (performance.now() - inicio)));
+    // quem chega por um convite: antes de tudo, no escuro, a frase do chamado; depois o olho se abre devagar
+    const chamando = !est.travessia && (!!est.ponteLink || /[?&]chamado=/.test(location.search)), extra = chamando ? (quieto ? 2600 : 6400) : 0;
+    if (chamando) { d.classList.add("chamando"); const c = document.createElement("div"); c.className = "ab-chamado"; c.innerHTML = "<p>Você recebeu um chamado para a travessia.</p>"; d.appendChild(c);
+      setTimeout(() => d.classList.remove("chamando"), quieto ? 1800 : 4400); setTimeout(() => c.remove(), quieto ? 2400 : 5600); }
+    const fim = () => setTimeout(est.travessia ? sai : frase, Math.max(quieto ? 400 : 1200, (quieto ? 700 : 2200) + extra - (performance.now() - inicio)));
     if (document.readyState === "complete") fim(); else addEventListener("load", fim, { once: true });
   }
 
