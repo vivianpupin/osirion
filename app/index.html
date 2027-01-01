@@ -2301,7 +2301,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         firebase.auth().onAuthStateChanged(u => {
           nuvem.usuario = u;
           if (primeira) { primeira = false; if (u) { sincronizar(false).then(() => puxarERefazer()); atualizarAvisos(); } }
-          if (aba === "atos" && !document.getElementById("sobre")) render();
+          if (aba === "atos" && !document.getElementById("sobre") && !escrevendoAgora()) render();
         });
       })
       .catch(() => { nuvem.carregando = null; });
@@ -2380,7 +2380,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         if (!est.estagioDesde) est.estagioDesde = hojeIso;
         if (ESTAGIOS.length) est.ato = ESTAGIOS[estagioAtual()].ato;
         try { localStorage.setItem("arhat", JSON.stringify(est)); } catch (e) {}
-        if (!rec && !document.getElementById("caverna") && !document.querySelector(".abertura-app") && !document.getElementById("sobre")) render(true);
+        if (!rec && !escrevendoAgora() && !document.getElementById("caverna") && !document.querySelector(".abertura-app") && !document.getElementById("sobre")) render(true);
       }
       if (nuvem.pendente || JSON.stringify(junto) !== r.estado) { nuvem.pendente = false; enviarNuvem(); }
       return daNuvem;
@@ -3815,7 +3815,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return ponteN.carregando;
   }
   // depois de puxar, se nada estiver aberto por cima, o Agora e a Jornada se refazem (o universo aceso, o cartão da ponte)
-  const puxarERefazer = () => puxarPonte().then(() => { if ((aba === "hoje" || aba === "atos") && !document.getElementById("sobre") && !document.getElementById("caverna")) render(); });
+  const puxarERefazer = () => puxarPonte().then(() => { if ((aba === "hoje" || aba === "atos") && !escrevendoAgora() && !document.getElementById("sobre") && !document.getElementById("caverna")) render(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && naNuvem() && Date.now() - ponteN.em > 120000) puxarERefazer(); });
   const amigasPonte = () => ponteN.amigas || ((est.ponte || {}).amigas || []);
   const chamadosPonte = () => ponteN.chamados.concat((est.ponte || {}).chamados || []);
@@ -7050,7 +7050,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   document.addEventListener("visibilitychange", telaAcesa);
   setInterval(telaAcesa, 2000);
   { let eraNoite = ehNoite();
-    setInterval(() => { const n = ehNoite(); if (n === eraNoite) return; eraNoite = n; if (!document.getElementById("sobre")) render(true); mostrarMestre(); atualizarAvisos(); }, 60000); }
+    setInterval(() => { const n = ehNoite(); if (n === eraNoite) return; eraNoite = n; if (!document.getElementById("sobre") && !escrevendoAgora()) render(true); mostrarMestre(); atualizarAvisos(); }, 60000); }
   // o rascunho: o texto da caixa do diário (ou da edição) fica salvo no aparelho até ser guardado
   function guardarRascunho(area) {
     const d = area.dataset.i ? est.diario[+area.dataset.i] : null;
@@ -7121,6 +7121,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const r = JSON.parse(localStorage.getItem("osirion-rascunho") || "null");
     if (r && !recente(r.em)) localStorage.removeItem("osirion-rascunho");
   } catch (e) {} })();
+  // Enquanto a pessoa escreve (um campo de texto aberto, ou um sonho começado), nada refaz a tela por trás:
+  // refazer a tela a jogava para o alto e tirava o cursor do lugar.
+  function escrevendoAgora() { const a = document.activeElement; return !!(a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && /^(text|search|email|password|)$/.test(a.type || "")))) || !!((document.getElementById("sonho") || {}).value || "").trim(); }
   function acompanhar(area, semRolar) {
     if (semRolar) {
       const sc = area.closest(".sobre, .telas") || telas, y = sc.scrollTop;
