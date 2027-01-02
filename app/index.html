@@ -226,7 +226,9 @@ html:has(.abertura-app), html:has(.abertura-app) body, html:has(.caverna), html:
 .abertura-app .ab-relato p:nth-child(2) { animation-delay: .8s; }
 .abertura-app .ab-relato p:nth-child(3) { animation-delay: 3.4s; color: var(--areia); }
 .abertura-app .ab-relato p:nth-child(4) { animation-delay: 6.4s; }
-.abertura-app .ab-relato p:nth-child(5) { animation-delay: 8.6s; }
+.abertura-app .ab-relato p:nth-child(5) { animation-delay: 9.6s; }
+.abertura-app .ab-relato p:nth-child(6) { animation-delay: 12s; }
+.abertura-app .ab-relato .btn-trav { animation-delay: 13s; }
 .abertura-app .ab-relato .rotulo { opacity: 0; animation: ab-texto 1.4s .2s ease-out forwards; }
 .abertura-app .btn-trav { margin-top: 18px; border: 1px solid color-mix(in srgb, var(--cristal) 60%, transparent); background: none; color: var(--cristal); border-radius: 999px; padding: 11px 26px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; animation: ab-texto 1.6s 8.4s ease-out forwards; }
 .abertura-app img { position: relative; width: 120px; height: auto; animation: ab-olho 2.2s ease-out both; }
@@ -5938,8 +5940,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const r = document.createElement("div"); r.className = "ab-frase ab-relato";
       r.innerHTML = `<span class="rotulo">Boas-vindas</span>
         <p>Você está a um passo da viagem mais misteriosa e mais bonita da sua vida: a viagem para o mundo dos sonhos.</p>
-        <p>Lá, nada é impossível. A gente atravessa paredes, voa entre as estrelas e recebe ensinamentos tão profundos quanto a própria vida. É a terra do nunca, das mil possibilidades, onde a magia de verdade existe.</p>
-        <p>Eu caminho por essas terras há muitos anos. Agora quero trazer o meu povo para cá, para assentarmos a nossa tribo e formarmos legiões. Vem comigo.</p>
+        <p>Lá, nada é impossível. A gente atravessa paredes, voa entre as estrelas e recebe ensinamentos tão profundos quanto a própria vida. É a terra das mil possibilidades, onde a magia de verdade existe.</p>
+        <p>Toda noite o corpo dorme, e uma parte de você continua viva do outro lado. O caminho é aprender a ficar lá: lembrar dos sonhos, perceber os sinais, despertar dentro deles e viajar. O livro do Arhat chama quem chega lá de senhor de si, caminhante do tempo.</p>
+        <p>Eu caminho por essas terras há muitos anos, e os guias estão atentos do outro lado. Agora quero fazer essa travessia com você. Vem comigo.</p>
         <p class="ab-ass">Vivian</p>
         <button class="btn-trav" type="button">Seguir</button>`;
       d.classList.add("com-frase"); d.appendChild(r); tocarPortais();
