@@ -4375,8 +4375,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (av) { av.visto = hojeIso; salvar(); }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>${avisoExplo}
-      <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
-        <p class="suave">Primeiro vem o seu universo. As pessoas ligadas a você aparecem ao lado dele.</p></div>
+      <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1></div>
       ${est.ponteLink && !naNuvem() ? `<div class="convite-uni chamado"><span class="rotulo">Um convite para a ponte</span><b class="chamado-t">Alguém te chamou para a ponte entre os mundos</b>
         <p class="suave">Para aceitar, entre na sua conta do Osirion ou crie uma (um e-mail e uma senha). O convite continua aqui esperando.</p>
         <div class="bts"><button class="bt-luz" data-acao="abrir-conta">Entrar ou criar a conta</button></div></div>` : ""}
@@ -4391,7 +4390,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${am.length || chamadosPonte().length ? "" : (() => { const c = [0, 0, 0, 0, 0]; todasEntradas().forEach(d => c[Math.min(4, d.tipo || 0)]++);
         return `<div class="meu-uni"><span class="rotulo">O seu universo</span>
           <div class="placar gal-placar">${NOMES_ESTRELA.map((nm, k) => `<span>${iconeNoite(k, "mini")}<b>${c[k]}</b><small>${nm}</small></span>`).join("")}</div>
-          <p class="suave">Cada noite anotada acende uma estrela no seu universo. As pessoas ligadas a você aparecem aqui, ao lado dele.</p></div>`; })()}
+          <p class="suave">O seu universo cresce e ganha cores à medida que você se aprofunda. Os números mostram as suas noites. As pessoas ligadas a você aparecem aqui, ao lado dele.</p></div>`; })()}
     </div></div>`, d => { ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true); ceu3D(d.querySelector(".ceu3d"), am); });
     if (naNuvem() && !puxada) { const antes = JSON.stringify([ponteN.amigas, ponteN.chamados]);
       puxarPonte().then(() => { const s = document.querySelector("#sobre .ceu3d"); if (s && JSON.stringify([ponteN.amigas, ponteN.chamados]) !== antes) abrirPonte(true); }); }
@@ -5990,8 +5989,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "hoje", alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
     { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons, o oráculo dos alvos e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
     { aba: "hoje", alvo: ".ponte-bt", nome: "A luz da ponte", txt: "Quando esta luz acende entre os dois mundos, alguém está te esperando na ponte: um pedido, um convite para sonhar junto ou para uma expedição, ou uma resposta. Toque para abrir." },
-    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "O botão com o rio de estrelas abre a ponte. Lá dentro está o seu universo: cada noite anotada acende uma estrela nele. As pessoas ligadas a você aparecem ao lado, e vocês podem marcar uma noite para se encontrar no sonho ou fazer uma expedição juntos." },
-    { aba: "hoje", alvo: ".astrolabio", nome: "A sua exploração", txt: "Enquanto você explora um lugar por várias noites, ela fica aqui, num astrolábio: cada marca é uma noite, e as douradas são as que já passaram. Toque para ler a história e o passo desta noite." },
+    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "A ponte entre os mundos é onde quem sonha se encontra. Lá dentro está o seu universo, uma galáxia que cresce e ganha cores à medida que você se aprofunda. Embaixo dela, os números mostram as suas noites: noites negras, sonhos, lucidez parcial, sonhos lúcidos e viagens astrais. As pessoas ligadas a você aparecem como outros universos, e com elas você marca uma noite para se encontrar no sonho ou faz uma expedição." },
     { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
     { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
@@ -6078,9 +6076,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function tourExplo() {
     est.exploAtivaTour = hojeIso; salvar();
     tourLuz([
-      { alvo: ".astrolabio", rot: "A sua exploração · 1 de 2", texto: "Enquanto durar, a sua exploração fica aqui, num astrolábio: cada marca é uma noite, e as douradas são as que já passaram. Toque para ver tudo e chamar até duas pessoas da ponte." },
-      { alvo: ".mundo-tela .ponte-explo", rot: "A sua exploração · 2 de 2", texto: "No Mundo da noite ela vem primeiro. Antes de dormir, toque para ler a história e o passo desta noite. Em Dormir, o passo já está lá.",
-        antes: () => abrirMundo("noite"), sim: "Ler o passo desta noite", nao: "Depois" }]);
+      { alvo: ".astrolabio", rot: "A sua exploração", texto: "A sua exploração fica aqui." }]);
   }
   function tourLuzPonte() {
     est.luzPonteTour = hojeIso; salvar();
@@ -6097,8 +6093,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   function tourPonte() {
     est.ponteTour = hojeIso; salvar();
     tourLuz([
-      { alvo: ".mundos", rot: "A ponte entre os mundos · 1 de 2", texto: "Agora você pode sonhar junto com outra pessoa e fazer expedições de até três pessoas a um lugar do oráculo. A ponte fica no Agora, embaixo do mundo do dia e do mundo da noite." },
-      { alvo: ".ponte-card", rot: "A ponte entre os mundos · 2 de 2", texto: "Este botão, com o rio de estrelas, abre a ponte. Primeiro aparece o seu universo, e ao lado dele o de cada pessoa ligada a você. Vocês marcam uma noite para se encontrar no sonho e, de manhã, cada um anota o seu e os dois comparam. Quando alguém te espera na ponte, uma luz acende entre o mundo do dia e o mundo da noite.",
+      { alvo: ".mundos", rot: "A ponte entre os mundos · 1 de 2", texto: "Agora você pode sonhar junto com outra pessoa e fazer expedições de até três pessoas para o mundo do outro lado." },
+      { alvo: ".ponte-card", rot: "A ponte entre os mundos · 2 de 2", texto: "Aqui fica a ponte. Dentro dela está o seu universo, que cresce à medida que você se aprofunda, e ao lado dele o de cada pessoa ligada a você. Vocês marcam uma noite para se encontrar no sonho e, de manhã, cada um anota o seu e os dois comparam. Quando alguém te espera na ponte, uma luz acende entre o mundo do dia e o mundo da noite.",
         sim: "Abrir a ponte", nao: "Depois" }]);
   }
   function tourOraculo() {
