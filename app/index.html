@@ -800,6 +800,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .trilha-e { display: flex; gap: 6px; margin: -2px 0 2px; }
 .sorteio-card { border-color: rgba(245,199,91,.55) !important; background: radial-gradient(70% 130% at 12% 50%, rgba(120,100,220,.3), transparent 70%), linear-gradient(180deg, #17163f, #0b0b24) !important; box-shadow: 0 0 26px -8px rgba(245,199,91,.45); }
 .sorteio-card b { color: #f6e6c4; }
+.astrolabio { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 2px 0; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.astrolabio svg { flex: none; display: block; }
+.as-t { flex: 1; min-width: 0; }
+.as-t small { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #e7c98a; }
+.as-t b { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1.15; color: #f6e6c4; }
+.as-t > span { display: block; font-size: 12.5px; color: #cfc3ad; margin-top: 3px; }
+.as-gen { display: flex; flex: none; } .as-gen span { width: 26px; height: 26px; margin-left: -6px; } .as-gen svg { width: 100%; height: 100%; display: block; }
+.mundos ~ .astrolabio { margin-top: 16px; }
 .oraculo-solto { display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px 4px 14px; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
 .os-roda { position: relative; flex: 0 0 104px; height: 104px; animation: uni-gira 120s linear infinite; }
 .os-roda img { position: absolute; transform: translate(-50%, -50%); height: auto; }
@@ -3969,10 +3977,21 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     estrelas: "cosmico", contato: "cosmico", meteoros: "cosmico", universo: "cosmico", treinovoo: "cosmico", oceano: "cosmico", antartida: "cosmico",
     gruta: "aborigenes", cristal: "aborigenes", centro: "aborigenes", vulcao: "aborigenes" };
   const VIVA = { arhat: "#4a4fb8", himalaia: "#6a45c2", yoga: "#9a2f52", cosmico: "#1f64a0", egito: "#a07a1e", grecia: "#6f7d2c", indigenas: "#2f7a4c", aborigenes: "#a0431c", sufis: "#1f7f80", japao: "#8e3f95", guerreiro: "#8a5a2c" };
+  // na Agora, a expedição é um astrolábio (o instrumento dos antigos navegadores para ler o céu): uma marca por noite, douradas as que já passaram
+  function astrolabio(e, xp, viva, trip) {
+    const tot = xp.x.noites || xp.W * 7, feitas = Math.min(tot, xp.n + 1), n = Math.min(tot, 28), on = Math.round(feitas / tot * n);
+    const tk = Array.from({ length: n }, (_, i) => { const a = i / n * 6.2832 - 1.5708; return `<line x1="${(Math.cos(a) * 24).toFixed(2)}" y1="${(Math.sin(a) * 24).toFixed(2)}" x2="${(Math.cos(a) * 27).toFixed(2)}" y2="${(Math.sin(a) * 27).toFixed(2)}" stroke="${i < on ? "#f5c75b" : "#c9a35f55"}" stroke-width="${i % 7 ? .9 : 1.6}"/>`; }).join("");
+    const ang = on / n * 360 - 90;
+    const svg = `<svg viewBox="-30 -30 60 60" width="62" height="62" aria-hidden="true"><circle r="28" fill="#120d2a" stroke="#c9a35f" stroke-width="1.6"/>${tk}<ellipse rx="20" ry="9" fill="none" stroke="#c9a35f" stroke-width=".7" transform="rotate(-25)"/><circle r="12" fill="none" stroke="#c9a35f" stroke-width=".7" stroke-dasharray="1 1.5"/><circle cx="8" cy="-10" r="3" fill="${viva}" stroke="#f5dfab" stroke-width=".6"/><line x1="0" y1="0" x2="${(Math.cos(ang * Math.PI / 180) * 22).toFixed(2)}" y2="${(Math.sin(ang * Math.PI / 180) * 22).toFixed(2)}" stroke="#f5dfab" stroke-width="1" stroke-linecap="round"/><circle r="1.6" fill="#f5dfab"/></svg>`;
+    const gente = [meuCosmo()].concat(trip.map(nm => cosmoDe(amigasPonte().find(a => a.nome === nm) || { id: nm }))).map((c, k) => `<span>${cosmoSvg(26, c, k + 1)}</span>`).join("");
+    const onde = xp.x.noites === 1 ? "uma noite só" : (xp.W > 1 ? `semana ${xp.w + 1} de ${xp.W} · ` : "") + `noite ${feitas} de ${tot}`;
+    return `<button class="astrolabio" ${e.attr}>${svg}<span class="as-t"><small>${trip.length ? "A sua expedição" : "A sua exploração"}</small><b>${esc(e.nome)}</b><span>${esc(onde)}</span></span>${trip.length ? `<span class="as-gen" aria-hidden="true">${gente}</span>` : ""}</button>`;
+  }
   function ponteExplo(cls = "") {
     const e = itemExplo(); if (!e) return "";
     const xp = exploAtual(), ceu = VIVA[TRAD_EXPLO[xp.x.id] || "arhat"], trip = tripulacao(xp.x), grupo = trip.length || podeChamar(xp);
     const gente = grupo ? `<div class="pe-trip">${[chamado() || "Você"].concat(trip).map((n, k) => `<span class="pe-p"><i>${cosmoSvg(34, k ? cosmoDe(amigasPonte().find(a => a.nome === n) || { id: n }) : meuCosmo(), k + 1)}</i><small>${esc(k ? n : "Você")}</small></span>`).join("")}${podeChamar(xp) ? `<button class="pe-p pe-vago" data-acao="explo-mais" aria-label="Chamar mais uma pessoa para a expedição"><i>+</i><small>Chamar</small></button>` : ""}</div>` : "";
+    if (!cls) return astrolabio(e, xp, ceu, trip);
     return `<div class="pe-w ${cls}" style="--viva:${ceu}"><button class="ponte-explo" ${e.attr}>
       <span class="pe-topo"><span class="pe-ic" aria-hidden="true"><img src="${ILUS(e.ilus)}" alt=""></span><span class="pe-tit"><small>${trip.length ? "A sua expedição" : "A sua exploração"}</small><b>${esc(e.nome)}</b></span></span>
       ${cls ? `<span class="pe-q">${esc(e.quando.replace(/^Com [^·]+· /, ""))}</span>
@@ -5976,7 +5995,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons, o oráculo dos alvos e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
     { aba: "hoje", alvo: ".ponte-bt", nome: "A luz da ponte", txt: "Quando esta luz acende entre os dois mundos, alguém está te esperando na ponte: um pedido, um convite para sonhar junto ou para uma expedição, ou uma resposta. Toque para abrir." },
     { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "As pessoas que você chamou para o Osirion, cada uma como um universo. Daqui vocês marcam uma noite para se encontrar no sonho ou fazem uma expedição juntos e, de manhã, comparam os sonhos." },
-    { aba: "hoje", alvo: ".ponte-explo", nome: "A sua exploração", txt: "Enquanto você explora um lugar por várias noites, ela fica aqui: a semana, a noite e o lugar de hoje. Toque para ler a história e o passo desta noite." },
+    { aba: "hoje", alvo: ".astrolabio", nome: "A sua exploração", txt: "Enquanto você explora um lugar por várias noites, ela fica aqui, num astrolábio: cada marca é uma noite, e as douradas são as que já passaram. Toque para ler a história e o passo desta noite." },
     { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
     { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
@@ -6057,13 +6076,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   const tourOraculoPendente = () => livre("sorteio") && est.oraculoVisto && est.oraculoVisto !== "antes" && !est.oraculoTour && aba === "hoje" && !madrugadaAgora();
   const tourPontePendente = () => (amigasPonte().length > 0 || chamadosPonte().length > 0) && !est.ponteTour && aba === "hoje" && !madrugadaAgora() && !tourOraculoPendente();
   // a primeira exploração: mostra onde ela fica (embaixo dos mundos e em primeiro no mundo da noite)
-  const tourExploPendente = () => !!exploAtual() && !est.exploAtivaTour && aba === "hoje" && !madrugadaAgora() && !!document.querySelector(".ponte-explo");
+  const tourExploPendente = () => !!exploAtual() && !est.exploAtivaTour && aba === "hoje" && !madrugadaAgora() && !!document.querySelector(".astrolabio");
   // a primeira vez que a luz da ponte acende entre os dois mundos
   const tourLuzPontePendente = () => pontePendente() && est.ponteTour && !est.luzPonteTour && aba === "hoje" && !madrugadaAgora() && !!document.querySelector(".ponte-bt");
   function tourExplo() {
     est.exploAtivaTour = hojeIso; salvar();
     tourLuz([
-      { alvo: ".ponte-explo", rot: "A sua exploração · 1 de 2", texto: "Enquanto durar, a sua exploração fica aqui: a semana, a noite e o lugar de hoje. No + você chama até duas pessoas da ponte e ela vira uma expedição: vão todos ao mesmo lugar nas mesmas noites." },
+      { alvo: ".astrolabio", rot: "A sua exploração · 1 de 2", texto: "Enquanto durar, a sua exploração fica aqui, num astrolábio: cada marca é uma noite, e as douradas são as que já passaram. Toque para ver tudo e chamar até duas pessoas da ponte." },
       { alvo: ".mundo-tela .ponte-explo", rot: "A sua exploração · 2 de 2", texto: "No Mundo da noite ela vem primeiro. Antes de dormir, toque para ler a história e o passo desta noite. Em Dormir, o passo já está lá.",
         antes: () => abrirMundo("noite"), sim: "Ler o passo desta noite", nao: "Depois" }]);
   }
@@ -6091,7 +6110,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (aba !== "hoje") { aba = "hoje"; render(); }
     tourLuz([
       { alvo: ".mundo-bt.noite", rot: "Onde fica o oráculo · 1 de 2", texto: "O oráculo mora no Mundo da noite, na aba Agora do menu. É por esta porta que você entra quando quiser um alvo." },
-      { alvo: '.mundo-tela [data-acao="sortear"]', rot: "Onde fica o oráculo · 2 de 2", texto: "Aqui, em Instrumentos da noite, está o oráculo. Toque nele e ele sorteia o seu alvo. Quer sortear o primeiro agora?",
+      { alvo: '.mundo-tela .oraculo-solto', rot: "Onde fica o oráculo · 2 de 2", texto: "Aqui, no fim do mundo da noite, está o oráculo: a roda dos planetas. Toque nela e os planetas sorteiam o seu alvo. Quer sortear o primeiro agora?",
         antes: () => abrirMundo("noite"), sim: "Sortear agora", nao: "Depois" }]);
   }
   // A luz do tutorial: escurece a tela, ilumina um lugar e o olho explica. O último passo pode oferecer a ação (sim) ou deixar para depois.
