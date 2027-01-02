@@ -554,6 +554,15 @@ window.EXPLORACOES = [
       { t: "O rio", lugar: "A Iara, mãe-d'água", foco: "Sente-se na pedra do rio à noite e escute o canto. Deixe a água te levar." },
       { t: "O fundo do rio", lugar: "Os encantados dos rios", foco: "Desça até a cidade do fundo do rio e peça um ensinamento ou uma cura." }
     ] },
+  { id: "treinovoo", nome: "O treino do voo e do duplo", sub: "aprender a voar e a mover o corpo do sonho com o pensamento", ilus: "voo-figura",
+    aprender: "Em todas as tradições que viajam de noite existe o mesmo ensino: quem sonha tem um segundo corpo, o duplo, e ele não anda com os músculos, anda com o pensamento. Os xamãs voam como pássaros, os iogues tibetanos treinam mudar o corpo do sonho, os toltecas chamam esse corpo de duplo. No sonho, você vai para onde a sua atenção vai e sobe do tamanho da sua certeza. Por isso o treino é de intenção: quanto menos você duvida, mais alto voa. Uma semana para cada passo.",
+    metas: ["Sentir o duplo dentro do corpo", "Subir só com a intenção", "Voar olhando o horizonte", "Voar como um pássaro"],
+    s: [
+      { t: "Sentir o duplo", lugar: "O seu quarto, visto do teto", cena: "O seu quarto à noite, visto de cima, com o seu corpo dormindo na cama lá embaixo.", foco: "Deitado, sinta um segundo corpo dentro do seu, mais leve, do mesmo tamanho. No sonho, deixe esse corpo subir devagar até o teto e olhe o quarto lá de cima." },
+      { t: "Subir", lugar: "O céu sobre a sua casa", cena: "O telhado da sua casa e, acima dele, o céu aberto da noite.", foco: "No sonho, não pule nem bata os braços: pense em subir e suba. Se cair, não brigue: feche os olhos do sonho, lembre que é você quem pensa, e suba de novo." },
+      { t: "Voar", lugar: "Voar sobre o mar", cena: "O mar à noite, lá embaixo, com a lua desenhando um caminho de luz na água.", foco: "Olhe o horizonte, não o chão: o duplo vai para onde os olhos vão. Escolha um ponto longe e vá até ele. Quanto mais certeza, mais rápido." },
+      { t: "O voo do xamã", lugar: "Voar como um pássaro", cena: "Asas abertas sobre uma floresta, o vento levando você por cima das árvores.", foco: "Antes de dormir, escolha um pássaro. No sonho, peça para ser ele: sinta as asas, o bico, a leveza. Voe com o corpo dele e veja o mundo com os olhos dele." }
+    ] },
   { id: "oraculos", nome: "Os grandes oráculos", sub: "uma pergunta da sua vida, levada a três oráculos", ilus: "olho",
     aprender: "Os antigos atravessavam mares e desertos para fazer uma pergunta a um oráculo. Escolha uma pergunta verdadeira, uma só, e leve a mesma pergunta a três oráculos, uma semana em cada. De manhã, anote a resposta como ela veio: uma imagem, uma palavra, uma sensação.",
     metas: ["Escolher a sua pergunta", "Ouvir a resposta da Pítia em Delfos", "Escutar as folhas do carvalho de Dodona", "Receber a resposta de Amon no deserto"],

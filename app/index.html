@@ -798,6 +798,10 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .explo-pedido b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: #f6e6c4; }
 .explo-pedido span { font-size: 14.5px; line-height: 1.5; color: var(--areia); }
 .trilha-e { display: flex; gap: 6px; margin: -2px 0 2px; }
+.sorteio-card { border-color: rgba(245,199,91,.55) !important; background: radial-gradient(70% 130% at 12% 50%, rgba(120,100,220,.3), transparent 70%), linear-gradient(180deg, #17163f, #0b0b24) !important; box-shadow: 0 0 26px -8px rgba(245,199,91,.45); }
+.sorteio-card b { color: #f6e6c4; }
+.sorteio-card span.tx { display: block; line-height: 1.4; margin-top: 2px; }
+.altar.nove .centro { width: 20%; }
 .sorteio-card .trilha-e { margin: 8px 0 0; max-width: 200px; }
 .trilha-e i { flex: 1; height: 3px; border-radius: 2px; background: rgba(240,210,150,.2); }
 .trilha-e i.f { background: #b48a4a; }
@@ -1354,19 +1358,10 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .sala-ciencia { display: block; margin: 6px auto 0; }
 /* A ponte entre os mundos: um universo no meio dos dois mundos; lá dentro, cada pessoa é um universo no céu */
 .mundos { position: relative; }
-.cadernos { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-.cadernos h1 { margin: 0; }
-.caderno-b { display: flex; gap: 14px; align-items: stretch; width: 100%; padding: 0; text-align: left; border-radius: 14px 18px 18px 14px; border: 1px solid rgba(201,163,95,.3); background: linear-gradient(180deg, #1a1838, #0d0c20); color: inherit; font: inherit; cursor: pointer; overflow: hidden; }
-.caderno-b.ativo { border-color: #c9a35f; box-shadow: 0 0 20px -10px rgba(245,199,91,.7); }
-.cb-lomb { flex: 0 0 14px; background: repeating-linear-gradient(180deg, #6b4f2a 0 6px, #8a6a3c 6px 8px); }
-.cb-tx { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 14px 0; }
-.cb-tx small { font-size: 12px; color: #e0b86a; }
-.cb-tx b { font-family: var(--display); font-weight: 400; font-size: 19px; color: #f6e6c4; }
-.cb-tx > span { font-size: 13.5px; color: var(--areia-2); }
-.cad-notas { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; border: 1px solid rgba(201,163,95,.25); background: rgba(12,14,32,.5); }
-.cad-nota small { font-size: 12px; color: #e0b86a; }
-.cad-nota p { margin: 2px 0 0; font-size: 15px; line-height: 1.5; }
-.pe-w { border: 1px solid rgba(201,163,95,.4); border-radius: 22px; background: radial-gradient(120% 90% at 0% 0%, rgba(90,70,170,.35), transparent 60%), linear-gradient(180deg, #14143a, #0a0a1e); overflow: hidden; }
+.d1-item.d1-exp > summary { box-shadow: inset 3px 0 0 #c9a35f; background: linear-gradient(90deg, rgba(201,163,95,.12), transparent 65%); }
+.d1-marca { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e0b86a; margin-bottom: 2px; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 9 -4 0 0 0 9 -4 0 0 0 9 -4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.pe-w { border: 1px solid color-mix(in srgb, var(--t2, #272b4d) 50%, #c9a35f); border-radius: 30px; background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--t3, #1d2042) 100%, #fff 6%), transparent 70%), linear-gradient(180deg, var(--t2, #272b4d), var(--t0, #121427)); overflow: hidden; }
 .pe-w.destaque { box-shadow: 0 0 30px -12px rgba(245,199,91,.55); border-color: rgba(245,199,91,.6); }
 .ponte-explo { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; padding: 18px 18px 16px; text-align: left; color: #e8dcc3; background: none; border: 0; cursor: pointer; font: inherit; }
 .pe-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
@@ -1527,23 +1522,15 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .ganho-frase { margin: 0; font-family: var(--display); font-size: 17px; color: var(--areia); }
 .ganhos-uni .suave { margin: 0; font-size: 13px; }
 .mundos ~ .ponte-card, .mundos ~ .pe-w { margin-top: 10px; }
-.ponte-card { position: relative; display: block; width: 100%; height: 150px; padding: 0; border-radius: 22px; border: 1px solid rgba(201,163,95,.35); background: radial-gradient(60% 90% at 50% 100%, rgba(120,100,220,.25), transparent 70%), linear-gradient(180deg, #0c0c24, #06061a); color: inherit; cursor: pointer; overflow: hidden; }
-.ponte-card > span, .ponte-card > b { background: none !important; box-shadow: none !important; border: 0 !important; }
-.pc-arco { position: absolute; left: 0; right: 0; top: 10px; width: 100%; height: 64px; }
-.pc-uni { position: absolute; top: 28px; width: 64px; height: 64px; }
-.pc-uni svg { display: block; }
-.pc-uni.e { left: 7%; }
-.pc-uni.d { right: 7%; }
-.pc-uni.m { left: 50%; margin-left: -32px; top: 10px; }
-.pc-nome { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 21px; color: #f6e6c4; letter-spacing: .01em; }
+.ponte-card { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; height: 92px; padding: 0 18px; border-radius: 22px; overflow: hidden; text-align: left; border: 1px solid rgba(245,199,91,.55); background: linear-gradient(180deg, #17163f, #0b0b24); box-shadow: 0 0 26px -8px rgba(245,199,91,.45); color: inherit; cursor: pointer; }
+.pc-cl { position: relative; flex: 0 0 66px; height: 66px; }
+.pc-cl > span { position: absolute; } .pc-cl svg { display: block; }
+.pc-nome { font-family: var(--display); font-weight: 400; font-size: 20px; color: #f6e6c4; white-space: nowrap; }
 .conv-par.tres .conv-u b { font-size: 14px; }
 .conv-recado { font-family: var(--display); font-size: 18px; color: #f6e6c4; text-align: center; margin: 0 0 6px; }
 details.conv-msg > summary { list-style: none; text-align: center; cursor: pointer; margin-top: 4px; }
 details.conv-msg > summary::-webkit-details-marker { display: none; }
 details.conv-msg[open] { display: flex; flex-direction: column; gap: 10px; }
-.pc-uni.m { left: 50%; margin-left: -32px; }
-.conv-par.tres .conv-u b { font-size: 14px; }
-.pc-nome { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 21px; color: #f6e6c4; letter-spacing: .01em; }
 .ponte-mini { position: relative; flex: none; width: 96px; height: 84px; }
 .ponte-mini > span { position: absolute; }
 .convite-uni .rotulo { color: #f5c75b; }
@@ -1957,6 +1944,11 @@ textarea.estranho-txt { width: 100%; resize: none; min-height: 60px; line-height
 .altar.planetas .item img { opacity: .92; filter: hue-rotate(var(--hue, 0deg)); }
 .altar.planetas .item.on img { opacity: 1; filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 0 8px #FFD27A) drop-shadow(0 0 3px #fff); }
 .altar.planetas .centro { width: 16%; }
+.sorteio .tela > p, .sorteio .tela > h1 { text-wrap: balance; max-width: 32ch; margin-left: auto; margin-right: auto; }
+.sorteio .oraculo-exp { max-width: 30ch; }
+.altar.nove .item img { opacity: 1; filter: none; }
+.altar.nove .item span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 1px; font-size: 9px; letter-spacing: .04em; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.altar.nove .item.on { transform: translate(-50%, -50%) scale(1.18); }
 .altar .item.especial img { opacity: .9; filter: drop-shadow(0 0 8px rgba(220,220,255,.8)); }
 /* ---------- Modo noite: vermelho escuro, para não acordar os olhos ---------- */
 .modo-noite { position: absolute; inset: 0; overflow-y: auto; background: #0d0304; color: #d4686a; --nevoeiro: #c24a4e; --areia: #e08a8b; --areia-2: #a65558; --ceu-2: #1a0708; --ceu-3: #3a1214; --cristal: #c24a4e; }
@@ -3480,7 +3472,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { k: "ceu", tit: "Como você está sonhando", txt: "Quantas noites você anotou, quantas tiveram lucidez e o que ajuda ou atrapalha as suas noites. Fica na Jornada, em “Como você está sonhando”.", bt: 'data-aba="ceu"', rot: "Ver como você está sonhando" },
     { k: "teste", tit: "O teste de realidade", txt: "Uma semana de sonhos anotados. Chegou a hora de levar a pergunta para o dia: será que estou sonhando? Veja como fazer o teste.", bt: 'data-acao="teste-ensino"', rot: "Aprender o teste", quando: () => testeLiberado() },
     { k: "avisos", tit: "Os avisos", txt: "Eu posso te lembrar: de manhã, de anotar o sonho; durante o dia, de fazer o teste de realidade; à noite, da técnica. Você escolhe os horários.", bt: 'data-acao="lembretes"', rot: "Escolher os avisos", quando: () => !!est.testeVisto },
-    { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o oráculo do Outro Lado") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
+    { k: "mundos", tit: "O dia e a noite", get txt() { return livre("sorteio") ? this.txt0.replace("a técnica e os sons", "a técnica, os sons e o Oráculo do Outro Lado") : this.txt0; }, txt0: "No Agora, os dois mundos guardam o que você já recebeu. No do dia ficam as práticas para fazer acordado. No da noite ficam a técnica e os sons.", bt: 'data-mundo="noite"', rot: "Abrir o mundo da noite" }
   ];
   function guiaDeHoje() {
     if (!/^\d{4}-\d\d-\d\d$/.test(est.travessia || "")) return null;
@@ -3903,13 +3895,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${listaFerr([CFG && testeLiberado() ? { attr: 'data-acao="lembretes"', ilus: "lua", nome: "Lembretes", det: avisosLigados() ? "ligados · tocar para mudar" : "os avisos do teste de realidade no celular" } : null, itemJejum()])}</section>`;
     }
     const noite = praticasDoMomento("Noite").filter(x => x.agora), madr = praticasDoMomento("04:00").filter(x => x.agora);
-    return `${(() => { const m = encontroDaManha(); return m ? `<section class="mundo-sec">${m}</section>` : ""; })()}${ponteExplo("destaque") ? `<section class="mundo-sec">${ponteExplo("destaque")}</section>` : ""}<section class="mundo-sec">${cartaoTecnica()}</section>
+    return `${(() => { const m = encontroDaManha(); return m ? `<section class="mundo-sec">${m}</section>` : ""; })()}${ponteExplo("destaque") ? `<section class="mundo-sec">${ponteExplo("destaque")}</section>` : ""}<section class="mundo-sec">${livre("sorteio") ? cartaoSorteio() : ""}${cartaoTecnica()}</section>
       <section class="mundo-sec">${secMundo("Ao deitar", noite.map(itemPratica))}${secMundo("De madrugada · 4 da manhã", madr.map(itemPratica))}
       ${secMundo("Instrumentos da noite", [
         itemJejum(),
         salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
-        itemEncontro(),
-        itemOraculo()])}
+        itemEncontro()])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
   }
@@ -3963,15 +3954,20 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <button class="mundo-bt noite ${n ? "ativo" : ""}" data-mundo="noite"><span class="mundo-ic lua-hoje" aria-hidden="true">${desenhoLua(idadeLua(new Date()), 15)}</span><b>Mundo da noite</b><small>${encontroPendente() ? `sonhar com ${esc(encontroPendente().quem)}: como foi?` : t ? esc(t.nome) : "A técnica da semana"}</small></button>
     </div>${ponteExplo()}${cartaoPonte()}`;
   }
+  // cada expedição ganha o céu da sua tradição (as mesmas cores dos caminhos, CEUS): para saltar aos olhos que é uma coisa diferente
+  const TRAD_EXPLO = { himalaia: "himalaia", everest: "himalaia", forcas: "yoga", templo: "grecia", oraculos: "grecia", iniciacoes: "grecia",
+    civ: "egito", biblioteca: "egito", xama: "indigenas", floresta: "indigenas", planta: "indigenas", animais: "indigenas", encantados: "indigenas", elementos: "indigenas", colonia: "indigenas",
+    estrelas: "cosmico", contato: "cosmico", meteoros: "cosmico", universo: "cosmico", treinovoo: "cosmico", oceano: "cosmico", antartida: "cosmico",
+    gruta: "aborigenes", cristal: "aborigenes", centro: "aborigenes", vulcao: "aborigenes" };
   function ponteExplo(cls = "") {
     const e = itemExplo(); if (!e) return "";
-    const xp = exploAtual(), trip = tripulacao(xp.x), grupo = trip.length || podeChamar(xp);
+    const xp = exploAtual(), ceu = CEUS[TRAD_EXPLO[xp.x.id] || "arhat"], trip = tripulacao(xp.x), grupo = trip.length || podeChamar(xp);
     const gente = grupo ? `<div class="pe-trip">${[chamado() || "Você"].concat(trip).map((n, k) => `<span class="pe-p"><i>${cosmoSvg(34, k ? cosmoDe(amigasPonte().find(a => a.nome === n) || { id: n }) : meuCosmo(), k + 1)}</i><small>${esc(k ? n : "Você")}</small></span>`).join("")}${podeChamar(xp) ? `<button class="pe-p pe-vago" data-acao="explo-mais" aria-label="Chamar mais uma pessoa para a expedição"><i>+</i><small>Chamar</small></button>` : ""}</div>` : "";
-    return `<div class="pe-w ${cls}"><button class="ponte-explo" ${e.attr}>
+    return `<div class="pe-w ${cls}" style="--t0:${ceu[0]};--t2:${ceu[2]};--t3:${ceu[3]}"><button class="ponte-explo" ${e.attr}>
       <span class="pe-topo"><span class="pe-ic" aria-hidden="true"><img src="${ILUS(e.ilus)}" alt=""></span><span class="pe-tit"><small>${trip.length ? "A sua expedição" : "A sua exploração"}</small><b>${esc(e.nome)}</b></span></span>
-      <span class="pe-q">${esc(e.quando.replace(/^Com [^·]+· /, ""))}</span>
+      ${cls ? `<span class="pe-q">${esc(e.quando.replace(/^Com [^·]+· /, ""))}</span>
       ${e.lugar ? `<span class="pe-l">${esc(e.lugar)}</span>` : ""}
-      <span class="pe-c">${esc(e.ir)} →</span></button>${gente}</div>`;
+      <span class="pe-c">${esc(e.ir)} →</span>` : ""}</button>${gente}</div>`;
   }
   // ---------- A ponte entre os mundos: cada pessoa é um universo no céu ----------
   // est.ponte.amigas = [{ id, nome, nivel (0 a 4), chama, forca (0 a 1), fios: [{ iso, txt }], convite: { noite, lugar, recado } }]
@@ -4374,11 +4370,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const outros = (trip.length ? trip.map(n => am.find(a => a.nome === n) || { id: n }) : am.slice(0, 1)).slice(0, 2);
     const uni = (c, k) => c ? cosmoSvg(64, cosmoDe(c), k + 3) : universoSvg(64, "#e9d39a", 7);
     const arco = (x1, x2, alto) => `<path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="rgba(245,199,91,.22)" stroke-width="7"/><path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="#f5c75b" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-    const tres = outros.length === 2;
-    return `<button class="ponte-card${tres ? " tres" : ""}" data-acao="ponte" aria-label="A ponte entre os mundos">
-      <svg class="pc-arco" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">${tres ? arco(40, 150, 10) + arco(150, 260, 10) : arco(46, 254, -18)}</svg>
-      <span class="pc-uni e">${cosmoSvg(64, meuCosmo(), 1)}</span>${tres ? `<span class="pc-uni m">${uni(outros[0], 0)}</span><span class="pc-uni d">${uni(outros[1], 1)}</span>` : `<span class="pc-uni d">${uni(outros[0], 0)}</span>`}
-      <b class="pc-nome">A ponte entre os mundos</b></button>`;
+    // o seu universo e os das pessoas, juntinhos, e o nome numa linha só
+    const us = [cosmoSvg(40, meuCosmo(), 1)].concat(outros.map((c, k) => c ? cosmoSvg(k ? 26 : 30, cosmoDe(c), k + 3) : universoSvg(30, "#e9d39a", 7)));
+    const pos = ["left:0;top:2px", "left:34px;top:0", "left:20px;top:38px"];
+    return `<button class="ponte-card" data-acao="ponte" aria-label="A ponte entre os mundos"><span class="pc-cl" aria-hidden="true">${us.map((u, k) => `<span style="${pos[k]}">${u}</span>`).join("")}</span><b class="pc-nome">A ponte entre os mundos</b></button>`;
   }
   // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
   const LUGARES_ENC = ["a cachoeira", "a casa de praia", "uma floresta", "o alto de uma montanha", "a sua casa"];
@@ -4395,7 +4390,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       </div>
       <div class="pedido-campos">
         <span class="rotulo">${cfg ? "A expedição" : "Um encontro do lado de lá"}</span>
-        ${cfg ? `<div class="explo-pedido" data-explo><small>Para onde</small><b>${esc(nomeCfg(cfg))}</b><span>${cfg.ini ? `Já em andamento${cfg.nomes && cfg.nomes.length ? ", com " + esc(cfg.nomes.join(" e ")) : ""}. ` : ""}${esc(cap(nomeTempo(semCfg(cfg))))}, no mesmo ritmo: vão todos ao mesmo lugar nas mesmas noites.</span></div>` : ""}
+        ${cfg ? `<div class="explo-pedido" data-explo><small>Para onde</small><b>${esc(nomeCfg(cfg))}</b><span>${cfg.ini ? `Já em andamento${cfg.nomes && cfg.nomes.length ? ", com " + esc(cfg.nomes.join(" e ")) : ""}. ` : ""}${cfg.ini ? esc(tempoJunto(cfg)) + ", no mesmo ritmo: " : ""}vão todos ao mesmo lugar nas mesmas noites.</span></div>` : ""}
+        ${cfg && !cfg.ini ? `<div class="tit-pedido">Por quanto tempo?</div><div class="bateu-grupo" data-grupo="tempo"><button class="bateu" aria-pressed="false" data-v="1">Uma noite</button><button class="bateu" aria-pressed="true" data-v="7">Uma semana</button></div>` : ""}
         ${cfg && cfg.ini ? `<div class="bateu-grupo" data-grupo="noite" style="display:none"><button class="bateu" aria-pressed="true" data-v="${esc(cfg.ini)}"></button></div>` : `<div class="tit-pedido">${cfg ? "Começar quando?" : "Em que noite?"}</div>
         <div class="bateu-grupo" data-grupo="noite"><button class="bateu" aria-pressed="true" data-v="${noiteDeHoje()}">Esta noite</button><button class="bateu" aria-pressed="false" data-v="${amanha}">Amanhã</button><button class="bateu" aria-pressed="false" data-v="${isoMais(noiteDeHoje(), 2)}">${esc(cap(deIso(isoMais(noiteDeHoje(), 2)).toLocaleDateString("pt-BR", { weekday: "long" })))}</button></div>`}
         ${cfg ? "" : `        <div class="tit-pedido">Onde vocês se encontram?</div>
@@ -4548,8 +4544,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function janelaConvite(a) {
     const c = a.convite; if (!c) return; const data = /^\d{4}-/.test(c.noite || "");
-    if (c.explo) { const quando = !c.noite || c.noite <= noiteDeHoje() ? "começa esta noite" : "começa " + (data ? dataNoite(c.noite) : c.noite), tempo = nomeTempo(semCfg(c.explo)), com = (c.explo.nomes || []).length ? " · com " + c.explo.nomes.join(" e ") : "";
-      return telaConvite(a, `<div class="dp-cab"><span class="rotulo">Uma expedição</span><h2>${esc(nomeCfg(c.explo))}</h2><p>${esc(a.nome)} quer explorar o outro lado com você.</p><p class="suave miuda">${esc(cap(tempo))} · ${esc(quando)}${esc(com)}</p></div>
+    if (c.explo) { const quando = !c.noite || c.noite <= noiteDeHoje() ? "começa esta noite" : "começa " + (data ? dataNoite(c.noite) : c.noite), tempo = tempoJunto(c.explo), nm = c.explo.nomes || [], com = nm.length ? ` ${nm.join(" e ")} também ${nm.length > 1 ? "vão" : "vai"}.` : "";
+      return telaConvite(a, `<div class="dp-cab"><span class="rotulo">Uma expedição</span><h2>${esc(nomeCfg(c.explo))}</h2><p>${esc(a.nome)} quer explorar o outro lado com você.</p><p class="suave miuda">${esc(tempo)}, ${esc(quando.replace("começa", "começando"))}.${esc(com)}</p></div>
       ${c.recado ? `<p class="conv-recado">“${esc(c.recado)}”</p>` : ""}
       <button class="bt-luz largo" data-acao="ponte-aceitar" data-id="${esc(a.id)}">Aceitar</button>
       <button class="bt-luz f largo" data-acao="ponte-recusar" data-id="${esc(a.id)}">Agora não</button>
@@ -4993,9 +4989,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       const titulo = d.titulo ? realcar(cap(d.titulo), termo) : "";
       const meta = semNada ? [] : dj ? [`<span class="d1-tipo deja">Déjà vu</span>`].concat((d.marcas || []).map(k => esc((DJ_MARCAS.find(m => m[0] === k) || [, ""])[1])).filter(Boolean)).concat(d.sonho ? (() => { const s2 = est.diario.find(z => chaveSonho(z) === d.sonho); return s2 ? [`sonho “${esc(cap(s2.titulo || (s2.texto || "").slice(0, 30).replace(/\s+\S*$/, "") + "…"))}”`] : []; })() : []) : [];
       if (d.alvo && d.alvo.nome) meta.push(esc(d.alvo.nome));
-      html += `<details class="d1-item ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
+      const xp = dj ? null : expedicaoDa(iso);
+      html += `<details class="d1-item ${xp ? "d1-exp" : ""} ${novoDia ? "novo-dia" : ""} ${marcarDia && iso === marcarDia ? "marcado" : ""}" ${novoDia ? `data-iso="${iso}"` : ""}><summary>
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
-        <span class="d1-corpo">${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
+        <span class="d1-corpo">${xp ? `<span class="d1-marca">${realcar(nomeExpedicao(xp), termo)}</span>` : ""}${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${(() => { const emo = d.clima && nomeClima(d.clima) ? `<span class="d1-clima d1-emo">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>` : "";
             return semNada || (!meta.length && !emo) ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${meta.join(" · ")}</span>${emo}</span>`; })()}</span></summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${!dj && d._i !== undefined && !d.exemplo ? `<button class="editar-sonho comp-bt" data-acao="compartilhado" data-i="${d._i}">${d.comp ? "O sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
@@ -5038,37 +5035,19 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${pes >= 2 ? `<p class="cs-pesadelo">No próximo pesadelo, em vez de fugir, atravesse.<br>O pesadelo pode virar a porta da lucidez.</p>` : ""}</section>`;
   }
   // ---------- Os cadernos de expedição: cada exploração guarda os sonhos das suas noites e as anotações de quem foi ----------
-  let cadernoSel = null;
+
   function cadernos() {
-    const L = Object.entries(est.exploFeitas || {}).map(([k, f]) => ({ k, nome: f.nome, ini: k.slice(-10), noites: (f.s || []).length * 7, com: f.com || "", feito: true }));
-    const x = est.explo; if (x && x.s) L.push({ k: x.id + "-" + x.ini, nome: x.nome, ini: x.ini, noites: x.s.length * 7, com: comNomes(x), feito: false });
+    const L = Object.entries(est.exploFeitas || {}).map(([k, f]) => ({ k, nome: f.nome, ini: k.slice(-10), noites: f.noites || (f.s || []).length * 7, com: f.com || "", feito: true }));
+    const x = est.explo; if (x && x.s) L.push({ k: x.id + "-" + x.ini, nome: x.nome, ini: x.ini, noites: x.noites || x.s.length * 7, com: comNomes(x), feito: false });
     return L.filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.ini)).sort((a, b) => b.ini.localeCompare(a.ini));
   }
   const fimCaderno = c => isoMais(c.ini, c.noites - 1);
-  const sonhosDoCaderno = c => todasEntradas().filter(d => { const i = isoNoite(d); return i >= c.ini && i <= fimCaderno(c); });
-  const diaCad = iso => deIso(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }).replace(".", "");
-  function telaCadernos() {
-    const L = cadernos();
-    return `<div class="cadernos"><span class="rotulo">Cadernos de expedição</span><h1>O que você trouxe de lá</h1>
-      <p class="suave">Cada exploração tem o seu caderno: os sonhos das noites em que você esteve lá e as anotações que você fez no caminho.</p>
-      ${L.map(c => { const n = sonhosDoCaderno(c).length, an = ((est.cadernos || {})[c.k] || []).length;
-        return `<button class="caderno-b${c.feito ? "" : " ativo"}" data-caderno="${esc(c.k)}"><span class="cb-lomb" aria-hidden="true"></span><span class="cb-tx"><small>${c.feito ? "Expedição encerrada" : "Em andamento"} · ${esc(diaCad(c.ini))} a ${esc(diaCad(fimCaderno(c)))}</small><b>${esc(c.nome)}</b><span>${c.com ? "Com " + esc(c.com) + " · " : ""}${n} ${n === 1 ? "sonho" : "sonhos"}${an ? ` · ${an} ${an === 1 ? "anotação" : "anotações"}` : ""}</span></span></button>`; }).join("")}</div>`;
-  }
-  function telaCaderno(k) {
-    const c = cadernos().find(x => x.k === k); if (!c) return telaCadernos();
-    const son = sonhosDoCaderno(c), notas = (est.cadernos || {})[k] || [];
-    return `<div class="cadernos"><span class="rotulo">Caderno de expedição</span><h1>${esc(c.nome)}</h1>
-      <p class="suave">${esc(diaCad(c.ini))} a ${esc(diaCad(fimCaderno(c)))}${c.com ? " · com " + esc(c.com) : ""}</p>
-      <div class="cad-notas"><span class="eye-n">Anotações da expedição</span>
-        ${notas.map(nt => `<div class="cad-nota"><small>${esc(diaCad(nt.iso))}</small><p>${esc(nt.txt)}</p></div>`).join("") || '<p class="suave miuda">O que você percebeu, um símbolo, uma pista, algo que alguém da expedição contou. Fica guardado aqui.</p>'}
-        <textarea class="campo-enc" id="cad-txt" rows="3" maxlength="1200" placeholder="Escreva uma anotação"></textarea>
-        <button class="bt-luz f" data-acao="caderno-anotar" data-k="${esc(k)}">Guardar no caderno</button></div>
-      <span class="eye-n">Os sonhos destas noites</span>
-      <div class="lista-sonhos d1">${son.length ? listaDayOne(son) : '<p class="suave miuda">Os sonhos que você anotar nas noites desta exploração aparecem aqui.</p>'}</div></div>`;
-  }
+  // cada noite de uma expedição ganha no diário a marca dela (o nome e uma cor), e a busca acha pelo nome
+  const expedicaoDa = iso => cadernos().find(c => iso >= c.ini && iso <= fimCaderno(c));
+  const nomeExpedicao = c => "Expedição " + c.nome.replace(/^(Os|As|O|A) /, "").replace(/^mestres d[oa]s? /, "");
   function telaLista() {
     const todas = todasEntradas(), achadas = comDejavus(todas), pm = manhaPonte();
-    return `${pm ? estadoEncontro(pm) : ""}<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button><button class="btn-cal" data-modo="estranhos"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3"/></svg>Senso crítico</button>${cadernos().length ? `<button class="btn-cal" data-modo="expedicoes"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Cadernos de expedição</button>` : ""}</span></div>
+    return `${pm ? estadoEncontro(pm) : ""}<div class="lista-cab"><div class="lista-topo"><h1>Meus sonhos</h1><button class="bt-deja" data-acao="dejavu" aria-label="Anotar um déjà vu">${icDeja()}<small>déjà vu</small></button></div><span class="lista-botoes"><button class="btn-cal" data-modo="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Buscar</button><button class="btn-cal" data-modo="repetidos"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Sonhos repetidos</button><button class="btn-cal" data-modo="estranhos"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3"/></svg>Senso crítico</button></span></div>
       ${(() => { const nd = sonhosNesteDia(); if (!nd.length) return ""; const anos = [...new Set(nd.map(d => +hojeIso.slice(0, 4) - +d.iso.slice(0, 4)))].sort((a, b) => a - b);
         return `<button class="neste-cartao" data-acao="neste-dia"><span class="rotulo">Neste dia</span><b>Você tem sonhos de ${anos.map(n => n === 1 ? "1 ano" : n + " anos").join(", ").replace(/, ([^,]*)$/, " e $1")} atrás</b><span class="ver">ver ›</span></button>`; })()}
       ${cartaoRascunhos()}
@@ -5082,7 +5061,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   // Buscar: só a busca nos sonhos
   // a busca passa pelos sonhos e pelos déjà vus
-  const achados = t => t ? comDejavus(todasEntradas()).filter(d => chave(textoBusca(d)).includes(chave(t))) : [];
+  const achados = t => t ? comDejavus(todasEntradas()).filter(d => { const x = d._dj === undefined && expedicaoDa(isoNoite(d)); return chave(textoBusca(d) + (x ? " " + nomeExpedicao(x) + " " + x.nome : "")).includes(chave(t)); }) : [];
   const contaAchados = (ach, t) => { const nd = ach.filter(d => d._dj !== undefined).length, ns = ach.length - nd;
     const p = [ns ? `${ns} ${ns === 1 ? "sonho" : "sonhos"}` : "", nd ? `${nd} ${nd === 1 ? "déjà vu" : "déjà vus"}` : ""].filter(Boolean);
     return p.length ? `${p.join(" e ")} com “${t}”` : `Nada com “${t}”`; };
@@ -5203,8 +5182,6 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (modoDiario === "repetidos") return `<div class="tela">${topo()}${seg}${telaRepetidos()}</div>`;
     if (modoDiario === "estranhos") return `<div class="tela">${topo()}${seg}${telaEstranhos()}</div>`;
     if (modoDiario === "calendario") return `<div class="tela">${topo()}${seg}${telaCalendario()}</div>`;
-    if (modoDiario === "expedicoes") return `<div class="tela">${topo()}${seg}${telaCadernos()}</div>`;
-    if (modoDiario === "caderno") return `<div class="tela">${topo()}<button class="fechar" data-modo="expedicoes" style="align-self:flex-start">← Cadernos de expedição</button>${telaCaderno(cadernoSel)}</div>`;
     if (modoDiario === "deja") return telaDeja(seg);
     if (madGuardou || (!madCompleto && madrugadaAgora())) return telaMadrugada();
     const a = alvoDaNoite(), hora = agoraHM();
@@ -5373,8 +5350,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const a = alvoDe(est.alvo);
     const todos = REINOS.concat(NOVOS), mini = todos.map((x, k) => { const p = posRoda(k * 360 / todos.length, 40); return `<img src="${ILUS(x.ilus)}" alt="" style="left:${p.x}%;top:${p.y}%">`; }).join("");
     return `<button class="sorteio-card" data-acao="sortear"><span class="roda-mini" aria-hidden="true">${mini}<img class="centro" src="${IMG.marca}" alt="" style="left:50%;top:50%"></span>
-      ${(xp => xp ? `<span><small>Antes de dormir · você está numa exploração</small><b>${esc(xp.x.id === "alvo" ? "Explorando " + a.nome : xp.x.nome)}</b><span class="tx">${comNomes(xp.x) ? `Com ${esc(comNomes(xp.x))} · ` : ""}${xp.W > 1 ? `Semana ${xp.w + 1} de ${xp.W} · ` : ""}noite ${xp.d + 1}${xp.x.id === "alvo" ? "" : `: ${esc(a.nome)}`}. Toque para ler ${a.intro ? "a história e " : ""}o passo desta noite.</span>${trilhaExplo(xp)}</span>`
-        : `<span><small>Antes de dormir</small><b>O alvo desta noite</b><span class="tx">${a ? "Esta noite: " + esc(a.nome) + ". Toque para ver ou sortear de novo." : "Sorteie o lugar que você vai imaginar ao deitar."}</span></span>`)(a && ehExplo(est.alvo, exploAtual()) ? exploAtual() : null)}</button>`;
+      <span><small>Antes de dormir</small><b>O Oráculo do Outro Lado</b><span class="tx">${a ? "Esta noite: " + esc(a.nome) : "Os planetas escolhem para onde você viaja esta noite."}</span></span></button>`;
   }
   function leituraAlvo(l, xp) {
     const a = alvoDe(l); if (!a) return "";
@@ -5567,7 +5543,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     fnPonte("alvosVer", { viagem: { k: chaveAlvo(noite.alvo.nome), chegou: noite.alvo.chegou === "sim" } }).catch(() => {});
   }
   // O oráculo do Outro Lado: cada reino é um planetinho (as imagens do oráculo dos planetas da Caravana), em órbitas em volta do olho.
-  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["shukra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], universo: ["guru", 250], forca: ["mangala", 40], dentro: ["ketu", 30], apogeu: ["surya", 20], lendas: ["shani", 300], encantados: ["budha", 60], templos: ["surya", 300] };
+  const PLANETA_REINO = { antigos: ["shani"], montanhas: ["mangala"], ceu: ["guru"], aguas: ["chandra"], cura: ["surya"], mestres: ["rahu"], reencontros: ["budha", 300], guias: ["ketu"], voo: ["shukra", 150], elementais: ["budha"], epicos: ["mangala", 250], eras: ["shani", 200], ocultos: ["rahu", 120], luacheia: ["chandra"], seus: ["chandra", 200], india: ["mangala", 320], egito: ["guru", 40], umbanda: ["shukra", 100], universo: ["guru", 250], forca: ["mangala", 40], dentro: ["ketu", 30], apogeu: ["surya", 20], lendas: ["shani", 300], encantados: ["chandra"], templos: ["surya", 300] };
   const planetaReino = R => { const p = PLANETA_REINO[R.id] || ["chandra"]; return `<img src="img/planetas/${p[0]}.webp" alt=""${p[1] ? ` style="--hue:${p[1]}deg"` : ""}>`; };
   // o alvo sorteado pode virar um encontro da ponte: convidar alguém para ir junto ao mesmo lugar
   const convidarDoOraculo = () => amigasPonte().length && alvoDe(est.alvo) ? '<button class="btn fantasma largo" data-acao="oraculo-convidar">Convidar alguém para explorar o outro lado</button>' : "";
@@ -5581,7 +5557,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="uni-acoes">${am.map(a => `<button class="uni-acao" data-acao="ponte-pedir" data-id="${esc(a.id)}" data-lugar="${esc(l.nome)}"><i></i><span><b>${esc(a.nome)}</b></span></button>`).join("")}</div>
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela")));
   }
-  const ORBITAS = [.36, .5, .64, .78, .92];
+  // o altar como o da Caravana: os nove planetas (Navagrahas) nas órbitas; no centro, o olho do Osirion, e os planetas voando em volta. A luz para num planeta; o reino vem dos reinos daquele planeta.
+  const ORB9 = { surya: [.34, 325, 14], budha: [.34, 145, 10.5], shukra: [.45, 20, 12], chandra: [.57, 205, 11], rahu: [.57, 115, 12], ketu: [.57, 295, 14], mangala: [.68, 340, 11.5], guru: [.8, 160, 15], shani: [.9, 62, 21] };
+  const NOME9 = { surya: "Surya", chandra: "Chandra", mangala: "Mangala", budha: "Budha", guru: "Guru", shukra: "Shukra", shani: "Shani", rahu: "Rahu", ketu: "Ketu" };
+  const ORDEM9 = ["surya", "budha", "shukra", "chandra", "rahu", "ketu", "mangala", "guru", "shani"];
+  const reinosDoPlaneta = id => reinosAtivos().filter(r => ((PLANETA_REINO[reino(r).id] || ["chandra"])[0]) === id);
   // As explorações fundas (alvos.js, EXPLORACOES): ficar no mesmo lugar uma semana, duas, três ou uma lua (28 noites).
   // Voltar ao mesmo lugar grava o caminho; cada semana tem um foco e cada noite, o seu passo. Pode ser a dois, pela ponte.
   const EXPLO = window.EXPLORACOES || [], CIVS = window.CIVILIZACOES || [];
@@ -5624,7 +5604,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     return Object.assign(l, { r: -1, a: 0, v: { nome, cena: cena || "O lugar como você o imagina, com todos os detalhes.", reino: rotulo || "Uma exploração", ilus: ilus || "olho" } });
   }
   // cfg: { id: "alvo", alvo, sem } (um alvo sorteado) ou { id, esc } (uma grande exploração)
+  // com mais gente, a expedição dura uma noite ou uma semana (a primeira semana da exploração)
   function montarExplo(cfg) {
+    const r = montarExplo0(cfg);
+    if (r && (cfg.noites === 1 || cfg.noites === 7)) { r.s = r.s.slice(0, 1); r.noites = cfg.noites; }
+    return r;
+  }
+  function montarExplo0(cfg) {
     if (cfg.id === "alvo") {
       const l = leituraDe(cfg.alvo), n = Math.max(1, Math.min(4, cfg.sem || 1)), meio = [[], [], ["conhecer"], ["conhecer", "aprofundar"]][n - 1];
       const s = [{ t: "Chegar", passos: PASSOS_SEMANA }].concat(meio.map(k => FOCOS[k]), n > 1 ? [FOCOS.trazer] : []).map(w => Object.assign({}, w, { l }));
@@ -5668,12 +5654,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     }
     const n = Math.round((deIso(noiteDeHoje()) - deIso(x.ini)) / 864e5), W = x.s.length;
     if (n < 0) return null; // começa numa noite que ainda não chegou (um convite para amanhã)
-    if (n >= W * 7) { (est.exploFeitas = est.exploFeitas || {})[x.id + "-" + x.ini] = { nome: x.nome, s: x.s.map(w => ({ l: w.l })), com: comNomes(x) }; est.explo = null; salvar(); return null; }
+    if (n >= (x.noites || W * 7)) { (est.exploFeitas = est.exploFeitas || {})[x.id + "-" + x.ini] = { nome: x.nome, s: x.s.map(w => ({ l: w.l })), com: comNomes(x), noites: x.noites || W * 7 }; est.explo = null; salvar(); return null; }
     const w = Math.floor(n / 7), d = n % 7, s = x.s[w];
     return { n, w, d, W, s, x, passo: passoNoite(s, d) };
   }
   const ehExplo = (l, xp) => { if (!xp || !l) return false; const a = alvoDe(l), b = alvoDe(xp.s.l); return !!(a && b && a.nome === b.nome); };
-  const rotExplo = xp => (comNomes(xp.x) ? `Com ${comNomes(xp.x)} · ` : "") + (xp.W === 1 ? `A exploração da semana · noite ${xp.d + 1} de 7` : `Semana ${xp.w + 1} de ${xp.W} · ${xp.s.t} · noite ${xp.d + 1}`);
+  const rotExplo = xp => (comNomes(xp.x) ? `Com ${comNomes(xp.x)} · ` : "") + (xp.x.noites === 1 ? "Uma noite só" : xp.W === 1 ? `A exploração da semana · noite ${xp.d + 1} de 7` : `Semana ${xp.w + 1} de ${xp.W} · ${xp.s.t} · noite ${xp.d + 1}`);
   const trilhaExplo = xp => xp.W > 1 ? `<span class="trilha-e" aria-hidden="true">${xp.x.s.map((_, i) => `<i class="${i < xp.w ? "f" : i === xp.w ? "a" : ""}"></i>`).join("")}</span>` : "";
   const emPrimeira = n => n.replace(/\bseus\b/g, "meus").replace(/\bsuas\b/g, "minhas").replace(/\bseu\b/g, "meu").replace(/\bsua\b/g, "minha");
   const fraseExplo = (xp, nome0) => { const nome = emPrimeira(nome0); return xp.s.tipo === "forca" ? `Esta noite eu encontro ${nome}${comNomes(xp.x) ? ", junto com " + comNomes(xp.x) : ""}, e sei que estou sonhando.`
@@ -5744,8 +5730,9 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     </div></div>`, d => ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true));
   }
   const nomeCfg = c => c.id === "alvo" ? c.alvo : ((exploDe(c.id) || {}).nome || "") + (c.esc && c.esc.length ? ": " + c.esc.join(", ") : "");
+  const tempoJunto = c => c.noites === 1 ? "Uma noite só" : c.noites === 7 ? "Uma semana de noites no mesmo lugar" : cap(nomeTempo(semCfg(c))) + " de noites no mesmo lugar";
   const semCfg = c => c.id === "alvo" ? c.sem : (exploDe(c.id) || {}).escolha ? (c.esc || []).length : ((exploDe(c.id) || {}).s || []).length;
-  const itemOraculo = () => livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O oráculo do Outro Lado", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null;
+  const itemOraculo = () => livre("sorteio") ? { attr: 'data-acao="sortear"', ilus: "estrela-terra", nome: "O Oráculo do Outro Lado", det: alvoDaNoite() ? "esta noite: " + alvoDaNoite().nome : "sortear o alvo da noite" } : null;
   function itemExplo() {
     const xp = exploAtual(), a = xp && alvoDe(xp.s.l); if (!a) return null;
     const e = exploDe(xp.x.id);
@@ -5763,11 +5750,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <span class="rotulo">Antes de dormir</span>
         <h1>Oráculo do Outro Lado</h1>
         ${est.oraculoExp && est.oraculoExp !== hojeIso ? "" : `<p class="oraculo-exp">Explorações do outro lado: como os antigos navegadores abriam o oceano, você abre o mundo de lá.</p>`}
-        <p class="suave">A sincronicidade dos planetas escolhe<br>para onde você vai viajar esta noite!</p>
+        <p class="suave">A sincronicidade dos planetas escolhe para onde você vai viajar esta noite.</p>
         <p class="suave miuda">Segure o botão enquanto se concentra e solte quando sentir que é a hora.</p>
         ${luaCheia() ? '<p class="lua-aviso">Hoje é lua cheia: um reino especial se abriu no altar.</p>' : ""}
-        <div class="altar planetas" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${ORBITAS.map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(201,163,95,.22)" stroke-width=".35" stroke-dasharray="${r > .7 ? "1 1.6" : "none"}"/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
-          ${reinosAtivos().map(r => { const a = reino(r); return `<div class="item ${r === LUA || r === SEUS ? "especial" : ""}" data-k="${r}">${planetaReino(a)}</div>`; }).join("")}</div>
+        <div class="altar planetas nove" id="altar"><svg class="orbita" viewBox="0 0 100 100" aria-hidden="true">${[.34, .45, .57, .68, .8, .9].map(r => `<circle cx="50" cy="50" r="${r * 50}" fill="none" stroke="rgba(232,204,152,.22)" stroke-width=".35" ${r === .57 ? 'stroke-dasharray="1.2 1.2"' : ""}/>`).join("")}</svg><img class="centro" src="${IMG.marca}" alt="">
+          ${ORDEM9.filter(id => reinosDoPlaneta(id).length).map(id => { const [r, g, w] = ORB9[id], a = g * Math.PI / 180; return `<div class="item" data-p="${id}" style="left:${50 + Math.cos(a) * r * 50}%;top:${50 + Math.sin(a) * r * 50}%;width:${w}%"><img src="img/planetas/${id}.webp" alt=""></div>`; }).join("")}</div>
         <div class="barra-s" aria-hidden="true"><i id="barra-s"></i></div>
         <button class="botao-s" id="botao-s" type="button">Segure para concentrar</button>
         <div id="saida-s" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
@@ -5776,13 +5763,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       </div></div>`, d => {
       const box = d.querySelector(".sorteio"); ceuFundo(d.querySelector(".ceu-fundo"), box);
       const itens = [...d.querySelectorAll(".altar .item")], n = itens.length;
-      // os planetinhos se espalham pelas órbitas (dois ou três por órbita, longe uns dos outros) e giram juntos, como uma mandala
-      const raio = itens.map((_, k) => ORBITAS[k % ORBITAS.length] * 50), ang = itens.map((_, k) => (k * 360 / n * 2.2 + Math.floor(k / ORBITAS.length) * 137) % 360);
-      itens.forEach((el, k) => el.style.width = (12 + (k * 7 % 5)) + "%");
+      // os planetas voam nas órbitas: os de dentro mais rápido, como no céu; segurando o botão, tudo acelera
       let acelera = 1, ultimo = performance.now();
-      const poe = () => itens.forEach((el, k) => { const p = posRoda(ang[k], raio[k]); el.style.left = p.x + "%"; el.style.top = p.y + "%"; });
-      poe();
-      const gira = agora => { if (!box.isConnected) return; const dt = Math.min(.1, (agora - ultimo) / 1000); ultimo = agora; for (let k = 0; k < n; k++) ang[k] += 5 * dt * acelera; poe(); requestAnimationFrame(gira); };
+      const orb = itens.map(el => ORB9[el.dataset.p].slice());
+      const poe = () => itens.forEach((el, k) => { const [r, g] = orb[k], q = g * Math.PI / 180; el.style.left = (50 + Math.cos(q) * r * 50) + "%"; el.style.top = (50 + Math.sin(q) * r * 50) + "%"; });
+      const gira = agora => { if (!box.isConnected) return; const dt = Math.min(.1, (agora - ultimo) / 1000); ultimo = agora; orb.forEach(o => o[1] += dt * acelera * 7 / Math.max(.3, o[0])); poe(); requestAnimationFrame(gira); };
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(t => { ultimo = t; requestAnimationFrame(gira); });
       const acende = i => itens.forEach((el, k) => el.classList.toggle("on", k === i));
       const bt = d.querySelector("#botao-s"), barra = d.querySelector("#barra-s"), saida = d.querySelector("#saida-s");
@@ -5799,7 +5784,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         const anda = () => { if (!box.isConnected) return; pos = (pos + 1) % n; acende(pos); vibrar(18); tique(); passos--;
           if (passos > 0) { atraso *= 1.13; timers.push(setTimeout(anda, atraso)); return; }
           itens[fim].classList.add("escolhido"); sino(); vibrar([40, 60, 120]);
-          const leit = novaLeitura(+itens[fim].dataset.k); est.explo = null; est.alvo = leit; est.alvoNoite = hojeIso; chegou = null; registrar("sorteio"); salvar();
+          const rs = reinosDoPlaneta(itens[fim].dataset.p), leit = novaLeitura(rs[Math.floor(Math.random() * rs.length)]); est.explo = null; est.alvo = leit; est.alvoNoite = hojeIso; chegou = null; registrar("sorteio"); salvar();
           bt.remove(); barra.parentNode.remove();
           timers.push(setTimeout(() => {
             saida.innerHTML = leituraAlvo(leit) + semanaDoAlvo() + convidarDoOraculo() + `<button class="btn largo" data-acao="levar-abaton">Levar para a prática da noite</button><button class="btn fantasma largo" data-acao="sortear">Sortear de novo</button>`;
@@ -8464,7 +8449,6 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.elemVer) { elemVisto = b.dataset.elemVer; const t = document.querySelector(".elem-tela"); if (t) { t.outerHTML = telaElementos(); } return; }
     if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
-    if (b.dataset.caderno) { cadernoSel = b.dataset.caderno; modoDiario = "caderno"; render(); document.querySelector(".telas")?.scrollTo?.(0, 0); return; }
     if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
     if (b.dataset.acao === "tecnica-sorte") {
@@ -8520,7 +8504,6 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     else if (acao === "explo-esc") { const v = b.dataset.v, i = exploEsc.indexOf(v); if (i >= 0) exploEsc.splice(i, 1); else if (exploEsc.length < 4) exploEsc.push(v); const y = document.querySelector(".explo-tela").scrollTop; abrirExplo(document.querySelector("[data-acao=explo-ir]").dataset.id); document.querySelector(".explo-tela").scrollTop = y; }
     else if (acao === "explo-outra") { const c = document.getElementById("explo-outra"), v = c.value.trim(); if (!v) { c.focus(); return; } if (exploEsc.length < 4 && !exploEsc.includes(v)) exploEsc.push(v); const y = document.querySelector(".explo-tela").scrollTop; abrirExplo("civ"); document.querySelector(".explo-tela").scrollTop = y; }
     else if (acao === "explo-ir") { const e = exploDe(b.dataset.id); comecarExplo({ id: e.id, esc: e.escolha ? exploEsc.slice() : undefined }); exploEsc = []; abrirExplo(e.id); }
-    else if (acao === "caderno-anotar") { const t = document.getElementById("cad-txt"), v = t && t.value.trim(); if (!v) { t && t.focus(); return; } const c = est.cadernos = est.cadernos || {}; (c[b.dataset.k] = c[b.dataset.k] || []).push({ iso: hojeIso, txt: v.slice(0, 1200) }); salvar(); render(); }
     else if (acao === "explo-mais") { const x = est.explo; if (x && x.cfg) abrirExploJunto(Object.assign({}, x.cfg, { ini: x.ini, nomes: tripulacao(x) })); }
     else if (acao === "explo-junto") { const e = exploDe(b.dataset.id); abrirExploJunto({ id: e.id, esc: e.escolha ? exploEsc.slice() : undefined }); }
     else if (acao === "explo-junto-alvo") { const a = alvoDe(est.alvo); if (a) { const t = document.querySelector(".tempo-l [aria-pressed=true]"); abrirExploJunto({ id: "alvo", alvo: a.nome, sem: t ? +t.dataset.v : 1 }); } }
@@ -8610,7 +8593,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       let pedido = null, resposta = null, bat = null, forca = 50;
       if (acao === "ponte-mandar") { const d = document.getElementById("sobre"), sel = g => d.querySelector(`[data-grupo="${g}"] [aria-pressed="true"]`);
         const jx = d.querySelector("[data-explo]") && pedidoCfg;
-        pedido = { noite: sel("noite").dataset.v, lugar: jx ? nomeCfg(jx).slice(0, 80) : d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; if (jx) pedido.explo = jx; }
+        pedido = { noite: sel("noite").dataset.v, lugar: jx ? nomeCfg(jx).slice(0, 80) : d.querySelector("#ped-lugar").value.trim() || sel("lugar").dataset.v, recado: d.querySelector("#ped-recado").value.trim() }; if (jx) { pedido.explo = Object.assign({}, jx); if (!jx.ini && sel("tempo")) pedido.explo.noites = +sel("tempo").dataset.v; } }
       else if (acao === "ponte-aceitar" || acao === "ponte-recusar" || acao === "ponte-msg") { if (acao === "ponte-msg" && !((document.getElementById("resp-recado") || {}).value || "").trim()) { document.getElementById("resp-recado").focus(); return; } resposta = acao === "ponte-aceitar"; }
       else if (acao === "ponte-guardar") { const dp = b.closest(".dp") || document; bat = [...dp.querySelectorAll(".bateu[aria-pressed=true]")].map(x => x.textContent.toLowerCase()); forca = +((dp.querySelector("#forca-r") || {}).value || 50); }
       // na nuvem: a função avisa a outra pessoa e guarda dos dois lados

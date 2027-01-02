@@ -91,7 +91,7 @@ export default async req => {
     const para = limpa(c.para, 128);
     if (!ligado(para) || !isoOk(c.noite)) return Response.json({ ok: false }, { status: 400 });
     // explorar junto: a exploração (qual, quanto tempo, as escolhas) vai no convite
-    const ex = c.explo && typeof c.explo === "object" ? { id: limpa(c.explo.id, 20), alvo: limpa(c.explo.alvo, 80), sem: Math.max(1, Math.min(4, Math.round(+c.explo.sem) || 1)), esc: Array.isArray(c.explo.esc) ? c.explo.esc.slice(0, 4).map(x => limpa(x, 60)).filter(Boolean) : [], ini: /^\d{4}-\d{2}-\d{2}$/.test(c.explo.ini || "") ? c.explo.ini : "", nomes: Array.isArray(c.explo.nomes) ? c.explo.nomes.slice(0, 2).map(x => limpa(x, 40)).filter(Boolean) : [] } : null;
+    const ex = c.explo && typeof c.explo === "object" ? { id: limpa(c.explo.id, 20), alvo: limpa(c.explo.alvo, 80), sem: Math.max(1, Math.min(4, Math.round(+c.explo.sem) || 1)), esc: Array.isArray(c.explo.esc) ? c.explo.esc.slice(0, 4).map(x => limpa(x, 60)).filter(Boolean) : [], ini: /^\d{4}-\d{2}-\d{2}$/.test(c.explo.ini || "") ? c.explo.ini : "", noites: [1, 7].includes(+c.explo.noites) ? +c.explo.noites : 0, nomes: Array.isArray(c.explo.nomes) ? c.explo.nomes.slice(0, 2).map(x => limpa(x, 40)).filter(Boolean) : [] } : null;
     const ref = await d.collection("encontros").add(Object.assign({ membros: [uid, para], de: uid, para, noite: c.noite, lugar: limpa(c.lugar, 80), recado: limpa(c.recado, 160), estado: "pedido", anotou: {}, guardado: {}, criado: Date.now() }, ex && ex.id ? { explo: ex } : {}));
     await avisar(d, para, ex && ex.id ? `${meuNome} te chamou para uma expedição do lado de lá.` : `${meuNome} te convidou para um encontro no sonho.`);
     return Response.json({ ok: true, id: ref.id });
