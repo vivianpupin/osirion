@@ -810,7 +810,7 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .as-t > span { display: block; font-size: 12.5px; color: #cfc3ad; margin-top: 3px; }
 .as-gen { display: flex; flex: none; } .as-gen span { width: 26px; height: 26px; margin-left: -6px; } .as-gen svg { width: 100%; height: 100%; display: block; }
 .mundos ~ .astrolabio { margin-top: 16px; }
-.d1-hora { font-variant-numeric: tabular-nums; }
+.d1-hora { font-size: 9px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
 .oraculo-solto { display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px 4px 14px; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
 .os-roda { position: relative; flex: 0 0 104px; height: 104px; animation: uni-gira 120s linear infinite; }
 .os-roda img { position: absolute; transform: translate(-50%, -50%); height: auto; }
@@ -5032,7 +5032,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <span class="d1-data">${novoDia ? `<small>${esc(sem)}</small><b>${dt.getDate()}</b>` : ""}${dj ? "" : `<i class="d1-ic" title="${esc(tipoNome)}">${iconeNoite(d.tipo, "mini")}</i>`}</span>
         <span class="d1-corpo">${xp ? `<span class="d1-marca">${realcar(nomeExpedicao(xp), termo)}</span>` : ""}${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${(() => { const emo = d.clima && nomeClima(d.clima) ? `<span class="d1-clima d1-emo">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>` : "";
-            return (semNada || (!meta.length && !emo)) && !hora && !d.local ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${[hora ? `<span class="d1-hora">${esc(hora)}</span>` : "", d.local ? esc(d.local) : ""].concat(semNada ? [] : meta).filter(Boolean).join(" · ")}</span>${semNada ? "" : emo}</span>`; })()}</span></summary>
+            return (semNada || (!meta.length && !emo)) && !hora && !d.local ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${[hora || d.local ? `<span class="d1-hora">${esc([hora, d.local].filter(Boolean).join(" · "))}</span>` : ""].concat(semNada ? [] : meta).filter(Boolean).join(" · ")}</span>${semNada ? "" : emo}</span>`; })()}</span></summary>
         ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${!dj && d._i !== undefined && !d.exemplo ? `<button class="editar-sonho comp-bt" data-acao="compartilhado" data-i="${d._i}">${d.comp ? "O sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
