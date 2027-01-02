@@ -8163,8 +8163,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
       <div class="abas-mais"><span class="rotulo">Mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima-ed", climaEd))}
-      ${abaMais("Alerta de senso crítico", d.estranho ? "já escrito" : "o que me fez desconfiar", `<textarea id="estranho-ed" class="hab-txt estranho-txt" maxlength="4000" rows="1" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(d.estranho || "")}</textarea>`)}
       ${abaMais("Hábitos", "como cuidei do meu dia", `${botoesAntes("data-antes-ed", antesEd)}<textarea id="habitos-ed" class="hab-txt estranho-txt" maxlength="2000" rows="1" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos">${esc(d.habitos || "")}</textarea>`)}
+      ${abaMais("Alerta de senso crítico", d.estranho ? "já escrito" : "o que me fez desconfiar", `<textarea id="estranho-ed" class="hab-txt estranho-txt" maxlength="4000" rows="1" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(d.estranho || "")}</textarea>`)}
       ${d.exemplo ? "" : abaMais("Alguém sonhou comigo", d.comp ? "o sonho compartilhado" : "se alguém sonhou com você nesta noite", `<button class="btn fantasma largo" data-acao="compartilhado" data-i="${i}">${d.comp ? "Ver o sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>`)}
       </div>
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
