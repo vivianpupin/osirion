@@ -1797,7 +1797,7 @@ details.conv-msg[open] { display: flex; flex-direction: column; gap: 10px; }
 .lista-botoes { display: flex; flex-wrap: wrap; gap: 6px; }
 .missao-link { display: block; margin-top: 6px; font-size: 13px; color: var(--ouro, #f5c75b); }
 .estranho-ex { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: var(--areia-2); }
-textarea.estranho-txt { width: 100%; resize: none; min-height: 60px; line-height: 1.45; }
+textarea.estranho-txt { width: 100%; resize: none; min-height: 44px; line-height: 1.45; overflow: hidden; }
 .estranho-intro { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--areia-2); }
 .estranhos { display: flex; flex-direction: column; gap: 10px; }
 .estranho-item { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ceu-3); background: var(--ceu-2); color: var(--areia); font: inherit; cursor: pointer; }
@@ -1917,8 +1917,11 @@ textarea.estranho-txt { width: 100%; resize: none; min-height: 60px; line-height
 .item-sonho[open] p { cursor: pointer; }
 .item-sonho p { margin: 0; padding: 0 14px 14px 48px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
 .item-sonho .editar-sonho { display: block; margin: -4px 14px 12px 48px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ceu-3); background: none; color: var(--nevoeiro); font: inherit; font-size: 13px; cursor: pointer; }
-.editar-tela textarea { min-height: 40vh; }
-.editar-tela .apagar { background: none; border: 0; color: #d98a8a; font: inherit; font-size: 14px; padding: 8px; align-self: center; cursor: pointer; }
+.editar-tela #sonho-ed { min-height: 40vh; }
+.editar-tela { position: relative; }
+.editar-tela .apagar { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: none; border: 1px solid rgba(217,138,138,.35); color: #d98a8a; font: inherit; font-size: 12px; cursor: pointer; z-index: 3; }
+.editar-tela .apagar svg { width: 18px; height: 18px; }
+.editar-tela .apagar[data-certeza] { width: auto; padding: 0 12px; border-radius: 999px; background: #2a1420; }
 .item-sonho .ic-noite.peq { flex: none; margin-top: 2px; }
 .vazio-diario { text-align: center; padding: 26px 10px; border: 1px dashed var(--ceu-3); border-radius: 18px; }
 .vazio-diario p { margin: 4px 0; }
@@ -4806,6 +4809,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     meditacao: '<circle cx="12" cy="5.5" r="2"/><path d="M12 8.5v5M7 13.5l5-2 5 2M5 18.5c2-2 4.5-2.5 7-2.5s5 .5 7 2.5"/>',
     exleve: '<circle cx="13" cy="4.5" r="1.8"/><path d="M12 8l-1 6 3 3v4M11 14l-3 7M12 8l3 3 3 .5M12 8l-3 2.5"/>',
     exforte: '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>' };
+  // as caixas pequenas (senso crítico, hábitos) começam de uma linha e crescem com o texto
+  const crescer = el => { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; };
+  document.addEventListener("input", e => { if (e.target.matches && e.target.matches("textarea.estranho-txt")) crescer(e.target); });
+  document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.mais") && e.target.open) e.target.querySelectorAll("textarea.estranho-txt").forEach(crescer); }, true);
   document.addEventListener("input", e => { if (e.target.id === "habitos-txt") habitosTxt = e.target.value; if (e.target.id === "estranho-txt") estranhoTxt = e.target.value; });
   // cada parte de "Mais detalhes" abre e fecha sozinha: a pessoa preenche só o que quiser
   const abaMais = (tit, dica, corpo) => `<details class="mais"><summary><span><b>${tit}</b>${dica ? `<span>${dica}</span>` : ""}</span></summary>${corpo}</details>`;
@@ -5033,7 +5040,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <span class="d1-corpo">${xp ? `<span class="d1-marca">${realcar(nomeExpedicao(xp), termo)}</span>` : ""}${titulo ? `<b class="d1-tit">${titulo}</b>` : ""}${resumo ? `<span class="d1-txt">${resumo}</span>` : ""}
           ${(() => { const emo = d.clima && nomeClima(d.clima) ? `<span class="d1-clima d1-emo">${iconeClima(d.clima, "mini")}${esc(nomeClima(d.clima))}</span>` : "";
             return (semNada || (!meta.length && !emo)) && !hora && !d.local ? "" : `<span class="d1-meta d1-pe"><span>${dj ? icDeja() : ""}${[hora || d.local ? `<span class="d1-hora">${esc([hora, d.local].filter(Boolean).join(" · "))}</span>` : ""].concat(semNada ? [] : meta).filter(Boolean).join(" · ")}</span>${semNada ? "" : emo}</span>`; })()}</span></summary>
-        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${!dj && d._i !== undefined && !d.exemplo ? `<button class="editar-sonho comp-bt" data-acao="compartilhado" data-i="${d._i}">${d.comp ? "O sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
+        ${t ? `<p class="d1-todo">${realcar(t, termo)}</p>` : ""}${dj ? "" : infoNoite(d)}${d._i !== undefined ? `<button class="editar-sonho" data-acao="editar-sonho" data-i="${d._i}">Editar</button>` : ""}${dj ? `<button class="editar-sonho" data-acao="apagar-dejavu" data-j="${d._dj}">Apagar</button>` : ""}</details>`;
     });
     return mesAtual ? html + "</div>" : "";
   }
@@ -5246,10 +5253,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <div class="abas-mais"><span class="rotulo">Mais detalhes</span>
       ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima", climaSel))}
       ${abaMais("O que aconteceu", "nevoeiro, vibrações, voo…", botoesExp(expSel))}
-      ${abaMais("Alerta de senso crítico", "o que me fez desconfiar", `<p class="estranho-ex">Um relógio que muda de hora, um lugar que não existe, alguém que já morreu. Se algo assim te fez estranhar o sonho, nem que seja por um segundo, escreva aqui.</p><textarea id="estranho-txt" class="hab-txt estranho-txt" maxlength="300" rows="2" placeholder="O que pareceu estranho no sonho?" aria-label="Alerta de senso crítico">${esc(estranhoTxt)}</textarea>`)}
+      ${abaMais("Alerta de senso crítico", "o que me fez desconfiar", `<p class="estranho-ex">Um relógio que muda de hora, um lugar que não existe, alguém que já morreu. Se algo assim te fez estranhar o sonho, nem que seja por um segundo, escreva aqui.</p><textarea id="estranho-txt" class="hab-txt estranho-txt" maxlength="4000" rows="1" placeholder="O que pareceu estranho no sonho?" aria-label="Alerta de senso crítico">${esc(estranhoTxt)}</textarea>`)}
       ${a ? abaMais("O alvo", esc(a.nome), `<div class="cheguei"><span class="suave">Você acertou o alvo?</span>
         <div class="seg seg3">${[["sim", "Acertei"], ["quase", "Quase"], ["nao", "Não"]].map(([k, n]) => `<button data-chegou="${k}" aria-pressed="${chegou === k}">${n}</button>`).join("")}</div></div>`) : ""}
-      ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "como cuidei do meu dia", `${botoesAntes("data-antes", antesSel)}<input id="habitos-txt" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(habitosTxt)}" autocomplete="off">`)}
+      ${abaMais("Hábitos", antesHoje ? "já marcados nesta noite" : "como cuidei do meu dia", `${botoesAntes("data-antes", antesSel)}<textarea id="habitos-txt" class="hab-txt estranho-txt" maxlength="2000" rows="1" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos">${esc(habitosTxt)}</textarea>`)}
       ${abaMais("O sono", "a hora que dormiu e acordou", `<div class="sono-log"><label>Dormi às<input type="time" id="dormi" value="${esc(est.dormiuAs || (est.perfil || {}).dorme || "23:00")}"></label><label>Acordei às<input type="time" id="acordei" value="${new Date().getHours() < 12 ? hora : esc((est.perfil || {}).acorda || "07:00")}"></label></div>`)}
       </div>
       <button class="btn largo" data-acao="salvar-sonho">${pmAberta ? "Guardar e esperar " + esc(pm.nome) : "Guardar a noite"}</button>
@@ -8154,15 +8161,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       <span class="rotulo">Como foi a noite</span>
       <div class="tipos">${TIPOS.map(t => `<button class="tipo" data-tipo-ed="${t.k}" aria-pressed="${t.k === tipoEd}">${iconeNoite(t.k)}${t.nome}</button>`).join("")}</div>
       ${grauLua("-ed", d.grau ?? 50, tipoEd)}
-      <span class="rotulo">Emoção do sonho</span>
-      ${botoesClima("data-clima-ed", climaEd)}
-      <span class="rotulo">Alerta de senso crítico · o que me fez desconfiar</span>
-      <textarea id="estranho-ed" class="hab-txt estranho-txt" maxlength="300" rows="2" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(d.estranho || "")}</textarea>
-      <span class="rotulo">Hábitos antes de dormir</span>
-      ${botoesAntes("data-antes-ed", antesEd)}
-      <input id="habitos-ed" class="hab-txt" type="text" maxlength="120" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos" value="${esc(d.habitos || "")}" autocomplete="off">
+      <div class="abas-mais"><span class="rotulo">Mais detalhes</span>
+      ${abaMais("Emoção", "como você se sentiu no sonho", botoesClima("data-clima-ed", climaEd))}
+      ${abaMais("Alerta de senso crítico", d.estranho ? "já escrito" : "o que me fez desconfiar", `<textarea id="estranho-ed" class="hab-txt estranho-txt" maxlength="4000" rows="1" placeholder="O que pareceu estranho no sonho?" aria-label="O que me fez desconfiar">${esc(d.estranho || "")}</textarea>`)}
+      ${abaMais("Hábitos", "como cuidei do meu dia", `${botoesAntes("data-antes-ed", antesEd)}<textarea id="habitos-ed" class="hab-txt estranho-txt" maxlength="2000" rows="1" placeholder="Outra coisa? Escreva aqui" aria-label="Outros hábitos">${esc(d.habitos || "")}</textarea>`)}
+      ${d.exemplo ? "" : abaMais("Alguém sonhou comigo", d.comp ? "o sonho compartilhado" : "se alguém sonhou com você nesta noite", `<button class="btn fantasma largo" data-acao="compartilhado" data-i="${i}">${d.comp ? "Ver o sonho compartilhado" : "Alguém sonhou comigo nesta noite"}</button>`)}
+      </div>
       <button class="btn largo" data-acao="guardar-edicao" data-i="${i}">Guardar as mudanças</button>
-      <button class="apagar" data-acao="apagar-sonho" data-i="${i}">Apagar este sonho</button></div>`,
+      <button class="apagar" data-acao="apagar-sonho" data-i="${i}" aria-label="Apagar este sonho" title="Apagar este sonho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`,
       x => { const a = x.querySelector("#sonho-ed"); acompanhar(a, true); aoFechar = () => { if (rec) rec.parar(); }; });
   }
 
