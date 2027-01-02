@@ -1538,10 +1538,10 @@ a.bt-luz { display: flex; align-items: center; justify-content: center; text-dec
 .ganho-frase { margin: 0; font-family: var(--display); font-size: 17px; color: var(--areia); }
 .ganhos-uni .suave { margin: 0; font-size: 13px; }
 .mundos ~ .ponte-card, .mundos ~ .pe-w { margin-top: 10px; }
-.ponte-card { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; height: 92px; padding: 0 18px; border-radius: 22px; overflow: hidden; text-align: left; border: 1px solid rgba(245,199,91,.55); background: linear-gradient(180deg, #17163f, #0b0b24); box-shadow: 0 0 26px -8px rgba(245,199,91,.45); color: inherit; cursor: pointer; }
-.pc-cl { position: relative; flex: 0 0 66px; height: 66px; }
-.pc-cl > span { position: absolute; } .pc-cl svg { display: block; }
-.pc-nome { font-family: var(--display); font-weight: 400; font-size: 20px; color: #f6e6c4; white-space: nowrap; }
+.ponte-card { display: flex; align-items: center; gap: 12px; margin: 16px auto 0; padding: 6px 22px 6px 6px; border-radius: 999px; border: 1px solid rgba(201,163,95,.55); background: rgba(255,255,255,.03); color: inherit; cursor: pointer; font: inherit; }
+.pc-med { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1px solid #c9a35f; background: radial-gradient(circle at 50% 40%, #23224a, #0b0b1c); box-shadow: 0 0 18px -6px #c9a35f; }
+.pc-med img { position: absolute; left: 50%; top: 50%; width: 130%; transform: translate(-50%, -50%); }
+.pc-nome { font-family: var(--display); font-weight: 400; font-size: 17px; color: #f6e6c4; white-space: nowrap; }
 .conv-par.tres .conv-u b { font-size: 14px; }
 .conv-recado { font-family: var(--display); font-size: 18px; color: #f6e6c4; text-align: center; margin: 0 0 6px; }
 details.conv-msg > summary { list-style: none; text-align: center; cursor: pointer; margin-top: 4px; }
@@ -4399,10 +4399,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const outros = (trip.length ? trip.map(n => am.find(a => a.nome === n) || { id: n }) : am.slice(0, 1)).slice(0, 2);
     const uni = (c, k) => c ? cosmoSvg(64, cosmoDe(c), k + 3) : universoSvg(64, "#e9d39a", 7);
     const arco = (x1, x2, alto) => `<path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="rgba(245,199,91,.22)" stroke-width="7"/><path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="#f5c75b" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-    // o seu universo e os das pessoas, juntinhos, e o nome numa linha só
-    const us = [cosmoSvg(40, meuCosmo(), 1)].concat(outros.map((c, k) => c ? cosmoSvg(k ? 26 : 30, cosmoDe(c), k + 3) : universoSvg(30, "#e9d39a", 7)));
-    const pos = ["left:0;top:2px", "left:34px;top:0", "left:20px;top:38px"];
-    return `<button class="ponte-card" data-acao="ponte" aria-label="A ponte entre os mundos"><span class="pc-cl" aria-hidden="true">${us.map((u, k) => `<span style="${pos[k]}">${u}</span>`).join("")}</span><b class="pc-nome">A ponte entre os mundos</b></button>`;
+    // um botão pequeno: o rio de estrelas num medalhão de ouro e o nome numa linha só
+    return `<button class="ponte-card" data-acao="ponte" aria-label="A ponte entre os mundos"><span class="pc-med" aria-hidden="true"><img src="${ILUS("rio-estrelas")}" alt=""></span><b class="pc-nome">A ponte entre os mundos</b></button>`;
   }
   // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
   const LUGARES_ENC = ["a cachoeira", "a casa de praia", "uma floresta", "o alto de uma montanha", "a sua casa"];
