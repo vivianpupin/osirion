@@ -4374,7 +4374,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     abrirSobre(`<div class="mundo-tela noite"><canvas class="ceu-fundo" aria-hidden="true"></canvas><div class="tela">
       <div style="align-self:stretch">${voltar}</div>${avisoExplo}
       <div class="mundo-cab"><span class="rotulo">A ponte entre os mundos</span><h1>Onde os sonhos se encontram</h1>
-        <p class="suave">Primeiro vem o seu universo. Quando você chama alguém, o universo dessa pessoa aparece ao lado do seu.</p></div>
+        <p class="suave">Primeiro vem o seu universo. As pessoas ligadas a você aparecem ao lado dele.</p></div>
       ${est.ponteLink && !naNuvem() ? `<div class="convite-uni chamado"><span class="rotulo">Um convite para a ponte</span><b class="chamado-t">Alguém te chamou para a ponte entre os mundos</b>
         <p class="suave">Para aceitar, entre na sua conta do Osirion ou crie uma (um e-mail e uma senha). O convite continua aqui esperando.</p>
         <div class="bts"><button class="bt-luz" data-acao="abrir-conta">Entrar ou criar a conta</button></div></div>` : ""}
@@ -4400,7 +4400,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     const uni = (c, k) => c ? cosmoSvg(64, cosmoDe(c), k + 3) : universoSvg(64, "#e9d39a", 7);
     const arco = (x1, x2, alto) => `<path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="rgba(245,199,91,.22)" stroke-width="7"/><path d="M${x1} 70 Q${(x1 + x2) / 2} ${alto} ${x2} 70" fill="none" stroke="#f5c75b" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>`;
     // um botão pequeno: o rio de estrelas num medalhão de ouro e o nome numa linha só
-    return `<button class="ponte-card" data-acao="ponte" aria-label="A ponte entre os mundos"><span class="pc-med" aria-hidden="true"><img src="${ILUS("rio-estrelas")}" alt=""></span><b class="pc-nome">A ponte entre os mundos</b></button>`;
+    return `<button class="ponte-card" data-acao="ponte" aria-label="A ponte entre os mundos"><span class="pc-med" aria-hidden="true"><img src="${ILUS("rio-estrelas-ponte")}" alt=""></span><b class="pc-nome">A ponte entre os mundos</b></button>`;
   }
   // 3 · o pedido de encontro: um fio dourado sai do seu universo e vai até o dela
   const LUGARES_ENC = ["a cachoeira", "a casa de praia", "uma floresta", "o alto de uma montanha", "a sua casa"];
@@ -5992,7 +5992,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "hoje", alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
     { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons, o oráculo dos alvos e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
     { aba: "hoje", alvo: ".ponte-bt", nome: "A luz da ponte", txt: "Quando esta luz acende entre os dois mundos, alguém está te esperando na ponte: um pedido, um convite para sonhar junto ou para uma expedição, ou uma resposta. Toque para abrir." },
-    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "Aqui está o seu universo: cada noite anotada acende uma estrela nele. Quando você chama alguém, o universo dessa pessoa aparece ao lado do seu, e vocês podem marcar uma noite para se encontrar no sonho ou fazer uma expedição juntos." },
+    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "Aqui está o seu universo: cada noite anotada acende uma estrela nele. As pessoas ligadas a você aparecem ao lado, e vocês podem marcar uma noite para se encontrar no sonho ou fazer uma expedição juntos." },
     { aba: "hoje", alvo: ".astrolabio", nome: "A sua exploração", txt: "Enquanto você explora um lugar por várias noites, ela fica aqui, num astrolábio: cada marca é uma noite, e as douradas são as que já passaram. Toque para ler a história e o passo desta noite." },
     { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
