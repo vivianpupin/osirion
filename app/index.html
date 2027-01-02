@@ -287,7 +287,7 @@ html:has(.abertura-app), html:has(.abertura-app) body, html:has(.caverna), html:
 .caminho { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--ceu-3); display: flex; flex-direction: column; gap: 14px; text-align: left; max-width: 320px; }
 .caminho li { position: relative; display: flex; flex-direction: column; gap: 2px; }
 .caminho li::before { content: ""; position: absolute; left: -24px; top: 4px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--nevoeiro); background: var(--ceu); }
-.caminho li:nth-child(4)::before { background: var(--cristal); border-color: var(--cristal); box-shadow: 0 0 10px var(--cristal); }
+.caminho li:nth-child(2)::before { background: var(--cristal); border-color: var(--cristal); box-shadow: 0 0 10px var(--cristal); }
 .caminho b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--nevoeiro); }
 .caminho span { font-size: 15px; }
 .pe-trav { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
@@ -6193,10 +6193,11 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
       // o caminho de qualquer universo: a escolha vem logo depois, então aqui nada é só do Arhat
       if (t.tipo === "caminho") meio = `<ol class="caminho">
           <li><b>Agora</b><span>Escolher por qual universo você vai atravessar.</span></li>
-          <li><b>Hoje à noite</b><span>A primeira técnica, antes de dormir.</span></li>
-          <li><b>Amanhã cedo</b><span>Os primeiros cinco minutos: anotar tudo o que lembrar.</span></li>
-          <li><b>Toda semana</b><span>Uma técnica nova para a noite e as práticas do dia.</span></li>
-          <li><b>Depois</b><span>A lucidez, os alvos e a travessia para o outro lado.</span></li></ol>`;
+          <li><b>Hoje à noite</b><span>A técnica da noite, antes de dormir. Uma por semana, das mais simples às mais avançadas.</span></li>
+          <li><b>Amanhã cedo</b><span>Antes de levantar, contar o sonho no diário, por voz ou por escrito. Os primeiros cinco minutos guardam quase tudo.</span></li>
+          <li><b>De dia</b><span>Um ensinamento e a meditação do dia, que treinam a atenção para ela acordar também dentro do sonho.</span></li>
+          <li><b>Mais adiante</b><span>O oráculo sorteia um alvo para você visitar no sonho, e a ponte entre os mundos leva você a sonhar junto com outras pessoas.</span></li>
+          <li><b>Depois</b><span>A viagem astral: a travessia para o outro lado.</span></li></ol>`;
       const titulo = t.tipo === "caminho" && pf.nome ? `${esc(pf.nome)}, este é o seu caminho` : t.titulo;
       const fundos = [...d.querySelectorAll(".fundo-trav")];
       d.innerHTML = `<div class="tela">
