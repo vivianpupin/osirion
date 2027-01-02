@@ -800,6 +800,14 @@ mark { background: color-mix(in srgb, var(--cristal) 35%, transparent); color: v
 .trilha-e { display: flex; gap: 6px; margin: -2px 0 2px; }
 .sorteio-card { border-color: rgba(245,199,91,.55) !important; background: radial-gradient(70% 130% at 12% 50%, rgba(120,100,220,.3), transparent 70%), linear-gradient(180deg, #17163f, #0b0b24) !important; box-shadow: 0 0 26px -8px rgba(245,199,91,.45); }
 .sorteio-card b { color: #f6e6c4; }
+.oraculo-solto { display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px 4px 14px; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.os-roda { position: relative; flex: 0 0 104px; height: 104px; animation: uni-gira 120s linear infinite; }
+.os-roda img { position: absolute; transform: translate(-50%, -50%); height: auto; }
+.os-txt b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.15; color: #f6e6c4; white-space: nowrap; }
+.os-txt { min-width: 0; }
+.os-sec { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(201,163,95,.25); }
+.os-txt small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--areia-2); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .os-roda { animation: none; } }
 .sorteio-card span.tx { display: block; line-height: 1.4; margin-top: 2px; }
 .altar.nove .centro { width: 20%; }
 .sorteio-card .trilha-e { margin: 8px 0 0; max-width: 200px; }
@@ -1361,7 +1369,7 @@ button.missao { width: 100%; text-align: left; background: none; border: 0; padd
 .d1-item.d1-exp > summary { box-shadow: inset 3px 0 0 #c9a35f; background: linear-gradient(90deg, rgba(201,163,95,.12), transparent 65%); }
 .d1-marca { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e0b86a; margin-bottom: 2px; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 9 -4 0 0 0 9 -4 0 0 0 9 -4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
-.pe-w { border: 1px solid color-mix(in srgb, var(--t2, #272b4d) 50%, #c9a35f); border-radius: 30px; background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--t3, #1d2042) 100%, #fff 6%), transparent 70%), linear-gradient(180deg, var(--t2, #272b4d), var(--t0, #121427)); overflow: hidden; }
+.pe-w { --viva: #4a4fb8; border: 1px solid color-mix(in srgb, var(--viva) 50%, #f5dfab); border-radius: 30px; background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--viva) 85%, #fff 15%), transparent 70%), linear-gradient(160deg, var(--viva), color-mix(in srgb, var(--viva) 55%, #0a0a1e)); box-shadow: 0 10px 30px -14px var(--viva); overflow: hidden; }
 .pe-w.destaque { box-shadow: 0 0 30px -12px rgba(245,199,91,.55); border-color: rgba(245,199,91,.6); }
 .ponte-explo { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; padding: 18px 18px 16px; text-align: left; color: #e8dcc3; background: none; border: 0; cursor: pointer; font: inherit; }
 .pe-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
@@ -3895,13 +3903,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         ${listaFerr([CFG && testeLiberado() ? { attr: 'data-acao="lembretes"', ilus: "lua", nome: "Lembretes", det: avisosLigados() ? "ligados · tocar para mudar" : "os avisos do teste de realidade no celular" } : null, itemJejum()])}</section>`;
     }
     const noite = praticasDoMomento("Noite").filter(x => x.agora), madr = praticasDoMomento("04:00").filter(x => x.agora);
-    return `${(() => { const m = encontroDaManha(); return m ? `<section class="mundo-sec">${m}</section>` : ""; })()}${ponteExplo("destaque") ? `<section class="mundo-sec">${ponteExplo("destaque")}</section>` : ""}<section class="mundo-sec">${livre("sorteio") ? cartaoSorteio() : ""}${cartaoTecnica()}</section>
+    return `${(() => { const m = encontroDaManha(); return m ? `<section class="mundo-sec">${m}</section>` : ""; })()}${ponteExplo("destaque") ? `<section class="mundo-sec">${ponteExplo("destaque")}</section>` : ""}<section class="mundo-sec">${cartaoTecnica()}</section>
       <section class="mundo-sec">${secMundo("Ao deitar", noite.map(itemPratica))}${secMundo("De madrugada · 4 da manhã", madr.map(itemPratica))}
       ${secMundo("Instrumentos da noite", [
         itemJejum(),
         salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
         itemEncontro()])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
+      ${livre("sorteio") ? `<section class="mundo-sec os-sec">${oraculoSolto()}</section>` : ""}
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
   }
   function mundoJa(dia) {
@@ -3959,11 +3968,12 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     civ: "egito", biblioteca: "egito", xama: "indigenas", floresta: "indigenas", planta: "indigenas", animais: "indigenas", encantados: "indigenas", elementos: "indigenas", colonia: "indigenas",
     estrelas: "cosmico", contato: "cosmico", meteoros: "cosmico", universo: "cosmico", treinovoo: "cosmico", oceano: "cosmico", antartida: "cosmico",
     gruta: "aborigenes", cristal: "aborigenes", centro: "aborigenes", vulcao: "aborigenes" };
+  const VIVA = { arhat: "#4a4fb8", himalaia: "#6a45c2", yoga: "#9a2f52", cosmico: "#1f64a0", egito: "#a07a1e", grecia: "#6f7d2c", indigenas: "#2f7a4c", aborigenes: "#a0431c", sufis: "#1f7f80", japao: "#8e3f95", guerreiro: "#8a5a2c" };
   function ponteExplo(cls = "") {
     const e = itemExplo(); if (!e) return "";
-    const xp = exploAtual(), ceu = CEUS[TRAD_EXPLO[xp.x.id] || "arhat"], trip = tripulacao(xp.x), grupo = trip.length || podeChamar(xp);
+    const xp = exploAtual(), ceu = VIVA[TRAD_EXPLO[xp.x.id] || "arhat"], trip = tripulacao(xp.x), grupo = trip.length || podeChamar(xp);
     const gente = grupo ? `<div class="pe-trip">${[chamado() || "Você"].concat(trip).map((n, k) => `<span class="pe-p"><i>${cosmoSvg(34, k ? cosmoDe(amigasPonte().find(a => a.nome === n) || { id: n }) : meuCosmo(), k + 1)}</i><small>${esc(k ? n : "Você")}</small></span>`).join("")}${podeChamar(xp) ? `<button class="pe-p pe-vago" data-acao="explo-mais" aria-label="Chamar mais uma pessoa para a expedição"><i>+</i><small>Chamar</small></button>` : ""}</div>` : "";
-    return `<div class="pe-w ${cls}" style="--t0:${ceu[0]};--t2:${ceu[2]};--t3:${ceu[3]}"><button class="ponte-explo" ${e.attr}>
+    return `<div class="pe-w ${cls}" style="--viva:${ceu}"><button class="ponte-explo" ${e.attr}>
       <span class="pe-topo"><span class="pe-ic" aria-hidden="true"><img src="${ILUS(e.ilus)}" alt=""></span><span class="pe-tit"><small>${trip.length ? "A sua expedição" : "A sua exploração"}</small><b>${esc(e.nome)}</b></span></span>
       ${cls ? `<span class="pe-q">${esc(e.quando.replace(/^Com [^·]+· /, ""))}</span>
       ${e.lugar ? `<span class="pe-l">${esc(e.lugar)}</span>` : ""}
@@ -5345,6 +5355,13 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   const posRoda = (graus, r) => { const a = (graus - 90) * Math.PI / 180; return { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) }; };
   // O oráculo abre com o ensinamento do alvo (cápsula 20); dentro dele, o cartão já aparece aberto.
+  // no mundo da noite, o oráculo sem cartão: só a roda dos nove planetas, como no botão do oráculo da Caravana, e o nome ao lado
+  function oraculoSolto() {
+    const t = 104, R = [.12, .3, .42, .55, .55, .55, .68, .82, .92], W = [.16, .07, .08, .08, .08, .09, .08, .11, .15];
+    const roda = ORDEM9.map((p, i) => { const r = R[i] * t / 2, a = (i * 97 + 20) * Math.PI / 180; return `<img src="img/planetas/${p}.webp" alt="" style="left:${t / 2 + Math.cos(a) * r}px;top:${t / 2 + Math.sin(a) * r}px;width:${t * 1.7 * W[i]}px">`; }).join("");
+    return `<button class="oraculo-solto" data-acao="sortear"><span class="os-roda" aria-hidden="true">${roda}</span>
+      <span class="os-txt"><b>O Oráculo do Outro Lado</b><small>os planetas escolhem para onde você viaja esta noite</small></span></button>`;
+  }
   function cartaoSorteio(noEnsinamento) {
     if (!noEnsinamento && !livre("sorteio")) return trancado("sorteio");
     const a = alvoDe(est.alvo);
