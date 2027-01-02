@@ -5923,7 +5923,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- Abertura: o olho do Osirion acende enquanto o app carrega ----------
   // A tela já está no HTML, então aparece desde o primeiro instante; some quando o app termina de carregar.
-  const BOAS_VINDAS = true; // as boas-vindas da Vivian nos links dela; false tira de vez
+  const BOAS_VINDAS = false; // as boas-vindas da Vivian nos links dela; false tira de vez
   function abrirAbertura(depois) {
     const d = document.getElementById("abertura-app"); if (!d) return depois();
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, inicio = performance.now();
