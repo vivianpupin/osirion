@@ -8499,7 +8499,10 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.elemVer) { elemVisto = b.dataset.elemVer; const t = document.querySelector(".elem-tela"); if (t) { t.outerHTML = telaElementos(); } return; }
     if (b.dataset.ceuVer) { ceuVer = b.dataset.ceuVer; render(); return; }
     if (b.dataset.completar !== undefined) { abrirEdicao(+b.dataset.completar); return; }
-    if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render(); return; }
+    if (b.dataset.modo) { madGuardou = null; madCompleto = false; if (b.dataset.modo === "gravar") manha = false; if (b.dataset.modo === "buscar") busca = ""; modoDiario = b.dataset.modo; render();
+      // ao abrir a busca, o teclado já sobe no campo (no mesmo toque, senão o iPhone não abre o teclado)
+      if (modoDiario === "buscar") { const c = document.getElementById("busca-lista"); if (c) c.focus({ preventScroll: true }); }
+      return; }
     if (b.dataset.anota) { if (rec) rec.stop(); const t = document.getElementById("sonho").value; modoAnota = b.dataset.anota; render(); const a = document.getElementById("sonho"); a.value = t; if (modoAnota === "escrever") a.focus(); return; }
     if (b.dataset.acao === "tecnica-sorte") {
       // o livro escolhe: uma técnica desta página que ainda não é a de agora
