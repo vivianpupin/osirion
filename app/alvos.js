@@ -39,7 +39,8 @@ window.REINOS = [
     ["Sair da galáxia", "Você atravessa a borda da Via Láctea e, lá fora, vê outras galáxias flutuando no vazio."],
     ["A Nebulosa de Órion", "Nuvens de gás coloridas onde estrelas novas estão nascendo, logo abaixo do cinturão."],
     ["O nascimento do universo", "O instante em que tudo começou, há cerca de 13,8 bilhões de anos: luz, calor e espaço se abrindo."],
-    ["A aurora boreal", "Cortinas de luz verde e lilás dançando no céu do Ártico, em silêncio, sobre a neve."]
+    ["A aurora boreal", "Cortinas de luz verde e lilás dançando no céu do Ártico, em silêncio, sobre a neve."],
+    ["A aurora nos confins gelados da Terra", "Na noite polar, onde ninguém mora, o céu inteiro acende em cortinas verdes e roxas sobre o gelo e o mar congelado.", "Nos extremos do Ártico, como Svalbard e a tundra da Sibéria, o sol não nasce por semanas no inverno. Ali as partículas que vêm do Sol encontram o ar perto do polo magnético e o céu se acende. Os povos sámi, do norte da Escandinávia, pedem silêncio e respeito diante dessas luzes."]
   ] },
   { id: "aguas", ilus: "ondas", nome: "As águas", alvos: [
     ["O fundo do mar", "Você respira debaixo d'água, a luz vai ficando azul e uma baleia canta ao seu lado."],
@@ -48,6 +49,7 @@ window.REINOS = [
     ["Um lago de cristal", "Água tão clara que você vê o fundo, e o céu inteiro refletido nela."],
     ["O encontro das águas na Amazônia", "Um rio escuro e um rio barrento correndo lado a lado sem se misturar."],
     ["Uma lagoa de bioluminescência", "Cada movimento seu acende pontos de luz azul na água escura."],
+    ["O mar de plâncton que acende no escuro", "Numa praia longe de qualquer luz, cada onda que quebra brilha azul, e o seu corpo deixa um rastro de estrelas na água.", "São seres minúsculos do plâncton que fazem luz quando a água se mexe. Nos lugares mais escuros da Terra, como a ilha de Vaadhoo, nas Maldivas, e a baía de Mosquito, em Porto Rico, o mar inteiro parece um céu estrelado."],
     ["Navegar no meio do oceano", "Nenhuma terra à vista, o barco subindo e descendo nas ondas e o céu inteiro à sua volta."],
     ["Mergulhar fundo no mar", "A luz some aos poucos, a água fica fria e calma, e você desce sem medo até o fundo."],
     ["A Fossa das Marianas", "O lugar mais fundo do oceano, a quase 11 quilômetros, onde vivem seres que fazem a própria luz."]
