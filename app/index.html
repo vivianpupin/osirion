@@ -4389,8 +4389,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         <button class="ceu3d-centro" aria-label="Voltar ao centro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
       ${am.length || chamadosPonte().length ? "" : (() => { const c = [0, 0, 0, 0, 0]; todasEntradas().forEach(d => c[Math.min(4, d.tipo || 0)]++);
         return `<div class="meu-uni"><span class="rotulo">O seu universo</span>
-          <div class="placar gal-placar">${NOMES_ESTRELA.map((nm, k) => `<span>${iconeNoite(k, "mini")}<b>${c[k]}</b><small>${nm}</small></span>`).join("")}</div>
-          <p class="suave">O seu universo cresce e ganha cores à medida que você se aprofunda. Os números mostram as suas noites. As pessoas ligadas a você aparecem aqui, ao lado dele.</p></div>`; })()}
+          <div class="placar gal-placar">${NOMES_ESTRELA.map((nm, k) => `<span>${iconeNoite(k, "mini")}<b>${c[k]}</b><small>${nm}</small></span>`).join("")}</div></div>`; })()}
     </div></div>`, d => { ceuFundo(d.querySelector(".ceu-fundo"), d.querySelector(".mundo-tela"), true); ceu3D(d.querySelector(".ceu3d"), am); });
     if (naNuvem() && !puxada) { const antes = JSON.stringify([ponteN.amigas, ponteN.chamados]);
       puxarPonte().then(() => { const s = document.querySelector("#sobre .ceu3d"); if (s && JSON.stringify([ponteN.amigas, ponteN.chamados]) !== antes) abrirPonte(true); }); }
@@ -5988,8 +5987,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     { aba: "hoje", alvo: ".acao-agora, .cartao-agora", nome: "Anotar o sonho", txt: "Toque aqui ao acordar e conte o que lembrar, falando ou escrevendo. O sonho fica guardado no Diário." },
     { aba: "hoje", alvo: ".mundo-bt.dia", nome: "Mundo do dia", txt: "As práticas para fazer acordado, como o teste de realidade e a respiração. São elas que despertam você dentro do sonho." },
     { aba: "hoje", alvo: ".mundo-bt.noite", nome: "Mundo da noite", txt: "A técnica da semana, os sons, o oráculo dos alvos e o que se faz antes de dormir. A lua mostra a fase de hoje no céu." },
-    { aba: "hoje", alvo: ".ponte-bt", nome: "A luz da ponte", txt: "Quando esta luz acende entre os dois mundos, alguém está te esperando na ponte: um pedido, um convite para sonhar junto ou para uma expedição, ou uma resposta. Toque para abrir." },
-    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "A ponte entre os mundos é onde quem sonha se encontra. Lá dentro está o seu universo, uma galáxia que cresce e ganha cores à medida que você se aprofunda. Embaixo dela, os números mostram as suas noites: noites negras, sonhos, lucidez parcial, sonhos lúcidos e viagens astrais. As pessoas ligadas a você aparecem como outros universos, e com elas você marca uma noite para se encontrar no sonho ou faz uma expedição." },
+    { aba: "hoje", alvo: ".ponte-bt", nome: "A luz da ponte", txt: "Quando esta luz acende, tem alguém te esperando na ponte: um convite para sonhar junto, um chamado para uma expedição ou a resposta a um convite seu. Toque para abrir." },
+    { aba: "hoje", alvo: ".ponte-card", nome: "A ponte entre os mundos", txt: "A ponte entre os mundos é onde quem sonha se encontra. Lá dentro está o seu universo, uma galáxia que cresce e ganha cores à medida que você se aprofunda. Embaixo dela, os números mostram as suas noites: noites negras, sonhos, lucidez parcial, sonhos lúcidos e viagens astrais. As pessoas ligadas a você aparecem como outros universos, e com elas você pode marcar uma noite para se encontrar no sonho ou fazer uma expedição." },
     { aba: "diario", alvo: ".bt-deja", nome: "Déjà vu", txt: "Sentiu que já viveu aquele momento? Toque aqui na hora e anote. Muitas vezes ele já apareceu num sonho." },
     { aba: "diario", alvo: '[data-modo="buscar"]', nome: "Buscar", txt: "Procure uma palavra em todos os seus sonhos: um lugar, uma pessoa, uma cor." },
     { aba: "diario", alvo: '[data-modo="repetidos"]', nome: "Sonhos repetidos", txt: "Os lugares, pessoas e situações que voltam nos seus sonhos. São os seus sinais de sonho." },
@@ -6080,7 +6079,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
   }
   function tourLuzPonte() {
     est.luzPonteTour = hojeIso; salvar();
-    tourLuz([{ alvo: ".ponte-bt", rot: "A luz da ponte", texto: "Esta luz acende quando alguém te espera na ponte: um pedido, um convite para sonhar junto ou para uma expedição, ou uma resposta.", sim: "Abrir a ponte", nao: "Depois" }]);
+    tourLuz([{ alvo: ".ponte-bt", rot: "A luz da ponte", texto: "Quando esta luz acende, tem alguém te esperando na ponte: um convite para sonhar junto, um chamado para uma expedição ou a resposta a um convite seu.", sim: "Abrir a ponte", nao: "Depois" }]);
   }
   // no oráculo, na primeira vez que a pessoa volta ao alvo: o tempo de explorar e as grandes explorações
   function tourTempo() {
@@ -6094,7 +6093,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     est.ponteTour = hojeIso; salvar();
     tourLuz([
       { alvo: ".mundos", rot: "A ponte entre os mundos · 1 de 2", texto: "Agora você pode sonhar junto com outra pessoa e fazer expedições de até três pessoas para o mundo do outro lado." },
-      { alvo: ".ponte-card", rot: "A ponte entre os mundos · 2 de 2", texto: "Aqui fica a ponte. Dentro dela está o seu universo, que cresce à medida que você se aprofunda, e ao lado dele o de cada pessoa ligada a você. Vocês marcam uma noite para se encontrar no sonho e, de manhã, cada um anota o seu e os dois comparam. Quando alguém te espera na ponte, uma luz acende entre o mundo do dia e o mundo da noite.",
+      { alvo: ".ponte-card", rot: "A ponte entre os mundos · 2 de 2", texto: "Aqui fica a ponte. Vocês marcam uma noite para se encontrar no sonho e, de manhã, cada um anota o seu e os dois comparam. Quando alguém te espera na ponte, uma luz acende entre o mundo do dia e o mundo da noite.",
         sim: "Abrir a ponte", nao: "Depois" }]);
   }
   function tourOraculo() {
