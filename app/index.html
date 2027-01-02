@@ -3909,7 +3909,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
         itemJejum(),
         salaLiberada() ? { attr: 'data-acao="sala-sons"', ilus: "fitas", nome: "A sala dos sons", det: "jornadas gravadas, tambor, sons para dormir e sair do corpo" } : null,
         itemEncontro(),
-        itemExplo() ? null : itemOraculo()])}
+        itemOraculo()])}
       ${c.prox ? secMundo("O ensinamento de hoje", [capItem(c.prox, c.prox)]) : ""}</section>
       <button class="btn largo mundo-dormir" data-acao="dormir">Vou dormir</button>`;
   }
@@ -4526,7 +4526,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (!naNuvem()) meio = `<p class="suave">A ponte liga uma conta a outra. Crie a sua conta (um e-mail e uma senha) e depois chame quem você quiser.</p></div>
       <button class="bt-luz largo" data-acao="abrir-conta">Criar a minha conta</button>`;
     else {
-      const link = `${location.origin}/convite?ponte=${nuvem.usuario.uid}`;
+      const link = `${location.origin}/convite?ponte=${nuvem.usuario.uid}${est.souDona && BOAS_VINDAS ? "&bv=1" : ""}`;
       const msg = `Te chamei para a minha ponte entre os mundos, no Osirion: é por ela que a gente marca noites para se encontrar no sonho. Abra este link e toque em Aceitar: ${link}`;
       meio = `<p class="suave">Mande este link para quem você quer chamar. A pessoa abre, entra na conta dela no Osirion (ou cria uma) e toca em Aceitar. Pronto: o universo dela aparece na sua ponte e você recebe um aviso.</p></div>
       <div class="chamar-bts">
@@ -5909,6 +5909,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
 
   // ---------- Abertura: o olho do Osirion acende enquanto o app carrega ----------
   // A tela já está no HTML, então aparece desde o primeiro instante; some quando o app termina de carregar.
+  const BOAS_VINDAS = true; // as boas-vindas da Vivian nos links dela; false tira de vez
   function abrirAbertura(depois) {
     const d = document.getElementById("abertura-app"); if (!d) return depois();
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, inicio = performance.now();
@@ -5917,14 +5918,14 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     // A tela seguinte (a travessia ou o app) já se monta por baixo; a abertura só se desfaz por cima dela.
     const sai = () => { d.removeAttribute("id"); depois(); d.classList.add("sai"); setTimeout(() => { d.remove(); if (cor) cor.content = corApp; }, 600); };
     // Na primeira vez, depois do olho acender, aparece a frase do Osirion e a pessoa começa a travessia.
-    // Para quem chega pelo link de um convite, antes de tudo, o relato da Vivian: as boas-vindas ao mundo dos sonhos.
+    // Para quem chega por um link mandado pela Vivian (bv=1), antes de tudo, o relato dela: as boas-vindas ao mundo dos sonhos.
     const frase = ja => {
-      if (ja || !chamando) return frase0(!!ja);
+      if (ja || !BOAS_VINDAS || !est.boasVindas || est.travessia) return frase0(!!ja);
       const r = document.createElement("div"); r.className = "ab-frase ab-relato";
       r.innerHTML = `<span class="rotulo">Boas-vindas</span>
-        <p>Você está perto de começar a viagem mais misteriosa e mais fascinante da sua vida: a viagem para o mundo dos sonhos.</p>
-        <p>Um lugar onde nada é impossível, onde se caminha através das paredes, voa-se com as estrelas e recebe-se ensinamentos tão profundos quanto a própria vida. A terra do nunca e das mil possibilidades, onde a verdadeira magia existe.</p>
-        <p>Eu já caminhei muito por essas terras. Agora quero trazer o meu povo para cá, para assentarmos a nossa tribo e formarmos legiões.</p>
+        <p>Você está a um passo da viagem mais misteriosa e mais bonita da sua vida: a viagem para o mundo dos sonhos.</p>
+        <p>Lá, nada é impossível. A gente atravessa paredes, voa entre as estrelas e recebe ensinamentos tão profundos quanto a própria vida. É a terra do nunca, das mil possibilidades, onde a magia de verdade existe.</p>
+        <p>Eu caminho por essas terras há muitos anos. Agora quero trazer o meu povo para cá, para assentarmos a nossa tribo e formarmos legiões. Vem comigo.</p>
         <p class="ab-ass">Vivian</p>
         <button class="btn-trav" type="button">Seguir</button>`;
       d.classList.add("com-frase"); d.appendChild(r); tocarPortais();
@@ -8417,7 +8418,7 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     if (b.dataset.acao === "neste-dia") { abrirNesteDia(); return; }
     if (b.dataset.acao === "desligar-avisos") { b.disabled = true; b.textContent = "Desligando…"; desligarAvisos().then(() => abrirLembretes()); return; }
     if (b.dataset.acao === "convidar") {
-      const url = location.origin + "/convite", texto = "Osirion: sonho lúcido e viagem astral. Abre e instala no celular:";
+      const url = location.origin + "/convite" + (est.souDona && BOAS_VINDAS ? "?bv=1" : ""), texto = "Osirion: sonho lúcido e viagem astral. Abre e instala no celular:";
       const ok = m => { const n = document.getElementById("convite-res"); if (n) { n.textContent = m; n.hidden = false; } };
       if (navigator.share) navigator.share({ title: "Osirion", text: texto, url }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(texto + " " + url).then(() => ok("Link copiado. É só colar na conversa."), () => ok(url));
@@ -8762,6 +8763,8 @@ details.ler-tec > summary::-webkit-details-marker { display: none; }
     navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.aba && !document.getElementById("caverna")) { fecharSobre(); const neste = e.data.aba === "neste"; aba = neste ? "diario" : e.data.aba; render(); if (neste) abrirNesteDia(); if (e.data.abrir === "ponte") puxarPonte().then(() => abrirPonte(true)); } });
   }
   let querNeste = false;
+  // as boas-vindas da Vivian: só para quem abre um link mandado por ela (com bv=1). Para tirar de vez, BOAS_VINDAS = false.
+  if (/[?&]bv=1\b/.test(location.search) && !est.travessia) { est.boasVindas = 1; salvar(); }
   { const pl = (new URLSearchParams(location.search).get("ponte") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 128);
     if (pl) { est.ponteLink = pl; salvar(); try { history.replaceState(null, "", location.pathname); } catch (e) {}
       const tenta = (n) => setTimeout(() => { if (document.getElementById("caverna") || document.querySelector(".abertura-app") || document.getElementById("sobre")) { if (n < 40) tenta(n + 1); return; } abrirPonte(); }, 1500); tenta(0); } }
